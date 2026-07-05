@@ -7,9 +7,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 from game import Game, GameOver, SCORELESS_LIMIT, TileBag  # noqa: E402
-from game_engine import BLANK, MoveError, Placement, RACK_SIZE  # noqa: E402
+from game_engine import (BLANK, LETTER_POINTS, MoveError, PlacedTile,  # noqa: E402
+                         Placement, RACK_SIZE)
 
-LEX = {w: "ok" for w in ["ДА", "КУЋА", "АЈ", "ЈА", "НЕ"]}
+LEX = {w: "ok" for w in ["ДА", "КУЋА", "АЈ", "ЈА", "НЕ", "ЋЕ", "ЋУ"]}
 
 
 def status(word):
@@ -95,6 +96,16 @@ class TestActions(unittest.TestCase):
         with self.assertRaises(MoveError) as ctx:
             g.exchange(g.current.rack[:2])
         self.assertEqual(ctx.exception.code, "EXCHANGE_BAG_LOW")
+
+    def test_history_lists_all_words_from_one_move(self):
+        g = new_game(seed=3)
+        g.board.grid[5][2] = PlacedTile("Е", LETTER_POINTS["Е"])
+        g.board.grid[6][1] = PlacedTile("У", LETTER_POINTS["У"])
+        g.players[0].rack = ["Ћ"]
+        result = g.play_move([Placement(5, 1, "Ћ")])
+        self.assertEqual(dict(result.words), {"ЋЕ": 19, "ЋУ": 20})
+        self.assertEqual(result.score, 39)
+        self.assertEqual(g.history[-1], ("Играч 1", "play", "ЋЕ, ЋУ", 39))
 
     def test_snapshot_restore_preserves_game_state(self):
         g = new_game(seed=3)

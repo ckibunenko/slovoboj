@@ -169,7 +169,8 @@ class Game:
             player.rack.remove(t)
         player.rack.extend(self.bag.draw(RACK_SIZE - len(player.rack)))
         player.score += result.score
-        self.history.append((player.name, "play", result.main_word, result.score))
+        history_detail = ", ".join(word for word, _ in result.words)
+        self.history.append((player.name, "play", history_detail, result.score))
         if not player.rack and len(self.bag) == 0:
             self._finish(finisher=player)
         else:
