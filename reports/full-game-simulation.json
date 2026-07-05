@@ -1,0 +1,2242 @@
+{
+  "seed_base": 20260704,
+  "mode": "home (beta лексикон)",
+  "player_strategy": "greedy (највише поена; без потеза → замена/пас)",
+  "results": {
+    "2_players": {
+      "aggregate": {
+        "games": 40,
+        "avg_winner_score": 498.7,
+        "avg_player_score": 455.0,
+        "avg_turns": 25.6,
+        "avg_plays": 25.1,
+        "avg_move_score": 36.6,
+        "max_move_score": 125,
+        "avg_bingos_per_game": 3.25,
+        "pct_ended_by_going_out": 92.5,
+        "avg_bag_left": 0.0,
+        "avg_exchanges": 0.0,
+        "avg_passes": 0.45,
+        "word_length_distribution": {
+          "2": 874,
+          "3": 532,
+          "4": 286,
+          "5": 282,
+          "6": 149,
+          "7": 125,
+          "8": 67,
+          "9": 13,
+          "10": 1
+        },
+        "wall_seconds": 181.7
+      },
+      "games": [
+        {
+          "players": 2,
+          "scores": [
+            462,
+            411
+          ],
+          "winner_score": 462,
+          "turns": 25,
+          "plays": 25,
+          "exchanges": 0,
+          "passes": 0,
+          "bingos": 3,
+          "avg_move_score": 34.92,
+          "max_move_score": 95,
+          "bag_left": 0,
+          "ended_by": "izlazak",
+          "word_lengths": {
+            "5": 4,
+            "2": 23,
+            "7": 2,
+            "3": 20,
+            "6": 2,
+            "8": 2,
+            "4": 12
+          }
+        },
+        {
+          "players": 2,
+          "scores": [
+            485,
+            404
+          ],
+          "winner_score": 485,
+          "turns": 22,
+          "plays": 22,
+          "exchanges": 0,
+          "passes": 0,
+          "bingos": 4,
+          "avg_move_score": 40.41,
+          "max_move_score": 90,
+          "bag_left": 0,
+          "ended_by": "izlazak",
+          "word_lengths": {
+            "7": 4,
+            "8": 2,
+            "4": 4,
+            "3": 12,
+            "2": 22,
+            "5": 7,
+            "6": 3
+          }
+        },
+        {
+          "players": 2,
+          "scores": [
+            537,
+            364
+          ],
+          "winner_score": 537,
+          "turns": 23,
+          "plays": 23,
+          "exchanges": 0,
+          "passes": 0,
+          "bingos": 3,
+          "avg_move_score": 39.17,
+          "max_move_score": 95,
+          "bag_left": 0,
+          "ended_by": "izlazak",
+          "word_lengths": {
+            "4": 3,
+            "5": 11,
+            "6": 3,
+            "2": 26,
+            "3": 13,
+            "8": 2,
+            "7": 1
+          }
+        },
+        {
+          "players": 2,
+          "scores": [
+            495,
+            556
+          ],
+          "winner_score": 556,
+          "turns": 27,
+          "plays": 27,
+          "exchanges": 0,
+          "passes": 0,
+          "bingos": 5,
+          "avg_move_score": 38.93,
+          "max_move_score": 88,
+          "bag_left": 0,
+          "ended_by": "izlazak",
+          "word_lengths": {
+            "7": 3,
+            "5": 8,
+            "3": 14,
+            "6": 2,
+            "8": 3,
+            "2": 18,
+            "4": 8,
+            "9": 1
+          }
+        },
+        {
+          "players": 2,
+          "scores": [
+            422,
+            500
+          ],
+          "winner_score": 500,
+          "turns": 24,
+          "plays": 24,
+          "exchanges": 0,
+          "passes": 0,
+          "bingos": 4,
+          "avg_move_score": 38.42,
+          "max_move_score": 89,
+          "bag_left": 0,
+          "ended_by": "izlazak",
+          "word_lengths": {
+            "6": 4,
+            "5": 4,
+            "2": 19,
+            "8": 2,
+            "7": 4,
+            "9": 1,
+            "3": 16,
+            "4": 5
+          }
+        },
+        {
+          "players": 2,
+          "scores": [
+            435,
+            512
+          ],
+          "winner_score": 512,
+          "turns": 23,
+          "plays": 23,
+          "exchanges": 0,
+          "passes": 0,
+          "bingos": 5,
+          "avg_move_score": 41.17,
+          "max_move_score": 89,
+          "bag_left": 0,
+          "ended_by": "izlazak",
+          "word_lengths": {
+            "5": 6,
+            "7": 6,
+            "2": 19,
+            "6": 2,
+            "4": 10,
+            "3": 10
+          }
+        },
+        {
+          "players": 2,
+          "scores": [
+            465,
+            416
+          ],
+          "winner_score": 465,
+          "turns": 21,
+          "plays": 21,
+          "exchanges": 0,
+          "passes": 0,
+          "bingos": 4,
+          "avg_move_score": 41.95,
+          "max_move_score": 88,
+          "bag_left": 0,
+          "ended_by": "izlazak",
+          "word_lengths": {
+            "5": 4,
+            "8": 3,
+            "6": 4,
+            "7": 3,
+            "2": 18,
+            "4": 4,
+            "3": 10
+          }
+        },
+        {
+          "players": 2,
+          "scores": [
+            384,
+            448
+          ],
+          "winner_score": 448,
+          "turns": 26,
+          "plays": 26,
+          "exchanges": 0,
+          "passes": 0,
+          "bingos": 2,
+          "avg_move_score": 32.0,
+          "max_move_score": 88,
+          "bag_left": 0,
+          "ended_by": "izlazak",
+          "word_lengths": {
+            "5": 5,
+            "6": 5,
+            "2": 18,
+            "4": 8,
+            "3": 15,
+            "8": 2,
+            "9": 1,
+            "10": 1
+          }
+        },
+        {
+          "players": 2,
+          "scores": [
+            380,
+            364
+          ],
+          "winner_score": 380,
+          "turns": 32,
+          "plays": 26,
+          "exchanges": 0,
+          "passes": 6,
+          "bingos": 3,
+          "avg_move_score": 29.04,
+          "max_move_score": 76,
+          "bag_left": 0,
+          "ended_by": "6 poteza bez poena",
+          "word_lengths": {
+            "7": 4,
+            "4": 4,
+            "5": 6,
+            "2": 26,
+            "6": 1,
+            "8": 2,
+            "3": 8
+          }
+        },
+        {
+          "players": 2,
+          "scores": [
+            605,
+            454
+          ],
+          "winner_score": 605,
+          "turns": 26,
+          "plays": 26,
+          "exchanges": 0,
+          "passes": 0,
+          "bingos": 4,
+          "avg_move_score": 40.73,
+          "max_move_score": 119,
+          "bag_left": 0,
+          "ended_by": "izlazak",
+          "word_lengths": {
+            "7": 5,
+            "8": 2,
+            "5": 9,
+            "2": 29,
+            "4": 9,
+            "3": 11,
+            "6": 3
+          }
+        },
+        {
+          "players": 2,
+          "scores": [
+            356,
+            510
+          ],
+          "winner_score": 510,
+          "turns": 24,
+          "plays": 24,
+          "exchanges": 0,
+          "passes": 0,
+          "bingos": 2,
+          "avg_move_score": 36.08,
+          "max_move_score": 84,
+          "bag_left": 0,
+          "ended_by": "izlazak",
+          "word_lengths": {
+            "5": 13,
+            "4": 9,
+            "2": 23,
+            "3": 12,
+            "6": 4,
+            "7": 3
+          }
+        },
+        {
+          "players": 2,
+          "scores": [
+            471,
+            395
+          ],
+          "winner_score": 471,
+          "turns": 27,
+          "plays": 27,
+          "exchanges": 0,
+          "passes": 0,
+          "bingos": 4,
+          "avg_move_score": 32.07,
+          "max_move_score": 101,
+          "bag_left": 0,
+          "ended_by": "izlazak",
+          "word_lengths": {
+            "6": 2,
+            "5": 5,
+            "8": 4,
+            "7": 1,
+            "4": 9,
+            "2": 20,
+            "9": 1,
+            "3": 15
+          }
+        },
+        {
+          "players": 2,
+          "scores": [
+            502,
+            470
+          ],
+          "winner_score": 502,
+          "turns": 36,
+          "plays": 30,
+          "exchanges": 0,
+          "passes": 6,
+          "bingos": 4,
+          "avg_move_score": 32.5,
+          "max_move_score": 90,
+          "bag_left": 0,
+          "ended_by": "6 poteza bez poena",
+          "word_lengths": {
+            "7": 2,
+            "8": 2,
+            "5": 8,
+            "2": 30,
+            "6": 5,
+            "9": 1,
+            "4": 4,
+            "3": 13
+          }
+        },
+        {
+          "players": 2,
+          "scores": [
+            518,
+            437
+          ],
+          "winner_score": 518,
+          "turns": 24,
+          "plays": 24,
+          "exchanges": 0,
+          "passes": 0,
+          "bingos": 3,
+          "avg_move_score": 39.79,
+          "max_move_score": 82,
+          "bag_left": 0,
+          "ended_by": "izlazak",
+          "word_lengths": {
+            "7": 4,
+            "4": 7,
+            "2": 19,
+            "5": 14,
+            "3": 11,
+            "6": 5
+          }
+        },
+        {
+          "players": 2,
+          "scores": [
+            422,
+            468
+          ],
+          "winner_score": 468,
+          "turns": 20,
+          "plays": 20,
+          "exchanges": 0,
+          "passes": 0,
+          "bingos": 4,
+          "avg_move_score": 44.5,
+          "max_move_score": 93,
+          "bag_left": 0,
+          "ended_by": "izlazak",
+          "word_lengths": {
+            "4": 5,
+            "6": 6,
+            "5": 6,
+            "2": 15,
+            "3": 9,
+            "7": 4,
+            "8": 3
+          }
+        },
+        {
+          "players": 2,
+          "scores": [
+            511,
+            351
+          ],
+          "winner_score": 511,
+          "turns": 25,
+          "plays": 25,
+          "exchanges": 0,
+          "passes": 0,
+          "bingos": 3,
+          "avg_move_score": 34.48,
+          "max_move_score": 95,
+          "bag_left": 0,
+          "ended_by": "izlazak",
+          "word_lengths": {
+            "7": 3,
+            "3": 15,
+            "8": 2,
+            "6": 4,
+            "4": 9,
+            "5": 3,
+            "2": 16,
+            "9": 1
+          }
+        },
+        {
+          "players": 2,
+          "scores": [
+            499,
+            423
+          ],
+          "winner_score": 499,
+          "turns": 24,
+          "plays": 24,
+          "exchanges": 0,
+          "passes": 0,
+          "bingos": 4,
+          "avg_move_score": 38.42,
+          "max_move_score": 86,
+          "bag_left": 0,
+          "ended_by": "izlazak",
+          "word_lengths": {
+            "7": 3,
+            "8": 3,
+            "5": 8,
+            "2": 23,
+            "3": 12,
+            "6": 2,
+            "4": 8
+          }
+        },
+        {
+          "players": 2,
+          "scores": [
+            494,
+            428
+          ],
+          "winner_score": 494,
+          "turns": 22,
+          "plays": 22,
+          "exchanges": 0,
+          "passes": 0,
+          "bingos": 3,
+          "avg_move_score": 41.91,
+          "max_move_score": 96,
+          "bag_left": 0,
+          "ended_by": "izlazak",
+          "word_lengths": {
+            "6": 8,
+            "2": 21,
+            "7": 3,
+            "8": 1,
+            "5": 5,
+            "4": 4,
+            "3": 10
+          }
+        },
+        {
+          "players": 2,
+          "scores": [
+            441,
+            417
+          ],
+          "winner_score": 441,
+          "turns": 23,
+          "plays": 23,
+          "exchanges": 0,
+          "passes": 0,
+          "bingos": 3,
+          "avg_move_score": 37.3,
+          "max_move_score": 96,
+          "bag_left": 0,
+          "ended_by": "izlazak",
+          "word_lengths": {
+            "5": 11,
+            "7": 3,
+            "6": 6,
+            "2": 13,
+            "3": 8,
+            "4": 7
+          }
+        },
+        {
+          "players": 2,
+          "scores": [
+            486,
+            482
+          ],
+          "winner_score": 486,
+          "turns": 25,
+          "plays": 25,
+          "exchanges": 0,
+          "passes": 0,
+          "bingos": 3,
+          "avg_move_score": 38.72,
+          "max_move_score": 125,
+          "bag_left": 0,
+          "ended_by": "izlazak",
+          "word_lengths": {
+            "7": 5,
+            "8": 1,
+            "4": 8,
+            "2": 19,
+            "5": 9,
+            "6": 4,
+            "3": 14
+          }
+        },
+        {
+          "players": 2,
+          "scores": [
+            376,
+            498
+          ],
+          "winner_score": 498,
+          "turns": 25,
+          "plays": 25,
+          "exchanges": 0,
+          "passes": 0,
+          "bingos": 2,
+          "avg_move_score": 34.96,
+          "max_move_score": 92,
+          "bag_left": 0,
+          "ended_by": "izlazak",
+          "word_lengths": {
+            "6": 7,
+            "5": 5,
+            "2": 31,
+            "3": 18,
+            "7": 2,
+            "4": 5
+          }
+        },
+        {
+          "players": 2,
+          "scores": [
+            331,
+            486
+          ],
+          "winner_score": 486,
+          "turns": 24,
+          "plays": 24,
+          "exchanges": 0,
+          "passes": 0,
+          "bingos": 2,
+          "avg_move_score": 34.04,
+          "max_move_score": 85,
+          "bag_left": 0,
+          "ended_by": "izlazak",
+          "word_lengths": {
+            "5": 6,
+            "7": 4,
+            "6": 6,
+            "2": 16,
+            "4": 6,
+            "3": 12
+          }
+        },
+        {
+          "players": 2,
+          "scores": [
+            438,
+            488
+          ],
+          "winner_score": 488,
+          "turns": 30,
+          "plays": 30,
+          "exchanges": 0,
+          "passes": 0,
+          "bingos": 4,
+          "avg_move_score": 30.87,
+          "max_move_score": 89,
+          "bag_left": 0,
+          "ended_by": "izlazak",
+          "word_lengths": {
+            "5": 6,
+            "8": 2,
+            "7": 3,
+            "2": 35,
+            "3": 14,
+            "4": 7,
+            "9": 1,
+            "6": 1
+          }
+        },
+        {
+          "players": 2,
+          "scores": [
+            572,
+            436
+          ],
+          "winner_score": 572,
+          "turns": 23,
+          "plays": 23,
+          "exchanges": 0,
+          "passes": 0,
+          "bingos": 5,
+          "avg_move_score": 43.83,
+          "max_move_score": 112,
+          "bag_left": 0,
+          "ended_by": "izlazak",
+          "word_lengths": {
+            "6": 3,
+            "8": 3,
+            "4": 5,
+            "2": 20,
+            "7": 2,
+            "5": 5,
+            "3": 12,
+            "9": 1
+          }
+        },
+        {
+          "players": 2,
+          "scores": [
+            559,
+            405
+          ],
+          "winner_score": 559,
+          "turns": 26,
+          "plays": 26,
+          "exchanges": 0,
+          "passes": 0,
+          "bingos": 4,
+          "avg_move_score": 37.08,
+          "max_move_score": 97,
+          "bag_left": 0,
+          "ended_by": "izlazak",
+          "word_lengths": {
+            "7": 5,
+            "4": 10,
+            "2": 29,
+            "5": 4,
+            "6": 3,
+            "3": 17
+          }
+        },
+        {
+          "players": 2,
+          "scores": [
+            504,
+            436
+          ],
+          "winner_score": 504,
+          "turns": 24,
+          "plays": 24,
+          "exchanges": 0,
+          "passes": 0,
+          "bingos": 3,
+          "avg_move_score": 39.17,
+          "max_move_score": 92,
+          "bag_left": 0,
+          "ended_by": "izlazak",
+          "word_lengths": {
+            "5": 7,
+            "4": 11,
+            "2": 22,
+            "3": 12,
+            "7": 3,
+            "6": 2,
+            "8": 2
+          }
+        },
+        {
+          "players": 2,
+          "scores": [
+            473,
+            350
+          ],
+          "winner_score": 473,
+          "turns": 25,
+          "plays": 25,
+          "exchanges": 0,
+          "passes": 0,
+          "bingos": 1,
+          "avg_move_score": 32.92,
+          "max_move_score": 86,
+          "bag_left": 0,
+          "ended_by": "izlazak",
+          "word_lengths": {
+            "3": 16,
+            "5": 9,
+            "4": 9,
+            "6": 4,
+            "2": 26,
+            "8": 1,
+            "7": 1
+          }
+        },
+        {
+          "players": 2,
+          "scores": [
+            442,
+            531
+          ],
+          "winner_score": 531,
+          "turns": 33,
+          "plays": 27,
+          "exchanges": 0,
+          "passes": 6,
+          "bingos": 5,
+          "avg_move_score": 36.26,
+          "max_move_score": 84,
+          "bag_left": 0,
+          "ended_by": "6 poteza bez poena",
+          "word_lengths": {
+            "2": 25,
+            "6": 2,
+            "3": 20,
+            "4": 8,
+            "7": 5,
+            "5": 5,
+            "8": 1
+          }
+        },
+        {
+          "players": 2,
+          "scores": [
+            592,
+            461
+          ],
+          "winner_score": 592,
+          "turns": 27,
+          "plays": 27,
+          "exchanges": 0,
+          "passes": 0,
+          "bingos": 5,
+          "avg_move_score": 39.0,
+          "max_move_score": 107,
+          "bag_left": 0,
+          "ended_by": "izlazak",
+          "word_lengths": {
+            "6": 4,
+            "8": 4,
+            "5": 3,
+            "2": 25,
+            "4": 5,
+            "3": 14,
+            "7": 6
+          }
+        },
+        {
+          "players": 2,
+          "scores": [
+            495,
+            346
+          ],
+          "winner_score": 495,
+          "turns": 27,
+          "plays": 27,
+          "exchanges": 0,
+          "passes": 0,
+          "bingos": 2,
+          "avg_move_score": 31.15,
+          "max_move_score": 110,
+          "bag_left": 0,
+          "ended_by": "izlazak",
+          "word_lengths": {
+            "5": 10,
+            "6": 3,
+            "8": 1,
+            "3": 15,
+            "2": 24,
+            "4": 6,
+            "7": 1
+          }
+        },
+        {
+          "players": 2,
+          "scores": [
+            394,
+            460
+          ],
+          "winner_score": 460,
+          "turns": 28,
+          "plays": 28,
+          "exchanges": 0,
+          "passes": 0,
+          "bingos": 1,
+          "avg_move_score": 30.5,
+          "max_move_score": 92,
+          "bag_left": 0,
+          "ended_by": "izlazak",
+          "word_lengths": {
+            "3": 11,
+            "6": 5,
+            "4": 10,
+            "5": 10,
+            "2": 25,
+            "8": 1,
+            "7": 1
+          }
+        },
+        {
+          "players": 2,
+          "scores": [
+            463,
+            460
+          ],
+          "winner_score": 463,
+          "turns": 26,
+          "plays": 26,
+          "exchanges": 0,
+          "passes": 0,
+          "bingos": 2,
+          "avg_move_score": 35.5,
+          "max_move_score": 82,
+          "bag_left": 0,
+          "ended_by": "izlazak",
+          "word_lengths": {
+            "5": 10,
+            "6": 4,
+            "2": 17,
+            "8": 3,
+            "3": 15,
+            "4": 6,
+            "7": 3,
+            "9": 1
+          }
+        },
+        {
+          "players": 2,
+          "scores": [
+            535,
+            357
+          ],
+          "winner_score": 535,
+          "turns": 23,
+          "plays": 23,
+          "exchanges": 0,
+          "passes": 0,
+          "bingos": 3,
+          "avg_move_score": 38.78,
+          "max_move_score": 98,
+          "bag_left": 0,
+          "ended_by": "izlazak",
+          "word_lengths": {
+            "7": 3,
+            "6": 3,
+            "5": 7,
+            "2": 14,
+            "4": 6,
+            "8": 2,
+            "3": 11,
+            "9": 1
+          }
+        },
+        {
+          "players": 2,
+          "scores": [
+            508,
+            499
+          ],
+          "winner_score": 508,
+          "turns": 25,
+          "plays": 25,
+          "exchanges": 0,
+          "passes": 0,
+          "bingos": 5,
+          "avg_move_score": 40.28,
+          "max_move_score": 92,
+          "bag_left": 0,
+          "ended_by": "izlazak",
+          "word_lengths": {
+            "5": 5,
+            "8": 3,
+            "4": 8,
+            "7": 3,
+            "2": 26,
+            "3": 17,
+            "6": 1
+          }
+        },
+        {
+          "players": 2,
+          "scores": [
+            499,
+            396
+          ],
+          "winner_score": 499,
+          "turns": 27,
+          "plays": 27,
+          "exchanges": 0,
+          "passes": 0,
+          "bingos": 1,
+          "avg_move_score": 33.15,
+          "max_move_score": 72,
+          "bag_left": 0,
+          "ended_by": "izlazak",
+          "word_lengths": {
+            "6": 3,
+            "5": 12,
+            "7": 4,
+            "2": 16,
+            "8": 1,
+            "3": 13,
+            "4": 9
+          }
+        },
+        {
+          "players": 2,
+          "scores": [
+            313,
+            558
+          ],
+          "winner_score": 558,
+          "turns": 30,
+          "plays": 30,
+          "exchanges": 0,
+          "passes": 0,
+          "bingos": 2,
+          "avg_move_score": 29.03,
+          "max_move_score": 116,
+          "bag_left": 0,
+          "ended_by": "izlazak",
+          "word_lengths": {
+            "4": 10,
+            "5": 7,
+            "3": 13,
+            "7": 3,
+            "8": 2,
+            "6": 3,
+            "2": 22,
+            "9": 2
+          }
+        },
+        {
+          "players": 2,
+          "scores": [
+            467,
+            450
+          ],
+          "winner_score": 467,
+          "turns": 28,
+          "plays": 28,
+          "exchanges": 0,
+          "passes": 0,
+          "bingos": 3,
+          "avg_move_score": 32.75,
+          "max_move_score": 91,
+          "bag_left": 0,
+          "ended_by": "izlazak",
+          "word_lengths": {
+            "5": 8,
+            "3": 14,
+            "2": 26,
+            "4": 6,
+            "7": 5,
+            "6": 5
+          }
+        },
+        {
+          "players": 2,
+          "scores": [
+            454,
+            387
+          ],
+          "winner_score": 454,
+          "turns": 30,
+          "plays": 30,
+          "exchanges": 0,
+          "passes": 0,
+          "bingos": 2,
+          "avg_move_score": 28.03,
+          "max_move_score": 82,
+          "bag_left": 0,
+          "ended_by": "izlazak",
+          "word_lengths": {
+            "6": 3,
+            "7": 2,
+            "2": 25,
+            "3": 16,
+            "4": 11,
+            "5": 8,
+            "8": 1
+          }
+        },
+        {
+          "players": 2,
+          "scores": [
+            415,
+            474
+          ],
+          "winner_score": 474,
+          "turns": 20,
+          "plays": 20,
+          "exchanges": 0,
+          "passes": 0,
+          "bingos": 4,
+          "avg_move_score": 44.45,
+          "max_move_score": 84,
+          "bag_left": 0,
+          "ended_by": "izlazak",
+          "word_lengths": {
+            "6": 7,
+            "8": 3,
+            "5": 5,
+            "7": 1,
+            "2": 9,
+            "4": 4,
+            "3": 11,
+            "9": 1
+          }
+        },
+        {
+          "players": 2,
+          "scores": [
+            481,
+            432
+          ],
+          "winner_score": 481,
+          "turns": 23,
+          "plays": 23,
+          "exchanges": 0,
+          "passes": 0,
+          "bingos": 4,
+          "avg_move_score": 39.7,
+          "max_move_score": 81,
+          "bag_left": 0,
+          "ended_by": "izlazak",
+          "word_lengths": {
+            "6": 5,
+            "4": 7,
+            "2": 24,
+            "7": 5,
+            "3": 13,
+            "5": 4,
+            "8": 1
+          }
+        }
+      ]
+    },
+    "4_players": {
+      "aggregate": {
+        "games": 40,
+        "avg_winner_score": 297.4,
+        "avg_player_score": 217.6,
+        "avg_turns": 22.1,
+        "avg_plays": 21.9,
+        "avg_move_score": 41.07,
+        "max_move_score": 167,
+        "avg_bingos_per_game": 3.48,
+        "pct_ended_by_going_out": 97.5,
+        "avg_bag_left": 0.0,
+        "avg_exchanges": 0.0,
+        "avg_passes": 0.2,
+        "word_length_distribution": {
+          "2": 786,
+          "3": 459,
+          "4": 251,
+          "5": 214,
+          "6": 146,
+          "7": 122,
+          "8": 92,
+          "9": 13,
+          "10": 2
+        },
+        "wall_seconds": 192.9
+      },
+      "games": [
+        {
+          "players": 4,
+          "scores": [
+            196,
+            246,
+            219,
+            233
+          ],
+          "winner_score": 246,
+          "turns": 22,
+          "plays": 22,
+          "exchanges": 0,
+          "passes": 0,
+          "bingos": 3,
+          "avg_move_score": 40.64,
+          "max_move_score": 86,
+          "bag_left": 0,
+          "ended_by": "izlazak",
+          "word_lengths": {
+            "5": 5,
+            "8": 2,
+            "4": 8,
+            "2": 20,
+            "6": 3,
+            "3": 10,
+            "7": 1,
+            "9": 1
+          }
+        },
+        {
+          "players": 4,
+          "scores": [
+            290,
+            287,
+            191,
+            167
+          ],
+          "winner_score": 290,
+          "turns": 22,
+          "plays": 22,
+          "exchanges": 0,
+          "passes": 0,
+          "bingos": 2,
+          "avg_move_score": 42.5,
+          "max_move_score": 90,
+          "bag_left": 0,
+          "ended_by": "izlazak",
+          "word_lengths": {
+            "7": 2,
+            "8": 1,
+            "4": 12,
+            "3": 17,
+            "2": 21,
+            "6": 4,
+            "5": 6
+          }
+        },
+        {
+          "players": 4,
+          "scores": [
+            269,
+            144,
+            150,
+            189
+          ],
+          "winner_score": 269,
+          "turns": 17,
+          "plays": 17,
+          "exchanges": 0,
+          "passes": 0,
+          "bingos": 3,
+          "avg_move_score": 44.24,
+          "max_move_score": 82,
+          "bag_left": 0,
+          "ended_by": "izlazak",
+          "word_lengths": {
+            "4": 6,
+            "5": 6,
+            "6": 4,
+            "2": 14,
+            "8": 3,
+            "7": 1,
+            "3": 11
+          }
+        },
+        {
+          "players": 4,
+          "scores": [
+            274,
+            211,
+            140,
+            288
+          ],
+          "winner_score": 288,
+          "turns": 22,
+          "plays": 22,
+          "exchanges": 0,
+          "passes": 0,
+          "bingos": 5,
+          "avg_move_score": 41.5,
+          "max_move_score": 88,
+          "bag_left": 0,
+          "ended_by": "izlazak",
+          "word_lengths": {
+            "7": 4,
+            "5": 3,
+            "3": 12,
+            "6": 2,
+            "8": 3,
+            "4": 4,
+            "2": 23
+          }
+        },
+        {
+          "players": 4,
+          "scores": [
+            290,
+            152,
+            153,
+            184
+          ],
+          "winner_score": 290,
+          "turns": 21,
+          "plays": 21,
+          "exchanges": 0,
+          "passes": 0,
+          "bingos": 2,
+          "avg_move_score": 37.1,
+          "max_move_score": 101,
+          "bag_left": 0,
+          "ended_by": "izlazak",
+          "word_lengths": {
+            "6": 7,
+            "5": 8,
+            "2": 15,
+            "3": 12,
+            "7": 4,
+            "4": 5,
+            "8": 1
+          }
+        },
+        {
+          "players": 4,
+          "scores": [
+            164,
+            302,
+            213,
+            244
+          ],
+          "winner_score": 302,
+          "turns": 20,
+          "plays": 20,
+          "exchanges": 0,
+          "passes": 0,
+          "bingos": 6,
+          "avg_move_score": 46.15,
+          "max_move_score": 102,
+          "bag_left": 0,
+          "ended_by": "izlazak",
+          "word_lengths": {
+            "5": 1,
+            "7": 5,
+            "2": 23,
+            "8": 3,
+            "6": 2,
+            "3": 14,
+            "4": 5
+          }
+        },
+        {
+          "players": 4,
+          "scores": [
+            211,
+            217,
+            386,
+            196
+          ],
+          "winner_score": 386,
+          "turns": 26,
+          "plays": 26,
+          "exchanges": 0,
+          "passes": 0,
+          "bingos": 4,
+          "avg_move_score": 38.85,
+          "max_move_score": 119,
+          "bag_left": 0,
+          "ended_by": "izlazak",
+          "word_lengths": {
+            "5": 4,
+            "8": 2,
+            "9": 1,
+            "2": 17,
+            "10": 1,
+            "7": 3,
+            "6": 3,
+            "4": 6,
+            "3": 13
+          }
+        },
+        {
+          "players": 4,
+          "scores": [
+            251,
+            191,
+            180,
+            165
+          ],
+          "winner_score": 251,
+          "turns": 22,
+          "plays": 22,
+          "exchanges": 0,
+          "passes": 0,
+          "bingos": 0,
+          "avg_move_score": 35.77,
+          "max_move_score": 83,
+          "bag_left": 0,
+          "ended_by": "izlazak",
+          "word_lengths": {
+            "5": 8,
+            "6": 7,
+            "4": 7,
+            "2": 21,
+            "3": 7,
+            "7": 2,
+            "8": 2,
+            "9": 1
+          }
+        },
+        {
+          "players": 4,
+          "scores": [
+            233,
+            91,
+            251,
+            117
+          ],
+          "winner_score": 251,
+          "turns": 15,
+          "plays": 15,
+          "exchanges": 0,
+          "passes": 0,
+          "bingos": 5,
+          "avg_move_score": 46.13,
+          "max_move_score": 93,
+          "bag_left": 0,
+          "ended_by": "izlazak",
+          "word_lengths": {
+            "7": 5,
+            "4": 3,
+            "5": 3,
+            "2": 13,
+            "6": 6,
+            "3": 3
+          }
+        },
+        {
+          "players": 4,
+          "scores": [
+            228,
+            439,
+            210,
+            225
+          ],
+          "winner_score": 439,
+          "turns": 18,
+          "plays": 18,
+          "exchanges": 0,
+          "passes": 0,
+          "bingos": 7,
+          "avg_move_score": 61.22,
+          "max_move_score": 120,
+          "bag_left": 0,
+          "ended_by": "izlazak",
+          "word_lengths": {
+            "7": 6,
+            "8": 4,
+            "5": 6,
+            "2": 14,
+            "4": 9,
+            "3": 9,
+            "6": 2
+          }
+        },
+        {
+          "players": 4,
+          "scores": [
+            180,
+            312,
+            153,
+            53
+          ],
+          "winner_score": 312,
+          "turns": 22,
+          "plays": 22,
+          "exchanges": 0,
+          "passes": 0,
+          "bingos": 2,
+          "avg_move_score": 31.73,
+          "max_move_score": 101,
+          "bag_left": 0,
+          "ended_by": "izlazak",
+          "word_lengths": {
+            "5": 3,
+            "4": 7,
+            "2": 18,
+            "3": 10,
+            "6": 4,
+            "7": 3
+          }
+        },
+        {
+          "players": 4,
+          "scores": [
+            203,
+            191,
+            282,
+            221
+          ],
+          "winner_score": 282,
+          "turns": 25,
+          "plays": 25,
+          "exchanges": 0,
+          "passes": 0,
+          "bingos": 3,
+          "avg_move_score": 35.88,
+          "max_move_score": 106,
+          "bag_left": 0,
+          "ended_by": "izlazak",
+          "word_lengths": {
+            "6": 5,
+            "5": 5,
+            "8": 3,
+            "7": 1,
+            "2": 27,
+            "3": 19,
+            "4": 6
+          }
+        },
+        {
+          "players": 4,
+          "scores": [
+            244,
+            248,
+            299,
+            135
+          ],
+          "winner_score": 299,
+          "turns": 30,
+          "plays": 30,
+          "exchanges": 0,
+          "passes": 0,
+          "bingos": 3,
+          "avg_move_score": 30.87,
+          "max_move_score": 90,
+          "bag_left": 0,
+          "ended_by": "izlazak",
+          "word_lengths": {
+            "7": 3,
+            "8": 2,
+            "5": 7,
+            "2": 22,
+            "6": 4,
+            "9": 1,
+            "3": 19,
+            "4": 3
+          }
+        },
+        {
+          "players": 4,
+          "scores": [
+            255,
+            234,
+            190,
+            215
+          ],
+          "winner_score": 255,
+          "turns": 19,
+          "plays": 19,
+          "exchanges": 0,
+          "passes": 0,
+          "bingos": 3,
+          "avg_move_score": 47.05,
+          "max_move_score": 98,
+          "bag_left": 0,
+          "ended_by": "izlazak",
+          "word_lengths": {
+            "7": 3,
+            "4": 7,
+            "2": 15,
+            "5": 7,
+            "3": 4,
+            "6": 3,
+            "8": 4
+          }
+        },
+        {
+          "players": 4,
+          "scores": [
+            183,
+            218,
+            167,
+            216
+          ],
+          "winner_score": 218,
+          "turns": 16,
+          "plays": 16,
+          "exchanges": 0,
+          "passes": 0,
+          "bingos": 4,
+          "avg_move_score": 49.0,
+          "max_move_score": 96,
+          "bag_left": 0,
+          "ended_by": "izlazak",
+          "word_lengths": {
+            "4": 3,
+            "6": 6,
+            "5": 5,
+            "7": 3,
+            "2": 13,
+            "8": 3,
+            "3": 1
+          }
+        },
+        {
+          "players": 4,
+          "scores": [
+            144,
+            235,
+            216,
+            300
+          ],
+          "winner_score": 300,
+          "turns": 16,
+          "plays": 16,
+          "exchanges": 0,
+          "passes": 0,
+          "bingos": 5,
+          "avg_move_score": 55.94,
+          "max_move_score": 99,
+          "bag_left": 0,
+          "ended_by": "izlazak",
+          "word_lengths": {
+            "7": 6,
+            "3": 9,
+            "8": 3,
+            "6": 3,
+            "4": 2,
+            "5": 5,
+            "2": 15
+          }
+        },
+        {
+          "players": 4,
+          "scores": [
+            203,
+            316,
+            151,
+            219
+          ],
+          "winner_score": 316,
+          "turns": 14,
+          "plays": 14,
+          "exchanges": 0,
+          "passes": 0,
+          "bingos": 7,
+          "avg_move_score": 63.5,
+          "max_move_score": 124,
+          "bag_left": 0,
+          "ended_by": "izlazak",
+          "word_lengths": {
+            "7": 4,
+            "8": 4,
+            "5": 2,
+            "6": 1,
+            "2": 13,
+            "4": 4,
+            "3": 2
+          }
+        },
+        {
+          "players": 4,
+          "scores": [
+            293,
+            210,
+            195,
+            217
+          ],
+          "winner_score": 293,
+          "turns": 23,
+          "plays": 23,
+          "exchanges": 0,
+          "passes": 0,
+          "bingos": 3,
+          "avg_move_score": 39.78,
+          "max_move_score": 98,
+          "bag_left": 0,
+          "ended_by": "izlazak",
+          "word_lengths": {
+            "6": 3,
+            "2": 31,
+            "7": 5,
+            "4": 5,
+            "3": 13,
+            "5": 5,
+            "8": 1
+          }
+        },
+        {
+          "players": 4,
+          "scores": [
+            150,
+            158,
+            372,
+            147
+          ],
+          "winner_score": 372,
+          "turns": 19,
+          "plays": 19,
+          "exchanges": 0,
+          "passes": 0,
+          "bingos": 4,
+          "avg_move_score": 43.53,
+          "max_move_score": 89,
+          "bag_left": 0,
+          "ended_by": "izlazak",
+          "word_lengths": {
+            "5": 6,
+            "7": 2,
+            "6": 4,
+            "2": 18,
+            "3": 12,
+            "8": 2,
+            "4": 5
+          }
+        },
+        {
+          "players": 4,
+          "scores": [
+            271,
+            226,
+            242,
+            232
+          ],
+          "winner_score": 271,
+          "turns": 25,
+          "plays": 25,
+          "exchanges": 0,
+          "passes": 0,
+          "bingos": 3,
+          "avg_move_score": 38.84,
+          "max_move_score": 125,
+          "bag_left": 0,
+          "ended_by": "izlazak",
+          "word_lengths": {
+            "7": 5,
+            "8": 3,
+            "4": 5,
+            "2": 26,
+            "5": 4,
+            "6": 4,
+            "9": 1,
+            "3": 12
+          }
+        },
+        {
+          "players": 4,
+          "scores": [
+            208,
+            246,
+            165,
+            192
+          ],
+          "winner_score": 246,
+          "turns": 27,
+          "plays": 27,
+          "exchanges": 0,
+          "passes": 0,
+          "bingos": 1,
+          "avg_move_score": 30.04,
+          "max_move_score": 81,
+          "bag_left": 0,
+          "ended_by": "izlazak",
+          "word_lengths": {
+            "6": 4,
+            "5": 4,
+            "2": 30,
+            "3": 24,
+            "4": 11,
+            "7": 1
+          }
+        },
+        {
+          "players": 4,
+          "scores": [
+            251,
+            211,
+            160,
+            116
+          ],
+          "winner_score": 251,
+          "turns": 17,
+          "plays": 17,
+          "exchanges": 0,
+          "passes": 0,
+          "bingos": 3,
+          "avg_move_score": 43.41,
+          "max_move_score": 85,
+          "bag_left": 0,
+          "ended_by": "izlazak",
+          "word_lengths": {
+            "5": 7,
+            "7": 3,
+            "6": 2,
+            "8": 1,
+            "9": 1,
+            "2": 12,
+            "3": 4,
+            "4": 6
+          }
+        },
+        {
+          "players": 4,
+          "scores": [
+            173,
+            400,
+            136,
+            320
+          ],
+          "winner_score": 400,
+          "turns": 18,
+          "plays": 18,
+          "exchanges": 0,
+          "passes": 0,
+          "bingos": 5,
+          "avg_move_score": 57.17,
+          "max_move_score": 167,
+          "bag_left": 0,
+          "ended_by": "izlazak",
+          "word_lengths": {
+            "5": 6,
+            "8": 4,
+            "6": 3,
+            "3": 15,
+            "9": 1,
+            "2": 14,
+            "4": 2,
+            "7": 1
+          }
+        },
+        {
+          "players": 4,
+          "scores": [
+            175,
+            453,
+            147,
+            197
+          ],
+          "winner_score": 453,
+          "turns": 26,
+          "plays": 26,
+          "exchanges": 0,
+          "passes": 0,
+          "bingos": 5,
+          "avg_move_score": 37.38,
+          "max_move_score": 100,
+          "bag_left": 0,
+          "ended_by": "izlazak",
+          "word_lengths": {
+            "6": 3,
+            "8": 4,
+            "5": 7,
+            "2": 16,
+            "7": 3,
+            "4": 5,
+            "3": 8
+          }
+        },
+        {
+          "players": 4,
+          "scores": [
+            319,
+            234,
+            152,
+            169
+          ],
+          "winner_score": 319,
+          "turns": 18,
+          "plays": 18,
+          "exchanges": 0,
+          "passes": 0,
+          "bingos": 5,
+          "avg_move_score": 48.56,
+          "max_move_score": 98,
+          "bag_left": 0,
+          "ended_by": "izlazak",
+          "word_lengths": {
+            "7": 5,
+            "4": 12,
+            "2": 17,
+            "3": 10,
+            "8": 3,
+            "9": 1,
+            "5": 1
+          }
+        },
+        {
+          "players": 4,
+          "scores": [
+            177,
+            150,
+            201,
+            254
+          ],
+          "winner_score": 254,
+          "turns": 32,
+          "plays": 32,
+          "exchanges": 0,
+          "passes": 0,
+          "bingos": 1,
+          "avg_move_score": 24.44,
+          "max_move_score": 76,
+          "bag_left": 0,
+          "ended_by": "izlazak",
+          "word_lengths": {
+            "5": 8,
+            "4": 11,
+            "2": 27,
+            "3": 17,
+            "7": 1,
+            "6": 3,
+            "8": 1
+          }
+        },
+        {
+          "players": 4,
+          "scores": [
+            166,
+            246,
+            253,
+            223
+          ],
+          "winner_score": 253,
+          "turns": 22,
+          "plays": 22,
+          "exchanges": 0,
+          "passes": 0,
+          "bingos": 3,
+          "avg_move_score": 40.36,
+          "max_move_score": 97,
+          "bag_left": 0,
+          "ended_by": "izlazak",
+          "word_lengths": {
+            "3": 14,
+            "5": 8,
+            "4": 10,
+            "2": 18,
+            "8": 2,
+            "6": 2,
+            "7": 3
+          }
+        },
+        {
+          "players": 4,
+          "scores": [
+            161,
+            338,
+            192,
+            258
+          ],
+          "winner_score": 338,
+          "turns": 27,
+          "plays": 27,
+          "exchanges": 0,
+          "passes": 0,
+          "bingos": 3,
+          "avg_move_score": 35.15,
+          "max_move_score": 122,
+          "bag_left": 0,
+          "ended_by": "izlazak",
+          "word_lengths": {
+            "2": 29,
+            "6": 4,
+            "3": 15,
+            "7": 3,
+            "5": 6,
+            "4": 2,
+            "8": 4,
+            "9": 1
+          }
+        },
+        {
+          "players": 4,
+          "scores": [
+            206,
+            323,
+            161,
+            170
+          ],
+          "winner_score": 323,
+          "turns": 20,
+          "plays": 20,
+          "exchanges": 0,
+          "passes": 0,
+          "bingos": 4,
+          "avg_move_score": 43.0,
+          "max_move_score": 82,
+          "bag_left": 0,
+          "ended_by": "izlazak",
+          "word_lengths": {
+            "6": 3,
+            "8": 1,
+            "5": 6,
+            "2": 19,
+            "7": 4,
+            "3": 14,
+            "4": 6
+          }
+        },
+        {
+          "players": 4,
+          "scores": [
+            205,
+            151,
+            251,
+            282
+          ],
+          "winner_score": 282,
+          "turns": 23,
+          "plays": 23,
+          "exchanges": 0,
+          "passes": 0,
+          "bingos": 3,
+          "avg_move_score": 38.65,
+          "max_move_score": 101,
+          "bag_left": 0,
+          "ended_by": "izlazak",
+          "word_lengths": {
+            "5": 10,
+            "6": 6,
+            "8": 2,
+            "3": 8,
+            "4": 5,
+            "9": 1,
+            "7": 1,
+            "2": 13
+          }
+        },
+        {
+          "players": 4,
+          "scores": [
+            142,
+            263,
+            270,
+            245
+          ],
+          "winner_score": 270,
+          "turns": 26,
+          "plays": 26,
+          "exchanges": 0,
+          "passes": 0,
+          "bingos": 4,
+          "avg_move_score": 35.38,
+          "max_move_score": 117,
+          "bag_left": 0,
+          "ended_by": "izlazak",
+          "word_lengths": {
+            "3": 10,
+            "6": 3,
+            "4": 5,
+            "8": 3,
+            "7": 3,
+            "5": 6,
+            "2": 24,
+            "9": 1
+          }
+        },
+        {
+          "players": 4,
+          "scores": [
+            230,
+            252,
+            266,
+            115
+          ],
+          "winner_score": 266,
+          "turns": 19,
+          "plays": 19,
+          "exchanges": 0,
+          "passes": 0,
+          "bingos": 3,
+          "avg_move_score": 45.42,
+          "max_move_score": 93,
+          "bag_left": 0,
+          "ended_by": "izlazak",
+          "word_lengths": {
+            "5": 5,
+            "6": 7,
+            "2": 17,
+            "7": 5,
+            "3": 10,
+            "4": 2,
+            "8": 3
+          }
+        },
+        {
+          "players": 4,
+          "scores": [
+            252,
+            248,
+            164,
+            165
+          ],
+          "winner_score": 252,
+          "turns": 35,
+          "plays": 27,
+          "exchanges": 0,
+          "passes": 8,
+          "bingos": 4,
+          "avg_move_score": 31.19,
+          "max_move_score": 125,
+          "bag_left": 0,
+          "ended_by": "6 poteza bez poena",
+          "word_lengths": {
+            "7": 5,
+            "6": 3,
+            "2": 29,
+            "4": 7,
+            "3": 9,
+            "8": 3,
+            "5": 3
+          }
+        },
+        {
+          "players": 4,
+          "scores": [
+            174,
+            313,
+            198,
+            184
+          ],
+          "winner_score": 313,
+          "turns": 18,
+          "plays": 18,
+          "exchanges": 0,
+          "passes": 0,
+          "bingos": 5,
+          "avg_move_score": 48.28,
+          "max_move_score": 93,
+          "bag_left": 0,
+          "ended_by": "izlazak",
+          "word_lengths": {
+            "5": 5,
+            "8": 4,
+            "6": 2,
+            "4": 9,
+            "2": 14,
+            "7": 1,
+            "9": 1,
+            "3": 10
+          }
+        },
+        {
+          "players": 4,
+          "scores": [
+            215,
+            317,
+            162,
+            170
+          ],
+          "winner_score": 317,
+          "turns": 22,
+          "plays": 22,
+          "exchanges": 0,
+          "passes": 0,
+          "bingos": 2,
+          "avg_move_score": 39.27,
+          "max_move_score": 96,
+          "bag_left": 0,
+          "ended_by": "izlazak",
+          "word_lengths": {
+            "6": 6,
+            "5": 4,
+            "7": 3,
+            "2": 22,
+            "3": 18,
+            "8": 2,
+            "4": 9
+          }
+        },
+        {
+          "players": 4,
+          "scores": [
+            258,
+            331,
+            182,
+            147
+          ],
+          "winner_score": 331,
+          "turns": 26,
+          "plays": 26,
+          "exchanges": 0,
+          "passes": 0,
+          "bingos": 3,
+          "avg_move_score": 35.31,
+          "max_move_score": 99,
+          "bag_left": 0,
+          "ended_by": "izlazak",
+          "word_lengths": {
+            "4": 6,
+            "5": 9,
+            "3": 9,
+            "2": 24,
+            "6": 3,
+            "8": 2,
+            "7": 2,
+            "9": 1,
+            "10": 1
+          }
+        },
+        {
+          "players": 4,
+          "scores": [
+            245,
+            210,
+            259,
+            212
+          ],
+          "winner_score": 259,
+          "turns": 27,
+          "plays": 27,
+          "exchanges": 0,
+          "passes": 0,
+          "bingos": 3,
+          "avg_move_score": 34.3,
+          "max_move_score": 89,
+          "bag_left": 0,
+          "ended_by": "izlazak",
+          "word_lengths": {
+            "5": 7,
+            "3": 16,
+            "2": 19,
+            "6": 4,
+            "7": 3,
+            "8": 1,
+            "4": 6
+          }
+        },
+        {
+          "players": 4,
+          "scores": [
+            257,
+            285,
+            150,
+            151
+          ],
+          "winner_score": 285,
+          "turns": 25,
+          "plays": 25,
+          "exchanges": 0,
+          "passes": 0,
+          "bingos": 3,
+          "avg_move_score": 33.72,
+          "max_move_score": 92,
+          "bag_left": 0,
+          "ended_by": "izlazak",
+          "word_lengths": {
+            "6": 3,
+            "7": 3,
+            "2": 24,
+            "5": 6,
+            "8": 1,
+            "3": 15,
+            "4": 11
+          }
+        },
+        {
+          "players": 4,
+          "scores": [
+            163,
+            322,
+            183,
+            102
+          ],
+          "winner_score": 322,
+          "turns": 18,
+          "plays": 18,
+          "exchanges": 0,
+          "passes": 0,
+          "bingos": 4,
+          "avg_move_score": 42.78,
+          "max_move_score": 85,
+          "bag_left": 0,
+          "ended_by": "izlazak",
+          "word_lengths": {
+            "6": 5,
+            "8": 3,
+            "4": 3,
+            "2": 15,
+            "3": 8,
+            "5": 3,
+            "7": 1
+          }
+        },
+        {
+          "players": 4,
+          "scores": [
+            144,
+            188,
+            231,
+            182
+          ],
+          "winner_score": 231,
+          "turns": 26,
+          "plays": 26,
+          "exchanges": 0,
+          "passes": 0,
+          "bingos": 1,
+          "avg_move_score": 28.65,
+          "max_move_score": 76,
+          "bag_left": 0,
+          "ended_by": "izlazak",
+          "word_lengths": {
+            "6": 3,
+            "4": 11,
+            "2": 24,
+            "8": 2,
+            "5": 4,
+            "3": 16,
+            "7": 3
+          }
+        }
+      ]
+    }
+  }
+}

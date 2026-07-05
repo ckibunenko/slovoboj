@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Српска игра речи — hot-seat</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Српска игра речи</h1>
+  <div class="header-right">
+    <span id="lexicon-badge" class="badge beta" title="Речник чека лексикографску ревизију — није ауторитативан">речник: home_beta · BETA</span>
+    <button id="btn-new" class="ghost">Нова партија</button>
+  </div>
+</header>
+
+<main id="main" hidden>
+  <section id="board-wrap">
+    <div id="board" aria-label="табла 15 са 15"></div>
+    <div id="legend">
+      <span><i class="sw tw"></i>3×реч</span>
+      <span><i class="sw dw"></i>2×реч</span>
+      <span><i class="sw tl"></i>3×слово</span>
+      <span><i class="sw dl"></i>2×слово</span>
+      <span><i class="sw star"></i>центар</span>
+    </div>
+  </section>
+
+  <aside id="side">
+    <div id="players"></div>
+    <div id="bag-info" class="panel"></div>
+    <div id="last-move" class="panel" hidden></div>
+    <div class="panel">
+      <h3>Ток партије</h3>
+      <ol id="history"></ol>
+    </div>
+  </aside>
+
+  <section id="rack-area">
+    <div id="preview" class="preview" hidden></div>
+    <div id="rack" aria-label="твоје плочице"></div>
+    <div id="controls">
+      <button id="btn-submit" class="primary" disabled>Потврди потез</button>
+      <button id="btn-recall" disabled>Врати плочице</button>
+      <button id="btn-shuffle">Промешај</button>
+      <button id="btn-exchange">Замени…</button>
+      <button id="btn-pass" class="danger">Пас</button>
+    </div>
+    <div id="exchange-bar" hidden>
+      <span>Изабери плочице за замену па потврди:</span>
+      <button id="btn-exchange-ok" class="primary">Замени изабране</button>
+      <button id="btn-exchange-cancel">Одустани</button>
+    </div>
+  </section>
+</main>
+
+<!-- нова партија -->
+<div id="dlg-new" class="overlay">
+  <div class="card">
+    <h2>Нова партија — 2 играча</h2>
+    <label>Име првог играча <input id="name1" value="Играч 1" maxlength="20"></label>
+    <label>Име другог играча <input id="name2" value="Играч 2" maxlength="20"></label>
+    <fieldset>
+      <legend>Дужина партије</legend>
+      <label><input type="radio" name="preset" value="klasik" checked> Класик — 100+2 плочице (пуно искуство)</label>
+      <label><input type="radio" name="preset" value="brza"> Брза — 80+2 (~20% краће)</label>
+      <label><input type="radio" name="preset" value="blic"> Блиц — 60+2 (~40% краће)</label>
+    </fieldset>
+    <p class="hint">Casual правила: нелегалан потез се одбија без казне. Речник:
+      home_beta (BETA). Савет за меч: играјте паран број партија и мењајте ко почиње.</p>
+    <button id="btn-start" class="primary big">Почни партију</button>
+  </div>
+</div>
+
+<!-- предаја уређаја -->
+<div id="dlg-handover" class="overlay" hidden>
+  <div class="card center">
+    <h2 id="handover-title">Предај уређај</h2>
+    <p id="handover-sub"></p>
+    <button id="btn-ready" class="primary big">Спреман сам — покажи плочице</button>
+  </div>
+</div>
+
+<!-- избор слова за бланко -->
+<div id="dlg-blank" class="overlay" hidden>
+  <div class="card center">
+    <h2>Бланко — изабери слово</h2>
+    <div id="blank-grid"></div>
+  </div>
+</div>
+
+<!-- крај партије -->
+<div id="dlg-end" class="overlay" hidden>
+  <div class="card center">
+    <h2 id="end-title"></h2>
+    <div id="end-details"></div>
+    <button id="btn-again" class="primary big">Нова партија</button>
+  </div>
+</div>
+
+<div id="toast" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>

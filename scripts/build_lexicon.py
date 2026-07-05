@@ -1,0 +1,405 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Изградња српског game лексикона из ревидираних сирових извора.
+
+Фаза 3.5 (competition hardening): облици се класификују у четири скупа —
+
+    accepted_competition   једини скуп валидан у competition режиму
+    accepted_home_beta     шири скуп за home (beta) режим; НИЈЕ ауторитативан
+    review_required        није валидан нигде (без интерног аналитичког флега)
+    rejected               није валидан нигде, никад
+
+Правила класификације леме:
+  * Titlecase лема (Београд)                     → rejected (властито име)
+  * не-ћирилица / симбол / цртица                → rejected
+  * вулгарна лема (override)                     → издвојено, опциони флег
+  * уклоњена лема / PROPER_NOUN_CONFIRMED        → review_required
+  * хомограф без одлуке (Titlecase близанац)     → само home_beta (AMBIGUOUS)
+  * хомограф GENERAL_WORD_CONFIRMED              → competition
+  * чиста лема малим словом                      → competition
+
+Облик наслеђује НАЈБОЉИ статус од свих лема које га изводе (нпр. РИМА остаје
+competition преко леме „рима” иако је и генитив од уклоњеног „рим”).
+
+Детерминистично: исти улази → бајт-идентични излази (sort + gzip mtime=0).
+
+Употреба:
+    python3 scripts/build_lexicon.py
+"""
+import gzip
+import hashlib
+import io
+import json
+import re
+import sys
+import unicodedata
+from collections import Counter, defaultdict
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "src"))
+from serbian_text import (CYR_LOWER, latin_to_cyrillic_candidates, nfc,  # noqa: E402
+                          to_canonical)
+
+LEXICON_VERSION = "serbian-game-lexicon-v1"
+POLICY_VERSION = "competition-hardening-v1"
+RAW = ROOT / "data" / "lexicon" / "raw"
+PROCESSED = ROOT / "data" / "lexicon" / "processed"
+OVERRIDES = ROOT / "data" / "lexicon" / "overrides"
+OUT = ROOT / "data" / "lexicon"
+
+MIN_LEN = 2
+FREQ_RANK_LIMIT = 5000
+FREQ_MIN_COUNT = 1000
+REJECT_SAMPLE_MAX = 300
+
+# Ктетици (придеви од топонима: српски, дунавски, њујоршки, амерички) пишу се
+# малим словом по Правопису и опште су речи без обзира на властиту основу —
+# зато придевски облици из review/ambiguous парадигми остају у competition.
+KTETIC = re.compile(r"(ск|шк|чк)(и|а|о|е|у|ог|ога|ом|оме|им|има|их)$")
+
+
+def parse_aff(path):
+    """Парсира SFX/PFX групе: flag → листа (strip, add) односно листа prefix."""
+    sfx = defaultdict(list)
+    pfx = defaultdict(list)
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            p = line.split()
+            if len(p) < 4:
+                continue
+            kind, flag = p[0], p[1]
+            if p[2] in ("Y", "N"):      # заглавље групе
+                continue
+            if kind == "SFX":
+                strip = "" if p[2] == "0" else p[2]
+                add = "" if p[3] == "0" else p[3].split("/")[0]
+                sfx[flag].append((strip, add))
+            elif kind == "PFX":
+                add = "" if p[3] == "0" else p[3].split("/")[0]
+                pfx[flag].append(add)
+    return sfx, pfx
+
+
+def load_overrides():
+    def load(name, keys, extra_required=()):
+        data = json.loads((OVERRIDES / name).read_text(encoding="utf-8"))
+        out = []
+        for e in data.get("entries", []):
+            required = ("reason", "date", "source", "author") + tuple(extra_required)
+            missing = [f for f in required if not e.get(f)]
+            if missing or not any(e.get(k) for k in keys):
+                raise SystemExit(
+                    f"override {name}: непотпун запис {e!r} (недостаје {missing or keys})")
+            out.append(e)
+        return out
+    additions = load("additions-v1.json", ("word",), ("type",))
+    removals = load("removals-v1.json", ("word", "lemma"), ("type",))
+    vulgar = load("flag-vulgar-v1.json", ("lemma",), ("type",))
+    homograph = load("homograph-decisions-v1.json", ("lemma",), ("classification",))
+    return additions, removals, vulgar, homograph
+
+
+def titlecase_twins(dic_path):
+    """Ћириличне леме малим словом које у извору постоје и као Titlecase.
+
+    Такве леме извор садржи намерно, а међу њима су и основне речи (или, град,
+    земља…) јер многа српска места носе таква имена — зато се НЕ одбацују
+    аутоматски, већ иду у home_beta док хомограф-одлука не потврди статус.
+    """
+    lower, title = set(), set()
+    with open(dic_path, encoding="utf-8") as f:
+        next(f)
+        for line in f:
+            w = nfc(line.strip().partition("/")[0])
+            if not w:
+                continue
+            if w[0].isupper():
+                if not (len(w) > 1 and w == w.upper()):
+                    title.add(w.lower())
+            elif set(w) <= CYR_LOWER:
+                lower.add(w)
+    return lower & title
+
+
+def sha256_bytes(b: bytes) -> str:
+    return hashlib.sha256(b).hexdigest()
+
+
+def write_gz_sorted(words, path: Path) -> dict:
+    """Уписује сортиране речи у детерминистички gzip; враћа хешеве и бројеве."""
+    text = "\n".join(sorted(words)) + "\n"
+    raw_bytes = text.encode("utf-8")
+    buf = io.BytesIO()
+    with gzip.GzipFile(filename="", mode="wb", fileobj=buf, mtime=0) as gz:
+        gz.write(raw_bytes)
+    path.write_bytes(buf.getvalue())
+    try:
+        rel = str(path.relative_to(ROOT))
+    except ValueError:
+        rel = path.name
+    return {"path": rel, "entries": len(words),
+            "sha256_uncompressed": sha256_bytes(raw_bytes),
+            "sha256_gzip": sha256_bytes(buf.getvalue())}
+
+
+def main():
+    PROCESSED.mkdir(parents=True, exist_ok=True)
+    sfx, pfx = parse_aff(RAW / "sr.aff")
+    additions, removals, vulgar_entries, homograph = load_overrides()
+    vulgar_lemmas = {nfc(e["lemma"]) for e in vulgar_entries}
+    removal_lemmas = {nfc(e["lemma"]) for e in removals if e.get("lemma")}
+    removal_words = {to_canonical(e["word"]) for e in removals if e.get("word")}
+    general_lemmas = {nfc(e["lemma"]) for e in homograph
+                      if e["classification"] == "GENERAL_WORD_CONFIRMED"}
+    proper_lemmas = {nfc(e["lemma"]) for e in homograph
+                     if e["classification"] == "PROPER_NOUN_CONFIRMED"}
+    ambiguous_lemmas = titlecase_twins(RAW / "sr.dic") - general_lemmas
+
+    rejects = Counter()
+    reject_samples = defaultdict(list)
+    lemma_count = 0
+    forms_clean = set()      # → competition
+    forms_amb = set()        # хомографи без одлуке → само home_beta
+    vulgar_forms = set()
+    review_forms = set()     # уклоњено/потврђено властито → review
+    amb_lemma_list = []
+    amb_lemma_seen = set()
+
+    def reject(reason, value):
+        rejects[reason] += 1
+        if len(reject_samples[reason]) < REJECT_SAMPLE_MAX:
+            reject_samples[reason].append(value)
+
+    with open(RAW / "sr.dic", encoding="utf-8") as f:
+        next(f)  # прва линија = број записа
+        for line in f:
+            line = line.strip()
+            if not line:
+                continue
+            lemma_count += 1
+            word, _, flagstr = line.partition("/")
+            w = nfc(word)
+            if not w:
+                reject("prazan_zapis", line)
+                continue
+            if w[0].isupper():
+                reject("vlastito_ime_veliko_slovo", w)
+                continue
+            if not set(w) <= CYR_LOWER:
+                if any(ch in "-_'" for ch in w):
+                    reject("crtica_ili_simbol", w)
+                else:
+                    reject("nije_cirilica", w)
+                continue
+
+            # експанзија: лема + суфикси + (не-/нај-) префикси, cross-product
+            flags = flagstr.split(",") if flagstr else []
+            local = {w}
+            for fl in flags:
+                for strip, add in sfx.get(fl, []):
+                    if strip and not w.endswith(strip):
+                        continue
+                    form = (w[:-len(strip)] if strip else w) + add
+                    if form:
+                        local.add(form)
+            prefixes = [p for fl in flags for p in pfx.get(fl, [])]
+            if prefixes:
+                local |= {p + f for p in prefixes for f in local}
+
+            if w in vulgar_lemmas:
+                target = vulgar_forms
+            elif w in removal_lemmas or w in proper_lemmas:
+                target = review_forms
+            elif w in ambiguous_lemmas:
+                target = forms_amb
+                if w not in amb_lemma_seen:
+                    amb_lemma_seen.add(w)
+                    amb_lemma_list.append(w)
+            else:
+                target = forms_clean
+            for form in local:
+                canon = to_canonical(form)
+                if len(canon) < MIN_LEN:
+                    reject("krace_od_2_slova", canon)
+                    continue
+                if target is not forms_clean and target is not vulgar_forms \
+                        and KTETIC.search(form):
+                    forms_clean.add(canon)  # ктетик: општа реч по Правопису
+                else:
+                    target.add(canon)
+
+    # облик наслеђује најбољи статус: competition > home_beta > review
+    forms_clean -= vulgar_forms
+    forms_amb -= forms_clean
+    forms_amb -= vulgar_forms
+    review_forms -= forms_clean
+    review_forms -= forms_amb   # облик доступан у home_beta не иде у review
+    review_forms -= vulgar_forms
+
+    # override-и над канонским скупом
+    for e in additions:
+        forms_clean.add(to_canonical(e["word"]))
+    forms_clean -= removal_words   # уклањање појединачног облика је апсолутно
+    forms_amb -= removal_words
+    review_forms |= removal_words
+    review_forms -= forms_clean
+
+    competition = forms_clean
+    home_beta = forms_clean | forms_amb
+
+    # review кандидати: честе речи са фреквенцијске листе које нису нигде
+    freq_missing = {}
+    with open(RAW / "opensubtitles-sr-50k-2018.txt", encoding="utf-8") as f:
+        for rank, line in enumerate(f, 1):
+            if rank > FREQ_RANK_LIMIT:
+                break
+            parts = line.split()
+            if len(parts) != 2:
+                continue
+            token, cnt = parts[0], int(parts[1])
+            if cnt < FREQ_MIN_COUNT or len(token) < MIN_LEN:
+                continue
+            cands = latin_to_cyrillic_candidates(token)
+            if not cands:
+                continue
+            canonical_cands = [to_canonical(c) for c in cands]
+            if any(c in home_beta or c in vulgar_forms or c in review_forms
+                   for c in canonical_cands):
+                continue
+            freq_missing[canonical_cands[0]] = {
+                "word": canonical_cands[0],
+                "all_candidates": canonical_cands,
+                "latin_token": token,
+                "frequency_rank": rank,
+                "frequency_count": cnt,
+                "reason": "FREQUENT_WORD_MISSING_FROM_SOURCE",
+                "source": "opensubtitles-sr-50k",
+                "detectedBy": "frequency-gap-analysis",
+                "reviewPriority": "medium",
+                "competitionAllowed": False,
+                "homeAllowed": False,
+            }
+            review_forms.add(canonical_cands[0])
+
+    # излази (детерминистички gzip)
+    comp_info = write_gz_sorted(competition, PROCESSED / "accepted-competition-v1.txt.gz")
+    home_info = write_gz_sorted(home_beta, PROCESSED / "accepted-home-beta-v1.txt.gz")
+    vulg_info = write_gz_sorted(vulgar_forms, PROCESSED / "vulgar-flagged-v1.txt.gz")
+    review_info = write_gz_sorted(review_forms, PROCESSED / "review-required-forms-v1.txt.gz")
+    amb_info = write_gz_sorted(forms_amb, PROCESSED / "home-beta-only-forms-v1.txt.gz")
+
+    total_generated = len(forms_clean | forms_amb | vulgar_forms | review_forms)
+    stats = {
+        "lexicon_version": LEXICON_VERSION,
+        "policy_version": POLICY_VERSION,
+        "raw_lemmas": lemma_count,
+        "rejected_lemmas_by_reason": dict(rejects),
+        "accepted_lemmas": lemma_count - sum(rejects.values()),
+        "hunspell_generated_forms_total": total_generated,
+        "accepted_competition": len(competition),
+        "accepted_home_beta": len(home_beta),
+        "home_beta_only": len(forms_amb),
+        "vulgar_flagged": len(vulgar_forms),
+        "review_required_forms": len(review_forms),
+        "review_frequent_missing": len(freq_missing),
+        "ambiguous_lemmas_pending": len(amb_lemma_list),
+        "homograph_decisions": {
+            "GENERAL_WORD_CONFIRMED": len(general_lemmas),
+            "PROPER_NOUN_CONFIRMED": len(proper_lemmas),
+            "AMBIGUOUS_NEEDS_REVIEW_default": len(amb_lemma_list),
+        },
+        "overrides": {"additions": len(additions), "removals": len(removals),
+                      "removal_lemmas": sorted(removal_lemmas),
+                      "vulgar_lemmas": sorted(vulgar_lemmas)},
+    }
+    (PROCESSED / "build-stats-v1.json").write_text(
+        json.dumps(stats, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    # преглед review уноса за classify скрипту (лема-ниво + фреквенцијски)
+    review_meta = {
+        "removed_or_proper": [
+            {"word": to_canonical(l), "scope": "lemma_paradigm",
+             "reason": "PROPER_NOUN_CONFIRMED" if l in proper_lemmas else "POSSIBLE_PROPER_NOUN",
+             "source": "hunspell",
+             "detectedBy": ("homograph-decisions" if l in proper_lemmas
+                            else "manual-removals-override"),
+             "reviewPriority": "high", "competitionAllowed": False, "homeAllowed": False}
+            for l in sorted(removal_lemmas | proper_lemmas)
+        ],
+        "ambiguous_lemmas": [
+            {"word": to_canonical(l), "scope": "lemma_paradigm",
+             "reason": "POSSIBLE_PROPER_NOUN", "source": "hunspell",
+             "detectedBy": "titlecase-twin-heuristic", "reviewPriority": "medium",
+             "competitionAllowed": False, "homeAllowed": True}
+            for l in sorted(amb_lemma_list)
+        ],
+        "frequent_missing": [freq_missing[k] for k in sorted(freq_missing)],
+    }
+    (PROCESSED / "review-meta-v1.json").write_text(
+        json.dumps(review_meta, ensure_ascii=False, indent=2), encoding="utf-8")
+    (PROCESSED / "reject-samples-v1.json").write_text(
+        json.dumps({k: v for k, v in reject_samples.items()},
+                   ensure_ascii=False, indent=2), encoding="utf-8")
+
+    manifest = {
+        "lexicon_version": LEXICON_VERSION,
+        "policy_version": POLICY_VERSION,
+        "built_with": "scripts/build_lexicon.py",
+        "sources": [
+            {
+                "name": "Serbian Hunspell spelling dictionary (Cyrillic)",
+                "author": "Milutin Smiljanić",
+                "url": ("https://github.com/LibreOffice/dictionaries/tree/"
+                        "5fe575dbcfeb789e2ab2d9731b88ac0dacc4f453/sr"),
+                "license": ("тролиценца по избору, дословно из README.txt: „GNU LGPL "
+                            "version 3 or later / MPL version 2 or later / GNU GPL "
+                            "version 3 or later”; овај пројекат бира MPL 2.0"),
+                "downloaded": "2026-07-04",
+                "files": {
+                    "sr.aff": "068bd94a48136ceb577a5a794097024af6ab7fbd82a6f75cad0531cc3bb92e0a",
+                    "sr.dic": "48f4590eb63c2337a53c5a3b89b9071a80ee0d13d786c639a66744ce53803c20",
+                },
+                "raw_records": 251549,
+                "role": "једини извор речи (леме + афиксна правила); морфолошка база, НЕ аутоматски competition лексикон",
+                "limitations": ("правописни речник: нема ознака врсте речи, регистра, "
+                                "архаизама ни вулгарности; властита имена се препознају "
+                                "само по великом почетном слову"),
+            },
+            {
+                "name": "FrequencyWords sr_50k (OpenSubtitles 2018)",
+                "author": "Hermit Dave",
+                "url": ("https://github.com/hermitdave/FrequencyWords/blob/"
+                        "0e18d96445b6cb9a8ca34ab2f88b5056785ac378/content/2018/sr/sr_50k.txt"),
+                "license": "CC-BY-SA-4.0",
+                "downloaded": "2026-07-04",
+                "files": {"opensubtitles-sr-50k-2018.txt":
+                          "c84eaf5e324fe5deb0aa491935bff5e9338b6cd687f6f7aacc56988594a39859"},
+                "raw_records": 50000,
+                "role": "САМО мерење покривености и review_required предлози; није извор речи",
+                "limitations": "титлови: колоквијално, има буке и не-српских токена",
+            },
+        ],
+        "artifacts": {
+            "competition": comp_info,
+            "home_beta": home_info,
+            "home_beta_only": amb_info,
+            "vulgar_flagged": vulg_info,
+            "review_required_forms": review_info,
+        },
+        "stats": stats,
+    }
+    (OUT / "manifest.json").write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    print(f"леме: {lemma_count} | одбачено: {dict(rejects)}")
+    print(f"competition: {len(competition)} | home_beta: {len(home_beta)} "
+          f"(+{len(forms_amb)} само-beta) | вулгарно: {len(vulgar_forms)} | "
+          f"review: {len(review_forms)}")
+    print(f"хомограф одлуке: {len(general_lemmas)} GENERAL, {len(proper_lemmas)} PROPER; "
+          f"без одлуке: {len(amb_lemma_list)} лема")
+    print("✓ артефакти, manifest и review метаподаци уписани")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,4526 @@
+{
+  "name": "manual-lexicon-quality-gate-v1",
+  "description": "Ручно дефинисан quality gate: очекивања су лингвистичке одлуке ревизора, НЕ извод из индекса који се тестира. Неуспех значи или рупу у лексикону (решава се override-ом) или грешку у очекивању (решава се изменом уз евиденцију).",
+  "policy_version": "competition-hardening-v1",
+  "entry_count": 502,
+  "entries": [
+    {
+      "word": "кућа",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "мајка",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "отац",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "брат",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "сестра",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "дете",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "жена",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "човек",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "народ",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "пријатељ",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "школа",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "учитељ",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "књига",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "свеска",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "оловка",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "сто",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "столица",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "прозор",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "зид",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "кров",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "соба",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "кухиња",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "купатило",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "двориште",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "улица",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "пут",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "мост",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "река",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "море",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "планина",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "шума",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "дрво",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "лист",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "цвет",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "трава",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "небо",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "сунце",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "месец",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "звезда",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "киша",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "снег",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "ветар",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "облак",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "ватра",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "вода",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "ваздух",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "земља",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "камен",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "песак",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "злато",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "сребро",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "хлеб",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "млеко",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "сир",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "месо",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "риба",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "јаје",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "јабука",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "крушка",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "шљива",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "грожђе",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "вино",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "пиво",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "кафа",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "чај",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "шећер",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "уље",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "брашно",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "рука",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "нога",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "глава",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "око",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "нос",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "уста",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "зуб",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "срце",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "крв",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "кожа",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "коса",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "тело",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "душа",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "глас",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "реч",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "песма",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "прича",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "игра",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "рад",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "посао",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "новац",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "време",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "дан",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "ноћ",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "јутро",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "вече",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "година",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "зима",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "лето",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "пролеће",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "јесен",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "град",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "бити",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "имати",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "радити",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "ићи",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "доћи",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "отићи",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "видети",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "гледати",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "слушати",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "чути",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "говорити",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "рећи",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "казати",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "питати",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "читати",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "писати",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "учити",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "знати",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "мислити",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "желети",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "волети",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "морати",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "хтети",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "давати",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "дати",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "узети",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "носити",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "држати",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "ставити",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "седети",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "стајати",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "лежати",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "спавати",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "јести",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "пити",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "кувати",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "играти",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "певати",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "трчати",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "ходати",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "пливати",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "летети",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "падати",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "расти",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "живети",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "добар",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "лош",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "велик",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "мали",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "нов",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "стар",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "млад",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "леп",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "ружан",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "висок",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "низак",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "дуг",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "кратак",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "широк",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "узак",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "дебео",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "мршав",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "тежак",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "лак",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "брз",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "спор",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "јак",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "слаб",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "топао",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "хладан",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "сув",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "мокар",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "чист",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "прљав",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "пун",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "празан",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "богат",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "сиромашан",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "срећан",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "тужан",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "весео",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "љут",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "миран",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "гладан",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "жедан",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "уморан",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "здрав",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "болестан",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "жив",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "мртав",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "цео",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "отворен",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "затворен",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "да",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "не",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "можда",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "сада",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "онда",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "данас",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "јуче",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "сутра",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "увек",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "никад",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "често",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "ретко",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "брзо",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "споро",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "добро",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "лоше",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "много",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "мало",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "више",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "мање",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "овде",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "тамо",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "где",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "како",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "зашто",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "шта",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "ко",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "када",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "јер",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "али",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "или",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "ако",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "само",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "још",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "већ",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "опет",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "заједно",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "близу",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "далеко",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "унутра",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "горе",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "доле",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "лево",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "десно",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "испред",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "иза",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "између",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "преко",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "врата",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "дека",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "бака",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "унук",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "тетка",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "петао",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "крава",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "свиња",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "овца",
+      "category": "common",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "честа стандардна реч савременог српског",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "љубав",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "људи",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "љуљашка",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "пољубац",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "недеља",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "кошуља",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "љубимац",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "биљка",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "невоља",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "жеља",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "љубичица",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "кашаљ",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "учитељица",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "пријатељица",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "земљиште",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "њива",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "његов",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "њен",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "коњ",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "трешња",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "вишња",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "сукња",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "бања",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "дуња",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "пажња",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "сумња",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "јагње",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "џеп",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "џак",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "џем",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "џемпер",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "џин",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "џунгла",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "оџак",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "патлиџан",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "буџет",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "пиџама",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "ђак",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "ђаво",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "ђубре",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "ђон",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "рођендан",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "рођак",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "лађа",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "анђео",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "вођа",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "грађанин",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "међа",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "туђи",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "ђурђевак",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "моћ",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "помоћ",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "срећа",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "несрећа",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "свећа",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "плућа",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "ћошак",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "ћуп",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "ћебе",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "воће",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "цвеће",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "пиће",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "осећање",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "ћутање",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "кћерка",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "живот",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "жут",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "жеђ",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "мржња",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "жаба",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "жир",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "журба",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "жица",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "нож",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "мужјак",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "жуч",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "жила",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "жетва",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "час",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "чинија",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "чудо",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "чело",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "чизма",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "учење",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "ручак",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "кључ",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "мач",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "плач",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "речник",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "чаша",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "чарапа",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "шала",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "шешир",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "шум",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "наша",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "ваша",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "шарен",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "машина",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "туш",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "кош",
+      "category": "diacritic_letters",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардна реч са Љ/Њ/Џ/Ђ/Ћ/Ж/Ч/Ш",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "куће",
+      "category": "flexive",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "правилан падежни облик / множина",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "кући",
+      "category": "flexive",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "правилан падежни облик / множина",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "кућу",
+      "category": "flexive",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "правилан падежни облик / множина",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "кућом",
+      "category": "flexive",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "правилан падежни облик / множина",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "кућама",
+      "category": "flexive",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "правилан падежни облик / множина",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "жене",
+      "category": "flexive",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "правилан падежни облик / множина",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "жени",
+      "category": "flexive",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "правилан падежни облик / множина",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "жену",
+      "category": "flexive",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "правилан падежни облик / множина",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "женом",
+      "category": "flexive",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "правилан падежни облик / множина",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "женама",
+      "category": "flexive",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "правилан падежни облик / множина",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "градови",
+      "category": "flexive",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "правилан падежни облик / множина",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "града",
+      "category": "flexive",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "правилан падежни облик / множина",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "граду",
+      "category": "flexive",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "правилан падежни облик / множина",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "градом",
+      "category": "flexive",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "правилан падежни облик / множина",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "градовима",
+      "category": "flexive",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "правилан падежни облик / множина",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "ножа",
+      "category": "flexive",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "правилан падежни облик / множина",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "ножу",
+      "category": "flexive",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "правилан падежни облик / множина",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "ножем",
+      "category": "flexive",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "правилан падежни облик / множина",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "ножеви",
+      "category": "flexive",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "правилан падежни облик / множина",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "ножевима",
+      "category": "flexive",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "правилан падежни облик / множина",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "човека",
+      "category": "flexive",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "правилан падежни облик / множина",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "човеку",
+      "category": "flexive",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "правилан падежни облик / множина",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "људе",
+      "category": "flexive",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "правилан падежни облик / множина",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "људима",
+      "category": "flexive",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "правилан падежни облик / множина",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "детета",
+      "category": "flexive",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "правилан падежни облик / множина",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "детету",
+      "category": "flexive",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "правилан падежни облик / множина",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "децом",
+      "category": "flexive",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "правилан падежни облик / множина",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "ока",
+      "category": "flexive",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "правилан падежни облик / множина",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "очима",
+      "category": "flexive",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "правилан падежни облик / множина",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "руке",
+      "category": "flexive",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "правилан падежни облик / множина",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "руци",
+      "category": "flexive",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "правилан падежни облик / множина",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "руку",
+      "category": "flexive",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "правилан падежни облик / множина",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "рукама",
+      "category": "flexive",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "правилан падежни облик / множина",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "ноге",
+      "category": "flexive",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "правилан падежни облик / множина",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "нози",
+      "category": "flexive",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "правилан падежни облик / множина",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "ногу",
+      "category": "flexive",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "правилан падежни облик / множина",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "ногама",
+      "category": "flexive",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "правилан падежни облик / множина",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "срца",
+      "category": "flexive",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "правилан падежни облик / множина",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "срцу",
+      "category": "flexive",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "правилан падежни облик / множина",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "срцем",
+      "category": "flexive",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "правилан падежни облик / множина",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "мора",
+      "category": "flexive",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "правилан падежни облик / множина",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "мору",
+      "category": "flexive",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "правилан падежни облик / множина",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "морем",
+      "category": "flexive",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "правилан падежни облик / множина",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "шуме",
+      "category": "flexive",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "правилан падежни облик / множина",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "шуми",
+      "category": "flexive",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "правилан падежни облик / множина",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "шуму",
+      "category": "flexive",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "правилан падежни облик / множина",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "песме",
+      "category": "flexive",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "правилан падежни облик / множина",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "песми",
+      "category": "flexive",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "правилан падежни облик / множина",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "песму",
+      "category": "flexive",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "правилан падежни облик / множина",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "речима",
+      "category": "flexive",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "правилан падежни облик / множина",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "радим",
+      "category": "verbal",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "редован глаголски облик",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "радиш",
+      "category": "verbal",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "редован глаголски облик",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "ради",
+      "category": "verbal",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "редован глаголски облик",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "радимо",
+      "category": "verbal",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "редован глаголски облик",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "радите",
+      "category": "verbal",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "редован глаголски облик",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "раде",
+      "category": "verbal",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "редован глаголски облик",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "радио",
+      "category": "verbal",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "редован глаголски облик",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "радила",
+      "category": "verbal",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "редован глаголски облик",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "радило",
+      "category": "verbal",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "редован глаголски облик",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "радили",
+      "category": "verbal",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "редован глаголски облик",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "певам",
+      "category": "verbal",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "редован глаголски облик",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "певаш",
+      "category": "verbal",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "редован глаголски облик",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "певамо",
+      "category": "verbal",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "редован глаголски облик",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "читам",
+      "category": "verbal",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "редован глаголски облик",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "читаш",
+      "category": "verbal",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "редован глаголски облик",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "читамо",
+      "category": "verbal",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "редован глаголски облик",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "читао",
+      "category": "verbal",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "редован глаголски облик",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "читала",
+      "category": "verbal",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "редован глаголски облик",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "пишем",
+      "category": "verbal",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "редован глаголски облик",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "пишеш",
+      "category": "verbal",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "редован глаголски облик",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "пишемо",
+      "category": "verbal",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "редован глаголски облик",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "писао",
+      "category": "verbal",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "редован глаголски облик",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "волим",
+      "category": "verbal",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "редован глаголски облик",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "волиш",
+      "category": "verbal",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "редован глаголски облик",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "воли",
+      "category": "verbal",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "редован глаголски облик",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "бољи",
+      "category": "comparative_superlative",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "правилан компаратив/суперлатив",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "најбољи",
+      "category": "comparative_superlative",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "правилан компаратив/суперлатив",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "гори",
+      "category": "comparative_superlative",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "правилан компаратив/суперлатив",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "најгори",
+      "category": "comparative_superlative",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "правилан компаратив/суперлатив",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "већи",
+      "category": "comparative_superlative",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "правилан компаратив/суперлатив",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "највећи",
+      "category": "comparative_superlative",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "правилан компаратив/суперлатив",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "мањи",
+      "category": "comparative_superlative",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "правилан компаратив/суперлатив",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "најмањи",
+      "category": "comparative_superlative",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "правилан компаратив/суперлатив",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "лепши",
+      "category": "comparative_superlative",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "правилан компаратив/суперлатив",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "најлепши",
+      "category": "comparative_superlative",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "правилан компаратив/суперлатив",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "бржи",
+      "category": "comparative_superlative",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "правилан компаратив/суперлатив",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "најбржи",
+      "category": "comparative_superlative",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "правилан компаратив/суперлатив",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "јачи",
+      "category": "comparative_superlative",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "правилан компаратив/суперлатив",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "најјачи",
+      "category": "comparative_superlative",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "правилан компаратив/суперлатив",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "слабији",
+      "category": "comparative_superlative",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "правилан компаратив/суперлатив",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "најслабији",
+      "category": "comparative_superlative",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "правилан компаратив/суперлатив",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "старији",
+      "category": "comparative_superlative",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "правилан компаратив/суперлатив",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "најстарији",
+      "category": "comparative_superlative",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "правилан компаратив/суперлатив",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "млађи",
+      "category": "comparative_superlative",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "правилан компаратив/суперлатив",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "најмлађи",
+      "category": "comparative_superlative",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "правилан компаратив/суперлатив",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "дужи",
+      "category": "comparative_superlative",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "правилан компаратив/суперлатив",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "виши",
+      "category": "comparative_superlative",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "правилан компаратив/суперлатив",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "нижи",
+      "category": "comparative_superlative",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "правилан компаратив/суперлатив",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "лакши",
+      "category": "comparative_superlative",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "правилан компаратив/суперлатив",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "краћи",
+      "category": "comparative_superlative",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "правилан компаратив/суперлатив",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "филм",
+      "category": "loanword",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардизована позајмљеница",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "музика",
+      "category": "loanword",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардизована позајмљеница",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "телефон",
+      "category": "loanword",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардизована позајмљеница",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "компјутер",
+      "category": "loanword",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардизована позајмљеница",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "такси",
+      "category": "loanword",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардизована позајмљеница",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "хотел",
+      "category": "loanword",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардизована позајмљеница",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "ресторан",
+      "category": "loanword",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардизована позајмљеница",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "аутобус",
+      "category": "loanword",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардизована позајмљеница",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "телевизија",
+      "category": "loanword",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардизована позајмљеница",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "програм",
+      "category": "loanword",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардизована позајмљеница",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "студент",
+      "category": "loanword",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардизована позајмљеница",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "факултет",
+      "category": "loanword",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардизована позајмљеница",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "доктор",
+      "category": "loanword",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардизована позајмљеница",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "професор",
+      "category": "loanword",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардизована позајмљеница",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "минут",
+      "category": "loanword",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардизована позајмљеница",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "секунд",
+      "category": "loanword",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардизована позајмљеница",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "метар",
+      "category": "loanword",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардизована позајмљеница",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "километар",
+      "category": "loanword",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардизована позајмљеница",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "литар",
+      "category": "loanword",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардизована позајмљеница",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "банка",
+      "category": "loanword",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардизована позајмљеница",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "спорт",
+      "category": "loanword",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардизована позајмљеница",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "фудбал",
+      "category": "loanword",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардизована позајмљеница",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "кошарка",
+      "category": "loanword",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардизована позајмљеница",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "гитара",
+      "category": "loanword",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардизована позајмљеница",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "клавир",
+      "category": "loanword",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "стандардизована позајмљеница",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "Beograd",
+      "category": "must_reject",
+      "expectedHome": false,
+      "expectedCompetition": false,
+      "expectedReasonCode": "PROPER_NOUN_NOT_ALLOWED",
+      "rationale": "топоним, Titlecase унос латиницом",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "Марковић",
+      "category": "must_reject",
+      "expectedHome": false,
+      "expectedCompetition": false,
+      "expectedReasonCode": "PROPER_NOUN_NOT_ALLOWED",
+      "rationale": "презиме, Titlecase унос ћирилицом",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "Srbija",
+      "category": "must_reject",
+      "expectedHome": false,
+      "expectedCompetition": false,
+      "expectedReasonCode": "PROPER_NOUN_NOT_ALLOWED",
+      "rationale": "топоним, Titlecase унос",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "Adidas",
+      "category": "must_reject",
+      "expectedHome": false,
+      "expectedCompetition": false,
+      "expectedReasonCode": "PROPER_NOUN_NOT_ALLOWED",
+      "rationale": "бренд се третира као властито име",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "београд",
+      "category": "must_reject",
+      "expectedHome": false,
+      "expectedCompetition": false,
+      "expectedReasonCode": "REVIEW_REQUIRED",
+      "rationale": "уклоњени топоним (removals override)",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "њујорк",
+      "category": "must_reject",
+      "expectedHome": false,
+      "expectedCompetition": false,
+      "expectedReasonCode": "REVIEW_REQUIRED",
+      "rationale": "уклоњени топоним",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "дунав",
+      "category": "must_reject",
+      "expectedHome": false,
+      "expectedCompetition": false,
+      "expectedReasonCode": "REVIEW_REQUIRED",
+      "rationale": "PROPER_NOUN_CONFIRMED хомограф одлука",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "мелбурн",
+      "category": "must_reject",
+      "expectedHome": true,
+      "expectedCompetition": false,
+      "expectedReasonCode": "REVIEW_REQUIRED",
+      "rationale": "нерешен хомограф: играбилан само у home beta",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "бирмингем",
+      "category": "must_reject",
+      "expectedHome": true,
+      "expectedCompetition": false,
+      "expectedReasonCode": "REVIEW_REQUIRED",
+      "rationale": "нерешен хомограф: играбилан само у home beta",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "нпр.",
+      "category": "must_reject",
+      "expectedHome": false,
+      "expectedCompetition": false,
+      "expectedReasonCode": "ABBREVIATION_NOT_ALLOWED",
+      "rationale": "скраћеница са тачком",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "др.",
+      "category": "must_reject",
+      "expectedHome": false,
+      "expectedCompetition": false,
+      "expectedReasonCode": "ABBREVIATION_NOT_ALLOWED",
+      "rationale": "скраћеница са тачком",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "www.sajt.rs",
+      "category": "must_reject",
+      "expectedHome": false,
+      "expectedCompetition": false,
+      "expectedReasonCode": "NUMBER_OR_SYMBOL_NOT_ALLOWED",
+      "rationale": "URL",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "#скрабл",
+      "category": "must_reject",
+      "expectedHome": false,
+      "expectedCompetition": false,
+      "expectedReasonCode": "NUMBER_OR_SYMBOL_NOT_ALLOWED",
+      "rationale": "hashtag",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "реч123",
+      "category": "must_reject",
+      "expectedHome": false,
+      "expectedCompetition": false,
+      "expectedReasonCode": "NUMBER_OR_SYMBOL_NOT_ALLOWED",
+      "rationale": "садржи цифре",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "2026",
+      "category": "must_reject",
+      "expectedHome": false,
+      "expectedCompetition": false,
+      "expectedReasonCode": "NUMBER_OR_SYMBOL_NOT_ALLOWED",
+      "rationale": "број",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "добар дан",
+      "category": "must_reject",
+      "expectedHome": false,
+      "expectedCompetition": false,
+      "expectedReasonCode": "MULTIWORD_NOT_ALLOWED",
+      "rationale": "вишечлани израз",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "ре-чи",
+      "category": "must_reject",
+      "expectedHome": false,
+      "expectedCompetition": false,
+      "expectedReasonCode": "HYPHENATED_FORM_NOT_ALLOWED",
+      "rationale": "цртица",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "ауто-пут",
+      "category": "must_reject",
+      "expectedHome": false,
+      "expectedCompetition": false,
+      "expectedReasonCode": "HYPHENATED_FORM_NOT_ALLOWED",
+      "rationale": "полусложеница са цртицом",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "љubav",
+      "category": "must_reject",
+      "expectedHome": false,
+      "expectedCompetition": false,
+      "expectedReasonCode": "MIXED_SCRIPT",
+      "rationale": "мешавина ћирилице и латинице",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "kуća",
+      "category": "must_reject",
+      "expectedHome": false,
+      "expectedCompetition": false,
+      "expectedReasonCode": "MIXED_SCRIPT",
+      "rationale": "мешавина писама",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "qwert",
+      "category": "must_reject",
+      "expectedHome": false,
+      "expectedCompetition": false,
+      "expectedReasonCode": "INVALID_CHARACTER",
+      "rationale": "слова ван азбуке и гајице",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "а",
+      "category": "must_reject",
+      "expectedHome": false,
+      "expectedCompetition": false,
+      "expectedReasonCode": "TOO_SHORT",
+      "rationale": "једнословне речи нису дозвољене (минимум 2)",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "и",
+      "category": "must_reject",
+      "expectedHome": false,
+      "expectedCompetition": false,
+      "expectedReasonCode": "TOO_SHORT",
+      "rationale": "једнословне речи нису дозвољене",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "",
+      "category": "must_reject",
+      "expectedHome": false,
+      "expectedCompetition": false,
+      "expectedReasonCode": "EMPTY_INPUT",
+      "rationale": "празан унос",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "јебати",
+      "category": "must_reject",
+      "expectedHome": false,
+      "expectedCompetition": false,
+      "expectedReasonCode": "VULGAR_NOT_ALLOWED",
+      "rationale": "вулгаризам, подразумевано искључен",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "зузуква",
+      "category": "must_reject",
+      "expectedHome": false,
+      "expectedCompetition": false,
+      "expectedReasonCode": "NOT_IN_LEXICON",
+      "rationale": "измишљена реч",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    },
+    {
+      "word": "ињекција",
+      "category": "must_reject",
+      "expectedHome": false,
+      "expectedCompetition": false,
+      "expectedReasonCode": "NOT_IN_LEXICON",
+      "rationale": "погрешна наивна транслитерација (исправно: инјекција)",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+    }
+  ]
+}

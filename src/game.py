@@ -1,0 +1,200 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Ток партије за 2–4 играча (правила у docs/game-rules.md).
+
+  * сваки играч држи 7 плочица; извлачење из кесе (100 слова + 2 бланка);
+  * потез = полагање (validate_and_score), замена плочица или пас;
+  * замена дозвољена само док у кеси има ≥7 плочица;
+  * нелегалан потез: у опуштеном режиму се одбија без последица, у строгом
+    (strict_invalid_loses_turn=True) играч губи потез;
+  * крај партије: (а) кеса празна и један играч потроши све плочице, или
+    (б) 6 узастопних потеза без поена (пас/замена/изгубљен потез);
+  * завршно бодовање: свако одузима збир поена преосталих плочица; играч који
+    је „изашао” добија збир поена свих туђих преосталих плочица.
+"""
+import random
+import sqlite3
+from dataclasses import dataclass, field
+from pathlib import Path
+
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from game_engine import (BLANK, LETTER_POINTS, RACK_SIZE, Board, MoveError,  # noqa: E402
+                         load_tile_distribution, validate_and_score)
+
+DEFAULT_DB = Path(__file__).resolve().parent.parent / "data" / "lexicon" / "processed" / "lexicon-v1.sqlite"
+SCORELESS_LIMIT = 6
+
+
+class SqliteWordStatus:
+    """word_status callable над runtime индексом (read-only, офлајн)."""
+
+    def __init__(self, db_path=DEFAULT_DB):
+        # check_same_thread=False: web сервер зове из различитих нити, а
+        # сваки приступ је серијализован спољним lock-ом (read-only база)
+        self._con = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True,
+                                    check_same_thread=False)
+
+    def __call__(self, word):
+        row = self._con.execute("SELECT status FROM words WHERE word = ?",
+                                (word,)).fetchone()
+        return row[0] if row else None
+
+
+class TileBag:
+    def __init__(self, rng, tiles=None, blanks=None):
+        """Подразумевано: финална расподела (100) + 2 бланка; tiles/blanks
+        омогућавају варијанте кесе (нпр. краћа партија)."""
+        if tiles is None:
+            dist, default_blanks = load_tile_distribution()
+        else:
+            dist, default_blanks = tiles, 2
+        n_blanks = default_blanks if blanks is None else blanks
+        self._tiles = [l for l, n in dist.items() for _ in range(n)] + [BLANK] * n_blanks
+        rng.shuffle(self._tiles)
+
+    def __len__(self):
+        return len(self._tiles)
+
+    def draw(self, n):
+        drawn, self._tiles = self._tiles[:n], self._tiles[n:]
+        return drawn
+
+    def put_back(self, tiles, rng):
+        self._tiles.extend(tiles)
+        rng.shuffle(self._tiles)
+
+
+@dataclass
+class Player:
+    name: str
+    rack: list = field(default_factory=list)
+    score: int = 0
+
+    def rack_points(self):
+        return sum(0 if t == BLANK else LETTER_POINTS[t] for t in self.rack)
+
+
+class GameOver(Exception):
+    pass
+
+
+class Game:
+    def __init__(self, num_players, seed=None, mode="home", allow_vulgar=False,
+                 word_status=None, strict_invalid_loses_turn=False,
+                 bag_tiles=None, bag_blanks=None):
+        if not 2 <= num_players <= 4:
+            raise ValueError("игра је за 2 до 4 играча")
+        self.rng = random.Random(seed)
+        self.mode = mode
+        self.allow_vulgar = allow_vulgar
+        self.word_status = word_status or SqliteWordStatus()
+        self.strict = strict_invalid_loses_turn
+        self.board = Board()
+        self.bag = TileBag(self.rng, tiles=bag_tiles, blanks=bag_blanks)
+        self.players = [Player(f"Играч {i + 1}") for i in range(num_players)]
+        for p in self.players:
+            p.rack = self.bag.draw(RACK_SIZE)
+        self.turn_index = 0
+        self.scoreless_streak = 0
+        self.over = False
+        self.finisher = None      # играч који је „изашао”
+        self.history = []
+
+    # ------------------------------------------------------------------ helpers
+    @property
+    def current(self):
+        return self.players[self.turn_index]
+
+    def _require_active(self):
+        if self.over:
+            raise GameOver("партија је завршена")
+
+    def _rack_has(self, rack, placements):
+        need = []
+        for p in placements:
+            need.append(BLANK if p.is_blank else p.letter)
+        pool = list(rack)
+        for t in need:
+            if t not in pool:
+                return None
+            pool.remove(t)
+        return need
+
+    def _advance(self, scored):
+        self.scoreless_streak = 0 if scored else self.scoreless_streak + 1
+        if self.scoreless_streak >= SCORELESS_LIMIT:
+            self._finish(finisher=None)
+            return
+        self.turn_index = (self.turn_index + 1) % len(self.players)
+
+    def _finish(self, finisher):
+        self.over = True
+        self.finisher = finisher
+        leftovers = sum(p.rack_points() for p in self.players)
+        for p in self.players:
+            p.score -= p.rack_points()
+        if finisher is not None:
+            finisher.score += leftovers  # своје преостале нема, дода туђе
+
+    # ------------------------------------------------------------------ actions
+    def play_move(self, placements):
+        """Потез тренутног играча. Враћа MoveResult; диже MoveError ако је
+        нелегалан (у strict режиму нелегалан потез троши ред)."""
+        self._require_active()
+        player = self.current
+        used = self._rack_has(player.rack, placements)
+        if used is None:
+            err = MoveError("TILE_NOT_ON_RACK", "плочица није на сталку")
+            if self.strict:
+                self.history.append((player.name, "invalid", err.code, 0))
+                self._advance(scored=False)
+            raise err
+        try:
+            result = validate_and_score(self.board, placements, self.word_status,
+                                        mode=self.mode, allow_vulgar=self.allow_vulgar)
+        except MoveError as err:
+            if self.strict:
+                self.history.append((player.name, "invalid", err.code, 0))
+                self._advance(scored=False)
+            raise
+        self.board.place(placements)
+        for t in used:
+            player.rack.remove(t)
+        player.rack.extend(self.bag.draw(RACK_SIZE - len(player.rack)))
+        player.score += result.score
+        self.history.append((player.name, "play", result.main_word, result.score))
+        if not player.rack and len(self.bag) == 0:
+            self._finish(finisher=player)
+        else:
+            self._advance(scored=True)
+        return result
+
+    def exchange(self, tiles):
+        """Замена 1–7 плочица; дозвољена само док кеса има ≥7 плочица."""
+        self._require_active()
+        player = self.current
+        if not tiles or len(tiles) > RACK_SIZE:
+            raise MoveError("EXCHANGE_COUNT", "замена 1–7 плочица")
+        if len(self.bag) < RACK_SIZE:
+            raise MoveError("EXCHANGE_BAG_LOW", "замена тражи ≥7 плочица у кеси")
+        pool = list(player.rack)
+        for t in tiles:
+            if t not in pool:
+                raise MoveError("TILE_NOT_ON_RACK", t)
+            pool.remove(t)
+        new = self.bag.draw(len(tiles))
+        self.bag.put_back(list(tiles), self.rng)
+        player.rack = pool + new
+        self.history.append((player.name, "exchange", len(tiles), 0))
+        self._advance(scored=False)
+
+    def pass_turn(self):
+        self._require_active()
+        self.history.append((self.current.name, "pass", "", 0))
+        self._advance(scored=False)
+
+    # ------------------------------------------------------------------ results
+    def standings(self):
+        return sorted(((p.name, p.score) for p in self.players),
+                      key=lambda x: -x[1])

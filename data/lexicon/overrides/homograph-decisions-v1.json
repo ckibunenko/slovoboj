@@ -1,0 +1,854 @@
+{
+  "description": "Ручне класификације хомографа: лема која у извору постоји и малим и великим почетним словом. GENERAL_WORD_CONFIRMED → цела парадигма улази у competition; PROPER_NOUN_CONFIRMED → парадигма иде у review (није валидна нигде); AMBIGUOUS_NEEDS_REVIEW (и све леме без одлуке) → парадигма је доступна САМО у home_beta режиму и чека одлуку. Општа реч се НЕ блокира само зато што постоји истоимени топоним.",
+  "policy_version": "competition-hardening-v1",
+  "entries": [
+    {
+      "lemma": "или",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "везник, једна од најчешћих речи српског језика",
+      "date": "2026-07-04",
+      "source": "ручна ревизија фреквентних хомографа (топ 5000 + обавезне тест-речи)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "до",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "предлог",
+      "date": "2026-07-04",
+      "source": "ручна ревизија фреквентних хомографа (топ 5000 + обавезне тест-речи)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "по",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "предлог",
+      "date": "2026-07-04",
+      "source": "ручна ревизија фреквентних хомографа (топ 5000 + обавезне тест-речи)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "бар",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "прилог (барем) и именица (кафе-бар)",
+      "date": "2026-07-04",
+      "source": "ручна ревизија фреквентних хомографа (топ 5000 + обавезне тест-речи)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "осим",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "предлог",
+      "date": "2026-07-04",
+      "source": "ручна ревизија фреквентних хомографа (топ 5000 + обавезне тест-речи)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "добро",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица (опште добро) и прилог; облик и од 'добар'",
+      "date": "2026-07-04",
+      "source": "ручна ревизија фреквентних хомографа (топ 5000 + обавезне тест-речи)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "мали",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "придев",
+      "date": "2026-07-04",
+      "source": "ручна ревизија фреквентних хомографа (топ 5000 + обавезне тест-речи)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "неки",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "заменица",
+      "date": "2026-07-04",
+      "source": "ручна ревизија фреквентних хомографа (топ 5000 + обавезне тест-речи)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "нико",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "заменица",
+      "date": "2026-07-04",
+      "source": "ручна ревизија фреквентних хомографа (топ 5000 + обавезне тест-речи)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "душа",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица",
+      "date": "2026-07-04",
+      "source": "ручна ревизија фреквентних хомографа (топ 5000 + обавезне тест-речи)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "бог",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица (и малим словом у општем значењу)",
+      "date": "2026-07-04",
+      "source": "ручна ревизија фреквентних хомографа (топ 5000 + обавезне тест-речи)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "град",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица (насеље; падавина)",
+      "date": "2026-07-04",
+      "source": "ручна ревизија фреквентних хомографа (топ 5000 + обавезне тест-речи)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "брат",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица",
+      "date": "2026-07-04",
+      "source": "ручна ревизија фреквентних хомографа (топ 5000 + обавезне тест-речи)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "брод",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица",
+      "date": "2026-07-04",
+      "source": "ручна ревизија фреквентних хомографа (топ 5000 + обавезне тест-речи)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "земља",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица (тло, копно)",
+      "date": "2026-07-04",
+      "source": "ручна ревизија фреквентних хомографа (топ 5000 + обавезне тест-речи)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "месец",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица (календарски; небеско тело малим словом у општој употреби)",
+      "date": "2026-07-04",
+      "source": "ручна ревизија фреквентних хомографа (топ 5000 + обавезне тест-речи)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "краљ",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица (титула, шаховска/карташка фигура)",
+      "date": "2026-07-04",
+      "source": "ручна ревизија фреквентних хомографа (топ 5000 + обавезне тест-речи)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "прича",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица и гл. облик",
+      "date": "2026-07-04",
+      "source": "ручна ревизија фреквентних хомографа (топ 5000 + обавезне тест-речи)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "поглед",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица",
+      "date": "2026-07-04",
+      "source": "ручна ревизија фреквентних хомографа (топ 5000 + обавезне тест-речи)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "беба",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица",
+      "date": "2026-07-04",
+      "source": "ручна ревизија фреквентних хомографа (топ 5000 + обавезне тест-речи)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "кључ",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица",
+      "date": "2026-07-04",
+      "source": "ручна ревизија фреквентних хомографа (топ 5000 + обавезне тест-речи)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "закон",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица",
+      "date": "2026-07-04",
+      "source": "ручна ревизија фреквентних хомографа (топ 5000 + обавезне тест-речи)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "дух",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица",
+      "date": "2026-07-04",
+      "source": "ручна ревизија фреквентних хомографа (топ 5000 + обавезне тест-речи)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "сунце",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица (малим словом ван астрономског контекста)",
+      "date": "2026-07-04",
+      "source": "ручна ревизија фреквентних хомографа (топ 5000 + обавезне тест-речи)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "коса",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица (влас; алатка; падина)",
+      "date": "2026-07-04",
+      "source": "ручна ревизија фреквентних хомографа (топ 5000 + обавезне тест-речи)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "звезда",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица",
+      "date": "2026-07-04",
+      "source": "ручна ревизија фреквентних хомографа (топ 5000 + обавезне тест-речи)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "велик",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "придев",
+      "date": "2026-07-04",
+      "source": "ручна ревизија фреквентних хомографа (топ 5000 + обавезне тест-речи)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "тишина",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица",
+      "date": "2026-07-04",
+      "source": "ручна ревизија фреквентних хомографа (топ 5000 + обавезне тест-речи)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "величанство",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица (титула)",
+      "date": "2026-07-04",
+      "source": "ручна ревизија фреквентних хомографа (топ 5000 + обавезне тест-речи)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "војска",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица",
+      "date": "2026-07-04",
+      "source": "ручна ревизија фреквентних хомографа (топ 5000 + обавезне тест-речи)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "петак",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица (дан у недељи, малим словом)",
+      "date": "2026-07-04",
+      "source": "ручна ревизија фреквентних хомографа (топ 5000 + обавезне тест-речи)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "комад",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица",
+      "date": "2026-07-04",
+      "source": "ручна ревизија фреквентних хомографа (топ 5000 + обавезне тест-речи)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "војник",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица",
+      "date": "2026-07-04",
+      "source": "ручна ревизија фреквентних хомографа (топ 5000 + обавезне тест-речи)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "извор",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица",
+      "date": "2026-07-04",
+      "source": "ручна ревизија фреквентних хомографа (топ 5000 + обавезне тест-речи)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "лос",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица (животиња)",
+      "date": "2026-07-04",
+      "source": "ручна ревизија фреквентних хомографа (топ 5000 + обавезне тест-речи)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "граница",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица",
+      "date": "2026-07-04",
+      "source": "ручна ревизија фреквентних хомографа (топ 5000 + обавезне тест-речи)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "журка",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица (разг., одомаћено)",
+      "date": "2026-07-04",
+      "source": "ручна ревизија фреквентних хомографа (топ 5000 + обавезне тест-речи)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "слобода",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица",
+      "date": "2026-07-04",
+      "source": "ручна ревизија фреквентних хомографа (топ 5000 + обавезне тест-речи)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "станица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица",
+      "date": "2026-07-04",
+      "source": "ручна ревизија фреквентних хомографа (топ 5000 + обавезне тест-речи)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "црква",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица",
+      "date": "2026-07-04",
+      "source": "ручна ревизија фреквентних хомографа (топ 5000 + обавезне тест-речи)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "планина",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица",
+      "date": "2026-07-04",
+      "source": "ручна ревизија фреквентних хомографа (топ 5000 + обавезне тест-речи)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "поље",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица",
+      "date": "2026-07-04",
+      "source": "ручна ревизија фреквентних хомографа (топ 5000 + обавезне тест-речи)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "шериф",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица (титула)",
+      "date": "2026-07-04",
+      "source": "ручна ревизија фреквентних хомографа (топ 5000 + обавезне тест-речи)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "субота",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица (дан, малим словом)",
+      "date": "2026-07-04",
+      "source": "ручна ревизија фреквентних хомографа (топ 5000 + обавезне тест-речи)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "река",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица",
+      "date": "2026-07-04",
+      "source": "ручна ревизија фреквентних хомографа (топ 5000 + обавезне тест-речи)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "кукавица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица (птица; страшљивац)",
+      "date": "2026-07-04",
+      "source": "ручна ревизија фреквентних хомографа (топ 5000 + обавезне тест-речи)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "омиљен",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "придев",
+      "date": "2026-07-04",
+      "source": "ручна ревизија фреквентних хомографа (топ 5000 + обавезне тест-речи)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "влада",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица и гл. облик",
+      "date": "2026-07-04",
+      "source": "ручна ревизија фреквентних хомографа (топ 5000 + обавезне тест-речи)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "пушка",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица",
+      "date": "2026-07-04",
+      "source": "ручна ревизија фреквентних хомографа (топ 5000 + обавезне тест-речи)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "лука",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица (пристаниште)",
+      "date": "2026-07-04",
+      "source": "ручна ревизија фреквентних хомографа (топ 5000 + обавезне тест-речи)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "клинац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица (разг., одомаћено)",
+      "date": "2026-07-04",
+      "source": "ручна ревизија фреквентних хомографа (топ 5000 + обавезне тест-речи)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "столица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица",
+      "date": "2026-07-04",
+      "source": "ручна ревизија фреквентних хомографа (топ 5000 + обавезне тест-речи)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "вера",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица",
+      "date": "2026-07-04",
+      "source": "ручна ревизија фреквентних хомографа (топ 5000 + обавезне тест-речи)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "роб",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица",
+      "date": "2026-07-04",
+      "source": "ручна ревизија фреквентних хомографа (топ 5000 + обавезне тест-речи)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "лето",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица (годишње доба)",
+      "date": "2026-07-04",
+      "source": "ручна ревизија фреквентних хомографа (топ 5000 + обавезне тест-речи)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "скот",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица (живинче)",
+      "date": "2026-07-04",
+      "source": "ручна ревизија фреквентних хомографа (топ 5000 + обавезне тест-речи)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "језеро",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица",
+      "date": "2026-07-04",
+      "source": "ручна ревизија фреквентних хомографа (топ 5000 + обавезне тест-речи)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "плав",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "придев",
+      "date": "2026-07-04",
+      "source": "ручна ревизија фреквентних хомографа (топ 5000 + обавезне тест-речи)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "гаће",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица (pluralia tantum)",
+      "date": "2026-07-04",
+      "source": "ручна ревизија фреквентних хомографа (топ 5000 + обавезне тест-речи)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "младић",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица",
+      "date": "2026-07-04",
+      "source": "ручна ревизија фреквентних хомографа (топ 5000 + обавезне тест-речи)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "радња",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица",
+      "date": "2026-07-04",
+      "source": "ручна ревизија фреквентних хомографа (топ 5000 + обавезне тест-речи)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "господ",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица (религ., и малим словом)",
+      "date": "2026-07-04",
+      "source": "ручна ревизија фреквентних хомографа (топ 5000 + обавезне тест-речи)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "џеп",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица — обавезна тест-реч игре",
+      "date": "2026-07-04",
+      "source": "ручна ревизија фреквентних хомографа (топ 5000 + обавезне тест-речи)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "глумац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица",
+      "date": "2026-07-04",
+      "source": "ручна ревизија фреквентних хомографа (топ 5000 + обавезне тест-речи)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "двориште",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица",
+      "date": "2026-07-04",
+      "source": "ручна ревизија фреквентних хомографа (топ 5000 + обавезне тест-речи)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "победа",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица",
+      "date": "2026-07-04",
+      "source": "ручна ревизија фреквентних хомографа (топ 5000 + обавезне тест-речи)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "мост",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица",
+      "date": "2026-07-04",
+      "source": "ручна ревизија фреквентних хомографа (топ 5000 + обавезне тест-речи)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "вук",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица (животиња)",
+      "date": "2026-07-04",
+      "source": "ручна ревизија фреквентних хомографа (топ 5000 + обавезне тест-речи)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "стена",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица",
+      "date": "2026-07-04",
+      "source": "ручна ревизија фреквентних хомографа (топ 5000 + обавезне тест-речи)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "угао",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица",
+      "date": "2026-07-04",
+      "source": "ручна ревизија фреквентних хомографа (топ 5000 + обавезне тест-речи)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "дуга",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица (појава на небу) и придев ж. рода",
+      "date": "2026-07-04",
+      "source": "ручна ревизија фреквентних хомографа (топ 5000 + обавезне тест-речи)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "њива",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица — обавезна тест-реч игре",
+      "date": "2026-07-04",
+      "source": "ручна ревизија фреквентних хомографа (топ 5000 + обавезне тест-речи)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "лисица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица (животиња)",
+      "date": "2026-07-04",
+      "source": "ручна ревизија фреквентних хомографа (топ 5000 + обавезне тест-речи)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "јагода",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица (воће)",
+      "date": "2026-07-04",
+      "source": "ручна ревизија фреквентних хомографа (топ 5000 + обавезне тест-речи)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "вишња",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица (воће)",
+      "date": "2026-07-04",
+      "source": "ручна ревизија фреквентних хомографа (топ 5000 + обавезне тест-речи)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "дрен",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица (биљка)",
+      "date": "2026-07-04",
+      "source": "ручна ревизија фреквентних хомографа (топ 5000 + обавезне тест-речи)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "сара",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица (горњи део чизме)",
+      "date": "2026-07-04",
+      "source": "ручна ревизија фреквентних хомографа (топ 5000 + обавезне тест-речи)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "новак",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица (почетник, војни новак)",
+      "date": "2026-07-04",
+      "source": "ручна ревизија фреквентних хомографа (топ 5000 + обавезне тест-речи)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "американац",
+      "classification": "PROPER_NOUN_CONFIRMED",
+      "reason": "припадник народа — по Правопису искључиво великим словом; мала почетница није стандардна",
+      "date": "2026-07-04",
+      "source": "Правопис српскога језика (правила о великом слову)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "дунав",
+      "classification": "PROPER_NOUN_CONFIRMED",
+      "reason": "хидроним без општег хомографа",
+      "date": "2026-07-04",
+      "source": "Правопис српскога језика (правила о великом слову)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "божић",
+      "classification": "PROPER_NOUN_CONFIRMED",
+      "reason": "празник — по Правопису великим словом; општа реч 'божић' (божанчић) је архаична и ван савременог стандарда",
+      "date": "2026-07-04",
+      "source": "Правопис српскога језика (правила о великом слову)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "стол",
+      "classification": "AMBIGUOUS_NEEDS_REVIEW",
+      "reason": "архаизам/кроатизам за 'сто/престо' — потребна лексикографска одлука о регистру",
+      "date": "2026-07-04",
+      "source": "ручна ревизија — одлука одложена",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "дон",
+      "classification": "AMBIGUOUS_NEEDS_REVIEW",
+      "reason": "страна титула/речца — нејасан статус самосталне речи",
+      "date": "2026-07-04",
+      "source": "ручна ревизија — одлука одложена",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "мартин",
+      "classification": "AMBIGUOUS_NEEDS_REVIEW",
+      "reason": "претежно лично име; наводна општа употреба (птица) није потврђена у стандардним изворима",
+      "date": "2026-07-04",
+      "source": "ручна ревизија — одлука одложена",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "добра",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "лема придевске парадигме 'добар/добра/добро' — основна реч; близанац је хидроним Добра; хомограф са властитим именом (презиме/топоним)",
+      "date": "2026-07-04",
+      "source": "quality-gate провера основног вокабулара против beta статуса",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "ђак",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица (ученик); хомограф са властитим именом (презиме/топоним)",
+      "date": "2026-07-04",
+      "source": "quality-gate провера основног вокабулара против beta статуса",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "врх",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица; хомограф са властитим именом (презиме/топоним)",
+      "date": "2026-07-04",
+      "source": "quality-gate провера основног вокабулара против beta статуса",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "миш",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица (животиња); хомограф са властитим именом (презиме/топоним)",
+      "date": "2026-07-04",
+      "source": "quality-gate провера основног вокабулара против beta статуса",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "зец",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица (животиња); хомограф са властитим именом (презиме/топоним)",
+      "date": "2026-07-04",
+      "source": "quality-gate провера основног вокабулара против beta статуса",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "медвед",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица (животиња); хомограф са властитим именом (презиме/топоним)",
+      "date": "2026-07-04",
+      "source": "quality-gate провера основног вокабулара против beta статуса",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "песак",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица; хомограф са властитим именом (презиме/топоним)",
+      "date": "2026-07-04",
+      "source": "quality-gate провера основног вокабулара против beta статуса",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "блато",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица; хомограф са властитим именом (презиме/топоним)",
+      "date": "2026-07-04",
+      "source": "quality-gate провера основног вокабулара против beta статуса",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "рушити",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "глагол; хомограф са властитим именом (презиме/топоним)",
+      "date": "2026-07-04",
+      "source": "quality-gate провера основног вокабулара против beta статуса",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "зелен",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "придев и именица (зеленило); хомограф са властитим именом (презиме/топоним)",
+      "date": "2026-07-04",
+      "source": "quality-gate провера основног вокабулара против beta статуса",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "бибер",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица (зачин); хомограф са властитим именом (презиме/топоним)",
+      "date": "2026-07-04",
+      "source": "quality-gate провера основног вокабулара против beta статуса",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "добри",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "одређени вид придева 'добар' — носи целу парадигму (добар/добра/добро…); близанац је лично име Добри",
+      "date": "2026-07-04",
+      "source": "quality-gate провера основног вокабулара против beta статуса",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "цвет",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица; хомограф са властитим именом (топоним/лично име)",
+      "date": "2026-07-04",
+      "source": "manual quality gate v1 (прва рунда)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "сребро",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица (метал); хомограф са властитим именом (топоним/лично име)",
+      "date": "2026-07-04",
+      "source": "manual quality gate v1 (прва рунда)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "јабука",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица (воће); хомограф са властитим именом (топоним/лично име)",
+      "date": "2026-07-04",
+      "source": "manual quality gate v1 (прва рунда)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "лево",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "прилог; хомограф са властитим именом (топоним/лично име)",
+      "date": "2026-07-04",
+      "source": "manual quality gate v1 (прва рунда)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "кашаљ",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица; хомограф са властитим именом (топоним/лично име)",
+      "date": "2026-07-04",
+      "source": "manual quality gate v1 (прва рунда)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "дуња",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица (воће); хомограф са властитим именом (топоним/лично име)",
+      "date": "2026-07-04",
+      "source": "manual quality gate v1 (прва рунда)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "међа",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица (граница парцеле); хомограф са властитим именом (топоним/лично име)",
+      "date": "2026-07-04",
+      "source": "manual quality gate v1 (прва рунда)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "ћуп",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица (посуда); хомограф са властитим именом (топоним/лично име)",
+      "date": "2026-07-04",
+      "source": "manual quality gate v1 (прва рунда)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "жуч",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица; хомограф са властитим именом (топоним/лично име)",
+      "date": "2026-07-04",
+      "source": "manual quality gate v1 (прва рунда)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "lemma": "леви",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "придев (леви/лева/лево, супротно од десни); близанац је лично име Леви",
+      "date": "2026-07-04",
+      "source": "manual quality gate v1 (друга рунда)",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    }
+  ]
+}

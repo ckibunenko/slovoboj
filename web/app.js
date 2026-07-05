@@ -1,0 +1,386 @@
+/* Српска игра речи — hot-seat frontend (vanilla JS, без зависности). */
+"use strict";
+
+const AZBUKA = "АБВГДЂЕЖЗИЈКЛЉМНЊОПРСТЋУФХЦЧЏШ".split("");
+const $ = (id) => document.getElementById(id);
+
+let CONFIG = null;          // {letterPoints, premiums, blank}
+let STATE = null;           // последње стање са сервера
+let temp = [];              // [{row,col,letter,isBlank,rackIndex}]
+let selectedRack = null;    // индекс изабране плочице на сталку
+let exchangeMode = false;
+let exchangePicks = new Set();
+let knownPlayerIndex = null; // за детекцију смене играча (handover)
+let rackOrder = [];          // локални редослед сталка (промешај)
+let pendingBlankCell = null;
+let previewValid = false;
+
+/* ---------------------------------------------------------------- util */
+async function api(path, body) {
+  const res = await fetch(path, body === undefined ? {} : {
+    method: "POST", headers: {"Content-Type": "application/json"},
+    body: JSON.stringify(body),
+  });
+  return res.json();
+}
+function toast(msg, isErr = true) {
+  const t = $("toast");
+  t.textContent = msg;
+  t.className = isErr ? "err" : "";
+  t.hidden = false;
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => { t.hidden = true; }, 3200);
+}
+function premiumOf(r, c) { return CONFIG.premiums[`${r},${c}`] || null; }
+
+/* ------------------------------------------------------------- render */
+function buildBoard() {
+  const board = $("board");
+  board.innerHTML = "";
+  for (let r = 0; r < 15; r++) {
+    for (let c = 0; c < 15; c++) {
+      const cell = document.createElement("div");
+      cell.className = "cell";
+      cell.dataset.row = r; cell.dataset.col = c;
+      const prem = premiumOf(r, c);
+      if (r === 7 && c === 7) { cell.classList.add("star"); cell.textContent = "★"; }
+      else if (prem) {
+        cell.classList.add(prem.toLowerCase());
+        cell.textContent = {TW: "3×Р", DW: "2×Р", TL: "3×С", DL: "2×С"}[prem];
+      }
+      cell.addEventListener("click", () => onCellClick(r, c));
+      cell.addEventListener("dragover", (e) => { e.preventDefault(); cell.classList.add("droptarget"); });
+      cell.addEventListener("dragleave", () => cell.classList.remove("droptarget"));
+      cell.addEventListener("drop", (e) => {
+        e.preventDefault(); cell.classList.remove("droptarget");
+        const idx = Number(e.dataTransfer.getData("text/plain"));
+        if (!Number.isNaN(idx)) placeFromRack(idx, r, c);
+      });
+      board.appendChild(cell);
+    }
+  }
+}
+
+function tileEl(letter, points, extra = "") {
+  const div = document.createElement("div");
+  div.className = `tile ${extra}`.trim();
+  div.textContent = letter === "?" ? "" : letter;
+  const pts = document.createElement("span");
+  pts.className = "pts";
+  pts.textContent = String(points);
+  div.appendChild(pts);
+  if (letter === "?") div.classList.add("blank");
+  return div;
+}
+
+function cellAt(r, c) {
+  return $("board").children[r * 15 + c];
+}
+
+function renderBoard() {
+  const last = new Set(
+    (STATE.lastMove && STATE.lastMove.cells || []).map((x) => `${x[0]},${x[1]}`));
+  for (let r = 0; r < 15; r++) {
+    for (let c = 0; c < 15; c++) {
+      const cell = cellAt(r, c);
+      const old = cell.querySelector(".tile");
+      if (old) old.remove();
+      const t = STATE.board[r][c];
+      if (t) {
+        const el = tileEl(t.l, t.p, t.p === 0 ? "blank" : "");
+        if (last.has(`${r},${c}`)) el.classList.add("lastmove");
+        cell.appendChild(el);
+      }
+    }
+  }
+  // привремене плочице овог потеза
+  for (const p of temp) {
+    const el = tileEl(p.letter, p.isBlank ? 0 : CONFIG.letterPoints[p.letter], "temp");
+    if (p.isBlank) el.classList.add("blank");
+    cellAt(p.row, p.col).appendChild(el);
+  }
+}
+
+function renderRack() {
+  const rack = $("rack");
+  rack.innerHTML = "";
+  const usedIdx = new Set(temp.map((p) => p.rackIndex));
+  rackOrder.forEach((tileLetter, i) => {
+    if (usedIdx.has(i)) return;
+    const el = tileEl(tileLetter, tileLetter === "?" ? 0 : CONFIG.letterPoints[tileLetter]);
+    el.draggable = true;
+    el.addEventListener("dragstart", (e) => e.dataTransfer.setData("text/plain", String(i)));
+    if (exchangeMode) {
+      if (exchangePicks.has(i)) el.classList.add("exchange-pick");
+      el.addEventListener("click", () => {
+        exchangePicks.has(i) ? exchangePicks.delete(i) : exchangePicks.add(i);
+        renderRack();
+      });
+    } else {
+      if (selectedRack === i) el.classList.add("selected");
+      el.addEventListener("click", () => {
+        selectedRack = selectedRack === i ? null : i;
+        renderRack();
+      });
+    }
+    rack.appendChild(el);
+  });
+}
+
+function renderSide() {
+  const wrap = $("players");
+  wrap.innerHTML = "";
+  STATE.players.forEach((p, i) => {
+    const div = document.createElement("div");
+    div.className = "player" + (i === STATE.currentIndex && !STATE.over ? " current" : "");
+    div.innerHTML = `<div><div>${escapeHtml(p.name)}</div>
+      ${i === STATE.currentIndex && !STATE.over ? '<div class="turnmark">НА ПОТЕЗУ</div>' : ""}</div>
+      <div class="score">${p.score}</div>`;
+    wrap.appendChild(div);
+  });
+  $("bag-info").innerHTML =
+    `<h3>Кеса</h3>${STATE.bagCount} плочица · ${STATE.presetLabel}` +
+    (STATE.scorelessStreak > 0
+      ? `<br><small>${STATE.scorelessStreak}/6 потеза без поена</small>` : "");
+  const lm = $("last-move");
+  if (STATE.lastMove && STATE.lastMove.words) {
+    lm.hidden = false;
+    lm.innerHTML = `<h3>Последњи потез</h3>${escapeHtml(STATE.lastMove.player)}: ` +
+      STATE.lastMove.words.map((w) => `${w.word} (${w.score})`).join(", ") +
+      ` — <b>${STATE.lastMove.score}</b>${STATE.lastMove.bingo ? " · БИНГО +50!" : ""}`;
+  } else lm.hidden = true;
+  const hist = $("history");
+  hist.innerHTML = "";
+  [...STATE.history].reverse().forEach((h) => {
+    const li = document.createElement("li");
+    const what = h.action === "play" ? h.detail
+      : h.action === "exchange" ? `замена (${h.detail})`
+      : h.action === "pass" ? "пас" : h.detail;
+    li.innerHTML = `${escapeHtml(h.player)}: ${escapeHtml(what)}` +
+      (h.action === "play" ? `<span class="pts">+${h.score}</span>` : "");
+    hist.appendChild(li);
+  });
+}
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"]/g, (ch) =>
+    ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[ch]));
+}
+
+function renderControls() {
+  $("btn-submit").disabled = temp.length === 0 || STATE.over || !previewValid;
+  $("btn-recall").disabled = temp.length === 0;
+  $("btn-exchange").disabled = !STATE.canExchange || temp.length > 0;
+  $("btn-pass").disabled = STATE.over;
+  $("exchange-bar").hidden = !exchangeMode;
+  $("controls").style.display = exchangeMode ? "none" : "flex";
+}
+
+function renderAll() {
+  renderBoard(); renderRack(); renderSide(); renderControls();
+}
+
+/* --------------------------------------------------------- interakcije */
+function placeFromRack(rackIndex, r, c) {
+  if (STATE.over || exchangeMode) return;
+  if (STATE.board[r][c] || temp.some((p) => p.row === r && p.col === c)) {
+    toast("Поље је заузето."); return;
+  }
+  const letter = rackOrder[rackIndex];
+  if (letter === undefined || temp.some((p) => p.rackIndex === rackIndex)) return;
+  if (letter === "?") {
+    pendingBlankCell = {row: r, col: c, rackIndex};
+    openBlankPicker();
+    return;
+  }
+  temp.push({row: r, col: c, letter, isBlank: false, rackIndex});
+  previewValid = false;
+  selectedRack = null;
+  renderAll(); refreshPreview();
+}
+
+function onCellClick(r, c) {
+  const tempHere = temp.findIndex((p) => p.row === r && p.col === c);
+  if (tempHere >= 0) {           // врати привремену плочицу на сталак
+    temp.splice(tempHere, 1);
+    renderAll(); refreshPreview();
+    return;
+  }
+  if (selectedRack !== null) placeFromRack(selectedRack, r, c);
+}
+
+function openBlankPicker() {
+  const grid = $("blank-grid");
+  grid.innerHTML = "";
+  AZBUKA.forEach((ch) => {
+    const b = document.createElement("button");
+    b.textContent = ch;
+    b.addEventListener("click", () => {
+      const {row, col, rackIndex} = pendingBlankCell;
+      temp.push({row, col, letter: ch, isBlank: true, rackIndex});
+      previewValid = false;
+      pendingBlankCell = null;
+      selectedRack = null;
+      $("dlg-blank").hidden = true;
+      renderAll(); refreshPreview();
+    });
+    grid.appendChild(b);
+  });
+  $("dlg-blank").hidden = false;
+}
+
+let previewTimer = null;
+function refreshPreview() {
+  const box = $("preview");
+  clearTimeout(previewTimer);
+  if (temp.length === 0) {
+    previewValid = false;
+    box.hidden = true;
+    renderControls();
+    return;
+  }
+  previewTimer = setTimeout(async () => {
+    const res = await api("/api/preview", {placements: temp});
+    box.hidden = false;
+    if (res.ok) {
+      previewValid = true;
+      box.className = "preview ok";
+      box.textContent = res.words.map((w) => `${w.word} (${w.score})`).join(" + ") +
+        ` = ${res.score} поена` + (res.bingo ? " · БИНГО +50!" : "");
+    } else {
+      previewValid = false;
+      box.className = "preview err";
+      box.textContent = res.message;
+    }
+    renderControls();
+  }, 220);
+}
+
+async function submitMove() {
+  const res = await api("/api/move", {placements: temp});
+  if (!res.ok) { toast(res.message); return; }   // casual: без казне, исправи потез
+  temp = [];
+  $("preview").hidden = true;
+  toast(`${res.words.map((w) => w.word).join(", ")} — ${res.score} поена` +
+        (res.bingo ? " · БИНГО!" : ""), false);
+  await refreshState();
+}
+
+function recall() {
+  temp = []; selectedRack = null; previewValid = false;
+  $("preview").hidden = true;
+  renderAll();
+}
+
+function shuffleRack() {
+  if (temp.length) return;
+  for (let i = rackOrder.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [rackOrder[i], rackOrder[j]] = [rackOrder[j], rackOrder[i]];
+  }
+  renderRack();
+}
+
+async function doExchange() {
+  const tiles = [...exchangePicks].map((i) => rackOrder[i]);
+  if (!tiles.length) { toast("Изабери бар једну плочицу."); return; }
+  const res = await api("/api/exchange", {tiles});
+  if (!res.ok) { toast(res.message); return; }
+  exchangeMode = false; exchangePicks.clear();
+  await refreshState();
+}
+
+async function doPass() {
+  if (!confirm("Сигурно желиш да пасираш?")) return;
+  const res = await api("/api/pass", {});
+  if (!res.ok) { toast(res.message); return; }
+  await refreshState();
+}
+
+/* ------------------------------------------------------ stanje/handover */
+async function refreshState() {
+  STATE = await api("/api/state");
+  if (!STATE.active) { $("dlg-new").hidden = false; return; }
+  $("main").hidden = false;
+  rackOrder = [...STATE.rack];
+  temp = []; selectedRack = null; previewValid = false;
+  if (STATE.over) {
+    renderAll(); showEnd();
+    return;
+  }
+  if (knownPlayerIndex !== null && knownPlayerIndex !== STATE.currentIndex) {
+    showHandover();
+  }
+  knownPlayerIndex = STATE.currentIndex;
+  renderAll();
+}
+
+function showHandover() {
+  const next = STATE.players[STATE.currentIndex].name;
+  $("handover-title").textContent = `Предај уређај: ${next}`;
+  $("handover-sub").textContent =
+    "Плочице су сакривене док следећи играч не потврди да је спреман.";
+  $("main").style.visibility = "hidden";
+  $("dlg-handover").hidden = false;
+}
+
+function showEnd() {
+  const s = STATE.standings;
+  const tie = s[0][1] === s[1][1];
+  $("end-title").textContent = tie ? "Нерешено!" : `Победник: ${s[0][0]} 🏆`;
+  $("end-details").innerHTML =
+    "<table>" + s.map(([n, sc]) =>
+      `<tr><td>${escapeHtml(n)}</td><td class="sc">${sc}</td></tr>`).join("") +
+    "</table>" +
+    (STATE.finisher
+      ? `<p class="hint">${escapeHtml(STATE.finisher)} је изашао/ла и покупио/ла туђе преостале поене.</p>`
+      : '<p class="hint">Партија завршена: 6 потеза без поена.</p>');
+  $("dlg-end").hidden = false;
+}
+
+/* --------------------------------------------------------------- start */
+async function newGame() {
+  const preset = document.querySelector('input[name="preset"]:checked').value;
+  const names = [$("name1").value, $("name2").value];
+  const res = await api("/api/new-game", {preset, playerNames: names});
+  if (!res.ok) { toast(res.message); return; }
+  $("dlg-new").hidden = true;
+  $("dlg-end").hidden = true;
+  knownPlayerIndex = null;
+  await refreshState();
+}
+
+async function init() {
+  CONFIG = await api("/api/config");
+  buildBoard();
+  $("btn-start").addEventListener("click", newGame);
+  $("btn-again").addEventListener("click", () => {
+    $("dlg-end").hidden = true; $("dlg-new").hidden = false;
+  });
+  $("btn-new").addEventListener("click", () => { $("dlg-new").hidden = false; });
+  $("btn-submit").addEventListener("click", submitMove);
+  $("btn-recall").addEventListener("click", recall);
+  $("btn-shuffle").addEventListener("click", shuffleRack);
+  $("btn-pass").addEventListener("click", doPass);
+  $("btn-exchange").addEventListener("click", () => {
+    exchangeMode = true; exchangePicks.clear(); recall(); renderAll();
+  });
+  $("btn-exchange-ok").addEventListener("click", doExchange);
+  $("btn-exchange-cancel").addEventListener("click", () => {
+    exchangeMode = false; exchangePicks.clear(); renderAll();
+  });
+  $("btn-ready").addEventListener("click", () => {
+    $("dlg-handover").hidden = true;
+    $("main").style.visibility = "visible";
+  });
+  STATE = await api("/api/state");
+  if (STATE.active) {
+    knownPlayerIndex = STATE.currentIndex;
+    $("main").hidden = false;
+    rackOrder = [...STATE.rack];
+    renderAll();
+    if (STATE.over) showEnd();
+  } else {
+    $("dlg-new").hidden = false;
+  }
+}
+init();

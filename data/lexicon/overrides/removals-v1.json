@@ -1,0 +1,15 @@
+{
+  "description": "Ручна уклањања из лексикона. Запис са 'lemma' уклања ЦЕЛУ парадигму те леме (сви изведени облици), запис са 'word' уклања појединачан канонски облик. Уклоњени облици добијају статус 'review' (валидатор их одбија са REVIEW_REQUIRED). Облик преживљава ако га независно производи и нека чиста лема (нпр. РИМА остаје јер је реч 'рима', иако је и генитив од 'рим').",
+  "entries": [
+    {"lemma": "београд", "reason": "недвосмислен топоним (главни град); извор га садржи и малим словом", "date": "2026-07-04", "source": "ручна ревизија најфреквентнијих топонима", "type": "remove_lemma_to_review", "author": "Claude (Fable 5), одобрио Aleksandar"},
+    {"lemma": "србија", "reason": "недвосмислен топоним (држава)", "date": "2026-07-04", "source": "ручна ревизија најфреквентнијих топонима", "type": "remove_lemma_to_review", "author": "Claude (Fable 5), одобрио Aleksandar"},
+    {"lemma": "њујорк", "reason": "недвосмислен топоним (град)", "date": "2026-07-04", "source": "ручна ревизија најфреквентнијих топонима", "type": "remove_lemma_to_review", "author": "Claude (Fable 5), одобрио Aleksandar"},
+    {"lemma": "лондон", "reason": "недвосмислен топоним (град)", "date": "2026-07-04", "source": "ручна ревизија најфреквентнијих топонима", "type": "remove_lemma_to_review", "author": "Claude (Fable 5), одобрио Aleksandar"},
+    {"lemma": "париз", "reason": "недвосмислен топоним (град)", "date": "2026-07-04", "source": "ручна ревизија најфреквентнијих топонима", "type": "remove_lemma_to_review", "author": "Claude (Fable 5), одобрио Aleksandar"},
+    {"lemma": "рим", "reason": "недвосмислен топоним (град); облик РИМА преживљава преко леме 'рима'", "date": "2026-07-04", "source": "ручна ревизија најфреквентнијих топонима", "type": "remove_lemma_to_review", "author": "Claude (Fable 5), одобрио Aleksandar"},
+    {"lemma": "америка", "reason": "недвосмислен топоним (континент/држава)", "date": "2026-07-04", "source": "ручна ревизија најфреквентнијих топонима", "type": "remove_lemma_to_review", "author": "Claude (Fable 5), одобрио Aleksandar"},
+    {"lemma": "москва", "reason": "недвосмислен топоним (град)", "date": "2026-07-04", "source": "ручна ревизија најфреквентнијих топонима", "type": "remove_lemma_to_review", "author": "Claude (Fable 5), одобрио Aleksandar"},
+    {"lemma": "берлин", "reason": "недвосмислен топоним (град)", "date": "2026-07-04", "source": "ручна ревизија најфреквентнијих топонима", "type": "remove_lemma_to_review", "author": "Claude (Fable 5), одобрио Aleksandar"},
+    {"lemma": "босна", "reason": "недвосмислен топоним (регија/река)", "date": "2026-07-04", "source": "ручна ревизија најфреквентнијих топонима", "type": "remove_lemma_to_review", "author": "Claude (Fable 5), одобрио Aleksandar"}
+  ]
+}

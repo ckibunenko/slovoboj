@@ -1,0 +1,281 @@
+{
+  "model": "final-serbian-scrabble-v1",
+  "alphabet": "serbian-cyrillic",
+  "methodology": "Поени = заокружен сурприсал (-log10 композитне фреквенције, линеарно мапиран на 1–10: А→1, Џ→10), уз попуст -1 за носиоце морфологије (самогласници + Ј, М, Т, С, Н, Л, Ш, Д, Р) јер их је лако одиграти. Бланко = 0 поена.",
+  "blank_tiles": 2,
+  "blank_points": 0,
+  "total_points_excluding_blanks": 207,
+  "average_points_per_tile": 2.07,
+  "letters": [
+    {
+      "letter": "А",
+      "latin": "A",
+      "count": 9,
+      "points": 1,
+      "source_frequency": 12.22,
+      "surprisal_raw": 1.0,
+      "morphology_discount": true
+    },
+    {
+      "letter": "О",
+      "latin": "O",
+      "count": 9,
+      "points": 1,
+      "source_frequency": 9.67,
+      "surprisal_raw": 1.37,
+      "morphology_discount": true
+    },
+    {
+      "letter": "И",
+      "latin": "I",
+      "count": 9,
+      "points": 1,
+      "source_frequency": 9.48,
+      "surprisal_raw": 1.4,
+      "morphology_discount": true
+    },
+    {
+      "letter": "Е",
+      "latin": "E",
+      "count": 9,
+      "points": 1,
+      "source_frequency": 9.26,
+      "surprisal_raw": 1.44,
+      "morphology_discount": true
+    },
+    {
+      "letter": "Н",
+      "latin": "N",
+      "count": 7,
+      "points": 1,
+      "source_frequency": 5.6,
+      "surprisal_raw": 2.23,
+      "morphology_discount": true
+    },
+    {
+      "letter": "Р",
+      "latin": "R",
+      "count": 4,
+      "points": 1,
+      "source_frequency": 4.94,
+      "surprisal_raw": 2.42,
+      "morphology_discount": true
+    },
+    {
+      "letter": "С",
+      "latin": "S",
+      "count": 6,
+      "points": 1,
+      "source_frequency": 4.92,
+      "surprisal_raw": 2.43,
+      "morphology_discount": true
+    },
+    {
+      "letter": "Т",
+      "latin": "T",
+      "count": 5,
+      "points": 2,
+      "source_frequency": 4.59,
+      "surprisal_raw": 2.54,
+      "morphology_discount": true
+    },
+    {
+      "letter": "Д",
+      "latin": "D",
+      "count": 4,
+      "points": 2,
+      "source_frequency": 4.14,
+      "surprisal_raw": 2.7,
+      "morphology_discount": true
+    },
+    {
+      "letter": "У",
+      "latin": "U",
+      "count": 4,
+      "points": 2,
+      "source_frequency": 4.01,
+      "surprisal_raw": 2.75,
+      "morphology_discount": true
+    },
+    {
+      "letter": "М",
+      "latin": "M",
+      "count": 5,
+      "points": 2,
+      "source_frequency": 3.96,
+      "surprisal_raw": 2.77,
+      "morphology_discount": true
+    },
+    {
+      "letter": "Ј",
+      "latin": "J",
+      "count": 4,
+      "points": 2,
+      "source_frequency": 3.47,
+      "surprisal_raw": 2.98,
+      "morphology_discount": true
+    },
+    {
+      "letter": "Л",
+      "latin": "L",
+      "count": 3,
+      "points": 2,
+      "source_frequency": 3.03,
+      "surprisal_raw": 3.19,
+      "morphology_discount": true
+    },
+    {
+      "letter": "В",
+      "latin": "V",
+      "count": 3,
+      "points": 3,
+      "source_frequency": 3.53,
+      "surprisal_raw": 2.95,
+      "morphology_discount": false
+    },
+    {
+      "letter": "К",
+      "latin": "K",
+      "count": 3,
+      "points": 3,
+      "source_frequency": 3.34,
+      "surprisal_raw": 3.04,
+      "morphology_discount": false
+    },
+    {
+      "letter": "П",
+      "latin": "P",
+      "count": 2,
+      "points": 3,
+      "source_frequency": 2.73,
+      "surprisal_raw": 3.36,
+      "morphology_discount": false
+    },
+    {
+      "letter": "З",
+      "latin": "Z",
+      "count": 1,
+      "points": 4,
+      "source_frequency": 1.73,
+      "surprisal_raw": 4.07,
+      "morphology_discount": false
+    },
+    {
+      "letter": "Б",
+      "latin": "B",
+      "count": 1,
+      "points": 4,
+      "source_frequency": 1.66,
+      "surprisal_raw": 4.14,
+      "morphology_discount": false
+    },
+    {
+      "letter": "Г",
+      "latin": "G",
+      "count": 1,
+      "points": 4,
+      "source_frequency": 1.63,
+      "surprisal_raw": 4.17,
+      "morphology_discount": false
+    },
+    {
+      "letter": "Ш",
+      "latin": "Š",
+      "count": 1,
+      "points": 4,
+      "source_frequency": 1.29,
+      "surprisal_raw": 4.54,
+      "morphology_discount": true
+    },
+    {
+      "letter": "Ц",
+      "latin": "C",
+      "count": 1,
+      "points": 5,
+      "source_frequency": 0.82,
+      "surprisal_raw": 5.25,
+      "morphology_discount": false
+    },
+    {
+      "letter": "Ч",
+      "latin": "Č",
+      "count": 1,
+      "points": 5,
+      "source_frequency": 0.78,
+      "surprisal_raw": 5.33,
+      "morphology_discount": false
+    },
+    {
+      "letter": "Ћ",
+      "latin": "Ć",
+      "count": 1,
+      "points": 6,
+      "source_frequency": 0.62,
+      "surprisal_raw": 5.69,
+      "morphology_discount": false
+    },
+    {
+      "letter": "Х",
+      "latin": "H",
+      "count": 1,
+      "points": 6,
+      "source_frequency": 0.59,
+      "surprisal_raw": 5.77,
+      "morphology_discount": false
+    },
+    {
+      "letter": "Ж",
+      "latin": "Ž",
+      "count": 1,
+      "points": 6,
+      "source_frequency": 0.58,
+      "surprisal_raw": 5.79,
+      "morphology_discount": false
+    },
+    {
+      "letter": "Њ",
+      "latin": "Nj",
+      "count": 1,
+      "points": 6,
+      "source_frequency": 0.54,
+      "surprisal_raw": 5.91,
+      "morphology_discount": false
+    },
+    {
+      "letter": "Љ",
+      "latin": "Lj",
+      "count": 1,
+      "points": 6,
+      "source_frequency": 0.43,
+      "surprisal_raw": 6.26,
+      "morphology_discount": false
+    },
+    {
+      "letter": "Ђ",
+      "latin": "Đ",
+      "count": 1,
+      "points": 7,
+      "source_frequency": 0.21,
+      "surprisal_raw": 7.39,
+      "morphology_discount": false
+    },
+    {
+      "letter": "Ф",
+      "latin": "F",
+      "count": 1,
+      "points": 7,
+      "source_frequency": 0.21,
+      "surprisal_raw": 7.39,
+      "morphology_discount": false
+    },
+    {
+      "letter": "Џ",
+      "latin": "Dž",
+      "count": 1,
+      "points": 10,
+      "source_frequency": 0.04,
+      "surprisal_raw": 10.0,
+      "morphology_discount": false
+    }
+  ]
+}

@@ -1,0 +1,255 @@
+{
+  "model": "balanced-playability",
+  "alphabet": "serbian-cyrillic",
+  "methodology": "Фреквенција + умерен бонус (×1.15) носиоцима морфологије (Ј, М, Т, С, Н, Л, Ш) и благо обуздано А (×0.90, максимум 10).",
+  "sources": [
+    "sttmedia.com/characterfrequency-serbian (knjizevni korpus, 1.53M znakova)",
+    "hermitdave/FrequencyWords sr_50k (OpenSubtitles 2018, 45909 recnickih oblika)"
+  ],
+  "tile_count_excluding_blanks": 100,
+  "recommended_blank_tiles": 2,
+  "vowel_count": 41,
+  "consonant_count": 59,
+  "tiles": [
+    {
+      "letter": "А",
+      "latin": "A",
+      "count": 10,
+      "category": "vowel",
+      "source_frequency": 12.22,
+      "design_note": "најчешће слово; носилац падежних наставака (-а, -ама) и женског рода"
+    },
+    {
+      "letter": "Б",
+      "latin": "B",
+      "count": 1,
+      "category": "consonant",
+      "source_frequency": 1.66,
+      "design_note": "основе (бити, добро); потенцијал (бих, би)"
+    },
+    {
+      "letter": "В",
+      "latin": "V",
+      "count": 3,
+      "category": "consonant",
+      "source_frequency": 3.53,
+      "design_note": "чест у основама (вода, нови); присвојни наставци -ов/-ев"
+    },
+    {
+      "letter": "Г",
+      "latin": "G",
+      "count": 1,
+      "category": "consonant",
+      "source_frequency": 1.63,
+      "design_note": "генитив -ог/-ега, основе (глава, град)"
+    },
+    {
+      "letter": "Д",
+      "latin": "D",
+      "count": 4,
+      "category": "consonant",
+      "source_frequency": 4.14,
+      "design_note": "предлози до/од/код, везник „да”, чест у основама"
+    },
+    {
+      "letter": "Ђ",
+      "latin": "Đ",
+      "count": 1,
+      "category": "consonant",
+      "source_frequency": 0.21,
+      "design_note": "једно слово; ђак, међу, рођен"
+    },
+    {
+      "letter": "Е",
+      "latin": "E",
+      "count": 9,
+      "category": "vowel",
+      "source_frequency": 9.26,
+      "design_note": "носилац наставака -е, -ем, -ете; чест у екавици"
+    },
+    {
+      "letter": "Ж",
+      "latin": "Ž",
+      "count": 1,
+      "category": "consonant",
+      "source_frequency": 0.58,
+      "design_note": "основе (жена, живот, важан)"
+    },
+    {
+      "letter": "З",
+      "latin": "Z",
+      "count": 2,
+      "category": "consonant",
+      "source_frequency": 1.73,
+      "design_note": "предлог/префикс за-/из-, чест у основама"
+    },
+    {
+      "letter": "И",
+      "latin": "I",
+      "count": 9,
+      "category": "vowel",
+      "source_frequency": 9.48,
+      "design_note": "носилац множине (-и), инфинитива (-ти) и наставка -има"
+    },
+    {
+      "letter": "Ј",
+      "latin": "J",
+      "count": 4,
+      "category": "consonant",
+      "source_frequency": 3.47,
+      "design_note": "енклитике је/ју, императив -ј, глаголски облици (-јем)"
+    },
+    {
+      "letter": "К",
+      "latin": "K",
+      "count": 3,
+      "category": "consonant",
+      "source_frequency": 3.34,
+      "design_note": "предлог „ка”, деминутиви -ак/-ка/-ко"
+    },
+    {
+      "letter": "Л",
+      "latin": "L",
+      "count": 3,
+      "category": "consonant",
+      "source_frequency": 3.03,
+      "design_note": "радни придев -ла/-ло/-ли, именице на -ло"
+    },
+    {
+      "letter": "Љ",
+      "latin": "Lj",
+      "count": 1,
+      "category": "consonant",
+      "source_frequency": 0.43,
+      "design_note": "једно слово (никад Л+Ј); љубав, људи, недеља"
+    },
+    {
+      "letter": "М",
+      "latin": "M",
+      "count": 4,
+      "category": "consonant",
+      "source_frequency": 3.96,
+      "design_note": "1. лице једнине -м/-ам/-им/-ем, -мо, инструментал -ом"
+    },
+    {
+      "letter": "Н",
+      "latin": "N",
+      "count": 6,
+      "category": "consonant",
+      "source_frequency": 5.6,
+      "design_note": "најчешћи сугласник; придевски наставци -ни, -на, -но"
+    },
+    {
+      "letter": "Њ",
+      "latin": "Nj",
+      "count": 1,
+      "category": "consonant",
+      "source_frequency": 0.54,
+      "design_note": "једно слово (никад Н+Ј); његов, књига, коњ"
+    },
+    {
+      "letter": "О",
+      "latin": "O",
+      "count": 9,
+      "category": "vowel",
+      "source_frequency": 9.67,
+      "design_note": "носилац средњег рода (-о), радног придева (-о: био, радио) и -ом"
+    },
+    {
+      "letter": "П",
+      "latin": "P",
+      "count": 2,
+      "category": "consonant",
+      "source_frequency": 2.73,
+      "design_note": "чест почетни сугласник (по-, пре-, при-)"
+    },
+    {
+      "letter": "Р",
+      "latin": "R",
+      "count": 5,
+      "category": "consonant",
+      "source_frequency": 4.94,
+      "design_note": "слоготворно Р (прст, смрт); често у инфинитивима и склоповима"
+    },
+    {
+      "letter": "С",
+      "latin": "S",
+      "count": 5,
+      "category": "consonant",
+      "source_frequency": 4.92,
+      "design_note": "префикси с-/са-, повратно „се”, наставци -ост, -ски"
+    },
+    {
+      "letter": "Т",
+      "latin": "T",
+      "count": 5,
+      "category": "consonant",
+      "source_frequency": 4.59,
+      "design_note": "инфинитив -ти, 2. лице множине -те, показне речи (то, та, тај)"
+    },
+    {
+      "letter": "Ћ",
+      "latin": "Ć",
+      "count": 1,
+      "category": "consonant",
+      "source_frequency": 0.62,
+      "design_note": "будуће време (ћу, ћеш, ће); наставак -ћи; кућа, моћи"
+    },
+    {
+      "letter": "У",
+      "latin": "U",
+      "count": 4,
+      "category": "vowel",
+      "source_frequency": 4.01,
+      "design_note": "носилац акузатива/локатива (-у) и 3. лица множине (-ју)"
+    },
+    {
+      "letter": "Ф",
+      "latin": "F",
+      "count": 1,
+      "category": "consonant",
+      "source_frequency": 0.21,
+      "design_note": "најређи домаћи сугласник; углавном позајмљенице (филм, кафа)"
+    },
+    {
+      "letter": "Х",
+      "latin": "H",
+      "count": 1,
+      "category": "consonant",
+      "source_frequency": 0.59,
+      "design_note": "генитив множине -их/-ах, хтети, хлеб"
+    },
+    {
+      "letter": "Ц",
+      "latin": "C",
+      "count": 1,
+      "category": "consonant",
+      "source_frequency": 0.82,
+      "design_note": "наставци -ица, -ац, -це"
+    },
+    {
+      "letter": "Ч",
+      "latin": "Č",
+      "count": 1,
+      "category": "consonant",
+      "source_frequency": 0.78,
+      "design_note": "наставци -ић, -че; основе (човек, чекати)"
+    },
+    {
+      "letter": "Џ",
+      "latin": "Dž",
+      "count": 1,
+      "category": "consonant",
+      "source_frequency": 0.04,
+      "design_note": "једно слово (никад Д+Ж); најређе слово (џеп, џак)"
+    },
+    {
+      "letter": "Ш",
+      "latin": "Š",
+      "count": 1,
+      "category": "consonant",
+      "source_frequency": 1.29,
+      "design_note": "2. лице једнине -ш (имаш, знаш); шта/што"
+    }
+  ]
+}
