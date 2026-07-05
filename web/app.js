@@ -244,10 +244,14 @@ function renderSide() {
       <div class="score">${p.score}</div>`;
     wrap.appendChild(div);
   });
+  const modeLabel = IS_ONLINE ? "Online" : STATE.mode === "ai" ? "Против AI" : "На истом уређају";
+  $("game-info").innerHTML =
+    `<h3>Партија</h3><div class="game-preset">${escapeHtml(STATE.presetLabel)}</div>` +
+    `<div class="game-mode">${modeLabel}</div>`;
   $("bag-info").innerHTML =
     `<h3>Кеса</h3><div class="bag-count"><span class="bag-icon" aria-hidden="true"></span>` +
-    `<span class="bag-number">${STATE.bagCount}</span><span>плочица</span></div>` +
-    `<div class="bag-preset">${escapeHtml(STATE.presetLabel)}</div>` +
+    `<span class="bag-number">${STATE.bagCount}</span></div>` +
+    `<div class="bag-label">број плочица</div>` +
     (STATE.scorelessStreak > 0
       ? `<small>${STATE.scorelessStreak}/6 потеза без поена</small>` : "");
   const lm = $("last-move");

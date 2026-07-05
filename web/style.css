@@ -155,8 +155,10 @@ button.big { font-size: 1.05rem; padding: 12px 22px; }
 .player.current { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
 .player .score { font-size: 1.5rem; font-weight: 800; }
 .player .turnmark { font-size: .7rem; color: var(--accent); font-weight: 700; }
+.game-preset { font-size: 1rem; color: var(--ink); font-weight: 800; }
+.game-mode { margin-top: 2px; color: #6d675a; font-size: .84rem; }
 .bag-count {
-  display: flex; align-items: baseline; gap: 8px; margin: 2px 0 2px;
+  display: flex; align-items: center; gap: 10px; margin: 2px 0 2px;
   color: var(--accent); font-weight: 800;
 }
 .bag-icon {
@@ -180,7 +182,7 @@ button.big { font-size: 1.05rem; padding: 12px 22px; }
   right: -5px; top: 3px; transform: rotate(7deg);
 }
 .bag-number { font-size: 1.35rem; line-height: 1; color: var(--ink); min-width: 2ch; }
-.bag-preset { color: #6d675a; font-size: .86rem; }
+.bag-label { color: #6d675a; font-size: .86rem; }
 #history {
   list-style: none; max-height: min(36vh, 310px); overflow-y: auto;
   padding-right: 8px; margin-right: 2px; scrollbar-gutter: stable;
