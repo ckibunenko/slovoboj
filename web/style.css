@@ -73,64 +73,40 @@ main {
 
 /* плочице */
 .tile {
-  width: 92%; height: auto; aspect-ratio: 1; flex: 0 0 auto;
-  background:
-    linear-gradient(145deg, rgba(255,255,255,.38) 0%, rgba(255,255,255,.08) 38%, rgba(166,125,54,.16) 100%),
-    var(--tile);
-  border: 1px solid #ead8a7; border-bottom-color: #b58d43; border-bottom-width: 4px;
+  width: 92%; height: 92%; background: var(--tile);
+  border: 1px solid var(--tile-edge); border-bottom-width: 3px;
   border-radius: 4px; display: flex; align-items: center; justify-content: center;
   font-weight: 800; color: var(--tile-text);
   font-size: clamp(.65rem, 2.2vw, 1.05rem); position: relative;
-  text-shadow: 0 1px 0 rgba(255,255,255,.36);
-  box-shadow:
-    0 1px 0 rgba(255,255,255,.32),
-    0 2px 2px rgba(58,45,19,.24),
-    0 5px 7px rgba(58,45,19,.16),
-    inset 0 1px 0 rgba(255,255,255,.68),
-    inset 0 -2px 0 rgba(138,109,59,.2);
+  box-shadow: 0 1px 2px rgba(0,0,0,.25);
 }
 .tile .pts {
-  position: absolute; right: 3px; bottom: 1px; font-size: .5em; font-weight: 800;
+  position: absolute; right: 2px; bottom: 0; font-size: .5em; font-weight: 700;
 }
-.tile.blank {
-  color: #8a6d3b;
-  background:
-    linear-gradient(145deg, rgba(255,255,255,.5), rgba(250,231,178,.2)),
-    #fdf6df;
-}
+.tile.blank { color: #8a6d3b; background: #fdf6df; }
 .tile.temp {
-  outline: 2px solid #e8a33d; outline-offset: -2px; cursor: pointer;
-  box-shadow:
-    0 2px 2px rgba(58,45,19,.24),
-    0 0 0 3px rgba(232,163,61,.22),
-    0 6px 9px rgba(58,45,19,.18),
-    inset 0 1px 0 rgba(255,255,255,.68),
-    inset 0 -2px 0 rgba(138,109,59,.2);
+  outline: 2px solid #e8a33d; outline-offset: 1px; cursor: pointer;
 }
-.tile.lastmove {
-  background:
-    linear-gradient(145deg, rgba(255,255,255,.44) 0%, rgba(255,237,157,.2) 42%, rgba(194,145,49,.14) 100%),
-    #ffe9a8;
-}
+.tile.lastmove { background: #ffe9a8; }
 
 /* сталак */
 #rack-area { display: flex; flex-direction: column; gap: 8px; align-items: center; }
 #rack {
   display: flex; gap: 6px; background: #7a5c33; padding: 8px 10px;
   border-radius: 10px; min-height: 58px;
-  box-shadow: inset 0 2px 0 rgba(255,255,255,.18), inset 0 -3px 0 rgba(58,45,19,.22);
 }
 #rack .tile {
-  width: 44px; height: 48px; aspect-ratio: auto; font-size: 1.25rem; cursor: grab;
+  width: 44px; height: 48px; font-size: 1.25rem; cursor: grab;
 }
 #rack .tile.selected { transform: translateY(-6px); outline: 3px solid #e8a33d; }
 #rack .tile.exchange-pick { opacity: .45; outline: 3px solid var(--danger); }
 .preview {
   background: #fff; border: 1px solid var(--cell-border); border-radius: 8px;
-  padding: 6px 14px; font-size: .95rem; min-height: 1.4em;
+  padding: 8px 14px; font-size: .95rem; min-height: 1.4em;
+  box-shadow: 0 2px 8px rgba(58,45,19,.06);
 }
-.preview.ok { border-color: var(--accent); color: var(--accent); font-weight: 700; }
-.preview.err { border-color: var(--danger); color: var(--danger); }
+.preview.ok { border-color: var(--accent); color: var(--accent); font-weight: 700; background: #f2f7f1; }
+.preview.err { border-color: var(--danger); color: var(--danger); background: #fff7f6; }
 
 #controls { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
 #exchange-bar { display: flex; gap: 10px; align-items: center; background: #fff3cd;

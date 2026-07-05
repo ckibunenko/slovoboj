@@ -60,6 +60,13 @@ FRIENDLY = {
 }
 
 
+def friendly_error_message(err):
+    if err.code == "WORD_NOT_VALID":
+        word = (err.detail or "").split(" ", 1)[0]
+        return f"Реч „{word}” није у речнику." if word else "Реч није у речнику."
+    return FRIENDLY.get(err.code, "Потез није дозвољен.")
+
+
 def scaled_bag(target):
     from analyze_two_player_experience import scaled_bag as _s
     return _s(target)
@@ -179,8 +186,7 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def _error(self, err: MoveError, status=400):
-        base = FRIENDLY.get(err.code, "Потез није дозвољен.")
-        msg = base + err.detail if err.code == "WORD_NOT_VALID" else base
+        msg = friendly_error_message(err)
         self._json({"ok": False, "code": err.code, "message": msg,
                     "detail": err.detail}, status)
 

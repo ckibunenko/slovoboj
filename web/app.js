@@ -241,6 +241,11 @@ function escapeHtml(s) {
     ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[ch]));
 }
 
+function moveSummary(words, score, bingo) {
+  return words.map((w) => `${w.word} (${w.score})`).join(" + ") +
+    ` = ${score} поена` + (bingo ? " · БИНГО +50!" : "");
+}
+
 function renderControls() {
   $("btn-submit").disabled = temp.length === 0 || STATE.over || !previewValid;
   $("btn-recall").disabled = temp.length === 0;
@@ -321,12 +326,11 @@ function refreshPreview() {
     if (res.ok) {
       previewValid = true;
       box.className = "preview ok";
-      box.textContent = res.words.map((w) => `${w.word} (${w.score})`).join(" + ") +
-        ` = ${res.score} поена` + (res.bingo ? " · БИНГО +50!" : "");
+      box.textContent = `Добар потез: ${moveSummary(res.words, res.score, res.bingo)}`;
     } else {
       previewValid = false;
       box.className = "preview err";
-      box.textContent = res.message;
+      box.textContent = `Није дозвољено: ${res.message}`;
     }
     renderControls();
   }, 220);
@@ -334,10 +338,10 @@ function refreshPreview() {
 
 async function submitMove() {
   const res = await api("/api/move", {placements: temp});
-  if (!res.ok) { toast(res.message); return; }   // casual: без казне, исправи потез
+  if (!res.ok) { toast(`Потез није одигран: ${res.message}`); return; }   // casual: без казне, исправи потез
   temp = [];
   $("preview").hidden = true;
-  toast(`${res.words.map((w) => w.word).join(", ")} — ${res.score} поена` +
+  toast(`Одиграно: ${res.words.map((w) => w.word).join(", ")} — ${res.score} поена` +
         (res.bingo ? " · БИНГО!" : ""), false);
   await refreshState();
 }

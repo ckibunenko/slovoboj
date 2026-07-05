@@ -107,6 +107,20 @@ class TestWebServer(unittest.TestCase):
         self.assertEqual(res["code"],
                          "FIRST_MOVE_CENTER" if a != "?" and b != "?" else res["code"])
 
+    def test_invalid_word_message_is_user_friendly(self):
+        placements = [
+            {"row": 7, "col": 5, "letter": "Г"},
+            {"row": 7, "col": 6, "letter": "А"},
+            {"row": 7, "col": 7, "letter": "А"},
+            {"row": 7, "col": 8, "letter": "Р"},
+            {"row": 7, "col": 9, "letter": "Т"},
+        ]
+        res, status = call("/api/preview", {"placements": placements})
+        self.assertEqual(status, 400)
+        self.assertEqual(res["code"], "WORD_NOT_VALID")
+        self.assertIn("ГААРТ", res["message"])
+        self.assertNotIn("NOT_IN_LEXICON", res["message"])
+
     def test_legal_move_flow(self):
         placements = preview = None
         for seed in range(1, 30):   # неки сталци немају двословну реч — то је ок
