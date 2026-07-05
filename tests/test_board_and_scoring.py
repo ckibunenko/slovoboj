@@ -14,7 +14,8 @@ from game_engine import (BINGO_BONUS, LETTER_POINTS, Board, PlacedTile,  # noqa:
                          Placement, _score_word, validate_and_score)
 
 LEX = {w: "ok" for w in
-       ["КУЋА", "КУЋАМА", "ДА", "АУТО", "РАДОСТИ", "АЈ", "ЋА", "ЋУ", "ЈА"]}
+       ["КУЋА", "КУЋАМА", "ДА", "ДАМ", "АУТО", "РАДОСТИ", "АЈ", "ЋА",
+        "ЋЕ", "ЋУ", "АЋЕ", "АЋУ", "ЈА", "АБВДА"]}
 
 
 def status(word):
@@ -55,10 +56,20 @@ class TestScoreWordMath(unittest.TestCase):
         self.assertEqual(_score_word(cells, new),
                          LETTER_POINTS["Д"] * 3 + LETTER_POINTS["А"])
 
+    def test_tl_triples_new_six_point_tile(self):
+        cells = [(5, 1, PlacedTile("Ћ", LETTER_POINTS["Ћ"]))]
+        self.assertEqual(_score_word(cells, {(5, 1)}), 18)
+
     def test_premium_ignored_for_old_tiles(self):
         cells = self.cells("ДА", 7, 0)          # TW поље, али Д је стара плочица
         new = {(7, 1)}
         self.assertEqual(_score_word(cells, new), pts("ДА"))
+
+    def test_old_tile_on_tl_uses_base_value_later(self):
+        cells = [(5, 0, PlacedTile("А", LETTER_POINTS["А"])),
+                 (5, 1, PlacedTile("Ћ", LETTER_POINTS["Ћ"])),
+                 (5, 2, PlacedTile("Е", LETTER_POINTS["Е"]))]
+        self.assertEqual(_score_word(cells, {(5, 0)}), pts("АЋЕ"))
 
     def test_two_word_multipliers_stack(self):
         # реч преко два DW поља: (10,4) и (10,10) су DW
@@ -80,12 +91,30 @@ class TestMoveScoring(unittest.TestCase):
         r = validate_and_score(b, [Placement(6, 7, "Д")], status)  # ДА вертикално
         self.assertEqual(r.words, [("ДА", pts("ДА"))])   # без множења
 
+    def test_preview_does_not_consume_premium(self):
+        b = Board()
+        placements = word("КУЋА", 7, 4)
+        preview1 = validate_and_score(b, placements, status)
+        preview2 = validate_and_score(b, placements, status)
+        self.assertEqual(preview1.score, pts("КУЋА") * 2)
+        self.assertEqual(preview2.score, pts("КУЋА") * 2)
+        self.assertTrue(b.is_empty())
+        b.place(placements)
+        r = validate_and_score(b, [Placement(6, 7, "Д")], status)
+        self.assertEqual(r.words, [("ДА", pts("ДА"))])
+
     def test_extension_uses_existing_letters(self):
         b = Board()
         b.place(word("КУЋА", 7, 4))
         # продужетак у КУЋАМА: М(7,8) А(7,9) — цео низ се бодује, без премијума
         r = validate_and_score(b, word("МА", 7, 8), status)
         self.assertEqual(r.words, [("КУЋАМА", pts("КУЋАМА"))])
+
+    def test_existing_tile_on_word_multiplier_does_not_retrigger(self):
+        b = Board()
+        b.place(word("ДА", 7, 7))   # Д је на center DW, али је стара плочица
+        r = validate_and_score(b, [Placement(7, 9, "М")], status)
+        self.assertEqual(r.words, [("ДАМ", pts("ДАМ"))])
 
     def test_dl_on_cross_word(self):
         b = Board()
@@ -105,6 +134,30 @@ class TestMoveScoring(unittest.TestCase):
         self.assertEqual(len(r.words), 3)
         self.assertEqual(got["ЋА"], LETTER_POINTS["Ћ"] + 2 * LETTER_POINTS["А"])
         self.assertEqual(r.score, sum(p for _, p in r.words))
+
+    def test_new_tl_tile_scores_in_horizontal_and_vertical_words(self):
+        b = Board()
+        b.grid[5][2] = PlacedTile("Е", LETTER_POINTS["Е"])
+        b.grid[6][1] = PlacedTile("У", LETTER_POINTS["У"])
+        r = validate_and_score(b, [Placement(5, 1, "Ћ")], status)
+        self.assertEqual(dict(r.words), {"ЋЕ": 19, "ЋУ": 20})
+        self.assertEqual(r.score, 39)
+
+        b.place([Placement(5, 1, "Ћ")])
+        horizontal = validate_and_score(b, [Placement(5, 0, "А")], status)
+        vertical = validate_and_score(b, [Placement(4, 1, "А")], status)
+        self.assertEqual(horizontal.words, [("АЋЕ", pts("АЋЕ"))])
+        self.assertEqual(vertical.words, [("АЋУ", pts("АЋУ"))])
+
+    def test_multiple_premiums_apply_only_for_new_tiles_in_word(self):
+        b = Board()
+        b.grid[0][4] = PlacedTile("А", LETTER_POINTS["А"])
+        placements = word("АБВД", 0, 0)
+        r = validate_and_score(b, placements, status)
+        expected = (LETTER_POINTS["А"] + LETTER_POINTS["Б"] +
+                    LETTER_POINTS["В"] + LETTER_POINTS["Д"] * 2 +
+                    LETTER_POINTS["А"]) * 3
+        self.assertEqual(r.words, [("АБВДА", expected)])
 
     def test_bingo_bonus(self):
         b = Board()

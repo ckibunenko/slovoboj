@@ -143,6 +143,14 @@ def _collect_word(board, temp, r, c, dr, dc):
 
 
 def _score_word(cells, new_cells):
+    """Score one formed word.
+
+    Premium squares are layout metadata, not tile state. They apply only for
+    coordinates in ``new_cells``: the tiles placed in the current move. This
+    keeps preview/validation side-effect free, and once a tile is committed to
+    the board its occupied coordinate naturally stops being premium-active for
+    later moves.
+    """
     score = 0
     word_mult = 1
     for r, c, tile in cells:
