@@ -73,20 +73,21 @@ main {
 
 /* плочице */
 .tile {
-  width: 96%; height: auto; aspect-ratio: 1; flex: 0 0 auto;
+  width: 92%; height: auto; aspect-ratio: 1; flex: 0 0 auto;
   background:
     linear-gradient(145deg, rgba(255,255,255,.38) 0%, rgba(255,255,255,.08) 38%, rgba(166,125,54,.16) 100%),
     var(--tile);
-  border: 1px solid #e8d49b; border-bottom-color: #b8934c; border-bottom-width: 4px;
+  border: 1px solid #ead8a7; border-bottom-color: #b58d43; border-bottom-width: 4px;
   border-radius: 4px; display: flex; align-items: center; justify-content: center;
   font-weight: 800; color: var(--tile-text);
   font-size: clamp(.65rem, 2.2vw, 1.05rem); position: relative;
   text-shadow: 0 1px 0 rgba(255,255,255,.36);
   box-shadow:
-    0 2px 1px rgba(58,45,19,.28),
-    0 5px 8px rgba(58,45,19,.18),
-    inset 0 1px 0 rgba(255,255,255,.62),
-    inset 0 -2px 0 rgba(138,109,59,.18);
+    0 1px 0 rgba(255,255,255,.32),
+    0 2px 2px rgba(58,45,19,.24),
+    0 5px 7px rgba(58,45,19,.16),
+    inset 0 1px 0 rgba(255,255,255,.68),
+    inset 0 -2px 0 rgba(138,109,59,.2);
 }
 .tile .pts {
   position: absolute; right: 3px; bottom: 1px; font-size: .5em; font-weight: 800;
@@ -100,11 +101,11 @@ main {
 .tile.temp {
   outline: 2px solid #e8a33d; outline-offset: -2px; cursor: pointer;
   box-shadow:
-    0 2px 1px rgba(58,45,19,.28),
+    0 2px 2px rgba(58,45,19,.24),
     0 0 0 3px rgba(232,163,61,.22),
-    0 6px 10px rgba(58,45,19,.2),
-    inset 0 1px 0 rgba(255,255,255,.62),
-    inset 0 -2px 0 rgba(138,109,59,.18);
+    0 6px 9px rgba(58,45,19,.18),
+    inset 0 1px 0 rgba(255,255,255,.68),
+    inset 0 -2px 0 rgba(138,109,59,.2);
 }
 .tile.lastmove {
   background:
