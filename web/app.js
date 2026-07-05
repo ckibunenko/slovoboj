@@ -16,12 +16,38 @@ let pendingBlankCell = null;
 let previewValid = false;
 let soundEnabled = localStorage.getItem("slovobojSound") !== "off";
 let audioCtx = null;
+const URL_PARAMS = new URLSearchParams(window.location.search);
+const ONLINE_GAME = URL_PARAMS.get("game");
+const ONLINE_TOKEN = URL_PARAMS.get("token");
+const IS_ONLINE = Boolean(ONLINE_GAME && ONLINE_TOKEN);
+let pollTimer = null;
+let lastRevision = null;
+let lastCanAct = null;
 
 /* ---------------------------------------------------------------- util */
 async function api(path, body) {
-  const res = await fetch(path, body === undefined ? {} : {
+  let actualPath = path;
+  let actualBody = body;
+  if (IS_ONLINE) {
+    if (path === "/api/state") {
+      const q = new URLSearchParams({game: ONLINE_GAME, token: ONLINE_TOKEN});
+      const res = await fetch(`/api/online/state?${q}`);
+      return res.json();
+    }
+    const onlineActions = {
+      "/api/preview": "/api/online/preview",
+      "/api/move": "/api/online/move",
+      "/api/exchange": "/api/online/exchange",
+      "/api/pass": "/api/online/pass",
+    };
+    if (onlineActions[path]) {
+      actualPath = onlineActions[path];
+      actualBody = Object.assign({}, body || {}, {game: ONLINE_GAME, token: ONLINE_TOKEN});
+    }
+  }
+  const res = await fetch(actualPath, actualBody === undefined ? {} : {
     method: "POST", headers: {"Content-Type": "application/json"},
-    body: JSON.stringify(body),
+    body: JSON.stringify(actualBody),
   });
   return res.json();
 }
@@ -247,21 +273,36 @@ function moveSummary(words, score, bingo) {
 }
 
 function renderControls() {
-  $("btn-submit").disabled = temp.length === 0 || STATE.over || !previewValid;
-  $("btn-recall").disabled = temp.length === 0;
-  $("btn-exchange").disabled = !STATE.canExchange || temp.length > 0;
-  $("btn-pass").disabled = STATE.over;
+  const canAct = STATE.canAct !== false;
+  $("btn-submit").disabled = temp.length === 0 || STATE.over || !previewValid || !canAct;
+  $("btn-recall").disabled = temp.length === 0 || !canAct;
+  $("btn-exchange").disabled = !STATE.canExchange || temp.length > 0 || !canAct;
+  $("btn-pass").disabled = STATE.over || !canAct;
   $("exchange-bar").hidden = !exchangeMode;
   $("controls").style.display = exchangeMode ? "none" : "flex";
 }
 
 function renderAll() {
   renderBoard(); renderRack(); renderSide(); renderControls();
+  renderTurnNotice();
+}
+
+function renderTurnNotice() {
+  if (!IS_ONLINE || !STATE.active || STATE.over || STATE.canAct !== false || temp.length) return;
+  const current = STATE.players[STATE.currentIndex].name;
+  const box = $("preview");
+  box.hidden = false;
+  box.className = "preview wait";
+  box.textContent = `Чека се потез: ${current}`;
 }
 
 /* --------------------------------------------------------- interakcije */
 function placeFromRack(rackIndex, r, c) {
   if (STATE.over || exchangeMode) return;
+  if (STATE.canAct === false) {
+    toast("Сачекај свој потез.");
+    return;
+  }
   if (STATE.board[r][c] || temp.some((p) => p.row === r && p.col === c)) {
     toast("Поље је заузето."); return;
   }
@@ -382,20 +423,41 @@ async function doPass() {
 
 /* ------------------------------------------------------ stanje/handover */
 async function refreshState() {
+  const oldRevision = lastRevision;
+  const oldCanAct = lastCanAct;
   STATE = await api("/api/state");
   if (!STATE.active) { $("dlg-new").hidden = false; return; }
   $("main").hidden = false;
   rackOrder = [...STATE.rack];
   temp = []; selectedRack = null; previewValid = false;
+  $("preview").hidden = true;
+  if (IS_ONLINE) {
+    if (oldRevision !== null && STATE.revision !== oldRevision &&
+        STATE.canAct && oldCanAct === false) {
+      toast("Противник је одиграо. Ти си на потезу.", false);
+      playTilePlaceSound();
+    }
+    lastRevision = STATE.revision;
+    lastCanAct = STATE.canAct;
+  }
   if (STATE.over) {
     renderAll(); showEnd();
     return;
   }
-  if (knownPlayerIndex !== null && knownPlayerIndex !== STATE.currentIndex) {
+  if (!IS_ONLINE && STATE.mode !== "ai" &&
+      knownPlayerIndex !== null && knownPlayerIndex !== STATE.currentIndex) {
     showHandover();
   }
   knownPlayerIndex = STATE.currentIndex;
   renderAll();
+}
+
+function startOnlinePolling() {
+  if (!IS_ONLINE || pollTimer) return;
+  pollTimer = setInterval(() => {
+    if (!$("dlg-blank").hidden) return;
+    refreshState().catch(() => {});
+  }, 4000);
 }
 
 function showHandover() {
@@ -433,12 +495,52 @@ async function newGame() {
   await refreshState();
 }
 
+async function newAiGame() {
+  const preset = document.querySelector('input[name="preset"]:checked').value;
+  const names = [$("name1").value || "Играч", "AI"];
+  const res = await api("/api/new-game", {preset, playerNames: names, vsAi: true});
+  if (!res.ok) { toast(res.message); return; }
+  $("dlg-new").hidden = true;
+  $("dlg-end").hidden = true;
+  knownPlayerIndex = null;
+  await refreshState();
+}
+
+async function newOnlineGame() {
+  const preset = document.querySelector('input[name="preset"]:checked').value;
+  const names = [$("name1").value, $("name2").value];
+  const res = await fetch("/api/online/new-game", {
+    method: "POST", headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({preset, playerNames: names}),
+  }).then((r) => r.json());
+  if (!res.ok) { toast(res.message); return; }
+  const box = $("online-links");
+  box.hidden = false;
+  box.innerHTML = `<b>Пошаљи линкове играчима:</b>` +
+    res.playerLinks.map((item, i) =>
+      `<div class="share-row"><span>Играч ${i + 1}</span>` +
+      `<a href="${escapeHtml(item.url)}">${escapeHtml(item.url)}</a>` +
+      `<button type="button" data-copy="${escapeHtml(item.url)}">Копирај линк</button></div>`).join("");
+  box.querySelectorAll("button[data-copy]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(btn.dataset.copy);
+        toast("Линк је копиран.", false);
+      } catch {
+        toast("Копирање није успело; линк можеш ручно да копираш.");
+      }
+    });
+  });
+}
+
 async function init() {
   CONFIG = await api("/api/config");
   buildBoard();
   syncSoundButton();
   $("btn-sound").addEventListener("click", toggleSound);
   $("btn-start").addEventListener("click", newGame);
+  $("btn-ai-start").addEventListener("click", newAiGame);
+  $("btn-online-start").addEventListener("click", newOnlineGame);
   $("btn-again").addEventListener("click", () => {
     $("dlg-end").hidden = true; $("dlg-new").hidden = false;
   });
@@ -462,9 +564,11 @@ async function init() {
   if (STATE.active) {
     knownPlayerIndex = STATE.currentIndex;
     $("main").hidden = false;
+    $("dlg-new").hidden = true;
     rackOrder = [...STATE.rack];
     renderAll();
     if (STATE.over) showEnd();
+    startOnlinePolling();
   } else {
     $("dlg-new").hidden = false;
   }

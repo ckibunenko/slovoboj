@@ -6,6 +6,7 @@ import tempfile
 import threading
 import unittest
 import urllib.request
+from urllib.parse import parse_qs, urlparse
 from http.server import ThreadingHTTPServer
 from pathlib import Path
 
@@ -16,6 +17,9 @@ import web_server  # noqa: E402
 TMP = tempfile.TemporaryDirectory()
 SAVE_PATH = Path(TMP.name) / "hotseat-current.json"
 web_server.HOTSEAT = web_server.HotSeat(save_path=SAVE_PATH, autoload=False)
+ONLINE_DB = Path(TMP.name) / "online.sqlite"
+web_server.ONLINE = web_server.OnlineStore(db_path=ONLINE_DB,
+                                           word_status=web_server.SqliteWordStatus())
 
 
 def start_server():
@@ -54,6 +58,26 @@ def find_legal_two_tile_move(rack):
             if res.get("ok"):
                 return placements, res
     return None, None
+
+
+def online_parts(url):
+    q = parse_qs(urlparse(url).query)
+    return q["game"][0], q["token"][0]
+
+
+def online_call(path, game, token, body=None):
+    payload = {"game": game, "token": token}
+    if body:
+        payload.update(body)
+    return call(path, payload)
+
+
+class PassingAI:
+    def __init__(self, *args, **kwargs):
+        pass
+
+    def choose(self, game):
+        return {"action": "pass"}
 
 
 class TestWebServer(unittest.TestCase):
@@ -163,6 +187,31 @@ class TestWebServer(unittest.TestCase):
         self.assertEqual(st3["currentIndex"], 0)
         self.assertEqual(st3["scorelessStreak"], 2)
 
+    def test_ai_mode_plays_after_human_move(self):
+        old_ai = web_server.MediumAI
+        web_server.MediumAI = PassingAI
+        try:
+            placements = None
+            for seed in range(1, 30):
+                call("/api/new-game", {"preset": "klasik",
+                                       "playerNames": ["Ана", "AI"],
+                                       "seed": seed, "vsAi": True})
+                st, _ = call("/api/state")
+                placements, _ = find_legal_two_tile_move(st["rack"])
+                if placements:
+                    break
+            self.assertIsNotNone(placements)
+            res, status = call("/api/move", {"placements": placements})
+            self.assertEqual(status, 200)
+            self.assertTrue(res["ok"])
+            st, _ = call("/api/state")
+            self.assertEqual(st["mode"], "ai")
+            self.assertEqual(st["currentIndex"], 0)
+            self.assertTrue(st["lastMove"]["ai"])
+            self.assertTrue(st["lastMove"]["pass"])
+        finally:
+            web_server.MediumAI = old_ai
+
     def test_autosave_restores_after_hotseat_recreate(self):
         placements = None
         for seed in range(1, 30):
@@ -198,6 +247,94 @@ class TestWebServer(unittest.TestCase):
         bad_path.write_text("{ није JSON", encoding="utf-8")
         seat = web_server.HotSeat(save_path=bad_path, autoload=True)
         self.assertEqual(seat.state(), {"active": False})
+
+    def test_online_new_game_returns_private_links(self):
+        res, status = call("/api/online/new-game",
+                           {"preset": "klasik", "playerNames": ["Ана", "Бојан"],
+                            "seed": 42})
+        self.assertEqual(status, 200)
+        self.assertTrue(res["ok"])
+        self.assertEqual(len(res["links"]), 2)
+        game0, token0 = online_parts(res["links"][0])
+        game1, token1 = online_parts(res["links"][1])
+        self.assertEqual(game0, game1)
+        self.assertNotEqual(token0, token1)
+
+    def test_online_rack_privacy_and_turn_enforcement(self):
+        res, _ = call("/api/online/new-game",
+                      {"preset": "klasik", "playerNames": ["Ана", "Бојан"],
+                       "seed": 42})
+        game, token0 = online_parts(res["links"][0])
+        _, token1 = online_parts(res["links"][1])
+        st0, status0 = call(f"/api/online/state?game={game}&token={token0}")
+        st1, status1 = call(f"/api/online/state?game={game}&token={token1}")
+        self.assertEqual(status0, 200)
+        self.assertEqual(status1, 200)
+        self.assertEqual(st0["yourIndex"], 0)
+        self.assertEqual(st1["yourIndex"], 1)
+        self.assertTrue(st0["canAct"])
+        self.assertFalse(st1["canAct"])
+        self.assertEqual(len(st0["rack"]), 7)
+        self.assertEqual(len(st1["rack"]), 7)
+        self.assertNotEqual(st0["rack"], st1["rack"])
+        res, status = online_call("/api/online/pass", game, token1)
+        self.assertEqual(status, 409)
+        self.assertEqual(res["code"], "NOT_YOUR_TURN")
+        res, status = online_call("/api/online/pass", game, "bad-token")
+        self.assertEqual(status, 403)
+        self.assertEqual(res["code"], "BAD_TOKEN")
+
+    def test_online_move_is_visible_to_other_player_and_restored(self):
+        created, _ = call("/api/online/new-game",
+                          {"preset": "klasik", "playerNames": ["Ана", "Бојан"]})
+        game, token0 = online_parts(created["links"][0])
+        _, token1 = online_parts(created["links"][1])
+        placements = None
+        for seed in range(1, 30):
+            created, _ = call("/api/online/new-game",
+                              {"preset": "klasik",
+                               "playerNames": ["Ана", "Бојан"], "seed": seed})
+            game, token0 = online_parts(created["links"][0])
+            _, token1 = online_parts(created["links"][1])
+            st0, _ = call(f"/api/online/state?game={game}&token={token0}")
+            letters = [t for t in st0["rack"] if t != "?"]
+            for i, a in enumerate(letters):
+                for j, b in enumerate(letters):
+                    if i == j:
+                        continue
+                    cand = [{"row": 7, "col": 7, "letter": a},
+                            {"row": 7, "col": 8, "letter": b}]
+                    prev, _ = online_call("/api/online/preview", game, token0,
+                                          {"placements": cand})
+                    if prev.get("ok"):
+                        placements = cand
+                        break
+                if placements:
+                    break
+            if placements:
+                break
+        self.assertIsNotNone(placements)
+        res, status = online_call("/api/online/move", game, token0,
+                                  {"placements": placements})
+        self.assertEqual(status, 200)
+        self.assertTrue(res["ok"])
+        st1, _ = call(f"/api/online/state?game={game}&token={token1}")
+        self.assertEqual(st1["currentIndex"], 1)
+        self.assertTrue(st1["canAct"])
+        self.assertEqual(st1["lastMove"]["cells"],
+                         [[p["row"], p["col"]] for p in placements])
+
+        restored = web_server.OnlineStore(db_path=ONLINE_DB,
+                                          word_status=web_server.SqliteWordStatus())
+        old_store = web_server.ONLINE
+        try:
+            web_server.ONLINE = restored
+            after, _ = call(f"/api/online/state?game={game}&token={token1}")
+            self.assertEqual(after["board"], st1["board"])
+            self.assertEqual(after["lastMove"], st1["lastMove"])
+            self.assertEqual(after["players"], st1["players"])
+        finally:
+            web_server.ONLINE = old_store
 
     def test_six_scoreless_ends_game(self):
         for _ in range(6):

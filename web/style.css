@@ -107,6 +107,7 @@ main {
 }
 .preview.ok { border-color: var(--accent); color: var(--accent); font-weight: 700; background: #f2f7f1; }
 .preview.err { border-color: var(--danger); color: var(--danger); background: #fff7f6; }
+.preview.wait { border-color: #d9c188; color: #6d675a; background: #fffaf0; }
 
 #controls { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
 #exchange-bar { display: flex; gap: 10px; align-items: center; background: #fff3cd;
@@ -190,6 +191,13 @@ button.big { font-size: 1.05rem; padding: 12px 22px; }
   display: flex; flex-direction: column; gap: 6px; }
 .card fieldset label { flex-direction: row; gap: 8px; align-items: center; }
 .card .hint { font-size: .78rem; color: #857e6c; }
+.share-panel {
+  display: flex; flex-direction: column; gap: 8px;
+  background: #f8f3e7; border: 1px solid #d9cbb0; border-radius: 8px;
+  padding: 10px; font-size: .86rem;
+}
+.share-panel a { color: var(--accent); overflow-wrap: anywhere; font-weight: 700; }
+.share-panel .share-row { display: flex; flex-direction: column; gap: 2px; }
 .blank-card {
   width: min(92vw, 430px);
   padding: 22px 24px 24px;

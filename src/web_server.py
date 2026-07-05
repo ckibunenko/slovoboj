@@ -18,20 +18,26 @@ Hot-seat приватност: state враћа плочице САМО игра
 casual валидација — нелегалан потез се одбија без казне.
 """
 import json
+import secrets
+import sqlite3
 import sys
 import threading
+import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from urllib.parse import parse_qs, urlencode, urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
+from ai_player import MediumAI  # noqa: E402
 from game import Game, SqliteWordStatus  # noqa: E402
 from game_engine import (BLANK, BOARD_SIZE, LETTER_POINTS, MoveError,  # noqa: E402
                          Placement, load_premiums, validate_and_score)
 
 WEB_DIR = ROOT / "web"
 SAVE_PATH = ROOT / ".local" / "saves" / "hotseat-current.json"
+ONLINE_DB = ROOT / ".local" / "online" / "slovoboj-online.sqlite"
 LEXICON_LABEL = "home_beta (BETA — неауторитативан речник)"
 
 PRESETS = {
@@ -58,6 +64,10 @@ FRIENDLY = {
     "EXCHANGE_COUNT": "Замена мења 1 до 7 плочица.",
     "EXCHANGE_BAG_LOW": "Замена је могућа само док у кеси има бар 7 плочица.",
     "INVALID_LETTER": "Непознато слово.",
+    "GAME_NOT_FOUND": "Партија није пронађена.",
+    "BAD_TOKEN": "Линк није исправан.",
+    "NOT_YOUR_TURN": "Није твој потез.",
+    "AI_UNAVAILABLE": "AI тренутно нема потез.",
 }
 
 
@@ -68,9 +78,63 @@ def friendly_error_message(err):
     return FRIENDLY.get(err.code, "Потез није дозвољен.")
 
 
+def error_status(err):
+    if err.code == "BAD_TOKEN":
+        return 403
+    if err.code == "GAME_NOT_FOUND":
+        return 404
+    if err.code == "NOT_YOUR_TURN":
+        return 409
+    return 400
+
+
 def scaled_bag(target):
     from analyze_two_player_experience import scaled_bag as _s
     return _s(target)
+
+
+def board_state(game):
+    board = []
+    for r in range(BOARD_SIZE):
+        row = []
+        for c in range(BOARD_SIZE):
+            tile = game.board.get(r, c)
+            row.append({"l": tile.letter, "p": tile.points} if tile else None)
+        board.append(row)
+    return board
+
+
+def public_state(game, preset, last_move, rack_index=None, can_act=True,
+                 mode="hotseat", player_index=None, revision=None):
+    if game is None:
+        return {"active": False}
+    rack_owner = game.turn_index if rack_index is None else rack_index
+    state = {
+        "active": True,
+        "mode": mode,
+        "lexicon": LEXICON_LABEL,
+        "preset": preset,
+        "presetLabel": PRESETS[preset]["label"],
+        "board": board_state(game),
+        "players": [{"name": p.name, "score": p.score,
+                     "rackCount": len(p.rack)} for p in game.players],
+        "currentIndex": game.turn_index,
+        "yourIndex": player_index if player_index is not None else rack_owner,
+        "rack": list(game.players[rack_owner].rack) if not game.over else [],
+        "bagCount": len(game.bag),
+        "over": game.over,
+        "finisher": game.finisher.name if game.finisher else None,
+        "standings": game.standings() if game.over else None,
+        "scorelessStreak": game.scoreless_streak,
+        "canExchange": len(game.bag) >= 7 and not game.over and can_act,
+        "canAct": bool(can_act and not game.over),
+        "lastMove": last_move,
+        "history": [{"player": h[0], "action": h[1],
+                     "detail": str(h[2]), "score": h[3]}
+                    for h in game.history[-12:]],
+        "revision": revision if revision is not None else len(game.history),
+    }
+    return state
 
 
 class HotSeat:
@@ -84,6 +148,8 @@ class HotSeat:
         self.preset = "klasik"
         self.names = ["Играч 1", "Играч 2"]
         self.last_move = None
+        self.ai_enabled = False
+        self.ai = None
         if autoload:
             self.load()
 
@@ -96,6 +162,7 @@ class HotSeat:
             "preset": self.preset,
             "names": list(self.names),
             "lastMove": self.last_move,
+            "aiEnabled": self.ai_enabled,
             "game": self.game.snapshot(),
         }
 
@@ -117,6 +184,8 @@ class HotSeat:
             self.preset = preset if preset in PRESETS else "klasik"
             self.names = list(data.get("names") or ["Играч 1", "Играч 2"])[:2]
             self.last_move = data.get("lastMove")
+            self.ai_enabled = bool(data.get("aiEnabled", False))
+            self.ai = MediumAI(self.word_status) if self.ai_enabled else None
             self.game = Game.from_snapshot(data["game"], word_status=self.word_status)
             return True
         except (OSError, ValueError, KeyError, TypeError, json.JSONDecodeError):
@@ -124,9 +193,11 @@ class HotSeat:
             self.preset = "klasik"
             self.names = ["Играч 1", "Играч 2"]
             self.last_move = None
+            self.ai_enabled = False
+            self.ai = None
             return False
 
-    def new_game(self, preset="klasik", names=None, seed=None):
+    def new_game(self, preset="klasik", names=None, seed=None, vs_ai=False):
         if preset not in PRESETS:
             raise MoveError("BAD_PRESET", "непознат пресет")
         tiles = PRESETS[preset]["tiles"]
@@ -135,43 +206,20 @@ class HotSeat:
                          bag_tiles=scaled_bag(tiles) if tiles else None)
         self.preset = preset
         self.names = (names or ["Играч 1", "Играч 2"])[:2]
+        self.ai_enabled = bool(vs_ai)
+        self.ai = MediumAI(self.word_status) if self.ai_enabled else None
+        if self.ai_enabled and len(self.names) > 1:
+            self.names[1] = self.names[1] if self.names[1] != "Играч 2" else "AI"
         for p, n in zip(self.game.players, self.names):
             p.name = (n or p.name).strip()[:20] or p.name
         self.last_move = None
         self.save()
 
     def state(self):
-        g = self.game
-        if g is None:
-            return {"active": False}
-        board = []
-        for r in range(BOARD_SIZE):
-            row = []
-            for c in range(BOARD_SIZE):
-                t = g.board.get(r, c)
-                row.append({"l": t.letter, "p": t.points} if t else None)
-            board.append(row)
-        return {
-            "active": True,
-            "lexicon": LEXICON_LABEL,
-            "preset": self.preset,
-            "presetLabel": PRESETS[self.preset]["label"],
-            "board": board,
-            "players": [{"name": p.name, "score": p.score,
-                         "rackCount": len(p.rack)} for p in g.players],
-            "currentIndex": g.turn_index,
-            "rack": list(g.current.rack) if not g.over else [],
-            "bagCount": len(g.bag),
-            "over": g.over,
-            "finisher": g.finisher.name if g.finisher else None,
-            "standings": g.standings() if g.over else None,
-            "scorelessStreak": g.scoreless_streak,
-            "canExchange": len(g.bag) >= 7 and not g.over,
-            "lastMove": self.last_move,
-            "history": [{"player": h[0], "action": h[1],
-                         "detail": str(h[2]), "score": h[3]}
-                        for h in g.history[-12:]],
-        }
+        mode = "ai" if self.ai_enabled else "hotseat"
+        return public_state(self.game, self.preset, self.last_move,
+                            rack_index=self.game.turn_index if self.game else 0,
+                            can_act=True, mode=mode)
 
     def _placements(self, data):
         out = []
@@ -198,6 +246,7 @@ class HotSeat:
                                     for w, s in result.words],
                           "cells": [[p.row, p.col] for p in placements],
                           "score": result.score, "bingo": result.bingo}
+        self._maybe_ai_turn()
         self.save()
         return {"ok": True, "score": result.score,
                 "words": [{"word": w, "score": s} for w, s in result.words],
@@ -207,17 +256,184 @@ class HotSeat:
         self.game.exchange([str(t) for t in data.get("tiles", [])])
         self.last_move = {"player": self.game.history[-1][0],
                           "exchange": len(data.get("tiles", []))}
+        self._maybe_ai_turn()
         self.save()
         return {"ok": True}
 
     def pass_turn(self):
         self.game.pass_turn()
         self.last_move = {"player": self.game.history[-1][0], "pass": True}
+        self._maybe_ai_turn()
         self.save()
         return {"ok": True}
 
+    def _maybe_ai_turn(self):
+        if not self.ai_enabled or self.game is None or self.game.over:
+            return
+        if self.game.turn_index != 1:
+            return
+        choice = self.ai.choose(self.game)
+        if choice["action"] == "move":
+            result = self.game.play_move(choice["placements"])
+            self.last_move = {"player": self.game.history[-1][0],
+                              "words": [{"word": w, "score": s}
+                                        for w, s in result.words],
+                              "cells": [[p.row, p.col] for p in choice["placements"]],
+                              "score": result.score, "bingo": result.bingo,
+                              "ai": True}
+        elif choice["action"] == "exchange":
+            try:
+                self.game.exchange(choice["tiles"])
+                self.last_move = {"player": self.game.history[-1][0],
+                                  "exchange": len(choice["tiles"]), "ai": True}
+            except MoveError:
+                self.game.pass_turn()
+                self.last_move = {"player": self.game.history[-1][0],
+                                  "pass": True, "ai": True}
+        else:
+            self.game.pass_turn()
+            self.last_move = {"player": self.game.history[-1][0], "pass": True, "ai": True}
+
 
 HOTSEAT = HotSeat()
+
+
+class OnlineStore:
+    def __init__(self, db_path=ONLINE_DB, word_status=None):
+        self.db_path = Path(db_path)
+        self.db_path.parent.mkdir(parents=True, exist_ok=True)
+        self.word_status = word_status or SqliteWordStatus()
+        self.lock = threading.Lock()
+        self.con = sqlite3.connect(str(self.db_path), check_same_thread=False)
+        self.con.execute("""
+            CREATE TABLE IF NOT EXISTS games (
+                id TEXT PRIMARY KEY,
+                token0 TEXT NOT NULL,
+                token1 TEXT NOT NULL,
+                preset TEXT NOT NULL,
+                snapshot TEXT NOT NULL,
+                last_move TEXT,
+                created_at REAL NOT NULL,
+                updated_at REAL NOT NULL
+            )
+        """)
+        self.con.commit()
+
+    def create_game(self, preset="klasik", names=None, seed=None):
+        if preset not in PRESETS:
+            raise MoveError("BAD_PRESET", "непознат пресет")
+        tiles = PRESETS[preset]["tiles"]
+        game = Game(2, seed=seed, mode="home", word_status=self.word_status,
+                    bag_tiles=scaled_bag(tiles) if tiles else None)
+        names = (names or ["Играч 1", "Играч 2"])[:2]
+        for p, n in zip(game.players, names):
+            p.name = (n or p.name).strip()[:20] or p.name
+        game_id = secrets.token_urlsafe(9)
+        token0 = secrets.token_urlsafe(18)
+        token1 = secrets.token_urlsafe(18)
+        now = time.time()
+        with self.lock:
+            self.con.execute(
+                "INSERT INTO games VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                (game_id, token0, token1, preset,
+                 json.dumps(game.snapshot(), ensure_ascii=False),
+                 json.dumps(None), now, now))
+            self.con.commit()
+        return {"gameId": game_id, "tokens": [token0, token1]}
+
+    def _row(self, game_id):
+        row = self.con.execute(
+            "SELECT id, token0, token1, preset, snapshot, last_move, updated_at "
+            "FROM games WHERE id = ?", (game_id,)).fetchone()
+        if not row:
+            raise MoveError("GAME_NOT_FOUND")
+        return row
+
+    @staticmethod
+    def _player_index(row, token):
+        if token == row[1]:
+            return 0
+        if token == row[2]:
+            return 1
+        raise MoveError("BAD_TOKEN")
+
+    def _load_game(self, row):
+        return Game.from_snapshot(json.loads(row[4]), word_status=self.word_status)
+
+    def _save_game(self, game_id, game, last_move):
+        self.con.execute(
+            "UPDATE games SET snapshot = ?, last_move = ?, updated_at = ? WHERE id = ?",
+            (json.dumps(game.snapshot(), ensure_ascii=False),
+             json.dumps(last_move, ensure_ascii=False), time.time(), game_id))
+        self.con.commit()
+
+    def state(self, game_id, token):
+        with self.lock:
+            row = self._row(game_id)
+            player_index = self._player_index(row, token)
+            game = self._load_game(row)
+            last_move = json.loads(row[5]) if row[5] else None
+            return public_state(game, row[3], last_move, rack_index=player_index,
+                                can_act=(game.turn_index == player_index),
+                                mode="online", player_index=player_index,
+                                revision=row[6])
+
+    def preview(self, game_id, token, placements):
+        with self.lock:
+            row = self._row(game_id)
+            player_index = self._player_index(row, token)
+            game = self._load_game(row)
+            if game.turn_index != player_index:
+                raise MoveError("NOT_YOUR_TURN")
+            result = validate_and_score(game.board, placements, self.word_status,
+                                        mode=game.mode, allow_vulgar=game.allow_vulgar)
+            return {"ok": True, "words": [{"word": w, "score": s}
+                                          for w, s in result.words],
+                    "score": result.score, "bingo": result.bingo}
+
+    def move(self, game_id, token, placements):
+        with self.lock:
+            row = self._row(game_id)
+            player_index = self._player_index(row, token)
+            game = self._load_game(row)
+            if game.turn_index != player_index:
+                raise MoveError("NOT_YOUR_TURN")
+            result = game.play_move(placements)
+            last_move = {"player": game.history[-1][0],
+                         "words": [{"word": w, "score": s} for w, s in result.words],
+                         "cells": [[p.row, p.col] for p in placements],
+                         "score": result.score, "bingo": result.bingo}
+            self._save_game(game_id, game, last_move)
+            return {"ok": True, "score": result.score,
+                    "words": [{"word": w, "score": s} for w, s in result.words],
+                    "bingo": result.bingo}
+
+    def exchange(self, game_id, token, tiles):
+        with self.lock:
+            row = self._row(game_id)
+            player_index = self._player_index(row, token)
+            game = self._load_game(row)
+            if game.turn_index != player_index:
+                raise MoveError("NOT_YOUR_TURN")
+            game.exchange(tiles)
+            last_move = {"player": game.history[-1][0], "exchange": len(tiles)}
+            self._save_game(game_id, game, last_move)
+            return {"ok": True}
+
+    def pass_turn(self, game_id, token):
+        with self.lock:
+            row = self._row(game_id)
+            player_index = self._player_index(row, token)
+            game = self._load_game(row)
+            if game.turn_index != player_index:
+                raise MoveError("NOT_YOUR_TURN")
+            game.pass_turn()
+            last_move = {"player": game.history[-1][0], "pass": True}
+            self._save_game(game_id, game, last_move)
+            return {"ok": True}
+
+
+ONLINE = OnlineStore()
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -241,11 +457,38 @@ class Handler(BaseHTTPRequestHandler):
         n = int(self.headers.get("Content-Length") or 0)
         return json.loads(self.rfile.read(n) or b"{}")
 
+    def _placements(self, data):
+        out = []
+        for p in data.get("placements", []):
+            out.append(Placement(int(p["row"]), int(p["col"]),
+                                 str(p["letter"]), bool(p.get("isBlank"))))
+        return out
+
+    def _base_url(self):
+        host = self.headers.get("Host") or "127.0.0.1"
+        proto = self.headers.get("X-Forwarded-Proto") or "http"
+        return f"{proto}://{host}"
+
+    def _online_links(self, game_id, tokens):
+        return [
+            f"{self._base_url()}/?{urlencode({'game': game_id, 'token': token})}"
+            for token in tokens
+        ]
+
     def do_GET(self):
-        path = self.path.split("?")[0]
+        parsed = urlparse(self.path)
+        path = parsed.path
         if path == "/api/state":
             with HOTSEAT.lock:
                 return self._json(HOTSEAT.state())
+        if path == "/api/online/state":
+            q = parse_qs(parsed.query)
+            game_id = (q.get("game") or [""])[0]
+            token = (q.get("token") or [""])[0]
+            try:
+                return self._json(ONLINE.state(game_id, token))
+            except MoveError as err:
+                return self._error(err, error_status(err))
         if path == "/api/config":
             prem = load_premiums()
             return self._json({
@@ -280,8 +523,33 @@ class Handler(BaseHTTPRequestHandler):
                 if self.path == "/api/new-game":
                     HOTSEAT.new_game(data.get("preset", "klasik"),
                                      data.get("playerNames"),
-                                     seed=data.get("seed"))
+                                     seed=data.get("seed"),
+                                     vs_ai=bool(data.get("vsAi")))
                     return self._json({"ok": True})
+            if self.path == "/api/online/new-game":
+                created = ONLINE.create_game(data.get("preset", "klasik"),
+                                             data.get("playerNames"),
+                                             seed=data.get("seed"))
+                links = self._online_links(created["gameId"], created["tokens"])
+                return self._json({"ok": True, "gameId": created["gameId"],
+                                   "links": links,
+                                   "playerLinks": [{"player": i, "url": link}
+                                                   for i, link in enumerate(links)]})
+            if self.path.startswith("/api/online/"):
+                game_id = str(data.get("game") or "")
+                token = str(data.get("token") or "")
+                action = self.path.rsplit("/", 1)[-1]
+                if action == "preview":
+                    return self._json(ONLINE.preview(game_id, token, self._placements(data)))
+                if action == "move":
+                    return self._json(ONLINE.move(game_id, token, self._placements(data)))
+                if action == "exchange":
+                    return self._json(ONLINE.exchange(game_id, token,
+                                                      [str(t) for t in data.get("tiles", [])]))
+                if action == "pass":
+                    return self._json(ONLINE.pass_turn(game_id, token))
+                return self._json({"ok": False, "message": "непозната рута"}, 404)
+            with HOTSEAT.lock:
                 if HOTSEAT.game is None:
                     return self._json({"ok": False,
                                        "message": "нема активне партије"}, 409)
@@ -295,7 +563,7 @@ class Handler(BaseHTTPRequestHandler):
                     return self._json(HOTSEAT.pass_turn())
             return self._json({"ok": False, "message": "непозната рута"}, 404)
         except MoveError as err:
-            return self._error(err)
+            return self._error(err, error_status(err))
         except Exception as err:  # noqa: BLE001 — сервер не сме да падне
             return self._json({"ok": False, "message": f"грешка: {err}"}, 500)
 
