@@ -469,6 +469,7 @@ function startOnlinePolling() {
   if (!IS_ONLINE || pollTimer) return;
   pollTimer = setInterval(() => {
     if (!$("dlg-blank").hidden) return;
+    if (temp.length) return;
     refreshState().catch(() => {});
   }, 4000);
 }
