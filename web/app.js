@@ -14,6 +14,8 @@ let knownPlayerIndex = null; // за детекцију смене играча 
 let rackOrder = [];          // локални редослед сталка (промешај)
 let pendingBlankCell = null;
 let previewValid = false;
+let soundEnabled = localStorage.getItem("slovobojSound") !== "off";
+let audioCtx = null;
 
 /* ---------------------------------------------------------------- util */
 async function api(path, body) {
@@ -33,6 +35,75 @@ function toast(msg, isErr = true) {
 }
 function premiumOf(r, c) { return CONFIG.premiums[`${r},${c}`] || null; }
 
+function addCellLabel(cell, text) {
+  const label = document.createElement("span");
+  label.className = "cell-label";
+  label.textContent = text;
+  cell.appendChild(label);
+}
+
+function syncSoundButton() {
+  const btn = $("btn-sound");
+  btn.setAttribute("aria-pressed", soundEnabled ? "true" : "false");
+  btn.textContent = soundEnabled ? "Звук" : "Тишина";
+  btn.title = soundEnabled ? "Искључи звук плочица" : "Укључи звук плочица";
+}
+
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  localStorage.setItem("slovobojSound", soundEnabled ? "on" : "off");
+  syncSoundButton();
+}
+
+function getAudioContext() {
+  const AudioContextCtor = window.AudioContext || window.webkitAudioContext;
+  if (!AudioContextCtor) return null;
+  if (!audioCtx) audioCtx = new AudioContextCtor();
+  if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+  return audioCtx;
+}
+
+function playTilePlaceSound() {
+  if (!soundEnabled) return;
+  const ctx = getAudioContext();
+  if (!ctx) return;
+
+  const now = ctx.currentTime;
+  const duration = 0.085;
+  const master = ctx.createGain();
+  master.gain.setValueAtTime(0.18, now);
+  master.gain.exponentialRampToValueAtTime(0.001, now + duration);
+  master.connect(ctx.destination);
+
+  const noiseBuffer = ctx.createBuffer(1, Math.floor(ctx.sampleRate * duration), ctx.sampleRate);
+  const data = noiseBuffer.getChannelData(0);
+  for (let i = 0; i < data.length; i++) {
+    const fade = 1 - i / data.length;
+    data[i] = (Math.random() * 2 - 1) * fade * fade;
+  }
+  const noise = ctx.createBufferSource();
+  noise.buffer = noiseBuffer;
+  const band = ctx.createBiquadFilter();
+  band.type = "bandpass";
+  band.frequency.setValueAtTime(1250 + Math.random() * 220, now);
+  band.Q.setValueAtTime(7, now);
+  noise.connect(band);
+  band.connect(master);
+  noise.start(now);
+
+  const knock = ctx.createOscillator();
+  const knockGain = ctx.createGain();
+  knock.type = "triangle";
+  knock.frequency.setValueAtTime(185 + Math.random() * 35, now);
+  knock.frequency.exponentialRampToValueAtTime(120, now + duration);
+  knockGain.gain.setValueAtTime(0.12, now);
+  knockGain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+  knock.connect(knockGain);
+  knockGain.connect(master);
+  knock.start(now);
+  knock.stop(now + duration);
+}
+
 /* ------------------------------------------------------------- render */
 function buildBoard() {
   const board = $("board");
@@ -43,10 +114,10 @@ function buildBoard() {
       cell.className = "cell";
       cell.dataset.row = r; cell.dataset.col = c;
       const prem = premiumOf(r, c);
-      if (r === 7 && c === 7) { cell.classList.add("star"); cell.textContent = "★"; }
+      if (r === 7 && c === 7) { cell.classList.add("star"); addCellLabel(cell, "★"); }
       else if (prem) {
         cell.classList.add(prem.toLowerCase());
-        cell.textContent = {TW: "3×Р", DW: "2×Р", TL: "3×С", DL: "2×С"}[prem];
+        addCellLabel(cell, {TW: "3×Р", DW: "2×Р", TL: "3×С", DL: "2×С"}[prem]);
       }
       cell.addEventListener("click", () => onCellClick(r, c));
       cell.addEventListener("dragover", (e) => { e.preventDefault(); cell.classList.add("droptarget"); });
@@ -85,11 +156,13 @@ function renderBoard() {
       const cell = cellAt(r, c);
       const old = cell.querySelector(".tile");
       if (old) old.remove();
+      cell.classList.remove("occupied");
       const t = STATE.board[r][c];
       if (t) {
         const el = tileEl(t.l, t.p, t.p === 0 ? "blank" : "");
         if (last.has(`${r},${c}`)) el.classList.add("lastmove");
         cell.appendChild(el);
+        cell.classList.add("occupied");
       }
     }
   }
@@ -97,7 +170,9 @@ function renderBoard() {
   for (const p of temp) {
     const el = tileEl(p.letter, p.isBlank ? 0 : CONFIG.letterPoints[p.letter], "temp");
     if (p.isBlank) el.classList.add("blank");
-    cellAt(p.row, p.col).appendChild(el);
+    const cell = cellAt(p.row, p.col);
+    cell.appendChild(el);
+    cell.classList.add("occupied");
   }
 }
 
@@ -156,8 +231,8 @@ function renderSide() {
     const what = h.action === "play" ? h.detail
       : h.action === "exchange" ? `замена (${h.detail})`
       : h.action === "pass" ? "пас" : h.detail;
-    li.innerHTML = `${escapeHtml(h.player)}: ${escapeHtml(what)}` +
-      (h.action === "play" ? `<span class="pts">+${h.score}</span>` : "");
+    li.innerHTML = `<span class="move-text">${escapeHtml(h.player)}: ${escapeHtml(what)}</span>` +
+      (h.action === "play" ? `<span class="pts">+${h.score}</span>` : "<span></span>");
     hist.appendChild(li);
   });
 }
@@ -195,6 +270,7 @@ function placeFromRack(rackIndex, r, c) {
   temp.push({row: r, col: c, letter, isBlank: false, rackIndex});
   previewValid = false;
   selectedRack = null;
+  playTilePlaceSound();
   renderAll(); refreshPreview();
 }
 
@@ -221,6 +297,7 @@ function openBlankPicker() {
       pendingBlankCell = null;
       selectedRack = null;
       $("dlg-blank").hidden = true;
+      playTilePlaceSound();
       renderAll(); refreshPreview();
     });
     grid.appendChild(b);
@@ -352,6 +429,8 @@ async function newGame() {
 async function init() {
   CONFIG = await api("/api/config");
   buildBoard();
+  syncSoundButton();
+  $("btn-sound").addEventListener("click", toggleSound);
   $("btn-start").addEventListener("click", newGame);
   $("btn-again").addEventListener("click", () => {
     $("dlg-end").hidden = true; $("dlg-new").hidden = false;
