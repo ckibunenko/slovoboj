@@ -140,6 +140,9 @@ online руте користе player token из invite линка.
 | `SLOVOBOJ_LOCAL_DIR` | директоријум на persistent volume-у за save/SQLite |
 | `SLOVOBOJ_ONLINE_DB` | опционо: тачна путања online SQLite базе |
 
+Render Blueprint и ручни smoke test су описани у
+[private online playtest deployment](private-online-playtest-deployment.md).
+
 Касније: налози, browser push/email обавештења, више истовремених партија по
 кориснику, reconnect UX и архива.
 

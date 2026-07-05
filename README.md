@@ -206,6 +206,9 @@ HOST=0.0.0.0 PORT=8787 python3 src/web_server.py
 - **AI режим**: други играч је medium AI, не савршено greedy;
 - API тестови кроз прави HTTP (`tests/test_web_server.py`).
 
+За приватно online тестирање преко интернета види
+[private online playtest deployment](docs/private-online-playtest-deployment.md).
+
 Подразумевано (по [2-player валидацији](reports/two-player-experience.md)):
 2 играча · класик 100+2 · home_beta · casual (нелегалан потез без казне).
 

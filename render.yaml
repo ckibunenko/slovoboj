@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: slovoboj
+    runtime: python
+    plan: starter
+    region: frankfurt
+    branch: eksperimenti-sa-codex
+    buildCommand: python3 --version
+    startCommand: python3 src/web_server.py
+    healthCheckPath: /api/health
+    autoDeployTrigger: commit
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: SLOVOBOJ_LOCAL_DIR
+        value: /var/data/slovoboj
+      - key: SLOVOBOJ_ONLINE_CREATE_KEY
+        sync: false
+    disk:
+      name: slovoboj-data
+      mountPath: /var/data
+      sizeGB: 5
