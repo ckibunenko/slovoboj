@@ -35,6 +35,7 @@ from ai_player import MediumAI  # noqa: E402
 from game import Game, SqliteWordStatus  # noqa: E402
 from game_engine import (BLANK, BOARD_SIZE, LETTER_POINTS, MoveError,  # noqa: E402
                          Placement, load_premiums, validate_and_score)
+from turso_http import TursoConnection, TursoHTTPError  # noqa: E402
 
 WEB_DIR = ROOT / "web"
 LOCAL_DIR = Path(os.environ.get("SLOVOBOJ_LOCAL_DIR", ROOT / ".local"))
@@ -42,6 +43,8 @@ SAVE_PATH = LOCAL_DIR / "saves" / "hotseat-current.json"
 ONLINE_DB = Path(os.environ.get(
     "SLOVOBOJ_ONLINE_DB",
     LOCAL_DIR / "online" / "slovoboj-online.sqlite"))
+TURSO_DATABASE_URL = os.environ.get("TURSO_DATABASE_URL", "").strip()
+TURSO_AUTH_TOKEN = os.environ.get("TURSO_AUTH_TOKEN", "").strip()
 LEXICON_LABEL = "home_beta (BETA — неауторитативан речник)"
 
 PRESETS = {
@@ -73,6 +76,8 @@ FRIENDLY = {
     "NOT_YOUR_TURN": "Није твој потез.",
     "CREATE_FORBIDDEN": "Online партију може да направи само власник beta кода.",
     "AI_UNAVAILABLE": "AI тренутно нема потез.",
+    "ONLINE_STORAGE_UNAVAILABLE": "Онлајн партија тренутно није доступна "
+                                  "(мрежни проблем). Покушај поново за тренутак.",
 }
 
 
@@ -90,6 +95,8 @@ def error_status(err):
         return 404
     if err.code == "NOT_YOUR_TURN":
         return 409
+    if err.code == "ONLINE_STORAGE_UNAVAILABLE":
+        return 503
     return 400
 
 
@@ -317,12 +324,23 @@ HOTSEAT = HotSeat()
 
 
 class OnlineStore:
-    def __init__(self, db_path=ONLINE_DB, word_status=None):
-        self.db_path = Path(db_path)
-        self.db_path.parent.mkdir(parents=True, exist_ok=True)
+    def __init__(self, db_path=ONLINE_DB, word_status=None,
+                 turso_url=None, turso_token=None):
+        turso_url = turso_url or TURSO_DATABASE_URL
+        turso_token = turso_token or TURSO_AUTH_TOKEN
+        if bool(turso_url) != bool(turso_token):
+            raise RuntimeError(
+                "TURSO_DATABASE_URL и TURSO_AUTH_TOKEN морају бити "
+                "постављени заједно.")
         self.word_status = word_status or SqliteWordStatus()
         self.lock = threading.Lock()
-        self.con = sqlite3.connect(str(self.db_path), check_same_thread=False)
+        if turso_url and turso_token:
+            self.db_path = None
+            self.con = TursoConnection(turso_url, turso_token)
+        else:
+            self.db_path = Path(db_path)
+            self.db_path.parent.mkdir(parents=True, exist_ok=True)
+            self.con = sqlite3.connect(str(self.db_path), check_same_thread=False)
         self.con.execute("""
             CREATE TABLE IF NOT EXISTS games (
                 id TEXT PRIMARY KEY,
@@ -507,6 +525,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self._json(ONLINE.state(game_id, token))
             except MoveError as err:
                 return self._error(err, error_status(err))
+            except TursoHTTPError:
+                return self._error(MoveError("ONLINE_STORAGE_UNAVAILABLE"), 503)
         if path == "/api/config":
             prem = load_premiums()
             return self._json({
@@ -586,6 +606,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._json({"ok": False, "message": "непозната рута"}, 404)
         except MoveError as err:
             return self._error(err, error_status(err))
+        except TursoHTTPError:
+            return self._error(MoveError("ONLINE_STORAGE_UNAVAILABLE"), 503)
         except Exception as err:  # noqa: BLE001 — сервер не сме да падне
             return self._json({"ok": False, "message": f"грешка: {err}"}, 500)
 

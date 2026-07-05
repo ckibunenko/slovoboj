@@ -48,11 +48,20 @@ HOST=0.0.0.0 PORT=8787 python3 src/web_server.py
 сервер рестартује, при старту учитава последњи autosave и `/api/state` враћа
 наставак исте партије.
 
-Online invite партије се чувају у SQLite бази
-`.local/online/slovoboj-online.sqlite`. Свака online партија има `gameId` и
-два приватна player token-а, па сваки линк види само сталак свог играча.
-За hosting са persistent volume-ом може се поставити `SLOVOBOJ_LOCAL_DIR`
-или директно `SLOVOBOJ_ONLINE_DB`.
+Online invite партије се чувају у једном од два backend-а:
+
+- **локални SQLite фајл** (`.local/online/slovoboj-online.sqlite`,
+  подразумевано) — за локални развој и тестове, без спољних зависности;
+- **Turso** (managed libSQL преко HTTPS-а) — у продукцији, кад су
+  постављене `TURSO_DATABASE_URL` и `TURSO_AUTH_TOKEN`. `OnlineStore` бира
+  backend аутоматски при старту (`src/turso_http.py`, танак клијент над
+  `/v2/pipeline` API-јем, без pip зависности). Ово омогућава hosting на
+  free tier-у код кога је локални filesystem ephemeral (нпр. Render free)
+  а да online партије ипак преживе restart/redeploy.
+
+Свака online партија има `gameId` и два приватна player token-а, па сваки
+линк види само сталак свог играча. За локални backend, путања се може
+поставити преко `SLOVOBOJ_LOCAL_DIR` или директно `SLOVOBOJ_ONLINE_DB`.
 
 За затворену beta верзију може да се постави env променљива
 `SLOVOBOJ_ONLINE_CREATE_KEY`. Када је постављена, online партију може да
@@ -82,7 +91,7 @@ Online API:
 | `POST /api/online/new-game` | креира 2-player online партију и враћа два invite линка |
 | `GET /api/online/state?game=...&token=...` | стање партије и само сталак власника token-а |
 | `POST /api/online/preview` | суви прорачун само ако је тај player на потезу |
-| `POST /api/online/move` | одигра online потез и снима SQLite snapshot |
+| `POST /api/online/move` | одигра online потез и снима snapshot (локални SQLite или Turso) |
 | `POST /api/online/exchange` | замена плочица у online партији |
 | `POST /api/online/pass` | прескакање online потеза |
 
@@ -122,8 +131,10 @@ online руте користе player token из invite линка.
 
 `127.0.0.1` је само локални рачунар. За игру преко MacBook/iPhone са другом
 особом потребан је јавни HTTPS backend. Код већ има game ID, invite линкове,
-тајни token по играчу, server-side валидацију потеза и polling стања; следећи
-корак је deployment на hosting са трајним storage-ом за SQLite базу.
+тајни token по играчу, server-side валидацију потеза и polling стања.
+Deployment: **Render free tier** (компјутација) + **Turso** (трајно чување
+online партија, преживљава Render-ов ephemeral filesystem/spin-down) —
+детаљи испод.
 
 За приватни playtest deployment: поставити `SLOVOBOJ_ONLINE_CREATE_KEY` на
 дуг, непогодив код, креирати партију са тим кодом и слати tester-има само
@@ -137,8 +148,10 @@ online руте користе player token из invite линка.
 | `HOST=0.0.0.0` | процес слуша јавни interface унутар hostinga |
 | `PORT` | порт који hosting додели процесу |
 | `SLOVOBOJ_ONLINE_CREATE_KEY` | приватни beta creator код |
-| `SLOVOBOJ_LOCAL_DIR` | директоријум на persistent volume-у за save/SQLite |
-| `SLOVOBOJ_ONLINE_DB` | опционо: тачна путања online SQLite базе |
+| `TURSO_DATABASE_URL` | libSQL/Turso URL базе (продукцијски online storage) |
+| `TURSO_AUTH_TOKEN` | Turso auth token (secret) |
+| `SLOVOBOJ_LOCAL_DIR` | опционо, само за локални backend: директоријум за save/SQLite |
+| `SLOVOBOJ_ONLINE_DB` | опционо, само за локални backend: тачна путања online SQLite базе |
 
 Render Blueprint и ручни smoke test су описани у
 [private online playtest deployment](private-online-playtest-deployment.md).
@@ -148,8 +161,8 @@ Render Blueprint и ручни smoke test су описани у
 
 ## Ван опсега (следеће)
 
-3–4 играча у UI-ју (engine већ подржава; треба прилагодити екран), јавни
-hosting/deployment, налози, ранг-листе и push/email обавештења.
+3–4 играча у UI-ју (engine већ подржава; треба прилагодити екран), налози,
+ранг-листе и push/email обавештења.
 
 ## Верификација
 

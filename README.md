@@ -212,8 +212,20 @@ HOST=0.0.0.0 PORT=8787 python3 src/web_server.py
 Подразумевано (по [2-player валидацији](reports/two-player-experience.md)):
 2 играча · класик 100+2 · home_beta · casual (нелегалан потез без казне).
 
+## Фаза 5.5 (завршена): бесплатан јавни online deployment
+
+Online партије сада могу да се чувају на **Turso** (бесплатна, екстерна
+libSQL база преко HTTPS-а, без pip зависности — `src/turso_http.py`) уместо
+искључиво на локалном SQLite фајлу. Ово омогућава hosting на **Render free
+tier**-у (`render.yaml`: `plan: free`, без persistent диска), чији је локални
+filesystem ephemeral — Turso партије преживљавају restart/spin-down.
+Локални dev workflow (hot-seat, `python3 src/web_server.py`) остаје потпуно
+непромењен и и даље користи локални SQLite fajl кад Turso env varijable нису
+постављене. Детаљи: [private online playtest
+deployment](docs/private-online-playtest-deployment.md).
+
 ## Следеће фазе (планирано)
 
-1. Јавни deployment са HTTPS и persistent volume-ом за online SQLite
+1. Извршити ручне Turso/Render provisioning кораке и урадити прави deploy
 2. 3–4 играча у UI-ју (engine већ подржава)
 3. Лексикографска ревизија хомографа (пут до ауторитативног competition режима)

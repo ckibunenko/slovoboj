@@ -2,7 +2,7 @@ services:
   - type: web
     name: slovoboj
     runtime: python
-    plan: starter
+    plan: free
     region: frankfurt
     branch: eksperimenti-sa-codex
     buildCommand: python3 --version
@@ -12,11 +12,9 @@ services:
     envVars:
       - key: HOST
         value: 0.0.0.0
-      - key: SLOVOBOJ_LOCAL_DIR
-        value: /var/data/slovoboj
       - key: SLOVOBOJ_ONLINE_CREATE_KEY
         sync: false
-    disk:
-      name: slovoboj-data
-      mountPath: /var/data
-      sizeGB: 5
+      - key: TURSO_DATABASE_URL
+        sync: false
+      - key: TURSO_AUTH_TOKEN
+        sync: false
