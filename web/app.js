@@ -251,7 +251,7 @@ function renderSide() {
   $("bag-info").innerHTML =
     `<h3>Кеса</h3><div class="bag-count"><span class="bag-icon" aria-hidden="true"><span></span></span>` +
     `<div class="bag-copy"><span class="bag-number">${STATE.bagCount}</span>` +
-    `<span class="bag-label">број плочица</span></div></div>` +
+    `<span class="bag-label">број преосталих плочица</span></div></div>` +
     (STATE.scorelessStreak > 0
       ? `<small>${STATE.scorelessStreak}/6 потеза без поена</small>` : "");
   const lm = $("last-move");
