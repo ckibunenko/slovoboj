@@ -160,15 +160,22 @@ button.big { font-size: 1.05rem; padding: 12px 22px; }
   color: var(--accent); font-weight: 800;
 }
 .bag-icon {
-  width: 14px; height: 15px; border-radius: 4px 4px 6px 6px;
-  background: linear-gradient(#c7a978, #9a7443);
+  width: 18px; height: 15px; border-radius: 3px;
+  background: #f7e8c5; border: 1px solid #d9c188;
   position: relative; display: inline-block;
-  opacity: .74; transform: translateY(1px);
-  box-shadow: inset 0 -2px 0 rgba(58,45,19,.14);
+  opacity: .78; transform: translateY(2px);
+  box-shadow: 0 1px 1px rgba(58,45,19,.14);
+}
+.bag-icon::before,
+.bag-icon::after {
+  content: ""; position: absolute; width: 18px; height: 15px; border-radius: 3px;
+  background: #f7e8c5; border: 1px solid #d9c188; z-index: -1;
 }
 .bag-icon::before {
-  content: ""; position: absolute; left: 4px; right: 4px; top: -3px; height: 5px;
-  border-radius: 999px; border: 1px solid #8a6538; border-bottom: 0;
+  left: -4px; top: 3px; transform: rotate(-7deg);
+}
+.bag-icon::after {
+  right: -4px; top: 3px; transform: rotate(7deg);
 }
 .bag-number { font-size: 1.35rem; line-height: 1; color: var(--ink); min-width: 2ch; }
 .bag-preset { color: #6d675a; font-size: .86rem; }
@@ -184,14 +191,11 @@ button.big { font-size: 1.05rem; padding: 12px 22px; }
 }
 #history li .move-text { min-width: 0; overflow-wrap: anywhere; }
 #history li .pts {
-  justify-self: end; font-weight: 800; color: var(--accent);
-  background: #edf4ed; border-radius: 999px; padding: 1px 7px;
+  justify-self: end; font-weight: 800; color: var(--ink);
+  background: transparent; border-radius: 0; padding: 0;
 }
 #history li.player-1 {
   background: #fbf2df;
-}
-#history li.player-1 .pts {
-  background: #f0dfbd; color: #7a5524;
 }
 
 #legend { display: flex; gap: 14px; justify-content: center; margin-top: 8px;
