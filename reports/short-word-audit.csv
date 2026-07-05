@@ -1,0 +1,1254 @@
+word,length,status,priority,reason,source_lemma_count,source_lemmas
+ЂА,2,ok,two_letter_review,свака двословна реч треба ручну потврду,1,ђа
+ЂИ,2,ok,two_letter_review,свака двословна реч треба ручну потврду,1,ђи
+ЈА,2,ok,likely_keep_seed,очигледна честа функционална реч/узвик,1,ја
+ЈЕ,2,ok,likely_keep_seed,очигледна честа функционална реч/узвик,2,је јесам
+ЈУ,2,ok,two_letter_review,свака двословна реч треба ручну потврду,1,ју
+ЉУ,2,ok,two_letter_review,свака двословна реч треба ручну потврду,1,љу
+ЊЕ,2,ok,likely_keep_seed,очигледна честа функционална реч/узвик,1,ње
+ЊУ,2,ok,likely_keep_seed,очигледна честа функционална реч/узвик,1,ње
+ЋА,2,ok,two_letter_review,свака двословна реч треба ручну потврду,1,ћа
+ЋЕ,2,ok,likely_keep_seed,очигледна честа функционална реч/узвик,1,ћу
+ЋУ,2,ok,two_letter_review,свака двословна реч треба ручну потврду,1,ћу
+ЏА,2,ok,two_letter_review,свака двословна реч треба ручну потврду,1,џа
+АЈ,2,ok,two_letter_review,свака двословна реч треба ручну потврду,1,ај
+АВ,2,ok,two_letter_review,свака двословна реч треба ручну потврду,1,ав
+АД,2,ok,two_letter_review,свака двословна реч треба ручну потврду,1,ад
+АЗ,2,ok,two_letter_review,свака двословна реч треба ручну потврду,1,аз
+АИ,2,ok,two_letter_review,свака двословна реч треба ручну потврду,1,аи
+АМ,2,ok,two_letter_review,свака двословна реч треба ручну потврду,1,ам
+АО,2,ok,two_letter_review,свака двословна реч треба ручну потврду,1,ао
+АП,2,ok,two_letter_review,свака двословна реч треба ручну потврду,1,ап
+АР,2,ok,two_letter_review,свака двословна реч треба ручну потврду,1,ар
+АС,2,ok,two_letter_review,свака двословна реч треба ручну потврду,1,ас
+АТ,2,ok,two_letter_review,свака двословна реч треба ручну потврду,1,ат
+АУ,2,ok,two_letter_review,свака двословна реч треба ручну потврду,1,ау
+АХ,2,ok,likely_keep_seed,очигледна честа функционална реч/узвик,1,ах
+БА,2,ok,two_letter_review,свака двословна реч треба ручну потврду,1,ба
+БЕ,2,ok,two_letter_review,свака двословна реч треба ручну потврду,1,бе
+БИ,2,ok,likely_keep_seed,очигледна честа функционална реч/узвик,1,бити
+БО,2,ok,two_letter_review,свака двословна реч треба ручну потврду,1,бости
+БР,2,ok,two_letter_review,свака двословна реч треба ручну потврду,1,бр
+БУ,2,ok,two_letter_review,свака двословна реч треба ручну потврду,1,бу
+ВИ,2,ok,likely_keep_seed,очигледна честа функционална реч/узвик,1,ви
+ВО,2,ok,two_letter_review,свака двословна реч треба ручну потврду,1,во
+ВР,2,ok,two_letter_review,свака двословна реч треба ручну потврду,1,вр
+ГА,2,ok,two_letter_review,свака двословна реч треба ручну потврду,1,га
+ГЕ,2,ok,two_letter_review,свака двословна реч треба ручну потврду,1,ге
+ГО,2,ok,two_letter_review,свака двословна реч треба ручну потврду,1,го
+ГР,2,ok,two_letter_review,свака двословна реч треба ручну потврду,1,гр
+ГУ,2,ok,two_letter_review,свака двословна реч треба ручну потврду,1,гу
+ДА,2,ok,likely_keep_seed,очигледна честа функционална реч/узвик,2,да дати
+ДЕ,2,ok,two_letter_review,свака двословна реч треба ручну потврду,1,де
+ДИ,2,ok,two_letter_review,свака двословна реч треба ручну потврду,1,дјети
+ДО,2,ok,likely_keep_seed,очигледна честа функционална реч/узвик,1,до
+ДР,2,ok,two_letter_review,свака двословна реч треба ручну потврду,1,др
+ДУ,2,ok,two_letter_review,свака двословна реч треба ручну потврду,1,ду
+ЕЈ,2,ok,likely_keep_seed,очигледна честа функционална реч/узвик,1,еј
+ЕЛ,2,home_only,home_beta_review,важи само у home_beta режиму,1,ел
+ЕМ,2,ok,two_letter_review,свака двословна реч треба ручну потврду,1,ем
+ЕП,2,ok,two_letter_review,свака двословна реч треба ручну потврду,1,еп
+ЕС,2,ok,two_letter_review,свака двословна реч треба ручну потврду,1,ес
+ЕФ,2,ok,two_letter_review,свака двословна реч треба ручну потврду,1,еф
+ЕХ,2,ok,two_letter_review,свака двословна реч треба ручну потврду,1,ех
+ЗА,2,ok,likely_keep_seed,очигледна честа функционална реч/узвик,1,за
+ИЖ,2,home_only,home_beta_review,важи само у home_beta режиму,1,иж
+ИЗ,2,ok,likely_keep_seed,очигледна честа функционална реч/узвик,1,из
+ИМ,2,ok,likely_keep_seed,очигледна честа функционална реч/узвик,1,им
+ИХ,2,ok,likely_keep_seed,очигледна честа функционална реч/узвик,1,их
+ИЧ,2,ok,two_letter_review,свака двословна реч треба ручну потврду,1,ич
+ИШ,2,ok,two_letter_review,свака двословна реч треба ручну потврду,1,иш
+КА,2,ok,two_letter_review,свака двословна реч треба ручну потврду,1,ка
+КГ,2,ok,two_letter_review,свака двословна реч треба ручну потврду,1,кг
+КМ,2,ok,two_letter_review,свака двословна реч треба ручну потврду,1,км
+КО,2,ok,likely_keep_seed,очигледна честа функционална реч/узвик,1,ко
+ЛА,2,ok,two_letter_review,свака двословна реч треба ручну потврду,1,ла
+ЛИ,2,ok,two_letter_review,свака двословна реч треба ручну потврду,1,ли
+МА,2,ok,two_letter_review,свака двословна реч треба ручну потврду,1,ма
+МЕ,2,ok,two_letter_review,свака двословна реч треба ручну потврду,1,мене
+МИ,2,ok,likely_keep_seed,очигледна честа функционална реч/узвик,2,мене ми
+МР,2,ok,two_letter_review,свака двословна реч треба ручну потврду,1,мр
+МУ,2,ok,likely_keep_seed,очигледна честа функционална реч/узвик,1,му
+НА,2,ok,likely_keep_seed,очигледна честа функционална реч/узвик,1,на
+НЕ,2,ok,likely_keep_seed,очигледна честа функционална реч/узвик,1,не
+НИ,2,ok,two_letter_review,свака двословна реч треба ручну потврду,1,ни
+НО,2,ok,two_letter_review,свака двословна реч треба ручну потврду,1,но
+НУ,2,ok,two_letter_review,свака двословна реч треба ручну потврду,1,ну
+ОЈ,2,ok,two_letter_review,свака двословна реч треба ручну потврду,1,ој
+ОБ,2,home_only,home_beta_review,важи само у home_beta режиму,1,об
+ОД,2,ok,likely_keep_seed,очигледна честа функционална реч/узвик,1,од
+ОМ,2,home_only,home_beta_review,важи само у home_beta режиму,1,ом
+ОН,2,ok,likely_keep_seed,очигледна честа функционална реч/узвик,1,он
+ОО,2,ok,two_letter_review,свака двословна реч треба ручну потврду,1,оо
+ОП,2,ok,two_letter_review,свака двословна реч треба ручну потврду,1,оп
+ОС,2,ok,two_letter_review,свака двословна реч треба ручну потврду,1,ос
+ОХ,2,ok,likely_keep_seed,очигледна честа функционална реч/узвик,1,ох
+ПА,2,ok,two_letter_review,свака двословна реч треба ручну потврду,1,па
+ПИ,2,ok,two_letter_review,свака двословна реч треба ручну потврду,1,пи
+ПО,2,ok,likely_keep_seed,очигледна честа функционална реч/узвик,1,по
+ПС,2,ok,likely_keep_seed,очигледна честа функционална реч/узвик,1,пс
+ПУ,2,ok,two_letter_review,свака двословна реч треба ручну потврду,1,пу
+РТ,2,ok,two_letter_review,свака двословна реч треба ручну потврду,1,рт
+СА,2,ok,likely_keep_seed,очигледна честа функционална реч/узвик,1,са
+СВ,2,ok,two_letter_review,свака двословна реч треба ручну потврду,1,св
+СЕ,2,ok,likely_keep_seed,очигледна честа функционална реч/узвик,1,себе
+СИ,2,ok,likely_keep_seed,очигледна честа функционална реч/узвик,2,сам себе
+СЛ,2,ok,two_letter_review,свака двословна реч треба ручну потврду,1,сл
+СО,2,ok,two_letter_review,свака двословна реч треба ручну потврду,1,со
+СУ,2,ok,likely_keep_seed,очигледна честа функционална реч/узвик,2,сам су
+ТЈ,2,ok,two_letter_review,свака двословна реч треба ручну потврду,1,тј
+ТА,2,ok,two_letter_review,свака двословна реч треба ручну потврду,1,тај
+ТЕ,2,ok,two_letter_review,свака двословна реч треба ручну потврду,2,тај ти
+ТИ,2,ok,likely_keep_seed,очигледна честа функционална реч/узвик,2,тај ти
+ТО,2,ok,two_letter_review,свака двословна реч треба ручну потврду,1,тај
+ТУ,2,ok,two_letter_review,свака двословна реч треба ручну потврду,2,тај ту
+УЈ,2,ok,two_letter_review,свака двословна реч треба ручну потврду,1,уј
+УА,2,ok,two_letter_review,свака двословна реч треба ручну потврду,1,уа
+УБ,2,home_only,home_beta_review,важи само у home_beta режиму,1,уб
+УД,2,ok,two_letter_review,свака двословна реч треба ручну потврду,1,уд
+УЗ,2,ok,likely_keep_seed,очигледна честа функционална реч/узвик,1,уз
+УЛ,2,ok,two_letter_review,свака двословна реч треба ручну потврду,1,ул
+УМ,2,ok,two_letter_review,свака двословна реч треба ручну потврду,1,ум
+УФ,2,ok,two_letter_review,свака двословна реч треба ручну потврду,1,уф
+УХ,2,ok,two_letter_review,свака двословна реч треба ручну потврду,1,ух
+УШ,2,ok,two_letter_review,свака двословна реч треба ручну потврду,1,уш
+ФА,2,ok,two_letter_review,свака двословна реч треба ручну потврду,1,фа
+ФИ,2,ok,two_letter_review,свака двословна реч треба ручну потврду,1,фи
+ФУ,2,ok,two_letter_review,свака двословна реч треба ручну потврду,1,фу
+ХА,2,ok,two_letter_review,свака двословна реч треба ручну потврду,1,ха
+ХЕ,2,ok,two_letter_review,свака двословна реч треба ручну потврду,1,хе
+ХМ,2,ok,likely_keep_seed,очигледна честа функционална реч/узвик,1,хм
+ХУ,2,ok,two_letter_review,свака двословна реч треба ручну потврду,1,ху
+ЦЕ,2,ok,two_letter_review,свака двословна реч треба ручну потврду,1,це
+ЦМ,2,ok,two_letter_review,свака двословна реч треба ручну потврду,1,цм
+ЧУ,2,ok,two_letter_review,свака двословна реч треба ручну потврду,1,чути
+ЂАК,3,ok,three_letter_review,кратка реч без ручне потврде,1,ђак
+ЂЕД,3,ok,three_letter_review,кратка реч без ручне потврде,1,ђед
+ЂЕМ,3,ok,three_letter_review,кратка реч без ручне потврде,1,ђем
+ЂЕР,3,home_only,home_beta_review,важи само у home_beta режиму,1,ђер
+ЂИП,3,ok,three_letter_review,кратка реч без ручне потврде,1,ђип
+ЂОН,3,ok,three_letter_review,кратка реч без ручне потврде,1,ђон
+ЂУС,3,ok,three_letter_review,кратка реч без ручне потврде,1,ђус
+ЈАВ,3,ok,three_letter_review,кратка реч без ручне потврде,1,јав
+ЈАД,3,ok,three_letter_review,кратка реч без ручне потврде,1,јад
+ЈАЗ,3,ok,three_letter_review,кратка реч без ручне потврде,1,јаз
+ЈАК,3,ok,three_letter_review,кратка реч без ручне потврде,1,јак
+ЈАЛ,3,ok,three_letter_review,кратка реч без ручне потврде,1,јал
+ЈАО,3,ok,likely_keep_seed,очигледна честа функционална реч/узвик,1,јао
+ЈАР,3,ok,three_letter_review,кратка реч без ручне потврде,1,јар
+ЈЕБ,3,ok,three_letter_review,кратка реч без ручне потврде,1,јеб
+ЈЕД,3,ok,three_letter_review,кратка реч без ручне потврде,1,јед
+ЈЕЖ,3,home_only,home_beta_review,важи само у home_beta режиму,1,јеж
+ЈЕК,3,ok,three_letter_review,кратка реч без ручне потврде,1,јек
+ЈЕН,3,ok,three_letter_review,кратка реч без ручне потврде,1,јен
+ЈЕО,3,ok,three_letter_review,кратка реч без ручне потврде,1,јести
+ЈЕР,3,ok,three_letter_review,кратка реч без ручне потврде,1,јер
+ЈИН,3,ok,three_letter_review,кратка реч без ручне потврде,1,јин
+ЈОЈ,3,ok,likely_keep_seed,очигледна честа функционална реч/узвик,1,јој
+ЈОД,3,ok,three_letter_review,кратка реч без ручне потврде,1,јод
+ЈОК,3,ok,three_letter_review,кратка реч без ручне потврде,1,јок
+ЈОЛ,3,ok,three_letter_review,кратка реч без ручне потврде,1,јол
+ЈОН,3,home_only,home_beta_review,важи само у home_beta режиму,1,јон
+ЈОШ,3,ok,three_letter_review,кратка реч без ручне потврде,1,још
+ЈУГ,3,home_only,home_beta_review,важи само у home_beta режиму,1,југ
+ЈУЛ,3,ok,three_letter_review,кратка реч без ручне потврде,1,јул
+ЈУН,3,ok,three_letter_review,кратка реч без ручне потврде,1,јун
+ЈУХ,3,ok,three_letter_review,кратка реч без ручне потврде,1,јух
+ЉЕБ,3,home_only,home_beta_review,важи само у home_beta режиму,1,љеб
+ЉЕН,3,ok,three_letter_review,кратка реч без ручне потврде,1,љен
+ЉЕП,3,ok,three_letter_review,кратка реч без ручне потврде,1,љеп
+ЉЕШ,3,home_only,home_beta_review,важи само у home_beta режиму,1,љеш
+ЉИГ,3,home_only,home_beta_review,важи само у home_beta режиму,1,љиг
+ЉОС,3,ok,three_letter_review,кратка реч без ручне потврде,1,љос
+ЉУЉ,3,ok,three_letter_review,кратка реч без ручне потврде,1,љуљ
+ЉУС,3,ok,three_letter_review,кратка реч без ручне потврде,1,љус
+ЉУТ,3,ok,three_letter_review,кратка реч без ручне потврде,1,љут
+ЊАК,3,ok,three_letter_review,кратка реч без ручне потврде,1,њак
+ЊАМ,3,ok,three_letter_review,кратка реч без ручне потврде,1,њам
+ЊЕМ,3,ok,three_letter_review,кратка реч без ручне потврде,1,њем
+ЊЕН,3,ok,three_letter_review,кратка реч без ручне потврде,1,њен
+ЊИМ,3,ok,likely_keep_seed,очигледна честа функционална реч/узвик,1,њега
+ЊИН,3,ok,three_letter_review,кратка реч без ручне потврде,1,њин
+ЊИХ,3,ok,likely_keep_seed,очигледна честа функционална реч/узвик,1,њих
+ЊОЈ,3,ok,likely_keep_seed,очигледна честа функционална реч/узвик,1,ње
+ЊОМ,3,ok,likely_keep_seed,очигледна честа функционална реч/узвик,1,ње
+ЊУХ,3,ok,three_letter_review,кратка реч без ручне потврде,1,њух
+ЋАО,3,ok,likely_keep_seed,очигледна честа функционална реч/узвик,1,ћао
+ЋАП,3,ok,three_letter_review,кратка реч без ручне потврде,1,ћап
+ЋАР,3,ok,three_letter_review,кратка реч без ручне потврде,1,ћар
+ЋЕФ,3,ok,three_letter_review,кратка реч без ручне потврде,1,ћеф
+ЋЕШ,3,ok,three_letter_review,кратка реч без ручне потврде,1,ћу
+ЋИР,3,ok,three_letter_review,кратка реч без ручне потврде,1,ћир
+ЋОС,3,ok,three_letter_review,кратка реч без ручне потврде,1,ћос
+ЋУД,3,ok,three_letter_review,кратка реч без ручне потврде,1,ћуд
+ЋУК,3,home_only,home_beta_review,важи само у home_beta режиму,1,ћук
+ЋУП,3,ok,three_letter_review,кратка реч без ручне потврде,1,ћуп
+ЋУР,3,ok,three_letter_review,кратка реч без ручне потврде,1,ћур
+ЋУХ,3,ok,three_letter_review,кратка реч без ручне потврде,1,ћух
+ЋУШ,3,ok,three_letter_review,кратка реч без ручне потврде,1,ћуш
+ЏАК,3,ok,three_letter_review,кратка реч без ручне потврде,1,џак
+ЏЕЗ,3,ok,three_letter_review,кратка реч без ручне потврде,1,џез
+ЏЕМ,3,ok,three_letter_review,кратка реч без ручне потврде,1,џем
+ЏЕП,3,ok,three_letter_review,кратка реч без ручне потврде,1,џеп
+ЏЕТ,3,ok,three_letter_review,кратка реч без ручне потврде,1,џет
+ЏИВ,3,ok,three_letter_review,кратка реч без ручне потврде,1,џив
+ЏИН,3,ok,three_letter_review,кратка реч без ручне потврде,1,џин
+ЏИП,3,ok,three_letter_review,кратка реч без ручне потврде,1,џип
+ЏУЛ,3,home_only,home_beta_review,важи само у home_beta режиму,1,џул
+АЈА,3,home_only,home_beta_review,важи само у home_beta режиму,1,аја
+АЈД,3,ok,three_letter_review,кратка реч без ручне потврде,1,ајд
+АЈС,3,ok,three_letter_review,кратка реч без ручне потврде,1,ајс
+АБА,3,ok,three_letter_review,кратка реч без ручне потврде,1,аба
+АБЕ,3,ok,three_letter_review,кратка реч без ручне потврде,1,аба
+АБИ,3,ok,three_letter_review,кратка реч без ручне потврде,1,аба
+АБО,3,ok,three_letter_review,кратка реч без ручне потврде,1,аба
+АБУ,3,ok,three_letter_review,кратка реч без ручне потврде,1,аба
+АВР,3,home_only,home_beta_review,важи само у home_beta режиму,1,авр
+АГА,3,ok,three_letter_review,кратка реч без ручне потврде,1,ага
+АГЕ,3,ok,three_letter_review,кратка реч без ручне потврде,1,ага
+АГИ,3,ok,three_letter_review,кратка реч без ручне потврде,1,ага
+АГО,3,ok,three_letter_review,кратка реч без ручне потврде,1,ага
+АГУ,3,ok,three_letter_review,кратка реч без ручне потврде,1,ага
+АДА,3,ok,three_letter_review,кратка реч без ручне потврде,2,ад ада
+АДЕ,3,ok,three_letter_review,кратка реч без ручне потврде,3,ад ада аде
+АДИ,3,home_only,home_beta_review,важи само у home_beta режиму,1,ада
+АДО,3,home_only,home_beta_review,важи само у home_beta режиму,1,ада
+АДУ,3,ok,three_letter_review,кратка реч без ручне потврде,2,ад ада
+АЖИ,3,ok,three_letter_review,кратка реч без ручне потврде,1,ажио
+АЗА,3,ok,three_letter_review,кратка реч без ручне потврде,1,аз
+АЗЕ,3,ok,three_letter_review,кратка реч без ручне потврде,1,аз
+АЗИ,3,ok,three_letter_review,кратка реч без ручне потврде,1,аз
+АЗУ,3,ok,three_letter_review,кратка реч без ручне потврде,1,аз
+АИХ,3,ok,three_letter_review,кратка реч без ручне потврде,1,аих
+АКА,3,ok,three_letter_review,кратка реч без ручне потврде,1,акати
+АКО,3,ok,three_letter_review,кратка реч без ручне потврде,1,ако
+АКТ,3,ok,three_letter_review,кратка реч без ручне потврде,1,акт
+АЛА,3,ok,three_letter_review,кратка реч без ручне потврде,1,ала
+АЛЕ,3,ok,three_letter_review,кратка реч без ручне потврде,1,ала
+АЛИ,3,ok,three_letter_review,кратка реч без ручне потврде,2,ала али
+АЛО,3,ok,three_letter_review,кратка реч без ручне потврде,2,ала ало
+АЛТ,3,ok,three_letter_review,кратка реч без ручне потврде,1,алт
+АЛУ,3,ok,three_letter_review,кратка реч без ручне потврде,1,ала
+АМА,3,ok,three_letter_review,кратка реч без ручне потврде,2,ам ама
+АМЕ,3,ok,three_letter_review,кратка реч без ручне потврде,1,ам
+АМО,3,ok,three_letter_review,кратка реч без ручне потврде,1,амо
+АМУ,3,ok,three_letter_review,кратка реч без ручне потврде,1,ам
+АОХ,3,ok,three_letter_review,кратка реч без ручне потврде,1,аох
+АПА,3,ok,three_letter_review,кратка реч без ручне потврде,1,апа
+АПЕ,3,ok,three_letter_review,кратка реч без ручне потврде,2,апа апити
+АПИ,3,ok,three_letter_review,кратка реч без ручне потврде,2,апа апити
+АПО,3,ok,three_letter_review,кратка реч без ручне потврде,1,апа
+АПУ,3,ok,three_letter_review,кратка реч без ручне потврде,1,апа
+АРА,3,ok,three_letter_review,кратка реч без ручне потврде,2,ар ара
+АРЕ,3,ok,three_letter_review,кратка реч без ручне потврде,2,ар ара
+АРИ,3,ok,three_letter_review,кратка реч без ручне потврде,2,ар ара
+АРО,3,ok,three_letter_review,кратка реч без ручне потврде,1,ара
+АРТ,3,ok,three_letter_review,кратка реч без ручне потврде,1,арт
+АРУ,3,ok,three_letter_review,кратка реч без ручне потврде,2,ар ара
+АСА,3,ok,three_letter_review,кратка реч без ручне потврде,1,ас
+АСЕ,3,ok,three_letter_review,кратка реч без ручне потврде,1,ас
+АСУ,3,ok,three_letter_review,кратка реч без ручне потврде,1,ас
+АТА,3,ok,three_letter_review,кратка реч без ручне потврде,1,ат
+АТЕ,3,ok,three_letter_review,кратка реч без ручне потврде,1,ат
+АТУ,3,ok,three_letter_review,кратка реч без ручне потврде,1,ат
+АУТ,3,ok,three_letter_review,кратка реч без ручне потврде,1,аут
+АУФ,3,ok,three_letter_review,кратка реч без ручне потврде,1,ауф
+АУХ,3,ok,three_letter_review,кратка реч без ручне потврде,1,аух
+АХА,3,ok,three_letter_review,кратка реч без ручне потврде,1,аха
+АЧЕ,3,ok,three_letter_review,кратка реч без ручне потврде,1,ачити
+АЧИ,3,ok,three_letter_review,кратка реч без ручне потврде,1,ачити
+БАЈ,3,ok,three_letter_review,кратка реч без ручне потврде,1,бај
+БАГ,3,ok,three_letter_review,кратка реч без ручне потврде,1,баг
+БАЛ,3,ok,three_letter_review,кратка реч без ручне потврде,1,бал
+БАМ,3,ok,three_letter_review,кратка реч без ручне потврде,1,бам
+БАН,3,home_only,home_beta_review,важи само у home_beta режиму,1,бан
+БАП,3,ok,three_letter_review,кратка реч без ручне потврде,1,бап
+БАР,3,ok,three_letter_review,кратка реч без ручне потврде,1,бар
+БАС,3,ok,three_letter_review,кратка реч без ручне потврде,1,бас
+БАТ,3,home_only,home_beta_review,важи само у home_beta режиму,1,бат
+БАУ,3,ok,three_letter_review,кратка реч без ручне потврде,1,бау
+БАХ,3,home_only,home_beta_review,важи само у home_beta режиму,1,бах
+БАЧ,3,home_only,home_beta_review,важи само у home_beta режиму,1,бач
+БАШ,3,ok,three_letter_review,кратка реч без ручне потврде,1,баш
+БДЕ,3,ok,three_letter_review,кратка реч без ручне потврде,1,бдјети
+БДИ,3,ok,three_letter_review,кратка реч без ручне потврде,3,бдети бдити бдјети
+БЕЏ,3,ok,three_letter_review,кратка реч без ручне потврде,1,беџ
+БЕГ,3,ok,three_letter_review,кратка реч без ручне потврде,1,бег
+БЕЖ,3,ok,three_letter_review,кратка реч без ручне потврде,1,беж
+БЕЗ,3,ok,three_letter_review,кратка реч без ручне потврде,1,без
+БЕК,3,ok,three_letter_review,кратка реч без ручне потврде,1,бек
+БЕО,3,ok,three_letter_review,кратка реч без ручне потврде,1,бео
+БЕР,3,home_only,home_beta_review,важи само у home_beta режиму,1,бер
+БЕС,3,ok,three_letter_review,кратка реч без ручне потврде,1,бес
+БЕЧ,3,home_only,home_beta_review,важи само у home_beta режиму,1,беч
+БИЈ,3,ok,three_letter_review,кратка реч без ручне потврде,1,бијем
+БИК,3,ok,three_letter_review,кратка реч без ручне потврде,1,бик
+БИЛ,3,home_only,home_beta_review,важи само у home_beta режиму,1,бил
+БИМ,3,home_only,home_beta_review,важи само у home_beta режиму,1,бим
+БИО,3,ok,three_letter_review,кратка реч без ручне потврде,2,бити бијем
+БИР,3,ok,three_letter_review,кратка реч без ручне потврде,1,бир
+БИС,3,ok,three_letter_review,кратка реч без ручне потврде,1,бис
+БИТ,3,ok,three_letter_review,кратка реч без ручне потврде,1,бит
+БИФ,3,ok,three_letter_review,кратка реч без ручне потврде,1,биф
+БИХ,3,ok,likely_keep_seed,очигледна честа функционална реч/узвик,2,бити бијем
+БИЧ,3,ok,three_letter_review,кратка реч без ручне потврде,1,бич
+БЛА,3,ok,three_letter_review,кратка реч без ручне потврде,1,бла
+БЛЕ,3,ok,three_letter_review,кратка реч без ручне потврде,1,бле
+БОЈ,3,ok,three_letter_review,кратка реч без ручне потврде,3,бој бојати бојити
+БОА,3,ok,three_letter_review,кратка реч без ручне потврде,1,боа
+БОБ,3,home_only,home_beta_review,важи само у home_beta режиму,1,боб
+БОГ,3,ok,three_letter_review,кратка реч без ручне потврде,1,бог
+БОД,3,ok,three_letter_review,кратка реч без ручне потврде,1,бод
+БОЕ,3,ok,three_letter_review,кратка реч без ручне потврде,1,боа
+БОИ,3,ok,three_letter_review,кратка реч без ручне потврде,1,боа
+БОК,3,ok,three_letter_review,кратка реч без ручне потврде,1,бок
+БОЛ,3,ok,three_letter_review,кратка реч без ручне потврде,1,бол
+БОМ,3,ok,three_letter_review,кратка реч без ручне потврде,1,бом
+БОН,3,home_only,home_beta_review,важи само у home_beta режиму,1,бон
+БОО,3,ok,three_letter_review,кратка реч без ручне потврде,1,боа
+БОР,3,home_only,home_beta_review,важи само у home_beta режиму,1,бор
+БОС,3,ok,three_letter_review,кратка реч без ручне потврде,1,бос
+БОТ,3,ok,three_letter_review,кратка реч без ручне потврде,1,бот
+БОУ,3,ok,three_letter_review,кратка реч без ручне потврде,1,боа
+БОЦ,3,ok,three_letter_review,кратка реч без ручне потврде,1,боц
+БРЕ,3,ok,three_letter_review,кратка реч без ручне потврде,1,бре
+БРЗ,3,ok,three_letter_review,кратка реч без ручне потврде,1,брз
+БРК,3,ok,three_letter_review,кратка реч без ручне потврде,1,брк
+БРР,3,ok,three_letter_review,кратка реч без ручне потврде,1,брр
+БРЧ,3,ok,three_letter_review,кратка реч без ручне потврде,1,брч
+БУЂ,3,ok,three_letter_review,кратка реч без ручне потврде,1,буђ
+БУЋ,3,ok,three_letter_review,кратка реч без ручне потврде,1,бућ
+БУД,3,ok,three_letter_review,кратка реч без ручне потврде,1,буд
+БУК,3,ok,three_letter_review,кратка реч без ручне потврде,1,бук
+БУМ,3,ok,three_letter_review,кратка реч без ручне потврде,1,бум
+БУП,3,ok,three_letter_review,кратка реч без ручне потврде,1,буп
+БУС,3,ok,three_letter_review,кратка реч без ручне потврде,1,бус
+БУТ,3,ok,three_letter_review,кратка реч без ручне потврде,1,бут
+ВАЈ,3,ok,three_letter_review,кратка реч без ручне потврде,1,вај
+ВАБ,3,ok,three_letter_review,кратка реч без ручне потврде,1,ваб
+ВАЛ,3,ok,three_letter_review,кратка реч без ручне потврде,1,вал
+ВАМ,3,ok,three_letter_review,кратка реч без ручне потврде,1,ви
+ВАН,3,ok,three_letter_review,кратка реч без ручне потврде,1,ван
+ВАР,3,ok,three_letter_review,кратка реч без ручне потврде,1,вар
+ВАС,3,ok,three_letter_review,кратка реч без ручне потврде,1,ви
+ВАТ,3,ok,three_letter_review,кратка реч без ручне потврде,1,ват
+ВАУ,3,ok,three_letter_review,кратка реч без ручне потврде,1,вау
+ВАШ,3,ok,three_letter_review,кратка реч без ручне потврде,1,ваш
+ВЕЈ,3,ok,three_letter_review,кратка реч без ручне потврде,1,вејати
+ВЕЋ,3,ok,three_letter_review,кратка реч без ручне потврде,1,већ
+ВЕБ,3,ok,three_letter_review,кратка реч без ручне потврде,1,веб
+ВЕЗ,3,ok,three_letter_review,кратка реч без ручне потврде,1,вез
+ВЕК,3,ok,three_letter_review,кратка реч без ручне потврде,1,век
+ВЕО,3,ok,three_letter_review,кратка реч без ручне потврде,1,вео
+ВЕС,3,home_only,home_beta_review,важи само у home_beta режиму,1,вес
+ВЕШ,3,ok,three_letter_review,кратка реч без ручне потврде,1,веш
+ВИЈ,3,ok,three_letter_review,кратка реч без ручне потврде,2,вити вијати
+ВИД,3,home_only,home_beta_review,важи само у home_beta режиму,1,вид
+ВИО,3,ok,three_letter_review,кратка реч без ручне потврде,1,вити
+ВИР,3,ok,three_letter_review,кратка реч без ручне потврде,1,вир
+ВИС,3,home_only,home_beta_review,важи само у home_beta режиму,1,вис
+ВИТ,3,home_only,home_beta_review,важи само у home_beta режиму,1,вит
+ВИХ,3,ok,three_letter_review,кратка реч без ручне потврде,1,вити
+ВИЦ,3,ok,three_letter_review,кратка реч без ручне потврде,1,виц
+ВОЂ,3,ok,three_letter_review,кратка реч без ручне потврде,1,вођ
+ВОЊ,3,ok,three_letter_review,кратка реч без ручне потврде,1,воњ
+ВОД,3,ok,three_letter_review,кратка реч без ручне потврде,1,вод
+ВОЗ,3,ok,three_letter_review,кратка реч без ручне потврде,1,воз
+ВОЧ,3,ok,three_letter_review,кратка реч без ручне потврде,1,воч
+ВРГ,3,ok,three_letter_review,кратка реч без ручне потврде,1,врг
+ВРД,3,ok,three_letter_review,кратка реч без ручне потврде,1,врд
+ВРИ,3,ok,three_letter_review,кратка реч без ручне потврде,2,врети врити
+ВРР,3,ok,three_letter_review,кратка реч без ручне потврде,1,врр
+ВРТ,3,ok,three_letter_review,кратка реч без ручне потврде,1,врт
+ВРУ,3,ok,three_letter_review,кратка реч без ручне потврде,2,врети врити
+ВРХ,3,ok,three_letter_review,кратка реч без ручне потврде,1,врх
+ВРЦ,3,ok,three_letter_review,кратка реч без ручне потврде,1,врц
+ВРЧ,3,ok,three_letter_review,кратка реч без ручне потврде,1,врч
+ВУК,3,ok,three_letter_review,кратка реч без ручне потврде,1,вук
+ВУС,3,home_only,home_beta_review,важи само у home_beta режиму,1,вус
+ГЂА,3,ok,three_letter_review,кратка реч без ручне потврде,1,гђа
+ГЊИ,3,ok,three_letter_review,кратка реч без ручне потврде,1,гњити
+ГАЈ,3,home_only,home_beta_review,важи само у home_beta режиму,1,гај
+ГАД,3,ok,three_letter_review,кратка реч без ручне потврде,1,гад
+ГАЗ,3,ok,three_letter_review,кратка реч без ручне потврде,1,газ
+ГАК,3,home_only,home_beta_review,важи само у home_beta режиму,1,гак
+ГАР,3,ok,three_letter_review,кратка реч без ручне потврде,1,гар
+ГАС,3,ok,three_letter_review,кратка реч без ручне потврде,1,гас
+ГАТ,3,ok,three_letter_review,кратка реч без ручне потврде,1,гат
+ГАФ,3,ok,three_letter_review,кратка реч без ручне потврде,1,гаф
+ГДЕ,3,ok,three_letter_review,кратка реч без ручне потврде,1,где
+ГЕЈ,3,ok,three_letter_review,кратка реч без ручне потврде,1,геј
+ГЕГ,3,ok,three_letter_review,кратка реч без ручне потврде,1,гег
+ГЕЛ,3,ok,three_letter_review,кратка реч без ручне потврде,1,гел
+ГЕМ,3,ok,three_letter_review,кратка реч без ручне потврде,1,гем
+ГЕН,3,ok,three_letter_review,кратка реч без ручне потврде,1,ген
+ГЕО,3,ok,three_letter_review,кратка реч без ручне потврде,1,гео
+ГИБ,3,home_only,home_beta_review,важи само у home_beta режиму,1,гиб
+ГИС,3,ok,three_letter_review,кратка реч без ручне потврде,1,гис
+ГИТ,3,ok,three_letter_review,кратка реч без ручне потврде,1,гит
+ГИЦ,3,ok,three_letter_review,кратка реч без ручне потврде,1,гиц
+ГЛЕ,3,ok,three_letter_review,кратка реч без ручне потврде,1,гле
+ГНУ,3,ok,three_letter_review,кратка реч без ручне потврде,1,гну
+ГОЈ,3,ok,three_letter_review,кратка реч без ручне потврде,2,гој гојити
+ГОА,3,ok,three_letter_review,кратка реч без ручне потврде,1,го
+ГОД,3,ok,three_letter_review,кратка реч без ручне потврде,1,год
+ГОЛ,3,ok,three_letter_review,кратка реч без ручне потврде,1,гол
+ГОУ,3,ok,three_letter_review,кратка реч без ручне потврде,1,го
+ГОЧ,3,home_only,home_beta_review,важи само у home_beta режиму,1,гоч
+ГРА,3,ok,three_letter_review,кратка реч без ручне потврде,1,гра
+ГРБ,3,ok,three_letter_review,кратка реч без ручне потврде,1,грб
+ГРК,3,home_only,home_beta_review,важи само у home_beta режиму,1,грк
+ГРМ,3,ok,three_letter_review,кратка реч без ручне потврде,1,грм
+ГРО,3,ok,three_letter_review,кратка реч без ручне потврде,1,гро
+ГРР,3,ok,three_letter_review,кратка реч без ручне потврде,1,грр
+ГРУ,3,ok,three_letter_review,кратка реч без ручне потврде,1,гру
+ГРЧ,3,ok,three_letter_review,кратка реч без ручне потврде,1,грч
+ГУЊ,3,ok,three_letter_review,кратка реч без ручне потврде,1,гуњ
+ГУЋ,3,ok,three_letter_review,кратка реч без ручне потврде,1,гућ
+ГУЗ,3,ok,three_letter_review,кратка реч без ручне потврде,1,гуз
+ГУК,3,ok,three_letter_review,кратка реч без ручне потврде,1,гук
+ГУС,3,ok,three_letter_review,кратка реч без ручне потврде,1,гус
+ГУТ,3,ok,three_letter_review,кратка реч без ручне потврде,1,гут
+ГУЦ,3,ok,three_letter_review,кратка реч без ручне потврде,1,гуц
+ДЈЕ,3,ok,three_letter_review,кратка реч без ручне потврде,1,дјети
+ДАЈ,3,ok,three_letter_review,кратка реч без ручне потврде,3,давати дати дај
+ДАЉ,3,home_only,home_beta_review,важи само у home_beta режиму,1,даљ
+ДАМ,3,ok,three_letter_review,кратка реч без ручне потврде,1,дати
+ДАН,3,ok,three_letter_review,кратка реч без ручне потврде,1,дан
+ДАО,3,ok,three_letter_review,кратка реч без ручне потврде,1,дати
+ДАР,3,ok,three_letter_review,кратка реч без ручне потврде,1,дар
+ДАТ,3,ok,three_letter_review,кратка реч без ручне потврде,1,дат
+ДАХ,3,ok,three_letter_review,кратка реч без ручне потврде,1,дах
+ДАШ,3,ok,three_letter_review,кратка реч без ручне потврде,1,дати
+ДВА,3,ok,three_letter_review,кратка реч без ручне потврде,1,два
+ДВЕ,3,ok,three_letter_review,кратка реч без ручне потврде,1,две
+ДЕД,3,ok,three_letter_review,кратка реч без ручне потврде,1,дед
+ДЕЛ,3,home_only,home_beta_review,важи само у home_beta режиму,1,дел
+ДЕО,3,ok,three_letter_review,кратка реч без ручне потврде,1,део
+ДЕФ,3,ok,three_letter_review,кратка реч без ручне потврде,1,деф
+ДЕЧ,3,home_only,home_beta_review,важи само у home_beta режиму,1,деч
+ДИВ,3,ok,three_letter_review,кратка реч без ручне потврде,1,див
+ДИЛ,3,ok,three_letter_review,кратка реч без ручне потврде,1,дил
+ДИМ,3,ok,three_letter_review,кратка реч без ручне потврде,1,дим
+ДИО,3,ok,three_letter_review,кратка реч без ручне потврде,2,дио дјети
+ДНА,3,ok,three_letter_review,кратка реч без ручне потврде,1,дно
+ДНО,3,ok,three_letter_review,кратка реч без ручне потврде,1,дно
+ДНУ,3,ok,three_letter_review,кратка реч без ручне потврде,1,дно
+ДОЈ,3,ok,three_letter_review,кратка реч без ручне потврде,1,дојити
+ДОБ,3,ok,three_letter_review,кратка реч без ручне потврде,1,доб
+ДОК,3,ok,three_letter_review,кратка реч без ручне потврде,1,док
+ДОЛ,3,home_only,home_beta_review,важи само у home_beta режиму,1,дол
+ДОМ,3,ok,three_letter_review,кратка реч без ручне потврде,1,дом
+ДОН,3,home_only,home_beta_review,важи само у home_beta режиму,1,дон
+ДОЦ,3,ok,three_letter_review,кратка реч без ручне потврде,1,доц
+ДРП,3,ok,three_letter_review,кратка реч без ручне потврде,1,дрп
+ДУА,3,ok,three_letter_review,кратка реч без ручне потврде,1,дуо
+ДУБ,3,home_only,home_beta_review,важи само у home_beta режиму,1,дуб
+ДУГ,3,ok,three_letter_review,кратка реч без ручне потврде,1,дуг
+ДУД,3,ok,three_letter_review,кратка реч без ручне потврде,1,дуд
+ДУЖ,3,ok,three_letter_review,кратка реч без ручне потврде,1,дуж
+ДУИ,3,ok,three_letter_review,кратка реч без ручне потврде,1,дуж
+ДУМ,3,ok,three_letter_review,кратка реч без ручне потврде,1,дум
+ДУО,3,ok,three_letter_review,кратка реч без ручне потврде,1,дуо
+ДУР,3,ok,three_letter_review,кратка реч без ручне потврде,1,дур
+ДУУ,3,ok,three_letter_review,кратка реч без ручне потврде,1,дуо
+ДУХ,3,ok,three_letter_review,кратка реч без ручне потврде,1,дух
+ЕЈА,3,ok,three_letter_review,кратка реч без ручне потврде,1,еја
+ЕЈЕ,3,ok,three_letter_review,кратка реч без ручне потврде,1,еја
+ЕЈИ,3,ok,three_letter_review,кратка реч без ручне потврде,1,еја
+ЕЈО,3,ok,three_letter_review,кратка реч без ручне потврде,1,еја
+ЕЈР,3,home_only,home_beta_review,важи само у home_beta режиму,1,ејр
+ЕЈУ,3,ok,three_letter_review,кратка реч без ручне потврде,1,еја
+ЕВО,3,ok,three_letter_review,кратка реч без ручне потврде,1,ево
+ЕГА,3,ok,three_letter_review,кратка реч без ручне потврде,1,его
+ЕГО,3,ok,three_letter_review,кратка реч без ручне потврде,1,его
+ЕГУ,3,ok,three_letter_review,кратка реч без ручне потврде,1,его
+ЕКА,3,ok,three_letter_review,кратка реч без ручне потврде,1,екати
+ЕКС,3,ok,three_letter_review,кратка реч без ручне потврде,1,екс
+ЕМУ,3,ok,three_letter_review,кратка реч без ручне потврде,1,ему
+ЕНЕ,3,ok,three_letter_review,кратка реч без ручне потврде,1,ене
+ЕНО,3,ok,three_letter_review,кратка реч без ручне потврде,1,ено
+ЕОН,3,ok,three_letter_review,кратка реч без ручне потврде,1,еон
+ЕПА,3,ok,three_letter_review,кратка реч без ручне потврде,1,еп
+ЕПЕ,3,ok,three_letter_review,кратка реч без ручне потврде,1,еп
+ЕПУ,3,ok,three_letter_review,кратка реч без ручне потврде,1,еп
+ЕРА,3,home_only,home_beta_review,важи само у home_beta режиму,1,ера
+ЕРГ,3,ok,three_letter_review,кратка реч без ручне потврде,1,ерг
+ЕРД,3,home_only,home_beta_review,важи само у home_beta режиму,1,ерд
+ЕРЕ,3,home_only,home_beta_review,важи само у home_beta режиму,1,ера
+ЕРИ,3,home_only,home_beta_review,важи само у home_beta режиму,1,ера
+ЕРЛ,3,ok,three_letter_review,кратка реч без ручне потврде,1,ерл
+ЕРО,3,home_only,home_beta_review,важи само у home_beta режиму,1,ера
+ЕРУ,3,home_only,home_beta_review,важи само у home_beta режиму,1,ера
+ЕТА,3,ok,three_letter_review,кратка реч без ручне потврде,1,ета
+ЕТО,3,ok,three_letter_review,кратка реч без ручне потврде,1,ето
+ЕФЕ,3,ok,three_letter_review,кратка реч без ручне потврде,1,ефе
+ЕХА,3,ok,three_letter_review,кратка реч без ручне потврде,1,ехо
+ЕХО,3,ok,three_letter_review,кратка реч без ручне потврде,1,ехо
+ЕХУ,3,ok,three_letter_review,кратка реч без ручне потврде,1,ехо
+ЖЊЕ,3,ok,three_letter_review,кратка реч без ручне потврде,1,жњети
+ЖЊИ,3,ok,three_letter_review,кратка реч без ручне потврде,2,жети жњети
+ЖЊУ,3,ok,three_letter_review,кратка реч без ручне потврде,1,жњети
+ЖАД,3,ok,three_letter_review,кратка реч без ручне потврде,1,жад
+ЖАЛ,3,ok,three_letter_review,кратка реч без ручне потврде,1,жал
+ЖАМ,3,home_only,home_beta_review,важи само у home_beta режиму,1,жам
+ЖАО,3,ok,three_letter_review,кратка реч без ручне потврде,1,жао
+ЖАР,3,ok,three_letter_review,кратка реч без ручне потврде,1,жар
+ЖЕЂ,3,ok,three_letter_review,кратка реч без ручне потврде,1,жеђ
+ЖЕО,3,ok,three_letter_review,кратка реч без ручне потврде,1,жети
+ЖЕХ,3,ok,three_letter_review,кратка реч без ручне потврде,1,жети
+ЖИВ,3,ok,three_letter_review,кратка реч без ручне потврде,1,жив
+ЖИГ,3,ok,three_letter_review,кратка реч без ручне потврде,1,жиг
+ЖИР,3,ok,three_letter_review,кратка реч без ручне потврде,1,жир
+ЖУЉ,3,ok,three_letter_review,кратка реч без ручне потврде,1,жуљ
+ЖУР,3,home_only,home_beta_review,важи само у home_beta режиму,1,жур
+ЖУТ,3,ok,three_letter_review,кратка реч без ручне потврде,1,жут
+ЖУЧ,3,ok,three_letter_review,кратка реч без ручне потврде,1,жуч
+ЗЈА,3,ok,three_letter_review,кратка реч без ручне потврде,1,зјати
+ЗАО,3,ok,three_letter_review,кратка реч без ручне потврде,1,зао
+ЗАР,3,ok,three_letter_review,кратка реч без ручне потврде,1,зар
+ЗБИ,3,ok,three_letter_review,кратка реч без ручне потврде,1,збити
+ЗБО,3,ok,three_letter_review,кратка реч без ручне потврде,1,збости
+ЗВР,3,ok,three_letter_review,кратка реч без ручне потврде,1,звр
+ЗДА,3,ok,three_letter_review,кратка реч без ручне потврде,1,здати
+ЗДИ,3,ok,three_letter_review,кратка реч без ручне потврде,1,здјети
+ЗЕВ,3,ok,three_letter_review,кратка реч без ручне потврде,1,зев
+ЗЕН,3,ok,three_letter_review,кратка реч без ручне потврде,1,зен
+ЗЕТ,3,ok,three_letter_review,кратка реч без ручне потврде,1,зет
+ЗЕЦ,3,ok,three_letter_review,кратка реч без ручне потврде,1,зец
+ЗИБ,3,ok,three_letter_review,кратка реч без ручне потврде,1,зиб
+ЗИД,3,ok,three_letter_review,кратка реч без ручне потврде,1,зид
+ЗИП,3,ok,three_letter_review,кратка реч без ручне потврде,1,зип
+ЗЛА,3,ok,three_letter_review,кратка реч без ручне потврде,2,зао зло
+ЗЛЕ,3,ok,three_letter_review,кратка реч без ручне потврде,1,зао
+ЗЛИ,3,ok,three_letter_review,кратка реч без ручне потврде,1,зао
+ЗЛО,3,ok,three_letter_review,кратка реч без ручне потврде,2,зао зло
+ЗЛУ,3,ok,three_letter_review,кратка реч без ручне потврде,2,зао зло
+ЗНА,3,ok,three_letter_review,кратка реч без ручне потврде,1,знати
+ЗОБ,3,ok,three_letter_review,кратка реч без ручне потврде,1,зоб
+ЗОВ,3,ok,three_letter_review,кратка реч без ручне потврде,1,зов
+ЗОО,3,ok,three_letter_review,кратка реч без ручне потврде,1,зоо
+ЗОР,3,ok,three_letter_review,кратка реч без ручне потврде,1,зор
+ЗРЕ,3,ok,three_letter_review,кратка реч без ручне потврде,2,зрети зријети
+ЗРИ,3,ok,three_letter_review,кратка реч без ручне потврде,2,зрети зријети
+ЗРО,3,ok,three_letter_review,кратка реч без ручне потврде,1,зријети
+ЗРУ,3,ok,three_letter_review,кратка реч без ручне потврде,2,зрети зријети
+ЗУЈ,3,ok,three_letter_review,кратка реч без ручне потврде,1,зуј
+ЗУБ,3,ok,three_letter_review,кратка реч без ручне потврде,1,зуб
+ЗУК,3,ok,three_letter_review,кратка реч без ручне потврде,1,зук
+ЗУМ,3,ok,three_letter_review,кратка реч без ручне потврде,1,зум
+ИЈУ,3,ok,three_letter_review,кратка реч без ручне потврде,1,ију
+ИЊА,3,ok,three_letter_review,кратка реч без ручне потврде,1,иње
+ИЊЕ,3,ok,three_letter_review,кратка реч без ручне потврде,1,иње
+ИЊУ,3,ok,three_letter_review,кратка реч без ручне потврде,1,иње
+ИЋА,3,ok,three_letter_review,кратка реч без ручне потврде,1,иће
+ИЋЕ,3,ok,three_letter_review,кратка реч без ручне потврде,1,иће
+ИЋИ,3,ok,three_letter_review,кратка реч без ручне потврде,1,ићи
+ИЋУ,3,ok,three_letter_review,кратка реч без ручне потврде,1,иће
+ИВА,3,home_only,home_beta_review,важи само у home_beta режиму,1,ива
+ИВЕ,3,home_only,home_beta_review,важи само у home_beta режиму,1,ива
+ИВИ,3,home_only,home_beta_review,важи само у home_beta режиму,1,ива
+ИВО,3,home_only,home_beta_review,важи само у home_beta режиму,1,ива
+ИВУ,3,home_only,home_beta_review,важи само у home_beta режиму,1,ива
+ИДЕ,3,ok,three_letter_review,кратка реч без ручне потврде,1,ићи
+ИДИ,3,ok,three_letter_review,кратка реч без ручне потврде,1,ићи
+ИДО,3,ok,three_letter_review,кратка реч без ручне потврде,1,идо
+ИДУ,3,ok,three_letter_review,кратка реч без ручне потврде,1,ићи
+ИЖЕ,3,ok,three_letter_review,кратка реч без ручне потврде,1,иже
+ИЗА,3,ok,three_letter_review,кратка реч без ручне потврде,1,иза
+ИЗУ,3,ok,three_letter_review,кратка реч без ручне потврде,1,изути
+ИКО,3,ok,three_letter_review,кратка реч без ручне потврде,1,ико
+ИКС,3,ok,three_letter_review,кратка реч без ручне потврде,1,икс
+ИЛИ,3,ok,three_letter_review,кратка реч без ручне потврде,1,или
+ИМА,3,ok,three_letter_review,кратка реч без ручне потврде,1,имати
+ИМЕ,3,ok,three_letter_review,кратка реч без ручне потврде,1,име
+ИНА,3,ok,three_letter_review,кратка реч без ручне потврде,1,ини
+ИНГ,3,ok,three_letter_review,кратка реч без ручне потврде,1,инг
+ИНД,3,home_only,home_beta_review,важи само у home_beta режиму,1,инд
+ИНЕ,3,ok,already_marked_review,већ додато у review override,1,ини
+ИНЖ,3,ok,three_letter_review,кратка реч без ручне потврде,1,инж
+ИНИ,3,ok,three_letter_review,кратка реч без ручне потврде,1,ини
+ИНО,3,ok,three_letter_review,кратка реч без ручне потврде,1,ини
+ИНУ,3,ok,three_letter_review,кратка реч без ручне потврде,1,ини
+ИНЧ,3,ok,three_letter_review,кратка реч без ручне потврде,1,инч
+ИОН,3,ok,three_letter_review,кратка реч без ручне потврде,1,ион
+ИРИ,3,home_only,home_beta_review,важи само у home_beta режиму,1,ири
+ИСТ,3,home_only,home_beta_review,важи само у home_beta режиму,1,ист
+ИТД,3,ok,three_letter_review,кратка реч без ручне потврде,1,итд
+ИХА,3,ok,three_letter_review,кратка реч без ручне потврде,1,иха
+ИХУ,3,ok,three_letter_review,кратка реч без ручне потврде,1,иху
+КЋИ,3,ok,three_letter_review,кратка реч без ручне потврде,1,кћер
+КАЈ,3,ok,three_letter_review,кратка реч без ручне потврде,1,кајати
+КАЉ,3,ok,three_letter_review,кратка реч без ручне потврде,1,каљ
+КАЋ,3,home_only,home_beta_review,важи само у home_beta режиму,1,каћ
+КАД,3,ok,three_letter_review,кратка реч без ручне потврде,1,кад
+КАЛ,3,ok,three_letter_review,кратка реч без ручне потврде,1,кал
+КАМ,3,ok,already_marked_review,већ додато у review override,1,кам
+КАН,3,ok,three_letter_review,кратка реч без ручне потврде,1,кан
+КАО,3,ok,three_letter_review,кратка реч без ручне потврде,1,као
+КАП,3,ok,three_letter_review,кратка реч без ручне потврде,1,кап
+КАС,3,ok,three_letter_review,кратка реч без ручне потврде,1,кас
+КАТ,3,ok,three_letter_review,кратка реч без ручне потврде,1,кат
+КВА,3,ok,three_letter_review,кратка реч без ручне потврде,1,ква
+КВЕ,3,ok,three_letter_review,кратка реч без ручне потврде,1,кве
+КЕЈ,3,ok,three_letter_review,кратка реч без ручне потврде,1,кеј
+КЕЉ,3,ok,three_letter_review,кратка реч без ручне потврде,1,кељ
+КЕЗ,3,ok,three_letter_review,кратка реч без ручне потврде,1,кез
+КЕП,3,ok,three_letter_review,кратка реч без ручне потврде,1,кеп
+КЕР,3,ok,three_letter_review,кратка реч без ручне потврде,1,кер
+КЕЦ,3,ok,three_letter_review,кратка реч без ручне потврде,1,кец
+КЕЧ,3,ok,three_letter_review,кратка реч без ручне потврде,1,кеч
+КЕШ,3,home_only,home_beta_review,важи само у home_beta режиму,1,кеш
+КИК,3,home_only,home_beta_review,важи само у home_beta режиму,1,кик
+КИЛ,3,home_only,home_beta_review,важи само у home_beta режиму,1,кил
+КИМ,3,ok,likely_keep_seed,очигледна честа функционална реч/узвик,1,ко
+КИП,3,ok,three_letter_review,кратка реч без ручне потврде,1,кип
+КИР,3,home_only,home_beta_review,важи само у home_beta режиму,1,кир
+КИТ,3,ok,three_letter_review,кратка реч без ручне потврде,1,кит
+КИЧ,3,ok,three_letter_review,кратка реч без ручне потврде,1,кич
+КЛО,3,ok,three_letter_review,кратка реч без ручне потврде,1,кло
+КМЕ,3,ok,three_letter_review,кратка реч без ручне потврде,1,кме
+КНА,3,ok,three_letter_review,кратка реч без ручне потврде,1,кна
+КНЕ,3,ok,three_letter_review,кратка реч без ручне потврде,1,кна
+КНИ,3,ok,three_letter_review,кратка реч без ручне потврде,2,кна книти
+КНО,3,ok,three_letter_review,кратка реч без ручне потврде,1,кна
+КНУ,3,ok,three_letter_review,кратка реч без ручне потврде,2,кна книти
+КОЊ,3,ok,three_letter_review,кратка реч без ручне потврде,1,коњ
+КОБ,3,ok,three_letter_review,кратка реч без ручне потврде,1,коб
+КОВ,3,ok,three_letter_review,кратка реч без ручне потврде,1,ков
+КОГ,3,ok,three_letter_review,кратка реч без ручне потврде,1,ко
+КОД,3,ok,three_letter_review,кратка реч без ручне потврде,1,код
+КОМ,3,ok,three_letter_review,кратка реч без ручне потврде,2,ко ком
+КОП,3,ok,three_letter_review,кратка реч без ручне потврде,1,коп
+КОР,3,ok,three_letter_review,кратка реч без ручне потврде,1,кор
+КОС,3,home_only,home_beta_review,важи само у home_beta режиму,1,кос
+КОТ,3,home_only,home_beta_review,важи само у home_beta режиму,1,кот
+КОХ,3,ok,three_letter_review,кратка реч без ручне потврде,1,кох
+КОШ,3,ok,three_letter_review,кратка реч без ручне потврде,1,кош
+КРЊ,3,ok,three_letter_review,кратка реч без ручне потврде,1,крњ
+КРА,3,ok,three_letter_review,кратка реч без ручне потврде,1,кра
+КРВ,3,ok,three_letter_review,кратка реч без ручне потврде,1,крв
+КРЕ,3,ok,three_letter_review,кратка реч без ручне потврде,1,кре
+КРИ,3,ok,three_letter_review,кратка реч без ручне потврде,2,кри крити
+КРК,3,home_only,home_beta_review,важи само у home_beta режиму,1,крк
+КРТ,3,ok,three_letter_review,кратка реч без ручне потврде,1,крт
+КРХ,3,ok,three_letter_review,кратка реч без ручне потврде,1,крх
+КРЦ,3,ok,three_letter_review,кратка реч без ручне потврде,1,крц
+КРШ,3,ok,three_letter_review,кратка реч без ручне потврде,1,крш
+КСИ,3,ok,three_letter_review,кратка реч без ручне потврде,1,кси
+КУЈ,3,ok,three_letter_review,кратка реч без ручне потврде,1,ковати
+КУБ,3,ok,three_letter_review,кратка реч без ручне потврде,1,куб
+КУД,3,ok,three_letter_review,кратка реч без ручне потврде,1,куд
+КУК,3,home_only,home_beta_review,важи само у home_beta режиму,1,кук
+КУЛ,3,ok,three_letter_review,кратка реч без ручне потврде,1,кул
+КУМ,3,ok,three_letter_review,кратка реч без ручне потврде,1,кум
+КУП,3,ok,three_letter_review,кратка реч без ручне потврде,1,куп
+КУС,3,ok,three_letter_review,кратка реч без ручне потврде,1,кус
+КУТ,3,ok,three_letter_review,кратка реч без ручне потврде,1,кут
+КУЦ,3,ok,three_letter_review,кратка реч без ручне потврде,1,куц
+КУШ,3,ok,three_letter_review,кратка реч без ручне потврде,1,куш
+ЛАЈ,3,ok,three_letter_review,кратка реч без ручне потврде,1,лајати
+ЛАБ,3,ok,three_letter_review,кратка реч без ручне потврде,1,лаб
+ЛАВ,3,ok,three_letter_review,кратка реч без ручне потврде,1,лав
+ЛАЖ,3,ok,three_letter_review,кратка реч без ручне потврде,1,лаж
+ЛАЗ,3,ok,three_letter_review,кратка реч без ручне потврде,1,лаз
+ЛАК,3,ok,three_letter_review,кратка реч без ручне потврде,1,лак
+ЛАН,3,ok,three_letter_review,кратка реч без ручне потврде,1,лан
+ЛАТ,3,ok,three_letter_review,кратка реч без ручне потврде,1,лат
+ЛАФ,3,ok,three_letter_review,кратка реч без ручне потврде,1,лаф
+ЛЕЈ,3,ok,three_letter_review,кратка реч без ручне потврде,1,леј
+ЛЕЊ,3,ok,three_letter_review,кратка реч без ручне потврде,1,лењ
+ЛЕВ,3,ok,three_letter_review,кратка реч без ручне потврде,1,лев
+ЛЕД,3,ok,three_letter_review,кратка реч без ручне потврде,1,лед
+ЛЕК,3,ok,three_letter_review,кратка реч без ручне потврде,1,лек
+ЛЕМ,3,home_only,home_beta_review,важи само у home_beta режиму,1,лем
+ЛЕН,3,ok,three_letter_review,кратка реч без ручне потврде,1,лен
+ЛЕП,3,ok,three_letter_review,кратка реч без ручне потврде,1,леп
+ЛЕР,3,ok,three_letter_review,кратка реч без ручне потврде,1,лер
+ЛЕС,3,ok,three_letter_review,кратка реч без ручне потврде,1,лес
+ЛЕТ,3,ok,three_letter_review,кратка реч без ручне потврде,1,лет
+ЛЕЦ,3,home_only,home_beta_review,важи само у home_beta режиму,1,лец
+ЛЕШ,3,ok,three_letter_review,кратка реч без ручне потврде,1,леш
+ЛИЈ,3,ok,three_letter_review,кратка реч без ручне потврде,1,лити
+ЛИВ,3,home_only,home_beta_review,важи само у home_beta режиму,1,лив
+ЛИЗ,3,ok,three_letter_review,кратка реч без ручне потврде,1,лиз
+ЛИК,3,ok,three_letter_review,кратка реч без ручне потврде,1,лик
+ЛИЛ,3,home_only,home_beta_review,важи само у home_beta режиму,1,лил
+ЛИМ,3,home_only,home_beta_review,важи само у home_beta режиму,1,лим
+ЛИО,3,ok,three_letter_review,кратка реч без ручне потврде,1,лити
+ЛИС,3,home_only,home_beta_review,важи само у home_beta режиму,1,лис
+ЛИХ,3,ok,three_letter_review,кратка реч без ручне потврде,1,лити
+ЛОЂ,3,home_only,home_beta_review,важи само у home_beta режиму,1,лођ
+ЛОЈ,3,ok,three_letter_review,кратка реч без ручне потврде,1,лој
+ЛОБ,3,ok,three_letter_review,кратка реч без ручне потврде,1,лоб
+ЛОВ,3,ok,three_letter_review,кратка реч без ручне потврде,1,лов
+ЛОГ,3,ok,three_letter_review,кратка реч без ручне потврде,1,лог
+ЛОЖ,3,ok,three_letter_review,кратка реч без ручне потврде,1,лож
+ЛОЗ,3,ok,three_letter_review,кратка реч без ручне потврде,1,лоз
+ЛОК,3,home_only,home_beta_review,важи само у home_beta режиму,1,лок
+ЛОМ,3,ok,three_letter_review,кратка реч без ручне потврде,1,лом
+ЛОС,3,ok,three_letter_review,кратка реч без ручне потврде,1,лос
+ЛОТ,3,ok,three_letter_review,кратка реч без ручне потврде,1,лот
+ЛОЦ,3,ok,three_letter_review,кратка реч без ручне потврде,1,лоц
+ЛОШ,3,ok,three_letter_review,кратка реч без ручне потврде,1,лош
+ЛУБ,3,ok,three_letter_review,кратка реч без ручне потврде,1,луб
+ЛУГ,3,home_only,home_beta_review,важи само у home_beta режиму,1,луг
+ЛУД,3,ok,three_letter_review,кратка реч без ручне потврде,1,луд
+ЛУК,3,ok,three_letter_review,кратка реч без ручне потврде,1,лук
+ЛУП,3,ok,three_letter_review,кратка реч без ручне потврде,1,луп
+ЛУЦ,3,ok,three_letter_review,кратка реч без ручне потврде,1,луц
+ЛУЧ,3,ok,three_letter_review,кратка реч без ручне потврде,1,луч
+МАЈ,3,ok,three_letter_review,кратка реч без ручне потврде,2,мај мајати
+МАЉ,3,ok,three_letter_review,кратка реч без ручне потврде,1,маљ
+МАГ,3,ok,three_letter_review,кратка реч без ручне потврде,1,маг
+МАЗ,3,ok,three_letter_review,кратка реч без ручне потврде,1,маз
+МАК,3,ok,three_letter_review,кратка реч без ручне потврде,1,мак
+МАЛ,3,ok,three_letter_review,кратка реч без ручне потврде,1,мал
+МАР,3,ok,three_letter_review,кратка реч без ручне потврде,1,мар
+МАТ,3,home_only,home_beta_review,важи само у home_beta режиму,1,мат
+МАУ,3,ok,three_letter_review,кратка реч без ручне потврде,1,мау
+МАХ,3,ok,three_letter_review,кратка реч без ручне потврде,1,мах
+МАЦ,3,ok,three_letter_review,кратка реч без ручне потврде,1,мац
+МАЧ,3,ok,three_letter_review,кратка реч без ручне потврде,1,мач
+МЕЂ,3,ok,three_letter_review,кратка реч без ручне потврде,1,међ
+МЕД,3,ok,three_letter_review,кратка реч без ручне потврде,1,мед
+МЕК,3,ok,three_letter_review,кратка реч без ручне потврде,1,мек
+МЕМ,3,ok,three_letter_review,кратка реч без ручне потврде,1,мем
+МЕО,3,ok,three_letter_review,кратка реч без ручне потврде,1,мести
+МЕХ,3,ok,three_letter_review,кратка реч без ручне потврде,1,мех
+МЕЧ,3,ok,three_letter_review,кратка реч без ручне потврде,1,меч
+МИЈ,3,ok,three_letter_review,кратка реч без ручне потврде,1,мити
+МИГ,3,home_only,home_beta_review,важи само у home_beta режиму,1,миг
+МИО,3,ok,three_letter_review,кратка реч без ручне потврде,2,мио мити
+МИР,3,ok,three_letter_review,кратка реч без ручне потврде,1,мир
+МИС,3,ok,three_letter_review,кратка реч без ручне потврде,1,мис
+МИТ,3,ok,three_letter_review,кратка реч без ручне потврде,1,мит
+МИХ,3,ok,three_letter_review,кратка реч без ручне потврде,1,мити
+МИЦ,3,ok,three_letter_review,кратка реч без ручне потврде,1,миц
+МИШ,3,ok,three_letter_review,кратка реч без ручне потврде,1,миш
+МНЕ,3,ok,three_letter_review,кратка реч без ручне потврде,1,мнити
+МНИ,3,ok,three_letter_review,кратка реч без ручне потврде,1,мнити
+МОЈ,3,ok,three_letter_review,кратка реч без ручне потврде,1,мој
+МОЋ,3,ok,three_letter_review,кратка реч без ручне потврде,1,моћ
+МОГ,3,ok,three_letter_review,кратка реч без ручне потврде,1,мој
+МОД,3,ok,three_letter_review,кратка реч без ручне потврде,1,мод
+МОЛ,3,home_only,home_beta_review,важи само у home_beta режиму,1,мол
+МОМ,3,ok,three_letter_review,кратка реч без ручне потврде,1,мој
+МРЕ,3,ok,three_letter_review,кратка реч без ручне потврде,2,мрети мријети
+МРИ,3,ok,three_letter_review,кратка реч без ручне потврде,2,мрети мријети
+МРК,3,ok,three_letter_review,кратка реч без ручне потврде,1,мрк
+МРО,3,ok,three_letter_review,кратка реч без ручне потврде,1,мрети
+МРС,3,ok,three_letter_review,кратка реч без ручне потврде,1,мрс
+МРУ,3,ok,three_letter_review,кратка реч без ручне потврде,1,мрети
+МУЉ,3,ok,three_letter_review,кратка реч без ручне потврде,1,муљ
+МУЋ,3,ok,three_letter_review,кратка реч без ручне потврде,1,мућ
+МУЖ,3,ok,three_letter_review,кратка реч без ручне потврде,1,муж
+МУК,3,ok,three_letter_review,кратка реч без ручне потврде,1,мук
+МУР,3,home_only,home_beta_review,важи само у home_beta режиму,1,мур
+МУФ,3,ok,three_letter_review,кратка реч без ручне потврде,1,муф
+МУЦ,3,ok,three_letter_review,кратка реч без ручне потврде,1,муц
+НАЈ,3,ok,three_letter_review,кратка реч без ручне потврде,1,нај
+НАГ,3,ok,three_letter_review,кратка реч без ручне потврде,1,наг
+НАД,3,ok,three_letter_review,кратка реч без ручне потврде,1,над
+НАМ,3,ok,three_letter_review,кратка реч без ручне потврде,1,нас
+НАР,3,ok,three_letter_review,кратка реч без ручне потврде,1,нар
+НАС,3,ok,three_letter_review,кратка реч без ручне потврде,1,нас
+НАШ,3,ok,three_letter_review,кратка реч без ручне потврде,1,наш
+НЕК,3,ok,three_letter_review,кратка реч без ручне потврде,1,нек
+НЕМ,3,ok,three_letter_review,кратка реч без ручне потврде,1,нем
+НЕО,3,ok,three_letter_review,кратка реч без ручне потврде,1,нео
+НЕС,3,home_only,home_beta_review,важи само у home_beta режиму,1,нес
+НЕТ,3,ok,three_letter_review,кратка реч без ручне потврде,1,нет
+НЕЦ,3,ok,three_letter_review,кратка реч без ручне потврде,1,нец
+НИЗ,3,ok,three_letter_review,кратка реч без ручне потврде,1,низ
+НИЛ,3,home_only,home_beta_review,важи само у home_beta режиму,1,нил
+НИН,3,home_only,home_beta_review,важи само у home_beta режиму,1,нин
+НИТ,3,ok,three_letter_review,кратка реч без ручне потврде,1,нит
+НИШ,3,home_only,home_beta_review,важи само у home_beta режиму,1,ниш
+НОЈ,3,ok,three_letter_review,кратка реч без ручне потврде,1,ној
+НОЋ,3,ok,three_letter_review,кратка реч без ручне потврде,1,ноћ
+НОВ,3,ok,three_letter_review,кратка реч без ручне потврде,1,нов
+НОЖ,3,ok,three_letter_review,кратка реч без ручне потврде,1,нож
+НОН,3,ok,three_letter_review,кратка реч без ручне потврде,1,нон
+НОС,3,ok,three_letter_review,кратка реч без ручне потврде,1,нос
+НПР,3,ok,three_letter_review,кратка реч без ручне потврде,1,нпр
+НУЗ,3,ok,three_letter_review,кратка реч без ручне потврде,1,нуз
+НУК,3,home_only,home_beta_review,важи само у home_beta режиму,1,нук
+ОБА,3,ok,three_letter_review,кратка реч без ручне потврде,1,оба
+ОБЕ,3,ok,three_letter_review,кратка реч без ручне потврде,1,обе
+ОБИ,3,ok,three_letter_review,кратка реч без ручне потврде,1,обити
+ОБО,3,ok,three_letter_review,кратка реч без ручне потврде,1,обости
+ОБУ,3,ok,three_letter_review,кратка реч без ручне потврде,1,обути
+ОВА,3,ok,three_letter_review,кратка реч без ручне потврде,1,овај
+ОВЕ,3,ok,three_letter_review,кратка реч без ручне потврде,1,овај
+ОВИ,3,ok,three_letter_review,кратка реч без ручне потврде,2,овај овити
+ОВО,3,ok,three_letter_review,кратка реч без ручне потврде,1,овај
+ОВУ,3,ok,three_letter_review,кратка реч без ручне потврде,1,овај
+ОДА,3,ok,three_letter_review,кратка реч без ручне потврде,2,ода одати
+ОДЕ,3,ok,three_letter_review,кратка реч без ручне потврде,2,ода отићи
+ОДИ,3,ok,three_letter_review,кратка реч без ручне потврде,2,ода одјети
+ОДО,3,ok,three_letter_review,кратка реч без ручне потврде,1,ода
+ОДУ,3,ok,three_letter_review,кратка реч без ручне потврде,2,ода отићи
+ОКА,3,ok,three_letter_review,кратка реч без ручне потврде,2,ока око
+ОКЕ,3,ok,three_letter_review,кратка реч без ручне потврде,1,ока
+ОКИ,3,ok,three_letter_review,кратка реч без ручне потврде,1,ока
+ОКО,3,ok,three_letter_review,кратка реч без ручне потврде,2,ока око
+ОКУ,3,ok,three_letter_review,кратка реч без ручне потврде,2,ока око
+ОЛЕ,3,ok,three_letter_review,кратка реч без ручне потврде,1,оле
+ОМА,3,ok,three_letter_review,кратка реч без ручне потврде,2,ом ома
+ОМЕ,3,home_only,home_beta_review,важи само у home_beta режиму,1,ом
+ОМУ,3,home_only,home_beta_review,важи само у home_beta режиму,1,ом
+ОНА,3,ok,three_letter_review,кратка реч без ручне потврде,1,онај
+ОНЕ,3,ok,three_letter_review,кратка реч без ручне потврде,1,онај
+ОНИ,3,ok,three_letter_review,кратка реч без ручне потврде,1,онај
+ОНО,3,ok,three_letter_review,кратка реч без ручне потврде,2,онај оно
+ОНУ,3,ok,three_letter_review,кратка реч без ручне потврде,1,онај
+ОПА,3,ok,three_letter_review,кратка реч без ручне потврде,1,опа
+ОПИ,3,ok,three_letter_review,кратка реч без ручне потврде,1,опити
+ОРА,3,home_only,home_beta_review,важи само у home_beta режиму,1,оро
+ОРЕ,3,ok,three_letter_review,кратка реч без ручне потврде,2,орати орити
+ОРИ,3,ok,three_letter_review,кратка реч без ручне потврде,2,орати орити
+ОРО,3,home_only,home_beta_review,важи само у home_beta режиму,1,оро
+ОРТ,3,ok,three_letter_review,кратка реч без ручне потврде,1,орт
+ОРУ,3,ok,three_letter_review,кратка реч без ручне потврде,2,орати оро
+ОСА,3,ok,three_letter_review,кратка реч без ручне потврде,1,оса
+ОСЕ,3,ok,three_letter_review,кратка реч без ручне потврде,1,оса
+ОСИ,3,ok,three_letter_review,кратка реч без ручне потврде,2,ос оса
+ОСО,3,ok,three_letter_review,кратка реч без ручне потврде,1,оса
+ОСУ,3,ok,three_letter_review,кратка реч без ручне потврде,2,оса осути
+ОТЕ,3,ok,three_letter_review,кратка реч без ручне потврде,1,отети
+ОХО,3,ok,three_letter_review,кратка реч без ручне потврде,1,охо
+ОЦА,3,ok,three_letter_review,кратка реч без ручне потврде,1,отац
+ОЦЕ,3,ok,three_letter_review,кратка реч без ручне потврде,1,отац
+ОЦИ,3,ok,three_letter_review,кратка реч без ручне потврде,2,отац оци
+ОЦУ,3,ok,three_letter_review,кратка реч без ручне потврде,1,отац
+ОЧЕ,3,ok,three_letter_review,кратка реч без ручне потврде,1,отац
+ОЧИ,3,ok,three_letter_review,кратка реч без ручне потврде,1,око
+ПАЊ,3,ok,three_letter_review,кратка реч без ручне потврде,1,пањ
+ПАБ,3,ok,three_letter_review,кратка реч без ручне потврде,1,паб
+ПАГ,3,home_only,home_beta_review,важи само у home_beta режиму,1,паг
+ПАД,3,ok,three_letter_review,кратка реч без ручне потврде,1,пад
+ПАЖ,3,ok,three_letter_review,кратка реч без ручне потврде,1,паж
+ПАК,3,ok,three_letter_review,кратка реч без ручне потврде,1,пак
+ПАН,3,ok,three_letter_review,кратка реч без ручне потврде,1,пан
+ПАО,3,ok,three_letter_review,кратка реч без ручне потврде,2,пао пасти
+ПАР,3,ok,three_letter_review,кратка реч без ручне потврде,1,пар
+ПАС,3,ok,three_letter_review,кратка реч без ручне потврде,1,пас
+ПАТ,3,ok,three_letter_review,кратка реч без ручне потврде,1,пат
+ПАФ,3,ok,three_letter_review,кратка реч без ручне потврде,1,паф
+ПАХ,3,ok,three_letter_review,кратка реч без ручне потврде,1,пах
+ПЕЋ,3,home_only,home_beta_review,важи само у home_beta режиму,1,пећ
+ПЕВ,3,ok,three_letter_review,кратка реч без ручне потврде,1,пев
+ПЕО,3,ok,three_letter_review,кратка реч без ручне потврде,1,пети
+ПЕТ,3,ok,three_letter_review,кратка реч без ручне потврде,1,пет
+ПЕХ,3,ok,three_letter_review,кратка реч без ручне потврде,2,пети пех
+ПЕЦ,3,ok,three_letter_review,кратка реч без ручне потврде,1,пец
+ПЕШ,3,ok,three_letter_review,кратка реч без ручне потврде,1,пеш
+ПИЈ,3,ok,three_letter_review,кратка реч без ручне потврде,1,пити
+ПИК,3,ok,three_letter_review,кратка реч без ручне потврде,1,пик
+ПИН,3,ok,three_letter_review,кратка реч без ручне потврде,1,пин
+ПИО,3,ok,three_letter_review,кратка реч без ручне потврде,1,пити
+ПИР,3,home_only,home_beta_review,важи само у home_beta режиму,1,пир
+ПИС,3,ok,three_letter_review,кратка реч без ручне потврде,1,пис
+ПИХ,3,ok,three_letter_review,кратка реч без ручне потврде,2,пити пих
+ПИШ,3,ok,three_letter_review,кратка реч без ручне потврде,1,пиш
+ПОЈ,3,ok,three_letter_review,кратка реч без ручне потврде,3,пој појати појити
+ПОД,3,ok,three_letter_review,кратка реч без ручне потврде,1,под
+ПОЛ,3,ok,three_letter_review,кратка реч без ручне потврде,1,пол
+ПОП,3,home_only,home_beta_review,важи само у home_beta режиму,1,поп
+ПОТ,3,home_only,home_beta_review,важи само у home_beta режиму,1,пот
+ПРА,3,ok,three_letter_review,кратка реч без ручне потврде,1,пра
+ПРЕ,3,ok,three_letter_review,кратка реч без ручне потврде,1,пре
+ПРИ,3,ok,three_letter_review,кратка реч без ручне потврде,1,при
+ПРО,3,ok,three_letter_review,кратка реч без ручне потврде,1,про
+ПРЦ,3,ok,three_letter_review,кратка реч без ручне потврде,1,прц
+ПРЧ,3,ok,three_letter_review,кратка реч без ручне потврде,1,прч
+ПСА,3,ok,three_letter_review,кратка реч без ручне потврде,1,пас
+ПСЕ,3,ok,three_letter_review,кратка реч без ручне потврде,1,пас
+ПСИ,3,ok,three_letter_review,кратка реч без ручне потврде,1,пас
+ПСТ,3,ok,three_letter_review,кратка реч без ручне потврде,1,пст
+ПСУ,3,ok,three_letter_review,кратка реч без ручне потврде,1,пас
+ПУЋ,3,ok,three_letter_review,кратка реч без ручне потврде,1,пућ
+ПУБ,3,ok,three_letter_review,кратка реч без ручне потврде,1,пуб
+ПУД,3,ok,three_letter_review,кратка реч без ручне потврде,1,пуд
+ПУЖ,3,ok,three_letter_review,кратка реч без ручне потврде,1,пуж
+ПУК,3,ok,three_letter_review,кратка реч без ручне потврде,1,пук
+ПУН,3,ok,three_letter_review,кратка реч без ручне потврде,1,пун
+ПУП,3,ok,three_letter_review,кратка реч без ручне потврде,1,пуп
+ПУР,3,ok,three_letter_review,кратка реч без ручне потврде,1,пур
+ПУТ,3,ok,three_letter_review,кратка реч без ручне потврде,1,пут
+ПУФ,3,ok,three_letter_review,кратка реч без ручне потврде,1,пуф
+ПУХ,3,ok,three_letter_review,кратка реч без ручне потврде,1,пух
+ПУЦ,3,ok,three_letter_review,кратка реч без ручне потврде,1,пуц
+ПУЧ,3,ok,three_letter_review,кратка реч без ручне потврде,1,пуч
+РЂА,3,ok,three_letter_review,кратка реч без ручне потврде,2,рђа рђати
+РЂЕ,3,ok,three_letter_review,кратка реч без ручне потврде,1,рђа
+РЂИ,3,ok,three_letter_review,кратка реч без ручне потврде,1,рђа
+РЂО,3,ok,three_letter_review,кратка реч без ручне потврде,1,рђа
+РЂУ,3,ok,three_letter_review,кратка реч без ручне потврде,1,рђа
+РАЈ,3,ok,three_letter_review,кратка реч без ручне потврде,1,рај
+РАБ,3,home_only,home_beta_review,важи само у home_beta режиму,1,раб
+РАД,3,ok,three_letter_review,кратка реч без ручне потврде,1,рад
+РАЖ,3,ok,three_letter_review,кратка реч без ручне потврде,1,раж
+РАК,3,home_only,home_beta_review,важи само у home_beta режиму,1,рак
+РАМ,3,home_only,home_beta_review,важи само у home_beta режиму,1,рам
+РАН,3,ok,three_letter_review,кратка реч без ручне потврде,1,ран
+РАТ,3,ok,three_letter_review,кратка реч без ручне потврде,1,рат
+РАФ,3,ok,three_letter_review,кратка реч без ручне потврде,1,раф
+РВЕ,3,home_only,home_beta_review,важи само у home_beta режиму,1,рвати
+РВИ,3,home_only,home_beta_review,важи само у home_beta режиму,1,рвати
+РВУ,3,home_only,home_beta_review,важи само у home_beta режиму,1,рвати
+РГА,3,ok,three_letter_review,кратка реч без ручне потврде,1,ргати
+РЕД,3,ok,three_letter_review,кратка реч без ручне потврде,1,ред
+РЕЗ,3,ok,three_letter_review,кратка реч без ручне потврде,1,рез
+РЕК,3,ok,three_letter_review,кратка реч без ручне потврде,1,рек
+РЕМ,3,home_only,home_beta_review,важи само у home_beta режиму,1,рем
+РЕН,3,home_only,home_beta_review,важи само у home_beta режиму,1,рен
+РЕП,3,ok,three_letter_review,кратка реч без ручне потврде,1,реп
+РЕЧ,3,ok,three_letter_review,кратка реч без ручне потврде,1,реч
+РЕШ,3,ok,three_letter_review,кратка реч без ручне потврде,1,реш
+РЖЕ,3,ok,three_letter_review,кратка реч без ручне потврде,1,рзати
+РЖИ,3,ok,three_letter_review,кратка реч без ручне потврде,1,рзати
+РЖУ,3,ok,three_letter_review,кратка реч без ручне потврде,1,рзати
+РИЂ,3,ok,three_letter_review,кратка реч без ручне потврде,1,риђ
+РИЈ,3,ok,three_letter_review,кратка реч без ручне потврде,1,рити
+РИЊ,3,home_only,home_beta_review,важи само у home_beta режиму,1,рињ
+РИО,3,ok,three_letter_review,кратка реч без ручне потврде,1,рити
+РИС,3,ok,three_letter_review,кратка реч без ручне потврде,1,рис
+РИТ,3,ok,three_letter_review,кратка реч без ручне потврде,1,рит
+РИХ,3,ok,three_letter_review,кратка реч без ручне потврде,1,рити
+РКА,3,ok,three_letter_review,кратка реч без ручне потврде,2,рка ркати
+РКЕ,3,ok,three_letter_review,кратка реч без ручне потврде,1,рка
+РКИ,3,ok,three_letter_review,кратка реч без ручне потврде,1,рка
+РКО,3,ok,three_letter_review,кратка реч без ручне потврде,1,рка
+РКУ,3,ok,three_letter_review,кратка реч без ручне потврде,1,рка
+РОЈ,3,ok,three_letter_review,кратка реч без ручне потврде,2,рој ројити
+РОБ,3,ok,three_letter_review,кратка реч без ручне потврде,1,роб
+РОВ,3,ok,three_letter_review,кратка реч без ручне потврде,1,ров
+РОГ,3,ok,three_letter_review,кратка реч без ручне потврде,1,рог
+РОД,3,ok,three_letter_review,кратка реч без ручне потврде,1,род
+РОК,3,ok,three_letter_review,кратка реч без ручне потврде,1,рок
+РОЛ,3,ok,three_letter_review,кратка реч без ручне потврде,1,рол
+РТА,3,ok,three_letter_review,кратка реч без ручне потврде,1,рт
+РТЕ,3,ok,three_letter_review,кратка реч без ручне потврде,1,рт
+РТИ,3,home_only,home_beta_review,важи само у home_beta режиму,1,рти
+РТУ,3,ok,three_letter_review,кратка реч без ручне потврде,1,рт
+РУЈ,3,ok,three_letter_review,кратка реч без ручне потврде,2,ровати руј
+РУБ,3,ok,three_letter_review,кратка реч без ручне потврде,1,руб
+РУЖ,3,ok,three_letter_review,кратка реч без ручне потврде,1,руж
+РУМ,3,ok,three_letter_review,кратка реч без ручне потврде,1,рум
+РУС,3,home_only,home_beta_review,важи само у home_beta режиму,1,рус
+РЦИ,3,ok,three_letter_review,кратка реч без ручне потврде,1,рка
+СЈА,3,ok,three_letter_review,кратка реч без ручне потврде,1,сјати
+САВ,3,ok,three_letter_review,кратка реч без ручне потврде,1,сав
+САГ,3,ok,three_letter_review,кратка реч без ручне потврде,1,саг
+САД,3,ok,three_letter_review,кратка реч без ручне потврде,1,сад
+САМ,3,ok,three_letter_review,кратка реч без ручне потврде,1,сам
+САН,3,ok,three_letter_review,кратка реч без ручне потврде,1,сан
+САТ,3,ok,three_letter_review,кратка реч без ручне потврде,1,сат
+САЧ,3,ok,three_letter_review,кратка реч без ручне потврде,1,сач
+САШ,3,home_only,already_marked_review,већ додато у review override,1,саш
+СВА,3,ok,three_letter_review,кратка реч без ручне потврде,1,сав
+СВЕ,3,ok,three_letter_review,кратка реч без ручне потврде,2,сав све
+СВИ,3,ok,three_letter_review,кратка реч без ручне потврде,2,сав свити
+СВО,3,ok,three_letter_review,кратка реч без ручне потврде,1,сав
+СВУ,3,ok,three_letter_review,кратка реч без ручне потврде,1,сав
+СЕЈ,3,ok,three_letter_review,кратка реч без ручне потврде,1,сејати
+СЕЊ,3,home_only,home_beta_review,важи само у home_beta режиму,1,сењ
+СЕВ,3,ok,three_letter_review,кратка реч без ручне потврде,1,сев
+СЕД,3,ok,three_letter_review,кратка реч без ручне потврде,1,сед
+СЕМ,3,ok,three_letter_review,кратка реч без ручне потврде,1,сем
+СЕН,3,ok,three_letter_review,кратка реч без ручне потврде,1,сен
+СЕО,3,ok,three_letter_review,кратка реч без ручне потврде,1,сести
+СЕР,3,home_only,home_beta_review,важи само у home_beta режиму,1,сер
+СЕТ,3,ok,three_letter_review,кратка реч без ручне потврде,1,сет
+СЕФ,3,ok,three_letter_review,кратка реч без ручне потврде,1,сеф
+СЕЦ,3,ok,three_letter_review,кратка реч без ручне потврде,1,сец
+СИЈ,3,ok,three_letter_review,кратка реч без ручне потврде,1,сијати
+СИЊ,3,home_only,home_beta_review,важи само у home_beta режиму,1,сињ
+СИВ,3,ok,three_letter_review,кратка реч без ручне потврде,1,сив
+СИН,3,ok,three_letter_review,кратка реч без ручне потврде,1,син
+СИП,3,home_only,home_beta_review,важи само у home_beta режиму,1,сип
+СИР,3,ok,three_letter_review,кратка реч без ручне потврде,1,сир
+СИТ,3,ok,three_letter_review,кратка реч без ручне потврде,1,сит
+СИЦ,3,ok,three_letter_review,кратка реч без ручне потврде,1,сиц
+СКА,3,ok,three_letter_review,кратка реч без ручне потврде,1,ска
+СМЕ,3,ok,three_letter_review,кратка реч без ручне потврде,1,смети
+СМО,3,ok,likely_keep_seed,очигледна честа функционална реч/узвик,1,сам
+СНА,3,ok,three_letter_review,кратка реч без ручне потврде,1,сан
+СНЕ,3,ok,three_letter_review,кратка реч без ручне потврде,3,сан снети снити
+СНИ,3,ok,three_letter_review,кратка реч без ручне потврде,2,снети снити
+СНУ,3,ok,three_letter_review,кратка реч без ручне потврде,2,сан снети
+СОЈ,3,ok,three_letter_review,кратка реч без ручне потврде,1,сој
+СОБ,3,ok,three_letter_review,кратка реч без ручне потврде,1,соб
+СОК,3,ok,three_letter_review,кратка реч без ручне потврде,1,сок
+СОЛ,3,ok,three_letter_review,кратка реч без ручне потврде,1,сол
+СОМ,3,ok,three_letter_review,кратка реч без ручне потврде,1,сом
+СОС,3,ok,three_letter_review,кратка реч без ручне потврде,1,сос
+СОТ,3,home_only,home_beta_review,важи само у home_beta режиму,1,сот
+СОЦ,3,ok,three_letter_review,кратка реч без ручне потврде,1,соц
+СПИ,3,ok,three_letter_review,кратка реч без ручне потврде,2,спати спити
+СРЖ,3,ok,three_letter_review,кратка реч без ручне потврде,1,срж
+СРК,3,ok,three_letter_review,кратка реч без ручне потврде,1,срк
+СРП,3,ok,three_letter_review,кратка реч без ручне потврде,1,срп
+СРХ,3,ok,three_letter_review,кратка реч без ручне потврде,1,срх
+СТЕ,3,ok,likely_keep_seed,очигледна честа функционална реч/узвик,1,сам
+СТО,3,ok,three_letter_review,кратка реч без ручне потврде,1,сто
+СТР,3,ok,three_letter_review,кратка реч без ручне потврде,1,стр
+СТУ,3,ok,three_letter_review,кратка реч без ручне потврде,1,сту
+СУВ,3,ok,three_letter_review,кратка реч без ручне потврде,1,сув
+СУД,3,ok,three_letter_review,кратка реч без ручне потврде,1,суд
+СУП,3,ok,three_letter_review,кратка реч без ручне потврде,1,суп
+СУР,3,ok,three_letter_review,кратка реч без ручне потврде,1,сур
+СУХ,3,ok,three_letter_review,кратка реч без ручне потврде,1,сух
+ТЈА,3,ok,three_letter_review,кратка реч без ручне потврде,1,тја
+ТАЈ,3,ok,three_letter_review,кратка реч без ручне потврде,2,тај тајати
+ТАГ,3,ok,three_letter_review,кратка реч без ручне потврде,1,таг
+ТАД,3,ok,three_letter_review,кратка реч без ручне потврде,1,тад
+ТАК,3,ok,three_letter_review,кратка реч без ручне потврде,1,так
+ТАЛ,3,ok,three_letter_review,кратка реч без ручне потврде,1,тал
+ТАО,3,home_only,home_beta_review,важи само у home_beta режиму,1,тао
+ТАП,3,ok,three_letter_review,кратка реч без ручне потврде,1,тап
+ТАС,3,ok,three_letter_review,кратка реч без ручне потврде,1,тас
+ТАТ,3,ok,three_letter_review,кратка реч без ручне потврде,1,тат
+ТАУ,3,ok,three_letter_review,кратка реч без ручне потврде,1,тау
+ТАЧ,3,ok,three_letter_review,кратка реч без ручне потврде,1,тач
+ТЕЈ,3,ok,three_letter_review,кратка реч без ручне потврде,1,теј
+ТЕГ,3,ok,three_letter_review,кратка реч без ручне потврде,1,тег
+ТЕК,3,ok,three_letter_review,кратка реч без ручне потврде,1,тек
+ТЕЛ,3,home_only,home_beta_review,важи само у home_beta режиму,1,тел
+ТЕН,3,ok,three_letter_review,кратка реч без ручне потврде,1,тен
+ТЕР,3,ok,three_letter_review,кратка реч без ручне потврде,1,тер
+ТЗВ,3,ok,three_letter_review,кратка реч без ручне потврде,1,тзв
+ТИЋ,3,ok,three_letter_review,кратка реч без ручне потврде,1,тић
+ТИК,3,ok,three_letter_review,кратка реч без ручне потврде,1,тик
+ТИЛ,3,ok,three_letter_review,кратка реч без ручне потврде,1,тил
+ТИМ,3,ok,three_letter_review,кратка реч без ручне потврде,2,тај тим
+ТИП,3,ok,three_letter_review,кратка реч без ручне потврде,1,тип
+ТИР,3,home_only,home_beta_review,важи само у home_beta режиму,1,тир
+ТИС,3,ok,three_letter_review,кратка реч без ручне потврде,1,тис
+ТИХ,3,ok,three_letter_review,кратка реч без ручне потврде,2,тај тих
+ТКА,3,ok,three_letter_review,кратка реч без ручне потврде,1,ткати
+ТЛА,3,ok,three_letter_review,кратка реч без ручне потврде,2,тле тло
+ТЛЕ,3,ok,three_letter_review,кратка реч без ручне потврде,1,тле
+ТЛО,3,ok,three_letter_review,кратка реч без ручне потврде,1,тло
+ТЛУ,3,ok,three_letter_review,кратка реч без ручне потврде,2,тле тло
+ТМА,3,ok,three_letter_review,кратка реч без ручне потврде,1,тма
+ТОЈ,3,ok,three_letter_review,кратка реч без ручне потврде,1,тај
+ТОВ,3,ok,three_letter_review,кратка реч без ручне потврде,1,тов
+ТОГ,3,ok,three_letter_review,кратка реч без ручне потврде,1,тај
+ТОК,3,ok,three_letter_review,кратка реч без ручне потврде,1,ток
+ТОМ,3,ok,three_letter_review,кратка реч без ручне потврде,2,тај том
+ТОН,3,ok,three_letter_review,кратка реч без ручне потврде,1,тон
+ТОП,3,ok,three_letter_review,кратка реч без ручне потврде,1,топ
+ТОР,3,ok,three_letter_review,кратка реч без ручне потврде,1,тор
+ТРГ,3,ok,three_letter_review,кратка реч без ручне потврде,1,трг
+ТРИ,3,ok,three_letter_review,кратка реч без ручне потврде,2,три трио
+ТРК,3,ok,three_letter_review,кратка реч без ручне потврде,1,трк
+ТРН,3,home_only,home_beta_review,важи само у home_beta режиму,1,трн
+ТРП,3,ok,three_letter_review,кратка реч без ручне потврде,1,трп
+ТРС,3,ok,three_letter_review,кратка реч без ручне потврде,1,трс
+ТРТ,3,ok,three_letter_review,кратка реч без ручне потврде,1,трт
+ТУЂ,3,ok,three_letter_review,кратка реч без ручне потврде,1,туђ
+ТУЊ,3,ok,three_letter_review,кратка реч без ручне потврде,1,туњ
+ТУК,3,home_only,home_beta_review,важи само у home_beta режиму,1,тук
+ТУП,3,ok,three_letter_review,кратка реч без ручне потврде,1,туп
+ТУР,3,ok,three_letter_review,кратка реч без ручне потврде,1,тур
+ТУЦ,3,ok,three_letter_review,кратка реч без ручне потврде,1,туц
+ТУЧ,3,ok,three_letter_review,кратка реч без ручне потврде,1,туч
+ТУШ,3,ok,three_letter_review,кратка реч без ручне потврде,1,туш
+ТФУ,3,ok,three_letter_review,кратка реч без ручне потврде,1,тфу
+ТХЕ,3,ok,three_letter_review,кратка реч без ручне потврде,1,тхе
+УЂЕ,3,ok,three_letter_review,кратка реч без ручне потврде,1,ући
+УЂИ,3,ok,three_letter_review,кратка реч без ручне потврде,1,ући
+УЂУ,3,ok,three_letter_review,кратка реч без ручне потврде,1,ући
+УЈА,3,ok,three_letter_review,кратка реч без ручне потврде,1,уја
+УЈЕ,3,ok,three_letter_review,кратка реч без ручне потврде,1,уја
+УЈИ,3,ok,three_letter_review,кратка реч без ручне потврде,1,уја
+УЈО,3,ok,three_letter_review,кратка реч без ручне потврде,1,уја
+УЈУ,3,ok,three_letter_review,кратка реч без ручне потврде,1,уја
+УЉА,3,ok,three_letter_review,кратка реч без ручне потврде,1,уље
+УЉЕ,3,ok,three_letter_review,кратка реч без ручне потврде,1,уље
+УЉУ,3,ok,three_letter_review,кратка реч без ручне потврде,1,уље
+УЋИ,3,ok,three_letter_review,кратка реч без ручне потврде,1,ући
+УБИ,3,ok,three_letter_review,кратка реч без ручне потврде,1,убити
+УБО,3,ok,three_letter_review,кратка реч без ручне потврде,1,убости
+УВА,3,ok,three_letter_review,кратка реч без ручне потврде,1,уво
+УВИ,3,ok,three_letter_review,кратка реч без ручне потврде,1,увити
+УВО,3,ok,three_letter_review,кратка реч без ручне потврде,1,уво
+УВУ,3,ok,three_letter_review,кратка реч без ручне потврде,1,уво
+УДА,3,ok,three_letter_review,кратка реч без ручне потврде,2,уд удати
+УДЕ,3,ok,three_letter_review,кратка реч без ручне потврде,3,уд удети удити
+УДИ,3,ok,three_letter_review,кратка реч без ручне потврде,3,удио удити удјети
+УДУ,3,ok,three_letter_review,кратка реч без ручне потврде,2,уд уду
+УЖА,3,ok,three_letter_review,кратка реч без ручне потврде,1,узак
+УЖЕ,3,ok,three_letter_review,кратка реч без ручне потврде,3,уже ужети узак
+УЖИ,3,ok,three_letter_review,кратка реч без ручне потврде,1,узак
+УЖУ,3,ok,three_letter_review,кратка реч без ручне потврде,1,узак
+УЗА,3,ok,three_letter_review,кратка реч без ручне потврде,1,уза
+УЗЕ,3,ok,three_letter_review,кратка реч без ручне потврде,2,узети узити
+УЗИ,3,ok,three_letter_review,кратка реч без ручне потврде,1,узити
+УЛИ,3,ok,three_letter_review,кратка реч без ручне потврде,1,улити
+УЛМ,3,home_only,home_beta_review,важи само у home_beta режиму,1,улм
+УМА,3,ok,three_letter_review,кратка реч без ручне потврде,1,ум
+УМЕ,3,ok,three_letter_review,кратка реч без ручне потврде,4,ум уме умети умити
+УМИ,3,ok,three_letter_review,кратка реч без ручне потврде,2,умети умити
+УМУ,3,ok,three_letter_review,кратка реч без ручне потврде,1,ум
+УНА,3,home_only,home_beta_review,важи само у home_beta режиму,1,уна
+УНЕ,3,ok,three_letter_review,кратка реч без ручне потврде,1,унети
+УПЕ,3,ok,three_letter_review,кратка реч без ручне потврде,1,упети
+УПИ,3,ok,three_letter_review,кратка реч без ручне потврде,1,упити
+УРА,3,ok,three_letter_review,кратка реч без ручне потврде,1,ура
+УРЕ,3,ok,three_letter_review,кратка реч без ручне потврде,1,ура
+УРИ,3,ok,three_letter_review,кратка реч без ручне потврде,2,ура урити
+УРО,3,ok,three_letter_review,кратка реч без ручне потврде,1,ура
+УРУ,3,ok,three_letter_review,кратка реч без ручне потврде,1,ура
+УСУ,3,ok,three_letter_review,кратка реч без ручне потврде,1,усути
+УТО,3,ok,three_letter_review,кратка реч без ручне потврде,1,уто
+УФА,3,home_only,home_beta_review,важи само у home_beta режиму,1,уфа
+УХА,3,ok,three_letter_review,кратка реч без ручне потврде,1,ухо
+УХО,3,ok,three_letter_review,кратка реч без ручне потврде,1,ухо
+УХУ,3,ok,three_letter_review,кратка реч без ручне потврде,2,ухо уху
+УЧА,3,ok,three_letter_review,кратка реч без ручне потврде,1,уча
+УЧЕ,3,ok,three_letter_review,кратка реч без ручне потврде,2,уча учити
+УЧИ,3,ok,three_letter_review,кратка реч без ручне потврде,2,уча учити
+УЧО,3,ok,three_letter_review,кратка реч без ручне потврде,1,уча
+УЧУ,3,ok,three_letter_review,кратка реч без ручне потврде,1,уча
+УША,3,ok,three_letter_review,кратка реч без ручне потврде,2,уш уша
+УШЕ,3,ok,three_letter_review,кратка реч без ручне потврде,2,уш уша
+УШИ,3,ok,three_letter_review,кратка реч без ручне потврде,4,уво уш уша ушити
+УШО,3,ok,three_letter_review,кратка реч без ручне потврде,1,уша
+УШУ,3,ok,three_letter_review,кратка реч без ручне потврде,2,уш уша
+ФАК,3,ok,three_letter_review,кратка реч без ручне потврде,1,фак
+ФАН,3,ok,three_letter_review,кратка реч без ручне потврде,1,фан
+ФАР,3,ok,three_letter_review,кратка реч без ручне потврде,1,фар
+ФАУ,3,ok,three_letter_review,кратка реч без ручне потврде,1,фау
+ФАХ,3,ok,three_letter_review,кратка реч без ручне потврде,1,фах
+ФЕН,3,ok,three_letter_review,кратка реч без ручне потврде,1,фен
+ФЕР,3,ok,three_letter_review,кратка реч без ручне потврде,1,фер
+ФЕС,3,ok,three_letter_review,кратка реч без ручне потврде,1,фес
+ФЕШ,3,ok,three_letter_review,кратка реч без ручне потврде,1,феш
+ФИК,3,ok,three_letter_review,кратка реч без ручне потврде,1,фик
+ФИЛ,3,home_only,home_beta_review,важи само у home_beta режиму,1,фил
+ФИН,3,ok,three_letter_review,кратка реч без ручне потврде,1,фин
+ФИС,3,ok,three_letter_review,кратка реч без ручне потврде,1,фис
+ФИТ,3,ok,three_letter_review,кратка реч без ручне потврде,1,фит
+ФИШ,3,ok,three_letter_review,кратка реч без ручне потврде,1,фиш
+ФОЛ,3,ok,three_letter_review,кратка реч без ручне потврде,1,фол
+ФОН,3,ok,three_letter_review,кратка реч без ручне потврде,1,фон
+ФОР,3,ok,three_letter_review,кратка реч без ручне потврде,1,фор
+ФРА,3,ok,three_letter_review,кратка реч без ручне потврде,1,фра
+ФРК,3,ok,three_letter_review,кратка реч без ручне потврде,1,фрк
+ФРС,3,ok,three_letter_review,кратка реч без ручне потврде,1,фрс
+ФУЈ,3,ok,three_letter_review,кратка реч без ручне потврде,1,фуј
+ФУЋ,3,ok,three_letter_review,кратка реч без ручне потврде,1,фућ
+ФУК,3,ok,three_letter_review,кратка реч без ручне потврде,1,фук
+ФУЛ,3,ok,three_letter_review,кратка реч без ручне потврде,1,фул
+ХАЈ,3,ok,three_letter_review,кратка реч без ручне потврде,2,хај хајати
+ХАЏ,3,ok,three_letter_review,кратка реч без ручне потврде,1,хаџ
+ХАБ,3,ok,three_letter_review,кратка реч без ручне потврде,1,хаб
+ХАГ,3,home_only,home_beta_review,важи само у home_beta режиму,1,хаг
+ХАК,3,home_only,home_beta_review,важи само у home_beta режиму,1,хак
+ХАМ,3,home_only,home_beta_review,важи само у home_beta режиму,1,хам
+ХАН,3,home_only,home_beta_review,важи само у home_beta режиму,1,хан
+ХАС,3,home_only,home_beta_review,важи само у home_beta режиму,1,хас
+ХАТ,3,ok,three_letter_review,кратка реч без ручне потврде,1,хат
+ХАШ,3,ok,three_letter_review,кратка реч без ручне потврде,1,хаш
+ХЕЈ,3,ok,three_letter_review,кратка реч без ручне потврде,1,хеј
+ХЕР,3,ok,three_letter_review,кратка реч без ручне потврде,1,хер
+ХИК,3,ok,three_letter_review,кратка реч без ручне потврде,1,хик
+ХИП,3,ok,three_letter_review,кратка реч без ручне потврде,1,хип
+ХИР,3,ok,three_letter_review,кратка реч без ручне потврде,1,хир
+ХИТ,3,ok,three_letter_review,кратка реч без ручне потврде,1,хит
+ХОЈ,3,ok,three_letter_review,кратка реч без ручне потврде,1,хој
+ХОД,3,ok,three_letter_review,кратка реч без ручне потврде,1,ход
+ХОЛ,3,ok,three_letter_review,кратка реч без ручне потврде,1,хол
+ХОП,3,ok,three_letter_review,кратка реч без ручне потврде,1,хоп
+ХОР,3,ok,three_letter_review,кратка реч без ручне потврде,1,хор
+ХРТ,3,ok,three_letter_review,кратка реч без ручне потврде,1,хрт
+ХУД,3,home_only,home_beta_review,важи само у home_beta режиму,1,худ
+ХУК,3,ok,three_letter_review,кратка реч без ручне потврде,1,хук
+ХУМ,3,home_only,home_beta_review,важи само у home_beta режиму,1,хум
+ЦАК,3,ok,three_letter_review,кратка реч без ручне потврде,1,цак
+ЦАН,3,ok,three_letter_review,кратка реч без ручне потврде,1,цан
+ЦАП,3,ok,three_letter_review,кратка реч без ручне потврде,1,цап
+ЦАР,3,home_only,home_beta_review,важи само у home_beta режиму,1,цар
+ЦВР,3,ok,three_letter_review,кратка реч без ручне потврде,1,цвр
+ЦЕЂ,3,ok,three_letter_review,кратка реч без ручне потврде,1,цеђ
+ЦЕВ,3,ok,three_letter_review,кратка реч без ручне потврде,1,цев
+ЦЕО,3,ok,three_letter_review,кратка реч без ручне потврде,1,цео
+ЦЕР,3,home_only,home_beta_review,важи само у home_beta режиму,1,цер
+ЦЕХ,3,ok,three_letter_review,кратка реч без ручне потврде,1,цех
+ЦИЉ,3,ok,three_letter_review,кратка реч без ручне потврде,1,циљ
+ЦИК,3,ok,three_letter_review,кратка реч без ручне потврде,1,цик
+ЦИН,3,ok,three_letter_review,кратка реч без ручне потврде,1,цин
+ЦИО,3,ok,three_letter_review,кратка реч без ручне потврде,1,цио
+ЦИЦ,3,ok,three_letter_review,кратка реч без ручне потврде,1,циц
+ЦОЛ,3,ok,three_letter_review,кратка реч без ручне потврде,1,цол
+ЦРВ,3,ok,three_letter_review,кратка реч без ручне потврде,1,црв
+ЦРН,3,ok,three_letter_review,кратка реч без ручне потврде,1,црн
+ЦУГ,3,ok,three_letter_review,кратка реч без ручне потврде,1,цуг
+ЦУП,3,ok,three_letter_review,кратка реч без ручне потврде,1,цуп
+ЧАЂ,3,ok,three_letter_review,кратка реч без ручне потврде,1,чађ
+ЧАЈ,3,ok,three_letter_review,кратка реч без ручне потврде,1,чај
+ЧАД,3,home_only,home_beta_review,важи само у home_beta режиму,1,чад
+ЧАК,3,ok,three_letter_review,кратка реч без ручне потврде,1,чак
+ЧАМ,3,ok,three_letter_review,кратка реч без ручне потврде,1,чам
+ЧАР,3,home_only,home_beta_review,важи само у home_beta режиму,1,чар
+ЧАС,3,ok,three_letter_review,кратка реч без ручне потврде,1,час
+ЧАТ,3,ok,three_letter_review,кратка реч без ручне потврде,1,чат
+ЧЕГ,3,ok,three_letter_review,кратка реч без ручне потврде,1,чег
+ЧЕК,3,ok,three_letter_review,кратка реч без ручне потврде,1,чек
+ЧЕМ,3,ok,three_letter_review,кратка реч без ручне потврде,1,чег
+ЧЕН,3,home_only,home_beta_review,важи само у home_beta режиму,1,чен
+ЧЕП,3,ok,three_letter_review,кратка реч без ручне потврде,1,чеп
+ЧЕТ,3,ok,three_letter_review,кратка реч без ручне потврде,1,чет
+ЧИЖ,3,ok,three_letter_review,кратка реч без ручне потврде,1,чиж
+ЧИК,3,home_only,home_beta_review,важи само у home_beta режиму,1,чик
+ЧИМ,3,ok,three_letter_review,кратка реч без ручне потврде,2,чег чим
+ЧИН,3,ok,three_letter_review,кратка реч без ручне потврде,1,чин
+ЧИО,3,ok,three_letter_review,кратка реч без ручне потврде,1,чио
+ЧИП,3,ok,three_letter_review,кратка реч без ручне потврде,1,чип
+ЧИР,3,ok,three_letter_review,кратка реч без ручне потврде,1,чир
+ЧУЈ,3,ok,three_letter_review,кратка реч без ручне потврде,1,чути
+ЧУЊ,3,ok,three_letter_review,кратка реч без ручне потврде,1,чуњ
+ЧУК,3,ok,three_letter_review,кратка реч без ручне потврде,1,чук
+ЧУН,3,ok,three_letter_review,кратка реч без ручне потврде,1,чун
+ЧУО,3,ok,three_letter_review,кратка реч без ручне потврде,1,чути
+ЧУП,3,ok,three_letter_review,кратка реч без ручне потврде,1,чуп
+ЧУТ,3,ok,three_letter_review,кратка реч без ручне потврде,1,чут
+ЧУХ,3,ok,three_letter_review,кратка реч без ручне потврде,1,чути
+ШАВ,3,ok,three_letter_review,кратка реч без ручне потврде,1,шав
+ШАЛ,3,ok,three_letter_review,кратка реч без ручне потврде,1,шал
+ШАП,3,ok,three_letter_review,кратка реч без ручне потврде,1,шап
+ШАР,3,home_only,home_beta_review,важи само у home_beta режиму,1,шар
+ШАХ,3,ok,three_letter_review,кратка реч без ручне потврде,1,шах
+ШАШ,3,ok,three_letter_review,кратка реч без ручне потврде,1,шаш
+ШЕЊ,3,home_only,home_beta_review,важи само у home_beta режиму,1,шењ
+ШЕФ,3,ok,three_letter_review,кратка реч без ручне потврде,1,шеф
+ШЕХ,3,ok,three_letter_review,кратка реч без ручне потврде,1,шех
+ШИЈ,3,ok,three_letter_review,кратка реч без ручне потврде,1,шити
+ШИБ,3,ok,three_letter_review,кратка реч без ручне потврде,1,шиб
+ШИД,3,home_only,home_beta_review,важи само у home_beta режиму,1,шид
+ШИЗ,3,ok,three_letter_review,кратка реч без ручне потврде,1,шиз
+ШИК,3,ok,three_letter_review,кратка реч без ручне потврде,1,шик
+ШИО,3,ok,three_letter_review,кратка реч без ручне потврде,1,шити
+ШИП,3,ok,three_letter_review,кратка реч без ручне потврде,1,шип
+ШИТ,3,ok,three_letter_review,кратка реч без ручне потврде,1,шит
+ШИФ,3,ok,three_letter_review,кратка реч без ручне потврде,1,шиф
+ШИХ,3,ok,three_letter_review,кратка реч без ручне потврде,1,шити
+ШИЦ,3,ok,three_letter_review,кратка реч без ручне потврде,1,шиц
+ШИШ,3,ok,three_letter_review,кратка реч без ручне потврде,1,шиш
+ШНЕ,3,ok,three_letter_review,кратка реч без ручне потврде,1,шне
+ШОА,3,ok,three_letter_review,кратка реч без ручне потврде,1,шоу
+ШОК,3,ok,three_letter_review,кратка реч без ручне потврде,1,шок
+ШОП,3,home_only,home_beta_review,важи само у home_beta режиму,1,шоп
+ШОР,3,ok,three_letter_review,кратка реч без ручне потврде,1,шор
+ШОУ,3,ok,three_letter_review,кратка реч без ручне потврде,1,шоу
+ШТА,3,ok,likely_keep_seed,очигледна честа функционална реч/узвик,1,шта
+ШТО,3,ok,likely_keep_seed,очигледна честа функционална реч/узвик,1,шта
+ШУЉ,3,ok,three_letter_review,кратка реч без ручне потврде,1,шуљ
+ШУЋ,3,ok,three_letter_review,кратка реч без ручне потврде,1,шућ
+ШУМ,3,ok,three_letter_review,кратка реч без ручне потврде,1,шум
+ШУТ,3,ok,three_letter_review,кратка реч без ручне потврде,1,шут
+ШЧИ,3,ok,three_letter_review,кратка реч без ручне потврде,1,шчи
