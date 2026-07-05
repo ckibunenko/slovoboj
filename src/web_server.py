@@ -18,6 +18,7 @@ Hot-seat приватност: state враћа плочице САМО игра
 casual валидација — нелегалан потез се одбија без казне.
 """
 import json
+import os
 import secrets
 import sqlite3
 import sys
@@ -67,6 +68,7 @@ FRIENDLY = {
     "GAME_NOT_FOUND": "Партија није пронађена.",
     "BAD_TOKEN": "Линк није исправан.",
     "NOT_YOUR_TURN": "Није твој потез.",
+    "CREATE_FORBIDDEN": "Online партију може да направи само власник beta кода.",
     "AI_UNAVAILABLE": "AI тренутно нема потез.",
 }
 
@@ -79,13 +81,26 @@ def friendly_error_message(err):
 
 
 def error_status(err):
-    if err.code == "BAD_TOKEN":
+    if err.code in ("BAD_TOKEN", "CREATE_FORBIDDEN"):
         return 403
     if err.code == "GAME_NOT_FOUND":
         return 404
     if err.code == "NOT_YOUR_TURN":
         return 409
     return 400
+
+
+def online_create_key():
+    return os.environ.get("SLOVOBOJ_ONLINE_CREATE_KEY", "").strip()
+
+
+def require_online_create_key(data, headers):
+    expected = online_create_key()
+    if not expected:
+        return
+    supplied = str(data.get("createKey") or headers.get("X-Slovoboj-Create-Key") or "")
+    if not secrets.compare_digest(supplied, expected):
+        raise MoveError("CREATE_FORBIDDEN")
 
 
 def scaled_bag(target):
@@ -496,6 +511,7 @@ class Handler(BaseHTTPRequestHandler):
                 "premiums": {f"{r},{c}": t for (r, c), t in prem.items()},
                 "presets": {k: v["label"] for k, v in PRESETS.items()},
                 "lexicon": LEXICON_LABEL,
+                "onlineCreateProtected": bool(online_create_key()),
                 "blank": BLANK,
             })
         # статика
@@ -527,6 +543,7 @@ class Handler(BaseHTTPRequestHandler):
                                      vs_ai=bool(data.get("vsAi")))
                     return self._json({"ok": True})
             if self.path == "/api/online/new-game":
+                require_online_create_key(data, self.headers)
                 created = ONLINE.create_game(data.get("preset", "klasik"),
                                              data.get("playerNames"),
                                              seed=data.get("seed"))

@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Тестови hot-seat web сервера кроз прави HTTP (ephemeral порт)."""
 import json
+import os
 import sys
 import tempfile
 import threading
@@ -259,6 +260,32 @@ class TestWebServer(unittest.TestCase):
         game1, token1 = online_parts(res["links"][1])
         self.assertEqual(game0, game1)
         self.assertNotEqual(token0, token1)
+
+    def test_online_new_game_can_require_creator_key(self):
+        old_key = os.environ.get("SLOVOBOJ_ONLINE_CREATE_KEY")
+        os.environ["SLOVOBOJ_ONLINE_CREATE_KEY"] = "tajni-kod"
+        try:
+            cfg, _ = call("/api/config")
+            self.assertTrue(cfg["onlineCreateProtected"])
+            res, status = call("/api/online/new-game",
+                               {"preset": "klasik", "playerNames": ["Ана", "Бојан"]})
+            self.assertEqual(status, 403)
+            self.assertEqual(res["code"], "CREATE_FORBIDDEN")
+            res, status = call("/api/online/new-game",
+                               {"preset": "klasik", "playerNames": ["Ана", "Бојан"],
+                                "createKey": "pogresno"})
+            self.assertEqual(status, 403)
+            self.assertEqual(res["code"], "CREATE_FORBIDDEN")
+            res, status = call("/api/online/new-game",
+                               {"preset": "klasik", "playerNames": ["Ана", "Бојан"],
+                                "createKey": "tajni-kod"})
+            self.assertEqual(status, 200)
+            self.assertTrue(res["ok"])
+        finally:
+            if old_key is None:
+                os.environ.pop("SLOVOBOJ_ONLINE_CREATE_KEY", None)
+            else:
+                os.environ["SLOVOBOJ_ONLINE_CREATE_KEY"] = old_key
 
     def test_online_rack_privacy_and_turn_enforcement(self):
         res, _ = call("/api/online/new-game",

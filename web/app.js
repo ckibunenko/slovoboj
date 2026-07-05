@@ -509,11 +509,16 @@ async function newAiGame() {
 async function newOnlineGame() {
   const preset = document.querySelector('input[name="preset"]:checked').value;
   const names = [$("name1").value, $("name2").value];
+  const createKey = $("online-key") ? $("online-key").value : "";
   const res = await fetch("/api/online/new-game", {
     method: "POST", headers: {"Content-Type": "application/json"},
-    body: JSON.stringify({preset, playerNames: names}),
+    body: JSON.stringify({preset, playerNames: names, createKey}),
   }).then((r) => r.json());
-  if (!res.ok) { toast(res.message); return; }
+  if (!res.ok) {
+    toast(res.message);
+    if (res.code === "CREATE_FORBIDDEN" && $("online-key")) $("online-key").focus();
+    return;
+  }
   const box = $("online-links");
   box.hidden = false;
   box.innerHTML = `<b>Пошаљи линкове играчима:</b>` +
@@ -536,6 +541,7 @@ async function newOnlineGame() {
 async function init() {
   CONFIG = await api("/api/config");
   buildBoard();
+  $("online-key-wrap").hidden = !CONFIG.onlineCreateProtected;
   syncSoundButton();
   $("btn-sound").addEventListener("click", toggleSound);
   $("btn-start").addEventListener("click", newGame);

@@ -49,6 +49,11 @@ Online invite партије се чувају у SQLite бази
 `.local/online/slovoboj-online.sqlite`. Свака online партија има `gameId` и
 два приватна player token-а, па сваки линк види само сталак свог играча.
 
+За затворену beta верзију може да се постави env променљива
+`SLOVOBOJ_ONLINE_CREATE_KEY`. Када је постављена, online партију може да
+креира само особа која зна тај creator код; играчима се шаљу само invite
+линкови са њиховим player token-ом.
+
 ## API
 
 | рута | шта ради |
@@ -74,6 +79,10 @@ Online API:
 | `POST /api/online/move` | одигра online потез и снима SQLite snapshot |
 | `POST /api/online/exchange` | замена плочица у online партији |
 | `POST /api/online/pass` | прескакање online потеза |
+
+Ако је `SLOVOBOJ_ONLINE_CREATE_KEY` активан, `POST /api/online/new-game` мора
+послати `createKey` у JSON телу или `X-Slovoboj-Create-Key` header. Остале
+online руте користе player token из invite линка.
 
 ## UX детаљи
 
@@ -109,6 +118,11 @@ Online API:
 особом потребан је јавни HTTPS backend. Код већ има game ID, invite линкове,
 тајни token по играчу, server-side валидацију потеза и polling стања; следећи
 корак је deployment на hosting са трајним storage-ом за SQLite базу.
+
+За приватни playtest deployment: поставити `SLOVOBOJ_ONLINE_CREATE_KEY` на
+дуг, непогодив код, креирати партију са тим кодом и слати tester-има само
+њихове invite линкове. Без creator кода непознати посетиоци не могу да праве
+нове online партије.
 
 Касније: налози, browser push/email обавештења, више истовремених партија по
 кориснику, reconnect UX и архива.
