@@ -183,21 +183,27 @@ python3 -m unittest discover tests          # сви тестови (укљ. eng
 python3 scripts/simulate_full_games.py      # 40 партија × {2,4} играча
 ```
 
-## Фаза 5 (у току): hot-seat UI за 2 играча
+## Фаза 5: web UI, online invite MVP и AI
 
-Локална веб-игра за 2 играча на истом уређају — **најбоље 2-player локално
-искуство пре онлајна**. Танак Python сервер (stdlib) око engine-а из фазе 4 +
-vanilla JS frontend; логика игре остаје у Python-у (један извор истине), ради
-офлајн. [Детаљи](docs/hotseat-ui.md).
+Локална веб-игра за 2 играча на истом уређају, online invite MVP за 2 играча
+и локални AI противник средње тежине. Танак Python сервер (stdlib) око
+engine-а из фазе 4 + vanilla JS frontend; логика игре остаје у Python-у
+(један извор истине). [Детаљи](docs/hotseat-ui.md).
 
 ```bash
 python3 src/web_server.py            # → http://127.0.0.1:8787
+HOST=0.0.0.0 PORT=8787 python3 src/web_server.py
 ```
 
 - табла 15×15 са премијумима, drag-and-drop/клик полагање, бланко-picker;
 - **live preview** речи и поена пре потврде потеза (casual);
 - **hot-seat приватност**: „предај уређај” екран крије сталак између играча;
 - преети дужине (класик 100+2 / брза 80+2 / блиц 60+2), beta ознака речника;
+- **online invite**: приватан линк по играчу, SQLite storage, polling
+  обавештење када је твој ред;
+- **private beta gate**: `SLOVOBOJ_ONLINE_CREATE_KEY` ограничава ко може да
+  прави нове online партије;
+- **AI режим**: други играч је medium AI, не савршено greedy;
 - API тестови кроз прави HTTP (`tests/test_web_server.py`).
 
 Подразумевано (по [2-player валидацији](reports/two-player-experience.md)):
@@ -205,5 +211,6 @@ python3 src/web_server.py            # → http://127.0.0.1:8787
 
 ## Следеће фазе (планирано)
 
-1. 3–4 играча у UI-ју (engine већ подржава) и онлајн мултиплејер
-2. Лексикографска ревизија хомографа (пут до ауторитативног competition режима)
+1. Јавни deployment са HTTPS и persistent volume-ом за online SQLite
+2. 3–4 играча у UI-ју (engine већ подржава)
+3. Лексикографска ревизија хомографа (пут до ауторитативног competition режима)

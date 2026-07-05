@@ -83,12 +83,19 @@ class PassingAI:
 
 class TestWebServer(unittest.TestCase):
     def setUp(self):
+        self._old_create_key = os.environ.pop("SLOVOBOJ_ONLINE_CREATE_KEY", None)
         # свака тест-метода креће од свеже партије са фиксним seed-ом
         res, status = call("/api/new-game",
                            {"preset": "klasik", "playerNames": ["Ана", "Бојан"],
                             "seed": 42})
         self.assertEqual(status, 200)
         self.assertTrue(res["ok"])
+
+    def tearDown(self):
+        if self._old_create_key is None:
+            os.environ.pop("SLOVOBOJ_ONLINE_CREATE_KEY", None)
+        else:
+            os.environ["SLOVOBOJ_ONLINE_CREATE_KEY"] = self._old_create_key
 
     def test_config(self):
         res, status = call("/api/config")
@@ -385,6 +392,23 @@ class TestWebServer(unittest.TestCase):
                 self.assertEqual(res.status, 404)
         except urllib.error.HTTPError as e:
             self.assertEqual(e.code, 404)
+
+    def test_health_endpoint(self):
+        res, status = call("/api/health")
+        self.assertEqual(status, 200)
+        self.assertEqual(res, {"ok": True, "service": "slovoboj"})
+
+    def test_online_invite_link_uses_forwarded_proto(self):
+        req = urllib.request.Request(
+            BASE + "/api/online/new-game",
+            data=json.dumps({"preset": "klasik",
+                             "playerNames": ["Ана", "Бојан"]}).encode("utf-8"),
+            headers={"Content-Type": "application/json",
+                     "X-Forwarded-Proto": "https"},
+            method="POST")
+        with urllib.request.urlopen(req) as res:
+            body = json.loads(res.read())
+        self.assertTrue(body["links"][0].startswith("https://"))
 
 
 if __name__ == "__main__":

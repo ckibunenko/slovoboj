@@ -37,8 +37,11 @@ from game_engine import (BLANK, BOARD_SIZE, LETTER_POINTS, MoveError,  # noqa: E
                          Placement, load_premiums, validate_and_score)
 
 WEB_DIR = ROOT / "web"
-SAVE_PATH = ROOT / ".local" / "saves" / "hotseat-current.json"
-ONLINE_DB = ROOT / ".local" / "online" / "slovoboj-online.sqlite"
+LOCAL_DIR = Path(os.environ.get("SLOVOBOJ_LOCAL_DIR", ROOT / ".local"))
+SAVE_PATH = LOCAL_DIR / "saves" / "hotseat-current.json"
+ONLINE_DB = Path(os.environ.get(
+    "SLOVOBOJ_ONLINE_DB",
+    LOCAL_DIR / "online" / "slovoboj-online.sqlite"))
 LEXICON_LABEL = "home_beta (BETA — неауторитативан речник)"
 
 PRESETS = {
@@ -514,6 +517,8 @@ class Handler(BaseHTTPRequestHandler):
                 "onlineCreateProtected": bool(online_create_key()),
                 "blank": BLANK,
             })
+        if path == "/api/health":
+            return self._json({"ok": True, "service": "slovoboj"})
         # статика
         rel = "index.html" if path == "/" else path.lstrip("/")
         file = (WEB_DIR / rel).resolve()
@@ -586,11 +591,14 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def main():
-    port = 8787
+    host = os.environ.get("HOST", "127.0.0.1")
+    port = int(os.environ.get("PORT", "8787"))
+    if "--host" in sys.argv:
+        host = sys.argv[sys.argv.index("--host") + 1]
     if "--port" in sys.argv:
         port = int(sys.argv[sys.argv.index("--port") + 1])
-    server = ThreadingHTTPServer(("127.0.0.1", port), Handler)
-    print(f"Српска игра речи — hot-seat сервер: http://127.0.0.1:{port}")
+    server = ThreadingHTTPServer((host, port), Handler)
+    print(f"Српска игра речи — сервер: http://{host}:{port}")
     print("Заустављање: Ctrl+C")
     try:
         server.serve_forever()

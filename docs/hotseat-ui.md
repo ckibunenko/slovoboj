@@ -30,9 +30,12 @@ src/game.py → src/game_engine.py → SQLite лексикон   (фазе 1–4
 ```bash
 python3 src/web_server.py            # http://127.0.0.1:8787
 python3 src/web_server.py --port 9000
+HOST=0.0.0.0 PORT=8787 python3 src/web_server.py
 ```
 
 Отвори адресу у прегледачу, унеси имена, изабери дужину партије, играј.
+Локални default намерно слуша само `127.0.0.1`; за hosting или LAN тест може
+се поставити `HOST=0.0.0.0`, а многи hostinzi сами дају `PORT`.
 
 ## Autosave
 
@@ -48,6 +51,8 @@ python3 src/web_server.py --port 9000
 Online invite партије се чувају у SQLite бази
 `.local/online/slovoboj-online.sqlite`. Свака online партија има `gameId` и
 два приватна player token-а, па сваки линк види само сталак свог играча.
+За hosting са persistent volume-ом може се поставити `SLOVOBOJ_LOCAL_DIR`
+или директно `SLOVOBOJ_ONLINE_DB`.
 
 За затворену beta верзију може да се постави env променљива
 `SLOVOBOJ_ONLINE_CREATE_KEY`. Када је постављена, online партију може да
@@ -65,6 +70,7 @@ Online invite партије се чувају у SQLite бази
 | `POST /api/move` | `{placements}` — одигра потез; нелегалан → 400 + српска порука, без казне |
 | `POST /api/exchange` | `{tiles}` — замена плочица |
 | `POST /api/pass` | прескакање потеза |
+| `GET /api/health` | health check за hosting |
 
 `placements` = `[{row, col, letter, isBlank}]`; бланко носи изабрано слово
 и `isBlank:true`.
@@ -123,6 +129,16 @@ online руте користе player token из invite линка.
 дуг, непогодив код, креирати партију са тим кодом и слати tester-има само
 њихове invite линкове. Без creator кода непознати посетиоци не могу да праве
 нове online партије.
+
+Минималне env променљиве за hosting:
+
+| env | сврха |
+|---|---|
+| `HOST=0.0.0.0` | процес слуша јавни interface унутар hostinga |
+| `PORT` | порт који hosting додели процесу |
+| `SLOVOBOJ_ONLINE_CREATE_KEY` | приватни beta creator код |
+| `SLOVOBOJ_LOCAL_DIR` | директоријум на persistent volume-у за save/SQLite |
+| `SLOVOBOJ_ONLINE_DB` | опционо: тачна путања online SQLite базе |
 
 Касније: налози, browser push/email обавештења, више истовремених партија по
 кориснику, reconnect UX и архива.
