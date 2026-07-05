@@ -230,7 +230,7 @@ function renderSide() {
     const li = document.createElement("li");
     const what = h.action === "play" ? h.detail
       : h.action === "exchange" ? `замена (${h.detail})`
-      : h.action === "pass" ? "пас" : h.detail;
+      : h.action === "pass" ? "прескочен потез" : h.detail;
     li.innerHTML = `<span class="move-text">${escapeHtml(h.player)}: ${escapeHtml(what)}</span>` +
       (h.action === "play" ? `<span class="pts">+${h.score}</span>` : "<span></span>");
     hist.appendChild(li);
@@ -374,7 +374,7 @@ async function doExchange() {
 }
 
 async function doPass() {
-  if (!confirm("Сигурно желиш да пасираш?")) return;
+  if (!confirm("Сигурно желиш да прескочиш потез?")) return;
   const res = await api("/api/pass", {});
   if (!res.ok) { toast(res.message); return; }
   await refreshState();
