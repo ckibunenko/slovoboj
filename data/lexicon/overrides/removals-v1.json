@@ -10,6 +10,8 @@
     {"lemma": "америка", "reason": "недвосмислен топоним (континент/држава)", "date": "2026-07-04", "source": "ручна ревизија најфреквентнијих топонима", "type": "remove_lemma_to_review", "author": "Claude (Fable 5), одобрио Aleksandar"},
     {"lemma": "москва", "reason": "недвосмислен топоним (град)", "date": "2026-07-04", "source": "ручна ревизија најфреквентнијих топонима", "type": "remove_lemma_to_review", "author": "Claude (Fable 5), одобрио Aleksandar"},
     {"lemma": "берлин", "reason": "недвосмислен топоним (град)", "date": "2026-07-04", "source": "ручна ревизија најфреквентнијих топонима", "type": "remove_lemma_to_review", "author": "Claude (Fable 5), одобрио Aleksandar"},
-    {"lemma": "босна", "reason": "недвосмислен топоним (регија/река)", "date": "2026-07-04", "source": "ручна ревизија најфреквентнијих топонима", "type": "remove_lemma_to_review", "author": "Claude (Fable 5), одобрио Aleksandar"}
+    {"lemma": "босна", "reason": "недвосмислен топоним (регија/река)", "date": "2026-07-04", "source": "ручна ревизија најфреквентнијих топонима", "type": "remove_lemma_to_review", "author": "Claude (Fable 5), одобрио Aleksandar"},
+    {"word": "КАМ", "reason": "playtest је показао да кратак облик није препознат као савремена општа српска реч; потребна лексикографска потврда пре прихватања", "date": "2026-07-05", "source": "playtest примедба на водоравне укрштене речи", "type": "remove_word_to_review", "author": "Codex, одобрио Aleksandar"},
+    {"word": "ИНЕ", "reason": "playtest је показао да кратак облик није препознат као савремена општа српска реч; потребна лексикографска потврда пре прихватања", "date": "2026-07-05", "source": "playtest примедба на водоравне укрштене речи", "type": "remove_word_to_review", "author": "Codex, одобрио Aleksandar"}
   ]
 }
