@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Ток партије: кеса, сталци, замена, пас, крај, завршно бодовање."""
+"""Ток партије: кеса, сталци, замена, прескакање, крај, завршно бодовање."""
 import sys
 import unittest
 from pathlib import Path
@@ -18,6 +18,11 @@ def status(word):
 
 def new_game(n=2, seed=7, **kw):
     return Game(n, seed=seed, mode="home", word_status=status, **kw)
+
+
+def board_letters(game):
+    return [[tile.letter if tile else None for tile in row]
+            for row in game.board.grid]
 
 
 class TestSetup(unittest.TestCase):
@@ -90,6 +95,25 @@ class TestActions(unittest.TestCase):
         with self.assertRaises(MoveError) as ctx:
             g.exchange(g.current.rack[:2])
         self.assertEqual(ctx.exception.code, "EXCHANGE_BAG_LOW")
+
+    def test_snapshot_restore_preserves_game_state(self):
+        g = new_game(seed=3)
+        r = self.play_first_word(g)
+        if r is None:
+            self.skipTest("сталак без тест-речи за овај seed")
+        g.exchange(g.current.rack[:2])
+        restored = Game.from_snapshot(g.snapshot(), word_status=status)
+        self.assertEqual(restored.mode, g.mode)
+        self.assertEqual(restored.allow_vulgar, g.allow_vulgar)
+        self.assertEqual(restored.strict, g.strict)
+        self.assertEqual(board_letters(restored), board_letters(g))
+        self.assertEqual(restored.bag.snapshot(), g.bag.snapshot())
+        self.assertEqual(restored.turn_index, g.turn_index)
+        self.assertEqual(restored.scoreless_streak, g.scoreless_streak)
+        self.assertEqual(restored.over, g.over)
+        self.assertEqual(restored.history, g.history)
+        self.assertEqual([(p.name, p.rack, p.score) for p in restored.players],
+                         [(p.name, p.rack, p.score) for p in g.players])
 
 
 class TestGameEnd(unittest.TestCase):

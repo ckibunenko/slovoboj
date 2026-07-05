@@ -20,7 +20,7 @@ from pathlib import Path
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from game_engine import (BLANK, LETTER_POINTS, RACK_SIZE, Board, MoveError,  # noqa: E402
-                         load_tile_distribution, validate_and_score)
+                         PlacedTile, load_tile_distribution, validate_and_score)
 
 DEFAULT_DB = Path(__file__).resolve().parent.parent / "data" / "lexicon" / "processed" / "lexicon-v1.sqlite"
 SCORELESS_LIMIT = 6
@@ -63,6 +63,12 @@ class TileBag:
     def put_back(self, tiles, rng):
         self._tiles.extend(tiles)
         rng.shuffle(self._tiles)
+
+    def snapshot(self):
+        return list(self._tiles)
+
+    def restore(self, tiles):
+        self._tiles = list(tiles)
 
 
 @dataclass
@@ -198,3 +204,63 @@ class Game:
     def standings(self):
         return sorted(((p.name, p.score) for p in self.players),
                       key=lambda x: -x[1])
+
+    def snapshot(self):
+        finisher_index = None
+        if self.finisher is not None:
+            finisher_index = self.players.index(self.finisher)
+        board = []
+        for row in self.board.grid:
+            board.append([
+                {"letter": t.letter, "points": t.points} if t else None
+                for t in row
+            ])
+        return {
+            "version": 1,
+            "mode": self.mode,
+            "allowVulgar": self.allow_vulgar,
+            "strictInvalidLosesTurn": self.strict,
+            "rngState": self.rng.getstate(),
+            "board": board,
+            "bag": self.bag.snapshot(),
+            "players": [{"name": p.name, "rack": list(p.rack), "score": p.score}
+                        for p in self.players],
+            "turnIndex": self.turn_index,
+            "scorelessStreak": self.scoreless_streak,
+            "over": self.over,
+            "finisherIndex": finisher_index,
+            "history": [list(h) for h in self.history],
+        }
+
+    @classmethod
+    def from_snapshot(cls, data, word_status=None):
+        if data.get("version") != 1:
+            raise ValueError("неподржана верзија snapshot-а")
+        players = data["players"]
+        game = cls(len(players), mode=data.get("mode", "home"),
+                   allow_vulgar=bool(data.get("allowVulgar", False)),
+                   word_status=word_status,
+                   strict_invalid_loses_turn=bool(data.get("strictInvalidLosesTurn", False)))
+        if "rngState" in data:
+            game.rng.setstate(_tuplify(data["rngState"]))
+        game.board = Board()
+        for r, row in enumerate(data["board"]):
+            for c, tile in enumerate(row):
+                if tile:
+                    game.board.grid[r][c] = PlacedTile(tile["letter"], int(tile["points"]))
+        game.bag.restore(data["bag"])
+        game.players = [Player(str(p["name"]), list(p["rack"]), int(p["score"]))
+                        for p in players]
+        game.turn_index = int(data["turnIndex"])
+        game.scoreless_streak = int(data.get("scorelessStreak", 0))
+        game.over = bool(data.get("over", False))
+        finisher_index = data.get("finisherIndex")
+        game.finisher = None if finisher_index is None else game.players[int(finisher_index)]
+        game.history = [tuple(h) for h in data.get("history", [])]
+        return game
+
+
+def _tuplify(value):
+    if isinstance(value, list):
+        return tuple(_tuplify(v) for v in value)
+    return value

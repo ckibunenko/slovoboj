@@ -2,6 +2,7 @@
 """Тестови hot-seat web сервера кроз прави HTTP (ephemeral порт)."""
 import json
 import sys
+import tempfile
 import threading
 import unittest
 import urllib.request
@@ -11,6 +12,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 import web_server  # noqa: E402
+
+TMP = tempfile.TemporaryDirectory()
+SAVE_PATH = Path(TMP.name) / "hotseat-current.json"
+web_server.HOTSEAT = web_server.HotSeat(save_path=SAVE_PATH, autoload=False)
 
 
 def start_server():
@@ -157,6 +162,42 @@ class TestWebServer(unittest.TestCase):
         st3, _ = call("/api/state")
         self.assertEqual(st3["currentIndex"], 0)
         self.assertEqual(st3["scorelessStreak"], 2)
+
+    def test_autosave_restores_after_hotseat_recreate(self):
+        placements = None
+        for seed in range(1, 30):
+            call("/api/new-game", {"preset": "klasik",
+                                   "playerNames": ["Ана", "Бојан"], "seed": seed})
+            st, _ = call("/api/state")
+            placements, _ = find_legal_two_tile_move(st["rack"])
+            if placements:
+                break
+        self.assertIsNotNone(placements)
+        res, status = call("/api/move", {"placements": placements})
+        self.assertEqual(status, 200)
+        st, _ = call("/api/state")
+        res, status = call("/api/exchange", {"tiles": st["rack"][:2]})
+        self.assertEqual(status, 200)
+        res, status = call("/api/pass", {})
+        self.assertEqual(status, 200)
+        before, _ = call("/api/state")
+
+        web_server.HOTSEAT = web_server.HotSeat(save_path=SAVE_PATH, autoload=True)
+        after, _ = call("/api/state")
+        self.assertEqual(after["active"], before["active"])
+        self.assertEqual(after["currentIndex"], before["currentIndex"])
+        self.assertEqual(after["bagCount"], before["bagCount"])
+        self.assertEqual(after["scorelessStreak"], before["scorelessStreak"])
+        self.assertEqual(after["players"], before["players"])
+        self.assertEqual(after["board"], before["board"])
+        self.assertEqual(after["history"], before["history"])
+        self.assertEqual(after["lastMove"], before["lastMove"])
+
+    def test_corrupt_save_starts_without_active_game(self):
+        bad_path = Path(TMP.name) / "broken-save.json"
+        bad_path.write_text("{ није JSON", encoding="utf-8")
+        seat = web_server.HotSeat(save_path=bad_path, autoload=True)
+        self.assertEqual(seat.state(), {"active": False})
 
     def test_six_scoreless_ends_game(self):
         for _ in range(6):

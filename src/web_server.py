@@ -31,6 +31,7 @@ from game_engine import (BLANK, BOARD_SIZE, LETTER_POINTS, MoveError,  # noqa: E
                          Placement, load_premiums, validate_and_score)
 
 WEB_DIR = ROOT / "web"
+SAVE_PATH = ROOT / ".local" / "saves" / "hotseat-current.json"
 LEXICON_LABEL = "home_beta (BETA — неауторитативан речник)"
 
 PRESETS = {
@@ -75,13 +76,55 @@ def scaled_bag(target):
 class HotSeat:
     """Једна активна hot-seat партија (по процесу)."""
 
-    def __init__(self):
+    def __init__(self, save_path=SAVE_PATH, autoload=True):
         self.lock = threading.Lock()
         self.word_status = SqliteWordStatus()
         self.game = None
+        self.save_path = Path(save_path)
         self.preset = "klasik"
         self.names = ["Играч 1", "Играч 2"]
         self.last_move = None
+        if autoload:
+            self.load()
+
+    def snapshot(self):
+        if self.game is None:
+            return {"version": 1, "active": False}
+        return {
+            "version": 1,
+            "active": True,
+            "preset": self.preset,
+            "names": list(self.names),
+            "lastMove": self.last_move,
+            "game": self.game.snapshot(),
+        }
+
+    def save(self):
+        self.save_path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = self.save_path.with_name(self.save_path.name + ".tmp")
+        tmp.write_text(json.dumps(self.snapshot(), ensure_ascii=False, indent=2),
+                       encoding="utf-8")
+        tmp.replace(self.save_path)
+
+    def load(self):
+        if not self.save_path.exists():
+            return False
+        try:
+            data = json.loads(self.save_path.read_text(encoding="utf-8"))
+            if not data.get("active"):
+                return False
+            preset = data.get("preset", "klasik")
+            self.preset = preset if preset in PRESETS else "klasik"
+            self.names = list(data.get("names") or ["Играч 1", "Играч 2"])[:2]
+            self.last_move = data.get("lastMove")
+            self.game = Game.from_snapshot(data["game"], word_status=self.word_status)
+            return True
+        except (OSError, ValueError, KeyError, TypeError, json.JSONDecodeError):
+            self.game = None
+            self.preset = "klasik"
+            self.names = ["Играч 1", "Играч 2"]
+            self.last_move = None
+            return False
 
     def new_game(self, preset="klasik", names=None, seed=None):
         if preset not in PRESETS:
@@ -95,6 +138,7 @@ class HotSeat:
         for p, n in zip(self.game.players, self.names):
             p.name = (n or p.name).strip()[:20] or p.name
         self.last_move = None
+        self.save()
 
     def state(self):
         g = self.game
@@ -154,6 +198,7 @@ class HotSeat:
                                     for w, s in result.words],
                           "cells": [[p.row, p.col] for p in placements],
                           "score": result.score, "bingo": result.bingo}
+        self.save()
         return {"ok": True, "score": result.score,
                 "words": [{"word": w, "score": s} for w, s in result.words],
                 "bingo": result.bingo}
@@ -162,11 +207,13 @@ class HotSeat:
         self.game.exchange([str(t) for t in data.get("tiles", [])])
         self.last_move = {"player": self.game.history[-1][0],
                           "exchange": len(data.get("tiles", []))}
+        self.save()
         return {"ok": True}
 
     def pass_turn(self):
         self.game.pass_turn()
         self.last_move = {"player": self.game.history[-1][0], "pass": True}
+        self.save()
         return {"ok": True}
 
 
