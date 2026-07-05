@@ -294,7 +294,10 @@ function openBlankPicker() {
   grid.innerHTML = "";
   AZBUKA.forEach((ch) => {
     const b = document.createElement("button");
-    b.textContent = ch;
+    b.className = "blank-choice";
+    b.type = "button";
+    b.setAttribute("aria-label", `Бланко као ${ch}`);
+    b.innerHTML = `${ch}<span class="pts">0</span>`;
     b.addEventListener("click", () => {
       const {row, col, rackIndex} = pendingBlankCell;
       temp.push({row, col, letter: ch, isBlank: true, rackIndex});
