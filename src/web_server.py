@@ -468,6 +468,14 @@ class OnlineStore:
             self._save_game(game_id, game, last_move)
             return {"ok": True}
 
+    def delete_game(self, game_id, token):
+        with self.lock:
+            row = self._row(game_id)
+            self._player_index(row, token)  # само провера да токен важи
+            self.con.execute("DELETE FROM games WHERE id = ?", (game_id,))
+            self.con.commit()
+            return {"ok": True}
+
 
 ONLINE = OnlineStore()
 
@@ -590,6 +598,8 @@ class Handler(BaseHTTPRequestHandler):
                                                       [str(t) for t in data.get("tiles", [])]))
                 if action == "pass":
                     return self._json(ONLINE.pass_turn(game_id, token))
+                if action == "delete":
+                    return self._json(ONLINE.delete_game(game_id, token))
                 return self._json({"ok": False, "message": "непозната рута"}, 404)
             with HOTSEAT.lock:
                 if HOTSEAT.game is None:

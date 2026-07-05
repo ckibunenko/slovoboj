@@ -15,6 +15,7 @@
     <span id="lexicon-badge" class="badge beta" title="Речник чека лексикографску ревизију — није ауторитативан">речник: home_beta · BETA</span>
     <button id="btn-sound" class="icon-toggle" type="button" aria-pressed="true" title="Звук плочица">Звук</button>
     <button id="btn-new" class="ghost">Нова партија</button>
+    <button id="btn-delete-game" class="ghost danger" hidden>Обриши партију</button>
   </div>
 </header>
 
@@ -106,6 +107,14 @@
     <h2 id="end-title"></h2>
     <div id="end-details"></div>
     <button id="btn-again" class="primary big">Нова партија</button>
+  </div>
+</div>
+
+<!-- online партија обрисана -->
+<div id="dlg-deleted" class="overlay" hidden>
+  <div class="card center">
+    <h2>Партија је обрисана</h2>
+    <p>Ни ти ни супарник не можете више да наставите ову партију.</p>
   </div>
 </div>
 

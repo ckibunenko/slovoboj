@@ -434,6 +434,20 @@ async function doPass() {
   await refreshState();
 }
 
+async function deleteOnlineGame() {
+  if (!confirm("Сигурно желиш да обришеш партију? Ово се не може вратити — "
+              + "ни ти ни супарник нећете моћи да наставите.")) return;
+  const res = await fetch("/api/online/delete", {
+    method: "POST", headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({game: ONLINE_GAME, token: ONLINE_TOKEN}),
+  }).then((r) => r.json());
+  if (!res.ok) { toast(res.message); return; }
+  if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+  document.querySelectorAll(".overlay").forEach((el) => { el.hidden = true; });
+  $("main").hidden = true;
+  $("dlg-deleted").hidden = false;
+}
+
 /* ------------------------------------------------------ stanje/handover */
 async function refreshState() {
   const oldRevision = lastRevision;
@@ -569,6 +583,11 @@ async function init() {
     $("dlg-end").hidden = true; $("dlg-new").hidden = false;
   });
   $("btn-new").addEventListener("click", () => { $("dlg-new").hidden = false; });
+  if (IS_ONLINE) {
+    $("btn-new").hidden = true;
+    $("btn-delete-game").hidden = false;
+    $("btn-delete-game").addEventListener("click", deleteOnlineGame);
+  }
   $("btn-submit").addEventListener("click", submitMove);
   $("btn-recall").addEventListener("click", recall);
   $("btn-shuffle").addEventListener("click", shuffleRack);
