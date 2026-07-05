@@ -207,7 +207,12 @@ function renderRack() {
   rack.innerHTML = "";
   const usedIdx = new Set(temp.map((p) => p.rackIndex));
   rackOrder.forEach((tileLetter, i) => {
-    if (usedIdx.has(i)) return;
+    if (usedIdx.has(i)) {
+      const slot = document.createElement("div");
+      slot.className = "rack-slot empty";
+      rack.appendChild(slot);
+      return;
+    }
     const el = tileEl(tileLetter, tileLetter === "?" ? 0 : CONFIG.letterPoints[tileLetter]);
     el.draggable = true;
     el.addEventListener("dragstart", (e) => e.dataTransfer.setData("text/plain", String(i)));
@@ -240,9 +245,11 @@ function renderSide() {
     wrap.appendChild(div);
   });
   $("bag-info").innerHTML =
-    `<h3>Кеса</h3>${STATE.bagCount} плочица · ${STATE.presetLabel}` +
+    `<h3>Кеса</h3><div class="bag-count"><span class="bag-icon" aria-hidden="true"></span>` +
+    `<span class="bag-number">${STATE.bagCount}</span><span>плочица</span></div>` +
+    `<div class="bag-preset">${escapeHtml(STATE.presetLabel)}</div>` +
     (STATE.scorelessStreak > 0
-      ? `<br><small>${STATE.scorelessStreak}/6 потеза без поена</small>` : "");
+      ? `<small>${STATE.scorelessStreak}/6 потеза без поена</small>` : "");
   const lm = $("last-move");
   if (STATE.lastMove && STATE.lastMove.words) {
     lm.hidden = false;
@@ -254,6 +261,8 @@ function renderSide() {
   hist.innerHTML = "";
   [...STATE.history].reverse().forEach((h) => {
     const li = document.createElement("li");
+    const playerIndex = STATE.players.findIndex((p) => p.name === h.player);
+    if (playerIndex >= 0) li.classList.add(`player-${playerIndex}`);
     const what = h.action === "play" ? h.detail
       : h.action === "exchange" ? `замена (${h.detail})`
       : h.action === "pass" ? "прескочен потез" : h.detail;
@@ -472,14 +481,18 @@ function showHandover() {
 function showEnd() {
   const s = STATE.standings;
   const tie = s[0][1] === s[1][1];
-  $("end-title").textContent = tie ? "Нерешено!" : `Победник: ${s[0][0]} 🏆`;
+  $("end-title").textContent = tie ? "Нерешено" : "Крај партије";
+  const reason = STATE.finisher
+    ? `${escapeHtml(STATE.finisher)} је изашао/ла и покупио/ла туђе преостале поене.`
+    : "Партија је завршена после 6 потеза без поена.";
   $("end-details").innerHTML =
-    "<table>" + s.map(([n, sc]) =>
-      `<tr><td>${escapeHtml(n)}</td><td class="sc">${sc}</td></tr>`).join("") +
-    "</table>" +
-    (STATE.finisher
-      ? `<p class="hint">${escapeHtml(STATE.finisher)} је изашао/ла и покупио/ла туђе преостале поене.</p>`
-      : '<p class="hint">Партија завршена: 6 потеза без поена.</p>');
+    `<div class="end-winner"><span>${tie ? "Нерешено" : "Победник"}</span>` +
+    `<strong>${escapeHtml(tie ? "без победника" : s[0][0])}</strong></div>` +
+    `<div class="end-standings">` + s.map(([n, sc], i) =>
+      `<div class="end-row ${i === 0 && !tie ? "winner" : ""}">` +
+      `<span class="rank">${i + 1}</span><span class="name">${escapeHtml(n)}</span>` +
+      `<span class="score">${sc}</span></div>`).join("") + `</div>` +
+    `<p class="hint">${reason}</p>`;
   $("dlg-end").hidden = false;
 }
 
