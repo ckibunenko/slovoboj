@@ -43,14 +43,6 @@ const ACTION_INFO = {
     body: "Враћа на сталак само плочице које си тренутно поставио/ла на таблу.",
     points: ["Не троши потез.", "Не мења поене, кесу или таблу.", "Корисно је док још слажеш потез."],
   },
-  sort: {
-    title: "Сложи сталак",
-    kicker: "Организација",
-    icon: "↔",
-    tone: "neutral",
-    body: "Превуци плочицу на друго место на сталку и сложи редослед како теби одговара.",
-    points: ["Не троши потез.", "Не мења партију и не шаље ништа серверу.", "Ради док немаш привремено постављене плочице и ниси у режиму замене."],
-  },
   exchange: {
     title: "Замени плочице",
     kicker: "Троши потез после потврде",
@@ -646,7 +638,6 @@ function renderControls() {
   const canAct = STATE.canAct !== false;
   $("btn-submit").disabled = temp.length === 0 || STATE.over || !previewValid || !canAct;
   $("btn-recall").disabled = temp.length === 0 || !canAct;
-  $("btn-shuffle").disabled = STATE.over || temp.length > 0 || !canAct;
   $("btn-exchange").disabled = !STATE.canExchange || temp.length > 0 || !canAct;
   $("btn-pass").disabled = STATE.over || !canAct;
   $("exchange-bar").hidden = !exchangeMode;
@@ -766,18 +757,6 @@ function recall() {
   temp = []; selectedRack = null; previewValid = false;
   $("preview").hidden = true;
   renderAll();
-}
-
-function showRackArrangeHint() {
-  if (temp.length) {
-    toast("Врати постављене плочице пре слагања сталка.");
-    return;
-  }
-  if (exchangeMode) {
-    toast("Заврши или откажи замену пре слагања сталка.");
-    return;
-  }
-  toast("Превуци плочицу на друго место на сталку.", false);
 }
 
 async function doExchange() {
@@ -994,7 +973,6 @@ async function init() {
   });
   $("btn-submit").addEventListener("click", submitMove);
   $("btn-recall").addEventListener("click", recall);
-  $("btn-shuffle").addEventListener("click", showRackArrangeHint);
   $("btn-pass").addEventListener("click", doPass);
   $("btn-exchange").addEventListener("click", () => {
     exchangeMode = true; exchangePicks.clear(); recall(); renderAll();

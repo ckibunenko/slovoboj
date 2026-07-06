@@ -585,8 +585,6 @@ button.warn-action { background: #fff4d6; border-color: #d7a847; color: #6d4b08;
   .action-group { width: 100%; grid-template-columns: minmax(0, 1fr) 34px; }
   .action-main { white-space: nowrap; padding-inline: 8px; font-size: clamp(.78rem, 3.7vw, .96rem); }
   .btn-mark { margin-right: 3px; }
-  #action-pass { grid-column: 1 / -1; }
-  #action-pass .action-main { justify-self: stretch; }
   #exchange-bar { width: 100%; flex-wrap: wrap; justify-content: center; text-align: center; }
   #exchange-bar span { flex: 1 0 100%; }
   .overlay { align-items: flex-end; padding: 10px; }
