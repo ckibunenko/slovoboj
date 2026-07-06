@@ -1,0 +1,3694 @@
+{
+  "description": "Аутоматски строги пролаз за 4-словне речи уз локални OCR индекс Речника српскога језика Матице српске (2011). Одсуство из OCR-а није само по себи доказ; уклањају се само већ ризични облици без фреквенције и без заштитног сигнала.",
+  "date": "2026-07-06",
+  "token_count": 208244,
+  "new_remove_count": 459,
+  "protected_counts": {
+    "matica_signal": 3478,
+    "kept_short_lemma": 22
+  },
+  "items": [
+    {
+      "word": "ЂИДА",
+      "category": "multi_lemma_no_frequency",
+      "source_lemmas": [
+        "ђида",
+        "ђидати"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЂИДЕ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "ђида"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЂИДИ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "ђида"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЂИДО",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "ђида"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЂИДУ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "ђида"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЈАОХ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "јаох"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЈАПИ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "јапи"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЈЕЈА",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "јеја"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЈЕЈЕ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "јеја"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЈЕЈИ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "јеја"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЈЕЈО",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "јеја"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЈЕЈУ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "јеја"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЈЕБА",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "јеб"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЉЕВА",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "љеви"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЉЕВЕ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "љеви"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЉЕВИ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "љеви"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЉЕВО",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "љеви"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЉЕВУ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "љеви"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЊАЊА",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "њања"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЊАЊИ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "њања"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЊАЊО",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "њања"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЊИЈА",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "њијати"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЊОЊА",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "њоња"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЊОЊЕ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "њоња"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЊОЊИ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "њоња"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЊОЊО",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "њоња"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЊОЊУ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "њоња"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЊОКЕ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "њоке"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЊОКИ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "њоке"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЊУПЕ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "њупа"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЊУПИ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "њупа"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЊУПО",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "њупа"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЊУПУ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "њупа"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЊУШИ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "њушити"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЋАЋА",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "ћаћа"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЋАЋЕ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "ћаћа"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЋАЋИ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "ћаћа"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЋАЋО",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "ћаћа"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЋАЋУ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "ћаћа"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЋАГА",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "ћага"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЋАГИ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "ћага"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЋАГО",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "ћага"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЋАГУ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "ћага"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЋАТА",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "ћата"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЋАТЕ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "ћата"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЋАТО",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "ћата"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЋАТУ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "ћата"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЋЕЛА",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "ћела"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЋЕЛЕ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "ћела"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЋЕЛУ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "ћела"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЋУЉЕ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "ћуљити"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЋУЉИ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "ћуљити"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЋУЗА",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "ћуза"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЋУЗЕ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "ћуза"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЋУЗО",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "ћуза"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЋУЗУ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "ћуза"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЏАНК",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "џанк"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЏЕЏЕ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "џеџити"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЏОЏА",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "џоџа"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЏОЏЕ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "џоџа"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЏОЏИ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "џоџа"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЏОЏО",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "џоџа"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЏОЏУ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "џоџа"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЏОРА",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "џорати"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЏУБЕ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "џубе"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "АБАК",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "абак"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "АБЕР",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "абер"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "АВАЗ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "аваз"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "АДЕТ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "адет"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "АКАН",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "акан"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "АКАТ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "акат"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "АКСЛ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "аксл"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "АЛОЈ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "алој"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "АЛОВ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "алов"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "АМИШ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "амиш"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "АМОК",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "амок"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "АПАШ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "апаш"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "АПИМ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "апити"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "АПИО",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "апити"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "АПИХ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "апити"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "АПИШ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "апити"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "АПСЕ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "апсити"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "АПСИ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "апсити"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "АРАЛ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "арал"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "АФИН",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "афин"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "АЦИД",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "ацид"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "АШИК",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "ашик"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "БЈЕГ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "бјег"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "БЈЕО",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "бјео"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "БАЈК",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "бајк"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "БАЈС",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "бајс"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "БАЋА",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "баћа"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "БАЋЕ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "баћа"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "БАЋИ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "баћа"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "БАЋО",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "баћа"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "БАГИ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "баги"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "БЕНЧ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "бенч"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "БИОМ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "биом"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "БИШЕ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "бијем"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "БЛОБ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "блоб"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "БОРД",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "борд"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "БРАС",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "брас"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ВЈЕК",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "вјек"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ВАЈБ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "вајб"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ВАФЛ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "вафл"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ВИВО",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "виво"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ВИНТ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "винт"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ВРДА",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "врдати"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ВРЗА",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "врзати"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ВРИХ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "врити"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ВРУМ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "врум"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ГЊУС",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "гњус"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ГАЖА",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "гажа"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ГАЖЕ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "гажа"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ГАЖИ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "гажа"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ГАЖО",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "гажа"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ГАЖУ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "гажа"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ГАНЦ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "ганц"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ГАУР",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "гаур"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ГЕНГ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "генг"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ГИЉА",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "гиљати"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ГИЉИ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "гиље"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ГЛИФ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "глиф"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ГМАЗ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "гмаз"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ГНОМ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "гном"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ГОРД",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "горд"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ГРЂА",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "грдни"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ГРЂЕ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "грдни"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ГРЂИ",
+      "category": "multi_lemma_no_frequency",
+      "source_lemmas": [
+        "грдни",
+        "грђи"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ГРЂУ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "грдни"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ГРИЧ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "грич"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ГРОК",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "грок"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ДАМП",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "дамп"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ДВЕР",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "двер"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ДЕЈТ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "дејт"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ДЕНС",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "денс"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ДЕСК",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "деск"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ДИША",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "диша"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ДИШО",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "диша"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ДОШИ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "дошити"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ДРАН",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "дран"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ДРВИ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "дрвити"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ДРЕШ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "дреш"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ДРНЧ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "дрнч"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ДРПЕ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "дрпити"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ДРПИ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "дрпити"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ДРЧЕ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "дрчити"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ДРЧИ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "дрчити"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЕПИК",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "епик"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЕРГО",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "ерго"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЕЦЕР",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "ецер"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЕЧКА",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "ечка"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЕЧКУ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "ечка"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЖЉЕБ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "жљеб"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЖАКО",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "жако"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЖЕЖИ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "жежати"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЗАДЕ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "задети"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЗБЕГ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "збег"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЗВИЗ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "звиз"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЗГЊИ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "згњити"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЗГИБ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "згиб"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЗДАН",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "здан"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЗДЕО",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "здети"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЗДИО",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "здјети"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЗОРТ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "зорт"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЗРИК",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "зрик"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЗРЛА",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "зријети"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЗРЛЕ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "зријети"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЗРЛИ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "зријети"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЗРЛО",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "зријети"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЗРНЕ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "зрнити"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЗРНИ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "зрнити"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЗУЦЕ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "зуца"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЗУЦО",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "зуца"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЗУЦУ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "зуца"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ИВИК",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "ивик"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ИДОА",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "идо"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ИДОЕ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "идо"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ИДОИ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "идо"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ИДОУ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "идо"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ИЗДИ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "издјети"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ИКУД",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "икуд"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ИНОК",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "инок"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ИПОН",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "ипон"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ИСЕЈ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "исејати"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ИСИЈ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "исијати"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ИСРА",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "исрати"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ИСУТ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "исут"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "КЕБЕ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "кебати"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "КЕБИ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "кебати"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "КЕБУ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "кебати"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "КЕФА",
+      "category": "multi_lemma_no_frequency",
+      "source_lemmas": [
+        "кефа",
+        "кефати"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "КЕФЕ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "кефа"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "КЕФИ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "кефа"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "КЕФО",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "кефа"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "КЕФУ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "кефа"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "КИБЕ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "кибити"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "КИБИ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "кибити"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "КИЛТ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "килт"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "КЛИР",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "клир"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "КЛОР",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "клор"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "КЛОТ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "клот"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "КРНЕ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "крнути"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "КРНИ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "крнути"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "КРНУ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "крнути"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЛАЈК",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "лајк"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЛЕЦА",
+      "category": "multi_lemma_no_frequency",
+      "source_lemmas": [
+        "ледац",
+        "лецати"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЛЕЦУ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "ледац"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЛОЊА",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "лоња"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЛОПА",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "лопати"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЛОЦА",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "лоц"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЛОЦЕ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "лоц"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЛОЦУ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "лоц"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "МЈЕХ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "мјех"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "МЈУЗ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "мјуз"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "МЕБЛ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "мебл"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "МНИО",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "мнити"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "МСЈЕ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "мсје"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "МУДЕ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "муда"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "НОАР",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "ноар"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "НОБЛ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "нобл"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "НУКА",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "нукати"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "НУТО",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "нуто"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ОБВИ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "обвити"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ОБЕР",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "обер"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ОВЂЕ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "овђе"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ОДАТ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "одат"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ОДИО",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "одјети"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ОДРО",
+      "category": "multi_lemma_no_frequency",
+      "source_lemmas": [
+        "одрети",
+        "одријети"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ОДРТ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "одрт"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ОЗГО",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "озго"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ОЗДО",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "оздо"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ОЗИБ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "озиб"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ОЗИМ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "озим"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ОКНИ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "окнити"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ОКОТ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "окот"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ОКУП",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "окуп"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ОЛЕЊ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "олењ"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ОМАЈ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "омајати"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ОПЕЦ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "опец"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ОРИЗ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "ориз"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ОРУК",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "орук"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ОСОЈ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "осој"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ОТКЕ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "отка"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ОТКИ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "отка"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ОТКО",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "отка"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ОТКУ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "отка"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ОТОП",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "отоп"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ОФИС",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "офис"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ОХОЈ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "охој"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ОХОТ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "охот"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ОЦРТ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "оцрт"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ПЉЕС",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "пљес"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ПЉУЦ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "пљуц"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ПАЈИ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "пајити"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ПАОР",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "паор"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ПЕЧА",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "печа"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ПЕЧО",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "печа"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ПЕЧУ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "печа"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ПИНЧ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "пинч"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ПИЧИ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "пичити"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ПИШО",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "пиша"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ПЛАК",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "плак"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ПЛИШ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "плиш"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ПРЕЊ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "прењ"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ПРЖА",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "пржа"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ПРЖО",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "пржа"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ПРЖУ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "пржа"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ПУСЕ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "пуса"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ПУСИ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "пуса"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ПУСО",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "пуса"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "РАЏЕ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "раџа"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "РАЏИ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "раџа"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "РАЏО",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "раџа"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "РАЏУ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "раџа"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "РГАН",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "рган"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "РЕЈВ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "рејв"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "РЕГЕ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "реге"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "РЕОН",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "реон"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "РИЏА",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "риџа"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "РИЏЕ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "риџа"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "РИЏИ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "риџа"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "РИЏО",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "риџа"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "РИЏУ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "риџа"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "РИПА",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "рипати"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "РИФТ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "рифт"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "РКНЕ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "ркнути"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "РКНИ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "ркнути"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "РКНУ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "ркнути"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "РСУЗ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "рсуз"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "САПИ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "сапи"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "СВЈА",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "свја"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "СВИЧ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "свич"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "СИЋА",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "сића"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "СИЋО",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "сића"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "СКЕН",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "скен"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "СОРТ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "сорт"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "СОФТ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "софт"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "СПАМ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "спам"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "СПЕМ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "спем"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "СПИО",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "спити"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "СПИХ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "спити"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "СРАН",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "сран"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "СРВА",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "срвати"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "СРВЕ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "срвати"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "СРВУ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "срвати"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "СУШТ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "сушт"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ТЕЧИ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "теча"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ТЕЧО",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "теча"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ТЕЧУ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "теча"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ТИБА",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "тиба"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ТИБЕ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "тиба"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ТИБИ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "тиба"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ТИБО",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "тиба"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ТИБУ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "тиба"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ТИОЛ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "тиол"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ТРБА",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "трба"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ТРБЕ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "трба"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ТРБИ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "трба"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ТРБО",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "трба"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ТРЕШ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "треш"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ТРТА",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "трта"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ТРТУ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "трта"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ТУТА",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "тута"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ТУТЕ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "тута"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ТУТИ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "тута"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ТУТО",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "тута"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ТУТУ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "тута"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ТФУЈ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "тфуј"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "УЈМИ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "ујмити"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "УВАР",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "увар"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "УДАН",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "удан"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "УДЕХ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "удети"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "УИЂЕ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "уићи"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "УИЂИ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "уићи"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "УИЂУ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "уићи"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "УИЋИ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "уићи"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "УЛНА",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "улна"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "УЛНЕ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "улна"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "УЛНИ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "улна"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "УЛНО",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "улна"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "УЛНУ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "улна"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "УЛОМ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "улом"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "УПЕТ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "упет"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "УПИТ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "упит"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "УСАД",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "усад"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "УСЕО",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "усести"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "УСРА",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "усрати"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "УСУТ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "усут"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "УТКЕ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "утка"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "УТКИ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "утка"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "УТКО",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "утка"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "УТКУ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "утка"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "УТОК",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "уток"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "УТОР",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "утор"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "УФУР",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "уфур"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "УШИР",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "ушир"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ФАДА",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "фадо"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ФАДО",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "фадо"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ФАДУ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "фадо"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ФАФА",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "фафати"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ФЕЈК",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "фејк"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ФЕЈС",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "фејс"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ФЕЛА",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "фела"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ФЕЛЕ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "фела"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ФЕЛИ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "фела"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ФЕЛО",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "фела"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ФЕЛУ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "фела"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ФЛАК",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "флак"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ФЛЕГ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "флег"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ФЛИС",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "флис"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ФЛОП",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "флоп"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ФОРК",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "форк"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ФУЉА",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "фуљати"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ФУЛА",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "фулати"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ФУЦЕ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "фуца"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ФУЦИ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "фуца"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ФУЦО",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "фуца"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ФУЦУ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "фуца"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ХАЈИ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "хајити"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ХАЏЕ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "хаџ"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ХАЏУ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "хаџ"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ХАБЕ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "хаб"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ХАБУ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "хаб"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ХАИН",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "хаин"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ХАУГ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "хауг"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ХЕЈТ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "хејт"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ХИЋА",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "хића"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ХИЋЕ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "хића"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ХИЋИ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "хића"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ХИЋО",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "хића"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ХИЋУ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "хића"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ХИНТ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "хинт"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ХИХИ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "хихи"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ХМЕЉ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "хмељ"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ХОРС",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "хорс"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ХРВЕ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "хрвати"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ХРВИ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "хрвати"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ХРВУ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "хрвати"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ХРКА",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "хрка"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ХРКЕ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "хрка"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ХРКО",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "хрка"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ХРКУ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "хрка"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ХРЛА",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "хрли"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ХРЛУ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "хрли"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ХРЦИ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "хрка"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЦУКА",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "цука"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЦУКЕ",
+      "category": "multi_lemma_no_frequency",
+      "source_lemmas": [
+        "цука",
+        "цукити"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЦУКИ",
+      "category": "multi_lemma_no_frequency",
+      "source_lemmas": [
+        "цука",
+        "цуки",
+        "цукити"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЦУКУ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "цука"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЧАГА",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "чага"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЧАГЕ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "чага"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЧАГИ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "чага"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЧАГО",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "чага"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЧАГУ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "чага"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЧАУШ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "чауш"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЧИБЕ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "чибе"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЧОЕК",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "чоек"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЧТЕЦ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "чтец"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЧУТА",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "чут"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЧУТЕ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "чут"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЧУТО",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "чут"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ЧУТУ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "чут"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ШЈОР",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "шјор"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ШЉИГ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "шљиг"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ШЉИС",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "шљис"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ШЋАП",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "шћап"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ШАНИ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "шанути"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ШАУМ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "шаум"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ШЕИХ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "шеих"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ШЕПА",
+      "category": "multi_lemma_no_frequency",
+      "source_lemmas": [
+        "шепа",
+        "шепати"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ШИЗЕ",
+      "category": "multi_lemma_no_frequency",
+      "source_lemmas": [
+        "шизети",
+        "шизити"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ШИИТ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "шиит"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ШИЛТ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "шилт"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ШЛИФ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "шлиф"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ШМЕК",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "шмек"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ШНИР",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "шнир"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ШНИТ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "шнит"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ШОПИ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "шопити"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ШОРИ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "шорити"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ШОТА",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "шота"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ШОТЕ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "шота"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ШОТИ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "шота"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ШОТО",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "шота"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ШОТУ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "шота"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ШПАР",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "шпар"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ШПРА",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "шпар"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ШПРЕ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "шпар"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ШПРУ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "шпар"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ШТЕП",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "штеп"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ШТИР",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "штир"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ШУБА",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "шуба"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ШУБЕ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "шуба"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ШУБИ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "шуба"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ШУБО",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "шуба"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ШУБУ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "шуба"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ШУПА",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "шупа"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ШУПО",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "шупа"
+      ],
+      "freq_count": 0
+    },
+    {
+      "word": "ШУФТ",
+      "category": "unreviewed_ok_no_frequency",
+      "source_lemmas": [
+        "шуфт"
+      ],
+      "freq_count": 0
+    }
+  ]
+}

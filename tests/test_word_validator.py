@@ -144,6 +144,15 @@ class TestInvalidWords(unittest.TestCase):
             r = validate_word(w, mode="home")
             self.assertTrue(r.isValid, f"{w}: {r.reasonCode}")
 
+    def test_length4_matica_review_removals(self):
+        for w in ("џанк", "јеја", "њоња", "мсје", "ђида"):
+            self.check(w, "REVIEW_REQUIRED", mode="home")
+
+    def test_length4_matica_review_protected_forms(self):
+        for w in ("јоду", "кеча", "ђаку"):
+            r = validate_word(w, mode="home")
+            self.assertTrue(r.isValid, f"{w}: {r.reasonCode}")
+
     def test_brand_like(self):
         # брендови се понашају као властита имена (Titlecase унос).
         # Напомена: неке брендове (нокиа, самсунг) извор садржи малим словом

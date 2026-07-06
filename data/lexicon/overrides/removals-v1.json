@@ -7584,6 +7584,3678 @@
       "source": "строга ревизија четворословних речи, length4-decisions-v1",
       "type": "remove_word_to_review",
       "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЂИДА",
+      "reason": "строга ревизија четворословних речи: multi_lemma_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЂИДЕ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЂИДИ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЂИДО",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЂИДУ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЈАОХ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЈАПИ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЈЕЈА",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЈЕЈЕ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЈЕЈИ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЈЕЈО",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЈЕЈУ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЈЕБА",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЉЕВА",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЉЕВЕ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЉЕВИ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЉЕВО",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЉЕВУ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЊАЊА",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЊАЊИ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЊАЊО",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЊИЈА",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЊОЊА",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЊОЊЕ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЊОЊИ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЊОЊО",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЊОЊУ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЊОКЕ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЊОКИ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЊУПЕ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЊУПИ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЊУПО",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЊУПУ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЊУШИ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЋАЋА",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЋАЋЕ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЋАЋИ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЋАЋО",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЋАЋУ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЋАГА",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЋАГИ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЋАГО",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЋАГУ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЋАТА",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЋАТЕ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЋАТО",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЋАТУ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЋЕЛА",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЋЕЛЕ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЋЕЛУ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЋУЉЕ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЋУЉИ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЋУЗА",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЋУЗЕ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЋУЗО",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЋУЗУ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЏАНК",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЏЕЏЕ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЏОЏА",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЏОЏЕ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЏОЏИ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЏОЏО",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЏОЏУ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЏОРА",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЏУБЕ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "АБАК",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "АБЕР",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "АВАЗ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "АДЕТ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "АКАН",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "АКАТ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "АКСЛ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "АЛОЈ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "АЛОВ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "АМИШ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "АМОК",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "АПАШ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "АПИМ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "АПИО",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "АПИХ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "АПИШ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "АПСЕ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "АПСИ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "АРАЛ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "АФИН",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "АЦИД",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "АШИК",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "БЈЕГ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "БЈЕО",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "БАЈК",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "БАЈС",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "БАЋА",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "БАЋЕ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "БАЋИ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "БАЋО",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "БАГИ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "БЕНЧ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "БИОМ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "БИШЕ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "БЛОБ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "БОРД",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "БРАС",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ВЈЕК",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ВАЈБ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ВАФЛ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ВИВО",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ВИНТ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ВРДА",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ВРЗА",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ВРИХ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ВРУМ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ГЊУС",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ГАЖА",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ГАЖЕ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ГАЖИ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ГАЖО",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ГАЖУ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ГАНЦ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ГАУР",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ГЕНГ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ГИЉА",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ГИЉИ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ГЛИФ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ГМАЗ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ГНОМ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ГОРД",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ГРЂА",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ГРЂЕ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ГРЂИ",
+      "reason": "строга ревизија четворословних речи: multi_lemma_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ГРЂУ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ГРИЧ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ГРОК",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ДАМП",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ДВЕР",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ДЕЈТ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ДЕНС",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ДЕСК",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ДИША",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ДИШО",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ДОШИ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ДРАН",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ДРВИ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ДРЕШ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ДРНЧ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ДРПЕ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ДРПИ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ДРЧЕ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ДРЧИ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЕПИК",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЕРГО",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЕЦЕР",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЕЧКА",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЕЧКУ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЖЉЕБ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЖАКО",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЖЕЖИ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЗАДЕ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЗБЕГ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЗВИЗ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЗГЊИ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЗГИБ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЗДАН",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЗДЕО",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЗДИО",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЗОРТ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЗРИК",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЗРЛА",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЗРЛЕ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЗРЛИ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЗРЛО",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЗРНЕ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЗРНИ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЗУЦЕ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЗУЦО",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЗУЦУ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ИВИК",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ИДОА",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ИДОЕ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ИДОИ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ИДОУ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ИЗДИ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ИКУД",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ИНОК",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ИПОН",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ИСЕЈ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ИСИЈ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ИСРА",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ИСУТ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "КЕБЕ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "КЕБИ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "КЕБУ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "КЕФА",
+      "reason": "строга ревизија четворословних речи: multi_lemma_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "КЕФЕ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "КЕФИ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "КЕФО",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "КЕФУ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "КИБЕ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "КИБИ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "КИЛТ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "КЛИР",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "КЛОР",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "КЛОТ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "КРНЕ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "КРНИ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "КРНУ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЛАЈК",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЛЕЦА",
+      "reason": "строга ревизија четворословних речи: multi_lemma_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЛЕЦУ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЛОЊА",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЛОПА",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЛОЦА",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЛОЦЕ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЛОЦУ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "МЈЕХ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "МЈУЗ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "МЕБЛ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "МНИО",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "МСЈЕ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "МУДЕ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "НОАР",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "НОБЛ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "НУКА",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "НУТО",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ОБВИ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ОБЕР",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ОВЂЕ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ОДАТ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ОДИО",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ОДРО",
+      "reason": "строга ревизија четворословних речи: multi_lemma_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ОДРТ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ОЗГО",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ОЗДО",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ОЗИБ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ОЗИМ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ОКНИ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ОКОТ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ОКУП",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ОЛЕЊ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ОМАЈ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ОПЕЦ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ОРИЗ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ОРУК",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ОСОЈ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ОТКЕ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ОТКИ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ОТКО",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ОТКУ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ОТОП",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ОФИС",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ОХОЈ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ОХОТ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ОЦРТ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ПЉЕС",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ПЉУЦ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ПАЈИ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ПАОР",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ПЕЧА",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ПЕЧО",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ПЕЧУ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ПИНЧ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ПИЧИ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ПИШО",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ПЛАК",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ПЛИШ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ПРЕЊ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ПРЖА",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ПРЖО",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ПРЖУ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ПУСЕ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ПУСИ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ПУСО",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "РАЏЕ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "РАЏИ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "РАЏО",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "РАЏУ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "РГАН",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "РЕЈВ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "РЕГЕ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "РЕОН",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "РИЏА",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "РИЏЕ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "РИЏИ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "РИЏО",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "РИЏУ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "РИПА",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "РИФТ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "РКНЕ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "РКНИ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "РКНУ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "РСУЗ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "САПИ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "СВЈА",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "СВИЧ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "СИЋА",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "СИЋО",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "СКЕН",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "СОРТ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "СОФТ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "СПАМ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "СПЕМ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "СПИО",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "СПИХ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "СРАН",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "СРВА",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "СРВЕ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "СРВУ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "СУШТ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ТЕЧИ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ТЕЧО",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ТЕЧУ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ТИБА",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ТИБЕ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ТИБИ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ТИБО",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ТИБУ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ТИОЛ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ТРБА",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ТРБЕ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ТРБИ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ТРБО",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ТРЕШ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ТРТА",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ТРТУ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ТУТА",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ТУТЕ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ТУТИ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ТУТО",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ТУТУ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ТФУЈ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "УЈМИ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "УВАР",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "УДАН",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "УДЕХ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "УИЂЕ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "УИЂИ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "УИЂУ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "УИЋИ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "УЛНА",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "УЛНЕ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "УЛНИ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "УЛНО",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "УЛНУ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "УЛОМ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "УПЕТ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "УПИТ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "УСАД",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "УСЕО",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "УСРА",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "УСУТ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "УТКЕ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "УТКИ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "УТКО",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "УТКУ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "УТОК",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "УТОР",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "УФУР",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "УШИР",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ФАДА",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ФАДО",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ФАДУ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ФАФА",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ФЕЈК",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ФЕЈС",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ФЕЛА",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ФЕЛЕ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ФЕЛИ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ФЕЛО",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ФЕЛУ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ФЛАК",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ФЛЕГ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ФЛИС",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ФЛОП",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ФОРК",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ФУЉА",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ФУЛА",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ФУЦЕ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ФУЦИ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ФУЦО",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ФУЦУ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ХАЈИ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ХАЏЕ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ХАЏУ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ХАБЕ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ХАБУ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ХАИН",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ХАУГ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ХЕЈТ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ХИЋА",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ХИЋЕ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ХИЋИ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ХИЋО",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ХИЋУ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ХИНТ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ХИХИ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ХМЕЉ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ХОРС",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ХРВЕ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ХРВИ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ХРВУ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ХРКА",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ХРКЕ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ХРКО",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ХРКУ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ХРЛА",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ХРЛУ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ХРЦИ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЦУКА",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЦУКЕ",
+      "reason": "строга ревизија четворословних речи: multi_lemma_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЦУКИ",
+      "reason": "строга ревизија четворословних речи: multi_lemma_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЦУКУ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЧАГА",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЧАГЕ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЧАГИ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЧАГО",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЧАГУ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЧАУШ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЧИБЕ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЧОЕК",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЧТЕЦ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЧУТА",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЧУТЕ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЧУТО",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ЧУТУ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ШЈОР",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ШЉИГ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ШЉИС",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ШЋАП",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ШАНИ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ШАУМ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ШЕИХ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ШЕПА",
+      "reason": "строга ревизија четворословних речи: multi_lemma_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ШИЗЕ",
+      "reason": "строга ревизија четворословних речи: multi_lemma_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ШИИТ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ШИЛТ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ШЛИФ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ШМЕК",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ШНИР",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ШНИТ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ШОПИ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ШОРИ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ШОТА",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ШОТЕ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ШОТИ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ШОТО",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ШОТУ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ШПАР",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ШПРА",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ШПРЕ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ШПРУ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ШТЕП",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ШТИР",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ШУБА",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ШУБЕ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ШУБИ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ШУБО",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ШУБУ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ШУПА",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ШУПО",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "word": "ШУФТ",
+      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
+      "date": "2026-07-06",
+      "source": "строга ревизија четворословних речи, length4-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Codex, одобрио Aleksandar"
     }
   ]
 }
