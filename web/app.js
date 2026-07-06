@@ -14,6 +14,8 @@ let knownPlayerIndex = null; // за детекцију смене играча 
 let rackOrder = [];          // локални редослед сталка (промешај)
 let pendingBlankCell = null;
 let previewValid = false;
+let rackDrag = null;
+let suppressRackClick = false;
 let soundEnabled = localStorage.getItem("slovobojSound") !== "off";
 let audioCtx = null;
 const URL_PARAMS = new URLSearchParams(window.location.search);
@@ -23,6 +25,49 @@ const IS_ONLINE = Boolean(ONLINE_GAME && ONLINE_TOKEN);
 let pollTimer = null;
 let lastRevision = null;
 let lastCanAct = null;
+
+const ACTION_INFO = {
+  submit: {
+    title: "Потврди потез",
+    kicker: "Главна акција",
+    icon: "✓",
+    tone: "success",
+    body: "Одиграва привремено постављене плочице ако је потез дозвољен.",
+    points: ["Уписује освојене поене.", "Допуњава сталак новим плочицама из кесе.", "Потез прелази следећем играчу."],
+  },
+  recall: {
+    title: "Врати плочице",
+    kicker: "Без последица",
+    icon: "↩",
+    tone: "neutral",
+    body: "Враћа на сталак само плочице које си тренутно поставио/ла на таблу.",
+    points: ["Не троши потез.", "Не мења поене, кесу или таблу.", "Корисно је док још слажеш потез."],
+  },
+  sort: {
+    title: "Сложи сталак",
+    kicker: "Организација",
+    icon: "↔",
+    tone: "neutral",
+    body: "Превуци плочицу на друго место на сталку и сложи редослед како теби одговара.",
+    points: ["Не троши потез.", "Не мења партију и не шаље ништа серверу.", "Ради док немаш привремено постављене плочице и ниси у режиму замене."],
+  },
+  exchange: {
+    title: "Замени плочице",
+    kicker: "Троши потез после потврде",
+    icon: "⟳",
+    tone: "warn",
+    body: "Улази у режим избора плочица које желиш да замениш новим плочицама из кесе.",
+    points: ["Коначна замена даје 0 поена.", "Коначна замена троши потез и ред прелази противнику.", "Могућа је само док у кеси има бар 7 плочица."],
+  },
+  pass: {
+    title: "Прескочи потез",
+    kicker: "Ризична акција",
+    icon: "⏭",
+    tone: "danger",
+    body: "Одустајеш од овог потеза без одигравања плочица.",
+    points: ["Добијаш 0 поена.", "Потез прелази противнику.", "Повећава низ потеза без поена; 6 таквих заредом завршава партију."],
+  },
+};
 
 /* ---------------------------------------------------------------- util */
 async function api(path, body) {
@@ -59,6 +104,114 @@ function toast(msg, isErr = true) {
   clearTimeout(t._timer);
   t._timer = setTimeout(() => { t.hidden = true; }, 3200);
 }
+
+function sameTileMultiset(a, b) {
+  if (!a || !b || a.length !== b.length) return false;
+  const counts = new Map();
+  a.forEach((tile) => counts.set(tile, (counts.get(tile) || 0) + 1));
+  for (const tile of b) {
+    const count = counts.get(tile);
+    if (!count) return false;
+    if (count === 1) counts.delete(tile);
+    else counts.set(tile, count - 1);
+  }
+  return counts.size === 0;
+}
+
+function openActionDialog({
+  title,
+  kicker = "",
+  icon = "?",
+  tone = "neutral",
+  body,
+  points = [],
+  confirmText = "У реду",
+  cancelText = "Одустани",
+  confirmClass = "primary",
+  showCancel = true,
+  showConfirm = true,
+  options = [],
+} = {}) {
+  return new Promise((resolve) => {
+    const dlg = $("dlg-action");
+    const card = dlg.querySelector(".action-card");
+    const iconEl = $("action-icon");
+    const kickerEl = $("action-kicker");
+    const titleEl = $("action-title");
+    const bodyEl = $("action-body");
+    const pointsEl = $("action-points");
+    const optionsEl = $("action-options");
+    const actionsEl = dlg.querySelector(".modal-actions");
+    const cancelBtn = $("action-cancel");
+    const confirmBtn = $("action-confirm");
+    const closeBtn = $("action-close");
+
+    card.className = `card action-card tone-${tone}` +
+      (options.length ? " has-options" : "") +
+      (!showCancel && showConfirm ? " info-only" : "");
+    iconEl.textContent = icon;
+    kickerEl.textContent = kicker;
+    kickerEl.hidden = !kicker;
+    titleEl.textContent = title || "";
+    bodyEl.textContent = body || "";
+
+    pointsEl.innerHTML = "";
+    pointsEl.hidden = points.length === 0;
+    points.forEach((point) => {
+      const li = document.createElement("li");
+      li.textContent = point;
+      pointsEl.appendChild(li);
+    });
+
+    optionsEl.innerHTML = "";
+    optionsEl.hidden = options.length === 0;
+    options.forEach((option) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `option-btn ${option.className || ""}`.trim();
+      const label = document.createElement("span");
+      label.className = "option-label";
+      label.textContent = option.label;
+      btn.appendChild(label);
+      if (option.description) {
+        const desc = document.createElement("span");
+        desc.className = "option-desc";
+        desc.textContent = option.description;
+        btn.appendChild(desc);
+      }
+      btn.addEventListener("click", () => {
+        dlg.hidden = true;
+        resolve(option.value);
+      });
+      optionsEl.appendChild(btn);
+    });
+
+    cancelBtn.textContent = cancelText;
+    cancelBtn.hidden = !showCancel;
+    confirmBtn.textContent = confirmText;
+    confirmBtn.hidden = !showConfirm;
+    confirmBtn.className = confirmClass;
+    actionsEl.classList.toggle("single-action", !showCancel || !showConfirm);
+
+    cancelBtn.onclick = () => { dlg.hidden = true; resolve(false); };
+    closeBtn.onclick = () => { dlg.hidden = true; resolve(false); };
+    confirmBtn.onclick = () => { dlg.hidden = true; resolve(true); };
+    dlg.onclick = (e) => {
+      if (e.target === dlg) { dlg.hidden = true; resolve(false); }
+    };
+    dlg.hidden = false;
+    (showConfirm ? confirmBtn : optionsEl.querySelector("button") || cancelBtn).focus();
+  });
+}
+
+function showActionInfo(kind) {
+  return openActionDialog({
+    ...ACTION_INFO[kind],
+    confirmText: "Разумем",
+    showCancel: false,
+  });
+}
+
 function premiumOf(r, c) { return CONFIG.premiums[`${r},${c}`] || null; }
 
 function selectedLexiconMode() {
@@ -77,7 +230,7 @@ function syncSoundButton() {
   const btn = $("btn-sound");
   btn.setAttribute("aria-pressed", soundEnabled ? "true" : "false");
   btn.textContent = soundEnabled ? "Звук" : "Тишина";
-  btn.title = soundEnabled ? "Искључи звук плочица" : "Укључи звук плочица";
+  btn.title = soundEnabled ? "Искључи звук плочица и звона" : "Укључи звук плочица и звона";
 }
 
 function syncLexiconBadge() {
@@ -98,6 +251,7 @@ function toggleSound() {
   soundEnabled = !soundEnabled;
   localStorage.setItem("slovobojSound", soundEnabled ? "on" : "off");
   syncSoundButton();
+  unlockAudio();
 }
 
 function getAudioContext() {
@@ -106,6 +260,44 @@ function getAudioContext() {
   if (!audioCtx) audioCtx = new AudioContextCtor();
   if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
   return audioCtx;
+}
+
+function unlockAudio() {
+  if (!soundEnabled) return;
+  getAudioContext();
+}
+
+function playTurnBellSound() {
+  if (!soundEnabled) return;
+  const ctx = getAudioContext();
+  if (!ctx) return;
+
+  const now = ctx.currentTime;
+  const master = ctx.createGain();
+  master.gain.setValueAtTime(0.0001, now);
+  master.gain.exponentialRampToValueAtTime(0.5, now + 0.012);
+  master.gain.exponentialRampToValueAtTime(0.001, now + 1.35);
+  master.connect(ctx.destination);
+
+  [0, 0.16].forEach((offset) => {
+    [
+      {freq: 880, gain: 0.24},
+      {freq: 1320, gain: 0.18},
+      {freq: 1760, gain: 0.11},
+    ].forEach(({freq, gain}) => {
+      const osc = ctx.createOscillator();
+      const toneGain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, now + offset);
+      toneGain.gain.setValueAtTime(0.0001, now + offset);
+      toneGain.gain.exponentialRampToValueAtTime(gain, now + offset + 0.01);
+      toneGain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.82);
+      osc.connect(toneGain);
+      toneGain.connect(master);
+      osc.start(now + offset);
+      osc.stop(now + offset + 0.9);
+    });
+  });
 }
 
 function playTilePlaceSound() {
@@ -221,29 +413,165 @@ function renderBoard() {
   }
 }
 
+function canReorderRack() {
+  return Boolean(STATE && !STATE.over && !exchangeMode && temp.length === 0 && STATE.canAct !== false);
+}
+
+function reorderRack(fromIndex, toIndex) {
+  if (!canReorderRack() || fromIndex === toIndex) return;
+  if (fromIndex < 0 || toIndex < 0 || fromIndex >= rackOrder.length || toIndex >= rackOrder.length) return;
+  const [tile] = rackOrder.splice(fromIndex, 1);
+  rackOrder.splice(toIndex, 0, tile);
+  selectedRack = null;
+  clearRackDropTarget();
+  renderRack();
+}
+
+function clearRackDropTarget() {
+  document.querySelectorAll("#rack .rack-drop-target, #rack .rack-dragging-source").forEach((el) => {
+    el.classList.remove("rack-drop-target", "rack-dragging-source");
+  });
+}
+
+function markRackDropTarget(index) {
+  document.querySelectorAll("#rack [data-rack-index]").forEach((el) => {
+    el.classList.toggle("rack-drop-target", Number(el.dataset.rackIndex) === index);
+  });
+}
+
+function rackIndexFromPoint(x, y) {
+  const hit = document.elementFromPoint(x, y);
+  const rackTile = hit && hit.closest && hit.closest("#rack [data-rack-index]");
+  if (!rackTile) return null;
+  return Number(rackTile.dataset.rackIndex);
+}
+
+function onRackDragOver(e) {
+  if (!canReorderRack()) return;
+  e.preventDefault();
+  e.stopPropagation();
+  const toIndex = Number(e.currentTarget.dataset.rackIndex);
+  if (!Number.isNaN(toIndex)) markRackDropTarget(toIndex);
+}
+
+function onRackDrop(e) {
+  if (!canReorderRack()) return;
+  e.preventDefault();
+  e.stopPropagation();
+  const fromIndex = Number(e.dataTransfer.getData("text/plain"));
+  const toIndex = Number(e.currentTarget.dataset.rackIndex);
+  reorderRack(fromIndex, toIndex);
+}
+
+function startRackPointerDrag(e, index, tile) {
+  if (e.pointerType === "mouse") return;
+  if (!canReorderRack() || e.button > 0) return;
+  rackDrag = {
+    fromIndex: index,
+    toIndex: index,
+    startX: e.clientX,
+    startY: e.clientY,
+    active: false,
+    tile,
+    ghost: null,
+  };
+  tile.addEventListener("pointermove", moveRackPointerDrag);
+  tile.addEventListener("pointerup", endRackPointerDrag);
+  tile.addEventListener("pointercancel", cancelRackPointerDrag);
+  tile.setPointerCapture(e.pointerId);
+}
+
+function moveRackPointerDrag(e) {
+  if (!rackDrag) return;
+  const dx = e.clientX - rackDrag.startX;
+  const dy = e.clientY - rackDrag.startY;
+  if (!rackDrag.active && Math.hypot(dx, dy) < 8) return;
+  if (!rackDrag.active) {
+    rackDrag.active = true;
+    suppressRackClick = true;
+    const rect = rackDrag.tile.getBoundingClientRect();
+    const ghost = rackDrag.tile.cloneNode(true);
+    ghost.classList.add("rack-drag-ghost");
+    ghost.style.width = `${rect.width}px`;
+    ghost.style.height = `${rect.height}px`;
+    document.body.appendChild(ghost);
+    rackDrag.ghost = ghost;
+    rackDrag.tile.classList.add("rack-dragging-source");
+    $("rack").classList.add("reorder-active");
+  }
+  e.preventDefault();
+  rackDrag.ghost.style.left = `${e.clientX}px`;
+  rackDrag.ghost.style.top = `${e.clientY}px`;
+  const toIndex = rackIndexFromPoint(e.clientX, e.clientY);
+  if (toIndex !== null && !Number.isNaN(toIndex)) {
+    rackDrag.toIndex = toIndex;
+    markRackDropTarget(toIndex);
+  }
+}
+
+function finishRackPointerDrag(commit) {
+  if (!rackDrag) return;
+  const {fromIndex, toIndex, active, ghost, tile} = rackDrag;
+  tile.removeEventListener("pointermove", moveRackPointerDrag);
+  tile.removeEventListener("pointerup", endRackPointerDrag);
+  tile.removeEventListener("pointercancel", cancelRackPointerDrag);
+  tile.classList.remove("rack-dragging-source");
+  $("rack").classList.remove("reorder-active");
+  if (ghost) ghost.remove();
+  rackDrag = null;
+  clearRackDropTarget();
+  if (commit && active) reorderRack(fromIndex, toIndex);
+}
+
+function endRackPointerDrag(e) {
+  if (rackDrag && rackDrag.tile.hasPointerCapture(e.pointerId)) {
+    rackDrag.tile.releasePointerCapture(e.pointerId);
+  }
+  finishRackPointerDrag(true);
+}
+
+function cancelRackPointerDrag(e) {
+  if (rackDrag && rackDrag.tile.hasPointerCapture(e.pointerId)) {
+    rackDrag.tile.releasePointerCapture(e.pointerId);
+  }
+  finishRackPointerDrag(false);
+}
+
 function renderRack() {
   const rack = $("rack");
   rack.innerHTML = "";
+  rack.classList.toggle("can-reorder", canReorderRack());
   const usedIdx = new Set(temp.map((p) => p.rackIndex));
   rackOrder.forEach((tileLetter, i) => {
     if (usedIdx.has(i)) {
       const slot = document.createElement("div");
       slot.className = "rack-slot empty";
+      slot.dataset.rackIndex = i;
       rack.appendChild(slot);
       return;
     }
     const el = tileEl(tileLetter, tileLetter === "?" ? 0 : CONFIG.letterPoints[tileLetter]);
+    el.dataset.rackIndex = i;
     el.draggable = true;
-    el.addEventListener("dragstart", (e) => e.dataTransfer.setData("text/plain", String(i)));
+    el.addEventListener("dragstart", (e) => {
+      e.dataTransfer.setData("text/plain", String(i));
+      e.dataTransfer.effectAllowed = "move";
+    });
+    el.addEventListener("dragover", onRackDragOver);
+    el.addEventListener("drop", onRackDrop);
+    el.addEventListener("dragend", clearRackDropTarget);
+    el.addEventListener("pointerdown", (e) => startRackPointerDrag(e, i, el));
     if (exchangeMode) {
       if (exchangePicks.has(i)) el.classList.add("exchange-pick");
       el.addEventListener("click", () => {
+        if (suppressRackClick) { suppressRackClick = false; return; }
         exchangePicks.has(i) ? exchangePicks.delete(i) : exchangePicks.add(i);
         renderRack();
       });
     } else {
       if (selectedRack === i) el.classList.add("selected");
       el.addEventListener("click", () => {
+        if (suppressRackClick) { suppressRackClick = false; return; }
         selectedRack = selectedRack === i ? null : i;
         renderRack();
       });
@@ -287,11 +615,20 @@ function renderSide() {
     const li = document.createElement("li");
     const playerIndex = STATE.players.findIndex((p) => p.name === h.player);
     if (playerIndex >= 0) li.classList.add(`player-${playerIndex}`);
-    const what = h.action === "play" ? h.detail
-      : h.action === "exchange" ? `замена (${h.detail})`
-      : h.action === "pass" ? "прескочен потез" : h.detail;
-    li.innerHTML = `<span class="move-text">${escapeHtml(h.player)}: ${escapeHtml(what)}</span>` +
-      (h.action === "play" ? `<span class="pts">+${h.score}</span>` : "<span></span>");
+    if (h.action === "play") {
+      const words = Array.isArray(h.words) && h.words.length
+        ? h.words
+        : String(h.detail || "").split(",").map((w) => w.trim()).filter(Boolean);
+      li.innerHTML = `<span class="move-text"><b>${escapeHtml(h.player)}</b>` +
+        `<span class="history-words">${words.map((w) =>
+          `<span class="history-word">${escapeHtml(w)}</span>`).join("")}</span></span>` +
+        `<span class="pts">+${h.score}</span>`;
+    } else {
+      const what = h.action === "exchange" ? `замена (${h.detail})`
+        : h.action === "pass" ? "прескочен потез" : h.detail;
+      li.innerHTML = `<span class="move-text"><b>${escapeHtml(h.player)}</b>` +
+        `<span class="history-note">${escapeHtml(what)}</span></span><span></span>`;
+    }
     hist.appendChild(li);
   });
 }
@@ -309,10 +646,11 @@ function renderControls() {
   const canAct = STATE.canAct !== false;
   $("btn-submit").disabled = temp.length === 0 || STATE.over || !previewValid || !canAct;
   $("btn-recall").disabled = temp.length === 0 || !canAct;
+  $("btn-shuffle").disabled = STATE.over || temp.length > 0 || !canAct;
   $("btn-exchange").disabled = !STATE.canExchange || temp.length > 0 || !canAct;
   $("btn-pass").disabled = STATE.over || !canAct;
   $("exchange-bar").hidden = !exchangeMode;
-  $("controls").style.display = exchangeMode ? "none" : "flex";
+  $("controls").style.display = exchangeMode ? "none" : "";
 }
 
 function renderAll() {
@@ -430,18 +768,36 @@ function recall() {
   renderAll();
 }
 
-function shuffleRack() {
-  if (temp.length) return;
-  for (let i = rackOrder.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [rackOrder[i], rackOrder[j]] = [rackOrder[j], rackOrder[i]];
+function showRackArrangeHint() {
+  if (temp.length) {
+    toast("Врати постављене плочице пре слагања сталка.");
+    return;
   }
-  renderRack();
+  if (exchangeMode) {
+    toast("Заврши или откажи замену пре слагања сталка.");
+    return;
+  }
+  toast("Превуци плочицу на друго место на сталку.", false);
 }
 
 async function doExchange() {
   const tiles = [...exchangePicks].map((i) => rackOrder[i]);
   if (!tiles.length) { toast("Изабери бар једну плочицу."); return; }
+  const ok = await openActionDialog({
+    title: "Заменити изабране плочице?",
+    kicker: "Потврда замене",
+    icon: "⟳",
+    tone: "warn",
+    body: `Заменићеш ${tiles.length} ${tiles.length === 1 ? "плочицу" : "плочице"} новим плочицама из кесе.`,
+    points: [
+      "Добијаш 0 поена.",
+      "Потез прелази противнику.",
+      "Ово повећава низ потеза без поена; 6 таквих заредом завршава партију.",
+    ],
+    confirmText: "Замени",
+    confirmClass: "primary warn-action",
+  });
+  if (!ok) return;
   const res = await api("/api/exchange", {tiles});
   if (!res.ok) { toast(res.message); return; }
   exchangeMode = false; exchangePicks.clear();
@@ -449,7 +805,21 @@ async function doExchange() {
 }
 
 async function doPass() {
-  if (!confirm("Сигурно желиш да прескочиш потез?")) return;
+  const ok = await openActionDialog({
+    title: "Прескочити потез?",
+    kicker: "Потврда прескакања",
+    icon: "⏭",
+    tone: "danger",
+    body: "Одустајеш од овог потеза без постављања плочица.",
+    points: [
+      "Добијаш 0 поена.",
+      "Потез прелази противнику.",
+      "Ово повећава низ потеза без поена; 6 таквих заредом завршава партију.",
+    ],
+    confirmText: "Прескочи",
+    confirmClass: "danger",
+  });
+  if (!ok) return;
   const res = await api("/api/pass", {});
   if (!res.ok) { toast(res.message); return; }
   await refreshState();
@@ -476,14 +846,14 @@ async function refreshState() {
   STATE = await api("/api/state");
   if (!STATE.active) { $("dlg-new").hidden = false; return; }
   $("main").hidden = false;
-  rackOrder = [...STATE.rack];
+  if (!sameTileMultiset(rackOrder, STATE.rack)) rackOrder = [...STATE.rack];
   temp = []; selectedRack = null; previewValid = false;
   $("preview").hidden = true;
   if (IS_ONLINE) {
     if (oldRevision !== null && STATE.revision !== oldRevision &&
         STATE.canAct && oldCanAct === false) {
       toast("Противник је одиграо. Ти си на потезу.", false);
-      playTilePlaceSound();
+      playTurnBellSound();
     }
     lastRevision = STATE.revision;
     lastCanAct = STATE.canAct;
@@ -600,6 +970,9 @@ async function init() {
   syncLexiconBadge();
   $("online-key-wrap").hidden = !CONFIG.onlineCreateProtected;
   syncSoundButton();
+  ["pointerdown", "keydown"].forEach((eventName) => {
+    window.addEventListener(eventName, unlockAudio, {once: true, passive: true});
+  });
   $("btn-sound").addEventListener("click", toggleSound);
   $("btn-start").addEventListener("click", newGame);
   $("btn-ai-start").addEventListener("click", newAiGame);
@@ -613,9 +986,15 @@ async function init() {
     $("btn-delete-game").hidden = false;
     $("btn-delete-game").addEventListener("click", deleteOnlineGame);
   }
+  document.querySelectorAll("[data-action-info]").forEach((btn) => {
+    btn.addEventListener("click", () => showActionInfo(btn.dataset.actionInfo));
+  });
+  $("dlg-action").addEventListener("keydown", (e) => {
+    if (e.key === "Escape") $("action-cancel").click();
+  });
   $("btn-submit").addEventListener("click", submitMove);
   $("btn-recall").addEventListener("click", recall);
-  $("btn-shuffle").addEventListener("click", shuffleRack);
+  $("btn-shuffle").addEventListener("click", showRackArrangeHint);
   $("btn-pass").addEventListener("click", doPass);
   $("btn-exchange").addEventListener("click", () => {
     exchangeMode = true; exchangePicks.clear(); recall(); renderAll();

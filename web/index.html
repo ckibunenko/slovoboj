@@ -46,15 +46,30 @@
     <div id="preview" class="preview" hidden></div>
     <div id="rack" aria-label="твоје плочице"></div>
     <div id="controls">
-      <button id="btn-submit" class="primary" disabled>Потврди потез</button>
-      <button id="btn-recall" disabled>Врати плочице</button>
-      <button id="btn-shuffle">Промешај</button>
-      <button id="btn-exchange">Замени…</button>
-      <button id="btn-pass" class="danger">Прескочи</button>
+      <div id="action-submit" class="action-group action-primary">
+        <button id="btn-submit" class="primary action-main" aria-label="Потврди потез" disabled><span class="btn-mark">✓</span>Потврди</button>
+        <button class="info-btn" type="button" data-action-info="submit" aria-label="Шта ради Потврди потез?"></button>
+      </div>
+      <div id="action-recall" class="action-group">
+        <button id="btn-recall" class="action-main" aria-label="Врати плочице" disabled><span class="btn-mark">↩</span>Врати</button>
+        <button class="info-btn" type="button" data-action-info="recall" aria-label="Шта ради Врати плочице?"></button>
+      </div>
+      <div id="action-sort" class="action-group">
+        <button id="btn-shuffle" class="action-main" aria-label="Сложи сталак"><span class="btn-mark">↔</span>Сложи</button>
+        <button class="info-btn" type="button" data-action-info="sort" aria-label="Како да сложим сталак?"></button>
+      </div>
+      <div id="action-exchange" class="action-group action-warn">
+        <button id="btn-exchange" class="action-main" aria-label="Замени плочице"><span class="btn-mark">⟳</span>Замени</button>
+        <button class="info-btn" type="button" data-action-info="exchange" aria-label="Шта ради Замени?"></button>
+      </div>
+      <div id="action-pass" class="action-group action-danger">
+        <button id="btn-pass" class="danger action-main" aria-label="Прескочи потез"><span class="btn-mark">⏭</span>Прескочи</button>
+        <button class="info-btn" type="button" data-action-info="pass" aria-label="Шта ради Прескочи?"></button>
+      </div>
     </div>
     <div id="exchange-bar" hidden>
       <span>Изабери плочице за замену па потврди:</span>
-      <button id="btn-exchange-ok" class="primary">Замени изабране</button>
+      <button id="btn-exchange-ok" class="primary warn-action">Замени изабране</button>
       <button id="btn-exchange-cancel">Одустани</button>
     </div>
   </section>
@@ -126,6 +141,27 @@
   <div class="card center">
     <h2>Партија је обрисана</h2>
     <p>Ни ти ни супарник не можете више да наставите ову партију.</p>
+  </div>
+</div>
+
+<!-- објашњења и потврде акција -->
+<div id="dlg-action" class="overlay" hidden>
+  <div class="card action-card" role="dialog" aria-modal="true" aria-labelledby="action-title">
+    <div class="action-head">
+      <span id="action-icon" class="action-icon" aria-hidden="true"></span>
+      <div class="action-title-wrap">
+        <span id="action-kicker" class="action-kicker"></span>
+        <h2 id="action-title"></h2>
+      </div>
+      <button id="action-close" class="action-close" type="button" aria-label="Затвори">×</button>
+    </div>
+    <p id="action-body"></p>
+    <ul id="action-points" class="action-points"></ul>
+    <div id="action-options" class="action-options" hidden></div>
+    <div class="modal-actions">
+      <button id="action-cancel" type="button">Одустани</button>
+      <button id="action-confirm" class="primary" type="button">У реду</button>
+    </div>
   </div>
 </div>
 

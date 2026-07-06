@@ -120,6 +120,15 @@ class TestWebServer(unittest.TestCase):
         self.assertEqual(st["lexiconMode"], "home")
         self.assertIn("BETA", st["lexiconBadge"])
 
+    def test_state_history_returns_all_moves_and_play_words(self):
+        web_server.HOTSEAT.game.history = [
+            ("Ана", "play", f"РЕЧ{i}, ДАР{i}", i) for i in range(13)
+        ]
+        st, _ = call("/api/state")
+        self.assertEqual(len(st["history"]), 13)
+        self.assertEqual(st["history"][0]["words"], ["РЕЧ0", "ДАР0"])
+        self.assertEqual(st["history"][-1]["words"], ["РЕЧ12", "ДАР12"])
+
     def test_can_start_competition_lexicon_game(self):
         res, status = call("/api/new-game",
                            {"preset": "klasik", "playerNames": ["Ана", "Бојан"],

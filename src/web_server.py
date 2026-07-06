@@ -161,6 +161,13 @@ def public_state(game, preset, last_move, rack_index=None, can_act=True,
     rack_owner = game.turn_index if rack_index is None else rack_index
     lexicon_mode = normalize_lexicon_mode(game.mode)
     lexicon = LEXICONS[lexicon_mode]
+
+    def history_item(h):
+        item = {"player": h[0], "action": h[1], "detail": str(h[2]), "score": h[3]}
+        if h[1] == "play":
+            item["words"] = [w.strip() for w in str(h[2]).split(",") if w.strip()]
+        return item
+
     state = {
         "active": True,
         "mode": mode,
@@ -185,9 +192,7 @@ def public_state(game, preset, last_move, rack_index=None, can_act=True,
         "canExchange": len(game.bag) >= 7 and not game.over and can_act,
         "canAct": bool(can_act and not game.over),
         "lastMove": last_move,
-        "history": [{"player": h[0], "action": h[1],
-                     "detail": str(h[2]), "score": h[3]}
-                    for h in game.history[-12:]],
+        "history": [history_item(h) for h in game.history],
         "revision": revision if revision is not None else len(game.history),
     }
     return state
