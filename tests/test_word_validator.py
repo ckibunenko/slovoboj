@@ -135,6 +135,15 @@ class TestInvalidWords(unittest.TestCase):
         self.check("њујорк", "REVIEW_REQUIRED")
         self.check("srbija", "REVIEW_REQUIRED")
 
+    def test_playtest_short_word_removals_review(self):
+        for w in ("кам", "ине", "саш", "SEKT", "СЕКТ"):
+            self.check(w, "REVIEW_REQUIRED", mode="home")
+
+    def test_sekta_forms_remain_valid(self):
+        for w in ("секта", "секте"):
+            r = validate_word(w, mode="home")
+            self.assertTrue(r.isValid, f"{w}: {r.reasonCode}")
+
     def test_brand_like(self):
         # брендови се понашају као властита имена (Titlecase унос).
         # Напомена: неке брендове (нокиа, самсунг) извор садржи малим словом

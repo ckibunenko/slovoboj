@@ -158,6 +158,13 @@ class TestWebServer(unittest.TestCase):
         self.assertIn("ГААРТ", res["message"])
         self.assertNotIn("NOT_IN_LEXICON", res["message"])
 
+    def test_review_word_message_is_user_friendly(self):
+        err = web_server.MoveError("WORD_NOT_VALID", "СЕКТ (review)")
+        msg = web_server.friendly_error_message(err)
+        self.assertIn("СЕКТ", msg)
+        self.assertIn("означена за ревизију", msg)
+        self.assertNotIn("REVIEW_REQUIRED", msg)
+
     def test_legal_move_flow(self):
         placements = preview = None
         for seed in range(1, 30):   # неки сталци немају двословну реч — то је ок

@@ -12,27 +12,27 @@
   "sets": {
     "accepted_competition": {
       "path": "data/lexicon/processed/accepted-competition-v1.txt.gz",
-      "entries": 2316783,
-      "sha256_uncompressed": "ad6eec594c58ba4730554748e9240a7da828d9f7e0b7a998d0cfe5aeae145898",
-      "sha256_gzip": "6d2c8fde3dde3dff4d06a2f3c11fb920d06766826c2be8f0df63fc2a28c53d3a"
+      "entries": 2316782,
+      "sha256_uncompressed": "3f8e54e58d94a264465a791152bc4164dd6d8a52dbd6593c79667a6cec1794f4",
+      "sha256_gzip": "3a3241722875d5c79fb80f448ce38c7672a7a179a2aa843a65b1b9f7309235c6"
     },
     "accepted_home_beta": {
       "path": "data/lexicon/processed/accepted-home-beta-v1.txt.gz",
-      "entries": 2354364,
-      "sha256_uncompressed": "f2647eec342528113e193d3059eed9b3411060caad950eaca52aa666a0d2a6c6",
-      "sha256_gzip": "a204db3a71250251172dfa9c77fc3c8ab171d801d40784f18e89881d2c40520b"
+      "entries": 2353787,
+      "sha256_uncompressed": "909187eeb0a363d6a08b2f8f014e61df0e612ac760a91ebfb4a794b864b46fbe",
+      "sha256_gzip": "1ca9cee041644c5af7242f52cfb56af2ac732c11a0a09dcbec0c5dd9c05a669d"
     },
     "home_beta_only_delta": {
       "path": "data/lexicon/processed/home-beta-only-forms-v1.txt.gz",
-      "entries": 37581,
-      "sha256_uncompressed": "575504f3b16bb66d29101357f123b02b6598aa6793030b78bac694a8a293cdee",
-      "sha256_gzip": "3ffc09fef3826befd89fcf5c2043a006c36341eb9b6fa065de565273553aa749"
+      "entries": 37005,
+      "sha256_uncompressed": "c29c431cd45ca0f9e6f06c623482167ddc3d4e1358667a8d4dfadb02bc3821de",
+      "sha256_gzip": "848b9c6d6ce26e0f893cc7353eb810f4c82f3c870f4326014a1f8cddf5b01fb2"
     },
     "review_required_forms": {
       "path": "data/lexicon/processed/review-required-forms-v1.txt.gz",
-      "entries": 653,
-      "sha256_uncompressed": "85beca0791eab5ce4472f909e3550a57abbe0f564d9e55d08685d6345ed45b46",
-      "sha256_gzip": "b10f55b5d76a73bb03fa398eeb3f83ca16e6cedad67412f9d8f86bf20955b926"
+      "entries": 1230,
+      "sha256_uncompressed": "fba2388ad23be2db58651510d641a0396976a834efb7f4ec787cbcc5b668fa70",
+      "sha256_gzip": "d5692ddb1f01e83f5182c752fdf40d1135844b5efb7b6f98a251ae23eb7b577b"
     },
     "vulgar_flagged": {
       "path": "data/lexicon/processed/vulgar-flagged-v1.txt.gz",
@@ -43,10 +43,10 @@
   },
   "counts": {
     "hunspell_generated_forms_total": 2355086,
-    "accepted_competition": 2316783,
-    "accepted_home_beta": 2354364,
-    "excluded_only_from_competition": 37581,
-    "review_required_forms": 653,
+    "accepted_competition": 2316782,
+    "accepted_home_beta": 2353787,
+    "excluded_only_from_competition": 37005,
+    "review_required_forms": 1230,
     "rejected_lemmas": 66202,
     "vulgar_flagged": 69,
     "ambiguous_lemmas_pending": 7332

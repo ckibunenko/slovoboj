@@ -84,6 +84,9 @@ FRIENDLY = {
 def friendly_error_message(err):
     if err.code == "WORD_NOT_VALID":
         word = (err.detail or "").split(" ", 1)[0]
+        if "(review)" in (err.detail or ""):
+            return (f"Реч „{word}” је означена за ревизију и тренутно се не признаје."
+                    if word else "Реч је означена за ревизију и тренутно се не признаје.")
         return f"Реч „{word}” није у речнику." if word else "Реч није у речнику."
     return FRIENDLY.get(err.code, "Потез није дозвољен.")
 
