@@ -34,21 +34,21 @@
   "artifacts": {
     "competition": {
       "path": "data/lexicon/processed/accepted-competition-v1.txt.gz",
-      "entries": 2317069,
-      "sha256_uncompressed": "7380702c283d80ae1c0115b585441a0b6656219e087a3e470843c3d8e11e9f80",
-      "sha256_gzip": "6b15324e21885ecdaefdd75b73724b0b78e15302d4fa147ff912f12062eee83e"
+      "entries": 2316783,
+      "sha256_uncompressed": "ad6eec594c58ba4730554748e9240a7da828d9f7e0b7a998d0cfe5aeae145898",
+      "sha256_gzip": "6d2c8fde3dde3dff4d06a2f3c11fb920d06766826c2be8f0df63fc2a28c53d3a"
     },
     "home_beta": {
       "path": "data/lexicon/processed/accepted-home-beta-v1.txt.gz",
-      "entries": 2354727,
-      "sha256_uncompressed": "43050d001c07540855e988d73a05ed6070a76172842ed8828ea3b3c4a7abbdeb",
-      "sha256_gzip": "6ce2f758e98dd38f23119ef6f6d2ed875ee7772052a0767f63d293a3de12e6e4"
+      "entries": 2354364,
+      "sha256_uncompressed": "f2647eec342528113e193d3059eed9b3411060caad950eaca52aa666a0d2a6c6",
+      "sha256_gzip": "a204db3a71250251172dfa9c77fc3c8ab171d801d40784f18e89881d2c40520b"
     },
     "home_beta_only": {
       "path": "data/lexicon/processed/home-beta-only-forms-v1.txt.gz",
-      "entries": 37658,
-      "sha256_uncompressed": "1182e0e70b46179864fb8640943548f7f3614bf4d835563d0885ea1e057e6a4b",
-      "sha256_gzip": "ed9b54ac0cc3369cdab273e1d44776d1dab7209351a6c9f94abff93fd5945890"
+      "entries": 37581,
+      "sha256_uncompressed": "575504f3b16bb66d29101357f123b02b6598aa6793030b78bac694a8a293cdee",
+      "sha256_gzip": "3ffc09fef3826befd89fcf5c2043a006c36341eb9b6fa065de565273553aa749"
     },
     "vulgar_flagged": {
       "path": "data/lexicon/processed/vulgar-flagged-v1.txt.gz",
@@ -58,9 +58,9 @@
     },
     "review_required_forms": {
       "path": "data/lexicon/processed/review-required-forms-v1.txt.gz",
-      "entries": 290,
-      "sha256_uncompressed": "f0faa827fb719921bc19312e103138760e96657560cea0d1281accf64a58927c",
-      "sha256_gzip": "00a813846d3061b170ea750ea91fb16cdcecb87f63d5a70d9a322553de235ec3"
+      "entries": 653,
+      "sha256_uncompressed": "85beca0791eab5ce4472f909e3550a57abbe0f564d9e55d08685d6345ed45b46",
+      "sha256_gzip": "b10f55b5d76a73bb03fa398eeb3f83ca16e6cedad67412f9d8f86bf20955b926"
     }
   },
   "stats": {
@@ -75,21 +75,21 @@
     },
     "accepted_lemmas": 185347,
     "hunspell_generated_forms_total": 2355086,
-    "accepted_competition": 2317069,
-    "accepted_home_beta": 2354727,
-    "home_beta_only": 37658,
+    "accepted_competition": 2316783,
+    "accepted_home_beta": 2354364,
+    "home_beta_only": 37581,
     "vulgar_flagged": 69,
-    "review_required_forms": 290,
+    "review_required_forms": 653,
     "review_frequent_missing": 231,
-    "ambiguous_lemmas_pending": 7333,
+    "ambiguous_lemmas_pending": 7332,
     "homograph_decisions": {
       "GENERAL_WORD_CONFIRMED": 100,
-      "PROPER_NOUN_CONFIRMED": 3,
-      "AMBIGUOUS_NEEDS_REVIEW_default": 7333
+      "PROPER_NOUN_CONFIRMED": 4,
+      "AMBIGUOUS_NEEDS_REVIEW_default": 7332
     },
     "overrides": {
       "additions": 36,
-      "removals": 10,
+      "removals": 371,
       "removal_lemmas": [
         "америка",
         "београд",

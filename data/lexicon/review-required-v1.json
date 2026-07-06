@@ -3,17 +3,17 @@
   "policy_version": "competition-hardening-v1",
   "set": "review_required",
   "description": "Уноси који чекају лексикографску одлуку. НИКАД нису валидни у competition режиму; 'homeAllowed': true значи да су облици леме привремено играбилни САМО у home_beta režimu. Одлука се доноси искључиво кроз overrides/homograph-decisions или removals.",
-  "form_index_count": 290,
+  "form_index_count": 653,
   "full_forms": {
     "path": "data/lexicon/processed/review-required-forms-v1.txt.gz",
-    "entries": 290,
-    "sha256_uncompressed": "f0faa827fb719921bc19312e103138760e96657560cea0d1281accf64a58927c",
-    "sha256_gzip": "00a813846d3061b170ea750ea91fb16cdcecb87f63d5a70d9a322553de235ec3"
+    "entries": 653,
+    "sha256_uncompressed": "85beca0791eab5ce4472f909e3550a57abbe0f564d9e55d08685d6345ed45b46",
+    "sha256_gzip": "b10f55b5d76a73bb03fa398eeb3f83ca16e6cedad67412f9d8f86bf20955b926"
   },
   "sections": {
     "removed_or_confirmed_proper": {
       "description": "уклоњени топоними + PROPER_NOUN_CONFIRMED хомографи (цела парадигма ван игре)",
-      "entry_count": 13,
+      "entry_count": 14,
       "entries": [
         {
           "word": "АМЕРИКА",
@@ -126,6 +126,16 @@
           "homeAllowed": false
         },
         {
+          "word": "САШ",
+          "scope": "lemma_paradigm",
+          "reason": "PROPER_NOUN_CONFIRMED",
+          "source": "hunspell",
+          "detectedBy": "homograph-decisions",
+          "reviewPriority": "high",
+          "competitionAllowed": false,
+          "homeAllowed": false
+        },
+        {
           "word": "СРБИЈА",
           "scope": "lemma_paradigm",
           "reason": "POSSIBLE_PROPER_NOUN",
@@ -149,7 +159,7 @@
     },
     "ambiguous_homographs_pending": {
       "description": "хомографи без одлуке — облици играбилни само у home_beta; детекција: мала лема + Titlecase близанац у извору",
-      "entry_count": 7333,
+      "entry_count": 7332,
       "entries": [
         {
           "word": "А",
@@ -55013,16 +55023,6 @@
         },
         {
           "word": "САХАРА",
-          "scope": "lemma_paradigm",
-          "reason": "POSSIBLE_PROPER_NOUN",
-          "source": "hunspell",
-          "detectedBy": "titlecase-twin-heuristic",
-          "reviewPriority": "medium",
-          "competitionAllowed": false,
-          "homeAllowed": true
-        },
-        {
-          "word": "САШ",
           "scope": "lemma_paradigm",
           "reason": "POSSIBLE_PROPER_NOUN",
           "source": "hunspell",

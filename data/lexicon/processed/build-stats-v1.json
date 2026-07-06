@@ -10,21 +10,21 @@
   },
   "accepted_lemmas": 185347,
   "hunspell_generated_forms_total": 2355086,
-  "accepted_competition": 2317069,
-  "accepted_home_beta": 2354727,
-  "home_beta_only": 37658,
+  "accepted_competition": 2316783,
+  "accepted_home_beta": 2354364,
+  "home_beta_only": 37581,
   "vulgar_flagged": 69,
-  "review_required_forms": 290,
+  "review_required_forms": 653,
   "review_frequent_missing": 231,
-  "ambiguous_lemmas_pending": 7333,
+  "ambiguous_lemmas_pending": 7332,
   "homograph_decisions": {
     "GENERAL_WORD_CONFIRMED": 100,
-    "PROPER_NOUN_CONFIRMED": 3,
-    "AMBIGUOUS_NEEDS_REVIEW_default": 7333
+    "PROPER_NOUN_CONFIRMED": 4,
+    "AMBIGUOUS_NEEDS_REVIEW_default": 7332
   },
   "overrides": {
     "additions": 36,
-    "removals": 10,
+    "removals": 371,
     "removal_lemmas": [
       "америка",
       "београд",

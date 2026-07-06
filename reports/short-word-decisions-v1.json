@@ -1,0 +1,6255 @@
+{
+ "description": "Уредиви фајл финалних одлука. Промени 'decision' у keep/remove по потреби; 'note' је опционо објашњење твоје измене. Овим фајлом се примењује allow-листа (Део А корак 4).",
+ "items": [
+  {
+   "word": "ЂА",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЂИ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЈА",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЈЕ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЈУ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЉУ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЊЕ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЊУ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЋА",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЋЕ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЋУ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЏА",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "АЈ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "АВ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "АД",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "АЗ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "АИ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "АМ",
+   "decision": "keep",
+   "note": "корисник преокренуо у ревизији (short-word-review-v1 artefakt), 2026-07-06"
+  },
+  {
+   "word": "АО",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "АП",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "АР",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "АС",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "АТ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "АУ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "АХ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "БА",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "БЕ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "БИ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "БО",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "БР",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "БУ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ВИ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ВО",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ВР",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ГА",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ГЕ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ГО",
+   "decision": "keep",
+   "note": "корисник преокренуо у ревизији (short-word-review-v1 artefakt), 2026-07-06"
+  },
+  {
+   "word": "ГР",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ГУ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ДА",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ДЕ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ДИ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ДО",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ДР",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ДУ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЕЈ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЕЛ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЕМ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЕП",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЕС",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЕФ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЕХ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЗА",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ИЖ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ИЗ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ИМ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ИХ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ИЧ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ИШ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "КА",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "КГ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "КМ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "КО",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЛА",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЛИ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "МА",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "МЕ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "МИ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "МР",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "МУ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "НА",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "НЕ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "НИ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "НО",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "НУ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ОЈ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ОБ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ОД",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ОМ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ОН",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ОО",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ОП",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ОС",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ОХ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ПА",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ПИ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ПО",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ПС",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ПУ",
+   "decision": "keep",
+   "note": "корисник преокренуо у ревизији (short-word-review-v1 artefakt), 2026-07-06"
+  },
+  {
+   "word": "РТ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "СА",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "СВ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "СЕ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "СИ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "СЛ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "СО",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "СУ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ТЈ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ТА",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ТЕ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ТИ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ТО",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ТУ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "УЈ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "УА",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "УБ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "УД",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "УЗ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "УЛ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "УМ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "УФ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "УХ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "УШ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ФА",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ФИ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ФУ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ХА",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ХЕ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ХМ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ХУ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЦЕ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЦМ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЧУ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЂАК",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЂЕД",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЂЕМ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЂЕР",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЂИП",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЂОН",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЂУС",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЈАВ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЈАД",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЈАЗ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЈАК",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЈАЛ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЈАО",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЈАР",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЈЕБ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЈЕД",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЈЕЖ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЈЕК",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЈЕН",
+   "decision": "keep",
+   "note": "корисник преокренуо у ревизији (short-word-review-v1 artefakt), 2026-07-06"
+  },
+  {
+   "word": "ЈЕО",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЈЕР",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЈИН",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЈОЈ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЈОД",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЈОК",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЈОЛ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЈОН",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЈОШ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЈУГ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЈУЛ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЈУН",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЈУХ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЉЕБ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЉЕН",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЉЕП",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЉЕШ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЉИГ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЉОС",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЉУЉ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЉУС",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЉУТ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЊАК",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЊАМ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЊЕМ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЊЕН",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЊИМ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЊИН",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЊИХ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЊОЈ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЊОМ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЊУХ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЋАО",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЋАП",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЋАР",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЋЕФ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЋЕШ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЋИР",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЋОС",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЋУД",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЋУК",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЋУП",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЋУР",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЋУХ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЋУШ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЏАК",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЏЕЗ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЏЕМ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЏЕП",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЏЕТ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЏИВ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЏИН",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЏИП",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЏУЛ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "АЈА",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "АЈД",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "АЈС",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "АБА",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "АБЕ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "АБИ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "АБО",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "АБУ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "АВР",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "АГА",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "АГЕ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "АГИ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "АГО",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "АГУ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "АДА",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "АДЕ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "АДИ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "АДО",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "АДУ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "АЖИ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "АЗА",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "АЗЕ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "АЗИ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "АЗУ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "АИХ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "АКА",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "АКО",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "АКТ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "АЛА",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "АЛЕ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "АЛИ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "АЛО",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "АЛТ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "АЛУ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "АМА",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "АМЕ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "АМО",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "АМУ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "АОХ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "АПА",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "АПЕ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "АПИ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "АПО",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "АПУ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "АРА",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "АРЕ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "АРИ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "АРО",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "АРТ",
+   "decision": "keep",
+   "note": "корисник преокренуо у ревизији (short-word-review-v1 artefakt), 2026-07-06"
+  },
+  {
+   "word": "АРУ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "АСА",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "АСЕ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "АСУ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "АТА",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "АТЕ",
+   "decision": "keep",
+   "note": "корисник преокренуо у ревизији (short-word-review-v1 artefakt), 2026-07-06"
+  },
+  {
+   "word": "АТУ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "АУТ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "АУФ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "АУХ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "АХА",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "АЧЕ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "АЧИ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "БАЈ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "БАГ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "БАЛ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "БАМ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "БАН",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "БАП",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "БАР",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "БАС",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "БАТ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "БАУ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "БАХ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "БАЧ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "БАШ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "БДЕ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "БДИ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "БЕЏ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "БЕГ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "БЕЖ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "БЕЗ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "БЕК",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "БЕО",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "БЕР",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "БЕС",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "БЕЧ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "БИЈ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "БИК",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "БИЛ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "БИМ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "БИО",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "БИР",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "БИС",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "БИТ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "БИФ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "БИХ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "БИЧ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "БЛА",
+   "decision": "keep",
+   "note": "корисник преокренуо у ревизији (short-word-review-v1 artefakt), 2026-07-06"
+  },
+  {
+   "word": "БЛЕ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "БОЈ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "БОА",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "БОБ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "БОГ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "БОД",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "БОЕ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "БОИ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "БОК",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "БОЛ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "БОМ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "БОН",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "БОО",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "БОР",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "БОС",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "БОТ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "БОУ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "БОЦ",
+   "decision": "keep",
+   "note": "корисник преокренуо у ревизији (short-word-review-v1 artefakt), 2026-07-06"
+  },
+  {
+   "word": "БРЕ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "БРЗ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "БРК",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "БРР",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "БРЧ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "БУЂ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "БУЋ",
+   "decision": "keep",
+   "note": "корисник преокренуо у ревизији (short-word-review-v1 artefakt), 2026-07-06"
+  },
+  {
+   "word": "БУД",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "БУК",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "БУМ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "БУП",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "БУС",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "БУТ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ВАЈ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ВАБ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ВАЛ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ВАМ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ВАН",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ВАР",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ВАС",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ВАТ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ВАУ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ВАШ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ВЕЈ",
+   "decision": "keep",
+   "note": "корисник преокренуо у ревизији (short-word-review-v1 artefakt), 2026-07-06"
+  },
+  {
+   "word": "ВЕЋ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ВЕБ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ВЕЗ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ВЕК",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ВЕО",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ВЕС",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ВЕШ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ВИЈ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ВИД",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ВИО",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ВИР",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ВИС",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ВИТ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ВИХ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ВИЦ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ВОЂ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ВОЊ",
+   "decision": "keep",
+   "note": "корисник преокренуо у ревизији (short-word-review-v1 artefakt), 2026-07-06"
+  },
+  {
+   "word": "ВОД",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ВОЗ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ВОЧ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ВРГ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ВРД",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ВРИ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ВРР",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ВРТ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ВРУ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ВРХ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ВРЦ",
+   "decision": "keep",
+   "note": "корисник преокренуо у ревизији (short-word-review-v1 artefakt), 2026-07-06"
+  },
+  {
+   "word": "ВРЧ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ВУК",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ВУС",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ГЂА",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ГЊИ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ГАЈ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ГАД",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ГАЗ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ГАК",
+   "decision": "keep",
+   "note": "корисник преокренуо у ревизији (short-word-review-v1 artefakt), 2026-07-06"
+  },
+  {
+   "word": "ГАР",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ГАС",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ГАТ",
+   "decision": "keep",
+   "note": "корисник преокренуо у ревизији (short-word-review-v1 artefakt), 2026-07-06"
+  },
+  {
+   "word": "ГАФ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ГДЕ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ГЕЈ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ГЕГ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ГЕЛ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ГЕМ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ГЕН",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ГЕО",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ГИБ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ГИС",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ГИТ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ГИЦ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ГЛЕ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ГНУ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ГОЈ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ГОА",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ГОД",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ГОЛ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ГОУ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ГОЧ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ГРА",
+   "decision": "keep",
+   "note": "корисник преокренуо у ревизији (short-word-review-v1 artefakt), 2026-07-06"
+  },
+  {
+   "word": "ГРБ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ГРК",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ГРМ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ГРО",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ГРР",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ГРУ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ГРЧ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ГУЊ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ГУЋ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ГУЗ",
+   "decision": "keep",
+   "note": "корисник преокренуо у ревизији (short-word-review-v1 artefakt), 2026-07-06"
+  },
+  {
+   "word": "ГУК",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ГУС",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ГУТ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ГУЦ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ДЈЕ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ДАЈ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ДАЉ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ДАМ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ДАН",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ДАО",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ДАР",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ДАТ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ДАХ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ДАШ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ДВА",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ДВЕ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ДЕД",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ДЕЛ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ДЕО",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ДЕФ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ДЕЧ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ДИВ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ДИЛ",
+   "decision": "keep",
+   "note": "корисник преокренуо у ревизији (short-word-review-v1 artefakt), 2026-07-06"
+  },
+  {
+   "word": "ДИМ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ДИО",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ДНА",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ДНО",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ДНУ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ДОЈ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ДОБ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ДОК",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ДОЛ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ДОМ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ДОН",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ДОЦ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ДРП",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ДУА",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ДУБ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ДУГ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ДУД",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ДУЖ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ДУИ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ДУМ",
+   "decision": "keep",
+   "note": "корисник преокренуо у ревизији (short-word-review-v1 artefakt), 2026-07-06"
+  },
+  {
+   "word": "ДУО",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ДУР",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ДУУ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ДУХ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЕЈА",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЕЈЕ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЕЈИ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЕЈО",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЕЈР",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЕЈУ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЕВО",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЕГА",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЕГО",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЕГУ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЕКА",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЕКС",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЕМУ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЕНЕ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЕНО",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЕОН",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЕПА",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЕПЕ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЕПУ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЕРА",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЕРГ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЕРД",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЕРЕ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЕРИ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЕРЛ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЕРО",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЕРУ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЕТА",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЕТО",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЕФЕ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЕХА",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЕХО",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЕХУ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЖЊЕ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЖЊИ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЖЊУ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЖАД",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЖАЛ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЖАМ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЖАО",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЖАР",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЖЕЂ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЖЕО",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЖЕХ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЖИВ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЖИГ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЖИР",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЖУЉ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЖУР",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЖУТ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЖУЧ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЗЈА",
+   "decision": "keep",
+   "note": "корисник преокренуо у ревизији (short-word-review-v1 artefakt), 2026-07-06"
+  },
+  {
+   "word": "ЗАО",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЗАР",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЗБИ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЗБО",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЗВР",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЗДА",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЗДИ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЗЕВ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЗЕН",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЗЕТ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЗЕЦ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЗИБ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЗИД",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЗИП",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЗЛА",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЗЛЕ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЗЛИ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЗЛО",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЗЛУ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЗНА",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЗОБ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЗОВ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЗОО",
+   "decision": "keep",
+   "note": "корисник преокренуо у ревизији (short-word-review-v1 artefakt), 2026-07-06"
+  },
+  {
+   "word": "ЗОР",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЗРЕ",
+   "decision": "keep",
+   "note": "корисник преокренуо у ревизији (short-word-review-v1 artefakt), 2026-07-06"
+  },
+  {
+   "word": "ЗРИ",
+   "decision": "keep",
+   "note": "корисник преокренуо у ревизији (short-word-review-v1 artefakt), 2026-07-06"
+  },
+  {
+   "word": "ЗРО",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЗРУ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЗУЈ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЗУБ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЗУК",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЗУМ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ИЈУ",
+   "decision": "keep",
+   "note": "корисник преокренуо у ревизији (short-word-review-v1 artefakt), 2026-07-06"
+  },
+  {
+   "word": "ИЊА",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ИЊЕ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ИЊУ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ИЋА",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ИЋЕ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ИЋИ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ИЋУ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ИВА",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ИВЕ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ИВИ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ИВО",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ИВУ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ИДЕ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ИДИ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ИДО",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ИДУ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ИЖЕ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ИЗА",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ИЗУ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ИКО",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ИКС",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ИЛИ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ИМА",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ИМЕ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ИНА",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ИНГ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ИНД",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ИНЖ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ИНИ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ИНО",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ИНУ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ИНЧ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ИОН",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ИРИ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ИСТ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ИТД",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ИХА",
+   "decision": "keep",
+   "note": "корисник преокренуо у ревизији (short-word-review-v1 artefakt), 2026-07-06"
+  },
+  {
+   "word": "ИХУ",
+   "decision": "keep",
+   "note": "корисник преокренуо у ревизији (short-word-review-v1 artefakt), 2026-07-06"
+  },
+  {
+   "word": "КЋИ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "КАЈ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "КАЉ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "КАЋ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "КАД",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "КАЛ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "КАН",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "КАО",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "КАП",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "КАС",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "КАТ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "КВА",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "КВЕ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "КЕЈ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "КЕЉ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "КЕЗ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "КЕП",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "КЕР",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "КЕЦ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "КЕЧ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "КЕШ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "КИК",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "КИЛ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "КИМ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "КИП",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "КИР",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "КИТ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "КИЧ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "КЛО",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "КМЕ",
+   "decision": "keep",
+   "note": "корисник преокренуо у ревизији (short-word-review-v1 artefakt), 2026-07-06"
+  },
+  {
+   "word": "КНА",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "КНЕ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "КНИ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "КНО",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "КНУ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "КОЊ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "КОБ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "КОВ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "КОГ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "КОД",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "КОМ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "КОП",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "КОР",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "КОС",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "КОТ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "КОХ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "КОШ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "КРЊ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "КРА",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "КРВ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "КРЕ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "КРИ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "КРК",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "КРТ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "КРХ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "КРЦ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "КРШ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "КСИ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "КУЈ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "КУБ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "КУД",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "КУК",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "КУЛ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "КУМ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "КУП",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "КУС",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "КУТ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "КУЦ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "КУШ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЛАЈ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЛАБ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЛАВ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЛАЖ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЛАЗ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЛАК",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЛАН",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЛАТ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЛАФ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЛЕЈ",
+   "decision": "keep",
+   "note": "корисник преокренуо у ревизији (short-word-review-v1 artefakt), 2026-07-06"
+  },
+  {
+   "word": "ЛЕЊ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЛЕВ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЛЕД",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЛЕК",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЛЕМ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЛЕН",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЛЕП",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЛЕР",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЛЕС",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЛЕТ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЛЕЦ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЛЕШ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЛИЈ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЛИВ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЛИЗ",
+   "decision": "keep",
+   "note": "корисник преокренуо у ревизији (short-word-review-v1 artefakt), 2026-07-06"
+  },
+  {
+   "word": "ЛИК",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЛИЛ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЛИМ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЛИО",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЛИС",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЛИХ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЛОЂ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЛОЈ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЛОБ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЛОВ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЛОГ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЛОЖ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЛОЗ",
+   "decision": "keep",
+   "note": "корисник преокренуо у ревизији (short-word-review-v1 artefakt), 2026-07-06"
+  },
+  {
+   "word": "ЛОК",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЛОМ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЛОС",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЛОТ",
+   "decision": "keep",
+   "note": "корисник преокренуо у ревизији (short-word-review-v1 artefakt), 2026-07-06"
+  },
+  {
+   "word": "ЛОЦ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЛОШ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЛУБ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЛУГ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЛУД",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЛУК",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЛУП",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЛУЦ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЛУЧ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "МАЈ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "МАЉ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "МАГ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "МАЗ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "МАК",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "МАЛ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "МАР",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "МАТ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "МАУ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "МАХ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "МАЦ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "МАЧ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "МЕЂ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "МЕД",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "МЕК",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "МЕМ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "МЕО",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "МЕХ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "МЕЧ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "МИЈ",
+   "decision": "keep",
+   "note": "корисник преокренуо у ревизији (short-word-review-v1 artefakt), 2026-07-06"
+  },
+  {
+   "word": "МИГ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "МИО",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "МИР",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "МИС",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "МИТ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "МИХ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "МИЦ",
+   "decision": "keep",
+   "note": "корисник преокренуо у ревизији (short-word-review-v1 artefakt), 2026-07-06"
+  },
+  {
+   "word": "МИШ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "МНЕ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "МНИ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "МОЈ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "МОЋ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "МОГ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "МОД",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "МОЛ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "МОМ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "МРЕ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "МРИ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "МРК",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "МРО",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "МРС",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "МРУ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "МУЉ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "МУЋ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "МУЖ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "МУК",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "МУР",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "МУФ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "МУЦ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "НАЈ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "НАГ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "НАД",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "НАМ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "НАР",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "НАС",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "НАШ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "НЕК",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "НЕМ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "НЕО",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "НЕС",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "НЕТ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "НЕЦ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "НИЗ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "НИЛ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "НИН",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "НИТ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "НИШ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "НОЈ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "НОЋ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "НОВ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "НОЖ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "НОН",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "НОС",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "НПР",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "НУЗ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "НУК",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ОБА",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ОБЕ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ОБИ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ОБО",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ОБУ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ОВА",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ОВЕ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ОВИ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ОВО",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ОВУ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ОДА",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ОДЕ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ОДИ",
+   "decision": "keep",
+   "note": "корисник преокренуо у ревизији (short-word-review-v1 artefakt), 2026-07-06"
+  },
+  {
+   "word": "ОДО",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ОДУ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ОКА",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ОКЕ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ОКИ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ОКО",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ОКУ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ОЛЕ",
+   "decision": "keep",
+   "note": "корисник преокренуо у ревизији (short-word-review-v1 artefakt), 2026-07-06"
+  },
+  {
+   "word": "ОМА",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ОМЕ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ОМУ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ОНА",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ОНЕ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ОНИ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ОНО",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ОНУ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ОПА",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ОПИ",
+   "decision": "keep",
+   "note": "корисник преокренуо у ревизији (short-word-review-v1 artefakt), 2026-07-06"
+  },
+  {
+   "word": "ОРА",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ОРЕ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ОРИ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ОРО",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ОРТ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ОРУ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ОСА",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ОСЕ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ОСИ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ОСО",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ОСУ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ОТЕ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ОХО",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ОЦА",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ОЦЕ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ОЦИ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ОЦУ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ОЧЕ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ОЧИ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ПАЊ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ПАБ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ПАГ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ПАД",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ПАЖ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ПАК",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ПАН",
+   "decision": "keep",
+   "note": "корисник преокренуо у ревизији (short-word-review-v1 artefakt), 2026-07-06"
+  },
+  {
+   "word": "ПАО",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ПАР",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ПАС",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ПАТ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ПАФ",
+   "decision": "keep",
+   "note": "корисник преокренуо у ревизији (short-word-review-v1 artefakt), 2026-07-06"
+  },
+  {
+   "word": "ПАХ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ПЕЋ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ПЕВ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ПЕО",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ПЕТ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ПЕХ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ПЕЦ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ПЕШ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ПИЈ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ПИК",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ПИН",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ПИО",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ПИР",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ПИС",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ПИХ",
+   "decision": "keep",
+   "note": "корисник преокренуо у ревизији (short-word-review-v1 artefakt), 2026-07-06"
+  },
+  {
+   "word": "ПИШ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ПОЈ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ПОД",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ПОЛ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ПОП",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ПОТ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ПРА",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ПРЕ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ПРИ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ПРО",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ПРЦ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ПРЧ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ПСА",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ПСЕ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ПСИ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ПСТ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ПСУ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ПУЋ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ПУБ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ПУД",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ПУЖ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ПУК",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ПУН",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ПУП",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ПУР",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ПУТ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ПУФ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ПУХ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ПУЦ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ПУЧ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "РЂА",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "РЂЕ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "РЂИ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "РЂО",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "РЂУ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "РАЈ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "РАБ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "РАД",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "РАЖ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "РАК",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "РАМ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "РАН",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "РАТ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "РАФ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "РВЕ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "РВИ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "РВУ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "РГА",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "РЕД",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "РЕЗ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "РЕК",
+   "decision": "keep",
+   "note": "корисник преокренуо у ревизији (short-word-review-v1 artefakt), 2026-07-06"
+  },
+  {
+   "word": "РЕМ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "РЕН",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "РЕП",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "РЕЧ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "РЕШ",
+   "decision": "keep",
+   "note": "корисник преокренуо у ревизији (short-word-review-v1 artefakt), 2026-07-06"
+  },
+  {
+   "word": "РЖЕ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "РЖИ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "РЖУ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "РИЂ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "РИЈ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "РИЊ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "РИО",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "РИС",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "РИТ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "РИХ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "РКА",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "РКЕ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "РКИ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "РКО",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "РКУ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "РОЈ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "РОБ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "РОВ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "РОГ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "РОД",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "РОК",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "РОЛ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "РТА",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "РТЕ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "РТИ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "РТУ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "РУЈ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "РУБ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "РУЖ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "РУМ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "РУС",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "РЦИ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "СЈА",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "САВ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "САГ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "САД",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "САМ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "САН",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "САТ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "САЧ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "СВА",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "СВЕ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "СВИ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "СВО",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "СВУ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "СЕЈ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "СЕЊ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "СЕВ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "СЕД",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "СЕМ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "СЕН",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "СЕО",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "СЕР",
+   "decision": "keep",
+   "note": "корисник преокренуо у ревизији (short-word-review-v1 artefakt), 2026-07-06"
+  },
+  {
+   "word": "СЕТ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "СЕФ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "СЕЦ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "СИЈ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "СИЊ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "СИВ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "СИН",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "СИП",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "СИР",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "СИТ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "СИЦ",
+   "decision": "keep",
+   "note": "корисник преокренуо у ревизији (short-word-review-v1 artefakt), 2026-07-06"
+  },
+  {
+   "word": "СКА",
+   "decision": "keep",
+   "note": "корисник преокренуо у ревизији (short-word-review-v1 artefakt), 2026-07-06"
+  },
+  {
+   "word": "СМЕ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "СМО",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "СНА",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "СНЕ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "СНИ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "СНУ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "СОЈ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "СОБ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "СОК",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "СОЛ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "СОМ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "СОС",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "СОТ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "СОЦ",
+   "decision": "keep",
+   "note": "корисник преокренуо у ревизији (short-word-review-v1 artefakt), 2026-07-06"
+  },
+  {
+   "word": "СПИ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "СРЖ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "СРК",
+   "decision": "keep",
+   "note": "корисник преокренуо у ревизији (short-word-review-v1 artefakt), 2026-07-06"
+  },
+  {
+   "word": "СРП",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "СРХ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "СТЕ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "СТО",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "СТР",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "СТУ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "СУВ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "СУД",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "СУП",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "СУР",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "СУХ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ТЈА",
+   "decision": "keep",
+   "note": "корисник преокренуо у ревизији (short-word-review-v1 artefakt), 2026-07-06"
+  },
+  {
+   "word": "ТАЈ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ТАГ",
+   "decision": "keep",
+   "note": "корисник преокренуо у ревизији (short-word-review-v1 artefakt), 2026-07-06"
+  },
+  {
+   "word": "ТАД",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ТАК",
+   "decision": "keep",
+   "note": "корисник преокренуо у ревизији (short-word-review-v1 artefakt), 2026-07-06"
+  },
+  {
+   "word": "ТАЛ",
+   "decision": "keep",
+   "note": "корисник преокренуо у ревизији (short-word-review-v1 artefakt), 2026-07-06"
+  },
+  {
+   "word": "ТАО",
+   "decision": "keep",
+   "note": "корисник преокренуо у ревизији (short-word-review-v1 artefakt), 2026-07-06"
+  },
+  {
+   "word": "ТАП",
+   "decision": "keep",
+   "note": "корисник преокренуо у ревизији (short-word-review-v1 artefakt), 2026-07-06"
+  },
+  {
+   "word": "ТАС",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ТАТ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ТАУ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ТАЧ",
+   "decision": "keep",
+   "note": "корисник преокренуо у ревизији (short-word-review-v1 artefakt), 2026-07-06"
+  },
+  {
+   "word": "ТЕЈ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ТЕГ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ТЕК",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ТЕЛ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ТЕН",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ТЕР",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ТЗВ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ТИЋ",
+   "decision": "keep",
+   "note": "корисник преокренуо у ревизији (short-word-review-v1 artefakt), 2026-07-06"
+  },
+  {
+   "word": "ТИК",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ТИЛ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ТИМ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ТИП",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ТИР",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ТИС",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ТИХ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ТКА",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ТЛА",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ТЛЕ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ТЛО",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ТЛУ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ТМА",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ТОЈ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ТОВ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ТОГ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ТОК",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ТОМ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ТОН",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ТОП",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ТОР",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ТРГ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ТРИ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ТРК",
+   "decision": "keep",
+   "note": "корисник преокренуо у ревизији (short-word-review-v1 artefakt), 2026-07-06"
+  },
+  {
+   "word": "ТРН",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ТРП",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ТРС",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ТРТ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ТУЂ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ТУЊ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ТУК",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ТУП",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ТУР",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ТУЦ",
+   "decision": "keep",
+   "note": "корисник преокренуо у ревизији (short-word-review-v1 artefakt), 2026-07-06"
+  },
+  {
+   "word": "ТУЧ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ТУШ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ТФУ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ТХЕ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "УЂЕ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "УЂИ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "УЂУ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "УЈА",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "УЈЕ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "УЈИ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "УЈО",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "УЈУ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "УЉА",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "УЉЕ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "УЉУ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "УЋИ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "УБИ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "УБО",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "УВА",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "УВИ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "УВО",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "УВУ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "УДА",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "УДЕ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "УДИ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "УДУ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "УЖА",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "УЖЕ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "УЖИ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "УЖУ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "УЗА",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "УЗЕ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "УЗИ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "УЛИ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "УЛМ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "УМА",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "УМЕ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "УМИ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "УМУ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "УНА",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "УНЕ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "УПЕ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "УПИ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "УРА",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "УРЕ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "УРИ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "УРО",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "УРУ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "УСУ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "УТО",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "УФА",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "УХА",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "УХО",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "УХУ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "УЧА",
+   "decision": "keep",
+   "note": "корисник преокренуо у ревизији (short-word-review-v1 artefakt), 2026-07-06"
+  },
+  {
+   "word": "УЧЕ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "УЧИ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "УЧО",
+   "decision": "keep",
+   "note": "корисник преокренуо у ревизији (short-word-review-v1 artefakt), 2026-07-06"
+  },
+  {
+   "word": "УЧУ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "УША",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "УШЕ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "УШИ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "УШО",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "УШУ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ФАК",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ФАН",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ФАР",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ФАУ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ФАХ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ФЕН",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ФЕР",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ФЕС",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ФЕШ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ФИК",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ФИЛ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ФИН",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ФИС",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ФИТ",
+   "decision": "keep",
+   "note": "корисник преокренуо у ревизији (short-word-review-v1 artefakt), 2026-07-06"
+  },
+  {
+   "word": "ФИШ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ФОЛ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ФОН",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ФОР",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ФРА",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ФРК",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ФРС",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ФУЈ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ФУЋ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ФУК",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ФУЛ",
+   "decision": "keep",
+   "note": "корисник преокренуо у ревизији (short-word-review-v1 artefakt), 2026-07-06"
+  },
+  {
+   "word": "ХАЈ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ХАЏ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ХАБ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ХАГ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ХАК",
+   "decision": "keep",
+   "note": "корисник преокренуо у ревизији (short-word-review-v1 artefakt), 2026-07-06"
+  },
+  {
+   "word": "ХАМ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ХАН",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ХАС",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ХАТ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ХАШ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ХЕЈ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ХЕР",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ХИК",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ХИП",
+   "decision": "keep",
+   "note": "корисник преокренуо у ревизији (short-word-review-v1 artefakt), 2026-07-06"
+  },
+  {
+   "word": "ХИР",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ХИТ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ХОЈ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ХОД",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ХОЛ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ХОП",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ХОР",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ХРТ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ХУД",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ХУК",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ХУМ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЦАК",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЦАН",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЦАП",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЦАР",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЦВР",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЦЕЂ",
+   "decision": "keep",
+   "note": "корисник преокренуо у ревизији (short-word-review-v1 artefakt), 2026-07-06"
+  },
+  {
+   "word": "ЦЕВ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЦЕО",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЦЕР",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЦЕХ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЦИЉ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЦИК",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЦИН",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЦИО",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЦИЦ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЦОЛ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЦРВ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЦРН",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЦУГ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЦУП",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЧАЂ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЧАЈ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЧАД",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЧАК",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЧАМ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЧАР",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЧАС",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЧАТ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЧЕГ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЧЕК",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЧЕМ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЧЕН",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЧЕП",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЧЕТ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЧИЖ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЧИК",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЧИМ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЧИН",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЧИО",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЧИП",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЧИР",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЧУЈ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЧУЊ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЧУК",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЧУН",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЧУО",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ЧУП",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЧУТ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ЧУХ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ШАВ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ШАЛ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ШАП",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ШАР",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ШАХ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ШАШ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ШЕЊ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ШЕФ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ШЕХ",
+   "decision": "keep",
+   "note": "корисник преокренуо у ревизији (short-word-review-v1 artefakt), 2026-07-06"
+  },
+  {
+   "word": "ШИЈ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ШИБ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ШИД",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ШИЗ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ШИК",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ШИО",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ШИП",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ШИТ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ШИФ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ШИХ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ШИЦ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ШИШ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ШНЕ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ШОА",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ШОК",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ШОП",
+   "decision": "keep",
+   "note": "корисник преокренуо у ревизији (short-word-review-v1 artefakt), 2026-07-06"
+  },
+  {
+   "word": "ШОР",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ШОУ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ШТА",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ШТО",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ШУЉ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ШУЋ",
+   "decision": "remove",
+   "note": ""
+  },
+  {
+   "word": "ШУМ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ШУТ",
+   "decision": "keep",
+   "note": ""
+  },
+  {
+   "word": "ШЧИ",
+   "decision": "remove",
+   "note": ""
+  }
+ ]
+}

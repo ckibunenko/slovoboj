@@ -111,6 +111,16 @@
       "homeAllowed": false
     },
     {
+      "word": "САШ",
+      "scope": "lemma_paradigm",
+      "reason": "PROPER_NOUN_CONFIRMED",
+      "source": "hunspell",
+      "detectedBy": "homograph-decisions",
+      "reviewPriority": "high",
+      "competitionAllowed": false,
+      "homeAllowed": false
+    },
+    {
       "word": "СРБИЈА",
       "scope": "lemma_paradigm",
       "reason": "POSSIBLE_PROPER_NOUN",
@@ -54994,16 +55004,6 @@
     },
     {
       "word": "САХАРА",
-      "scope": "lemma_paradigm",
-      "reason": "POSSIBLE_PROPER_NOUN",
-      "source": "hunspell",
-      "detectedBy": "titlecase-twin-heuristic",
-      "reviewPriority": "medium",
-      "competitionAllowed": false,
-      "homeAllowed": true
-    },
-    {
-      "word": "САШ",
       "scope": "lemma_paradigm",
       "reason": "POSSIBLE_PROPER_NOUN",
       "source": "hunspell",
