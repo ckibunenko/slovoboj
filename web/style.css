@@ -29,10 +29,12 @@ header {
 }
 header h1 { font-size: 1.15rem; letter-spacing: .04em; }
 .header-right { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
-.badge.beta {
-  background: #f0ad4e; color: #3a2d13; font-size: .72rem; font-weight: 700;
+.badge {
+  background: rgba(255,255,255,.18); color: #fff; font-size: .72rem; font-weight: 700;
   padding: 3px 8px; border-radius: 10px; cursor: help;
 }
+.badge.beta { background: #f0ad4e; color: #3a2d13; }
+.badge.strict { background: #e9f2ec; color: var(--accent); }
 
 main {
   flex: 1; display: grid; gap: 14px; padding: 14px;
@@ -156,7 +158,8 @@ button.big { font-size: 1.05rem; padding: 12px 22px; }
 .player .score { font-size: 1.5rem; font-weight: 800; }
 .player .turnmark { font-size: .7rem; color: var(--accent); font-weight: 700; }
 .game-preset { font-size: 1rem; color: var(--ink); font-weight: 800; }
-.game-mode { margin-top: 2px; color: #6d675a; font-size: .84rem; }
+.game-mode, .game-lexicon { margin-top: 2px; color: #6d675a; font-size: .84rem; }
+.game-lexicon strong { color: var(--accent); }
 .bag-count {
   display: flex; align-items: center; gap: 12px; margin: 2px 0 4px;
   color: var(--accent); font-weight: 800;
@@ -228,6 +231,14 @@ button.big { font-size: 1.05rem; padding: 12px 22px; }
 .card fieldset { border: 1px solid #ddd6c4; border-radius: 8px; padding: 10px 12px;
   display: flex; flex-direction: column; gap: 6px; }
 .card fieldset label { flex-direction: row; gap: 8px; align-items: center; }
+.card fieldset.lexicon-choice { gap: 8px; }
+.lexicon-choice label {
+  border: 1px solid #e2dac7; border-radius: 8px; padding: 9px 10px;
+  background: #fffaf0;
+}
+.lexicon-choice input { margin-top: 2px; }
+.lexicon-choice span { display: flex; flex-direction: column; gap: 2px; line-height: 1.2; }
+.lexicon-choice small { color: #6d675a; font-size: .78rem; }
 .card .hint { font-size: .78rem; color: #857e6c; }
 .share-panel {
   display: flex; flex-direction: column; gap: 8px;

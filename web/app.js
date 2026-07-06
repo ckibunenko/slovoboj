@@ -61,6 +61,11 @@ function toast(msg, isErr = true) {
 }
 function premiumOf(r, c) { return CONFIG.premiums[`${r},${c}`] || null; }
 
+function selectedLexiconMode() {
+  const checked = document.querySelector('input[name="lexicon-mode"]:checked');
+  return checked ? checked.value : (CONFIG.defaultLexiconMode || "home");
+}
+
 function addCellLabel(cell, text) {
   const label = document.createElement("span");
   label.className = "cell-label";
@@ -73,6 +78,20 @@ function syncSoundButton() {
   btn.setAttribute("aria-pressed", soundEnabled ? "true" : "false");
   btn.textContent = soundEnabled ? "Звук" : "Тишина";
   btn.title = soundEnabled ? "Искључи звук плочица" : "Укључи звук плочица";
+}
+
+function syncLexiconBadge() {
+  const badge = $("lexicon-badge");
+  const lexicon = STATE && STATE.active
+    ? {
+        badge: STATE.lexiconBadge || `речник: ${STATE.lexicon || STATE.lexiconMode}`,
+        description: STATE.lexiconDescription || "",
+        beta: STATE.lexiconBeta,
+      }
+    : CONFIG.lexicons[CONFIG.defaultLexiconMode || "home"];
+  badge.textContent = lexicon.badge || `речник: ${lexicon.label}`;
+  badge.title = lexicon.description || "";
+  badge.className = "badge" + (lexicon.beta ? " beta" : " strict");
 }
 
 function toggleSound() {
@@ -247,7 +266,8 @@ function renderSide() {
   const modeLabel = IS_ONLINE ? "Online" : STATE.mode === "ai" ? "Против AI" : "На истом уређају";
   $("game-info").innerHTML =
     `<h3>Партија</h3><div class="game-preset">${escapeHtml(STATE.presetLabel)}</div>` +
-    `<div class="game-mode">${modeLabel}</div>`;
+    `<div class="game-mode">${modeLabel}</div>` +
+    `<div class="game-lexicon">Речник: <strong>${escapeHtml(STATE.lexicon || "")}</strong></div>`;
   $("bag-info").innerHTML =
     `<h3>Кеса</h3><div class="bag-count"><span class="bag-icon" aria-hidden="true"><span></span></span>` +
     `<div class="bag-copy"><span class="bag-number">${STATE.bagCount}</span>` +
@@ -297,6 +317,7 @@ function renderControls() {
 
 function renderAll() {
   renderBoard(); renderRack(); renderSide(); renderControls();
+  syncLexiconBadge();
   renderTurnNotice();
 }
 
@@ -518,8 +539,9 @@ function showEnd() {
 /* --------------------------------------------------------------- start */
 async function newGame() {
   const preset = document.querySelector('input[name="preset"]:checked').value;
+  const lexiconMode = selectedLexiconMode();
   const names = [$("name1").value, $("name2").value];
-  const res = await api("/api/new-game", {preset, playerNames: names});
+  const res = await api("/api/new-game", {preset, playerNames: names, lexiconMode});
   if (!res.ok) { toast(res.message); return; }
   $("dlg-new").hidden = true;
   $("dlg-end").hidden = true;
@@ -529,8 +551,9 @@ async function newGame() {
 
 async function newAiGame() {
   const preset = document.querySelector('input[name="preset"]:checked').value;
+  const lexiconMode = selectedLexiconMode();
   const names = [$("name1").value || "Играч", "AI"];
-  const res = await api("/api/new-game", {preset, playerNames: names, vsAi: true});
+  const res = await api("/api/new-game", {preset, playerNames: names, vsAi: true, lexiconMode});
   if (!res.ok) { toast(res.message); return; }
   $("dlg-new").hidden = true;
   $("dlg-end").hidden = true;
@@ -540,11 +563,12 @@ async function newAiGame() {
 
 async function newOnlineGame() {
   const preset = document.querySelector('input[name="preset"]:checked').value;
+  const lexiconMode = selectedLexiconMode();
   const names = [$("name1").value, $("name2").value];
   const createKey = $("online-key") ? $("online-key").value : "";
   const res = await fetch("/api/online/new-game", {
     method: "POST", headers: {"Content-Type": "application/json"},
-    body: JSON.stringify({preset, playerNames: names, createKey}),
+    body: JSON.stringify({preset, playerNames: names, createKey, lexiconMode}),
   }).then((r) => r.json());
   if (!res.ok) {
     toast(res.message);
@@ -573,6 +597,7 @@ async function newOnlineGame() {
 async function init() {
   CONFIG = await api("/api/config");
   buildBoard();
+  syncLexiconBadge();
   $("online-key-wrap").hidden = !CONFIG.onlineCreateProtected;
   syncSoundButton();
   $("btn-sound").addEventListener("click", toggleSound);

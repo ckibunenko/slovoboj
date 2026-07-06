@@ -45,7 +45,25 @@ ONLINE_DB = Path(os.environ.get(
     LOCAL_DIR / "online" / "slovoboj-online.sqlite"))
 TURSO_DATABASE_URL = os.environ.get("TURSO_DATABASE_URL", "").strip()
 TURSO_AUTH_TOKEN = os.environ.get("TURSO_AUTH_TOKEN", "").strip()
-LEXICON_LABEL = "home_beta (BETA — неауторитативан речник)"
+LEXICONS = {
+    "home": {
+        "label": "home_beta",
+        "badge": "речник: home_beta · BETA",
+        "short": "Шири playtest речник",
+        "description": ("Прихвата competition речи + нерешене home_beta облике. "
+                        "Најбољи је за кућно тестирање, али није ауторитативан."),
+        "beta": True,
+    },
+    "competition": {
+        "label": "competition",
+        "badge": "речник: competition",
+        "short": "Строжи такмичарски речник",
+        "description": ("Прихвата само очишћене/потврђене облике. Не прихвата "
+                        "home_beta, review_required и вулгарне речи."),
+        "beta": False,
+    },
+}
+DEFAULT_LEXICON_MODE = "home"
 
 PRESETS = {
     "klasik": {"label": "Класик (100+2)", "tiles": None},
@@ -121,6 +139,10 @@ def scaled_bag(target):
     return _s(target)
 
 
+def normalize_lexicon_mode(mode):
+    return mode if mode in LEXICONS else DEFAULT_LEXICON_MODE
+
+
 def board_state(game):
     board = []
     for r in range(BOARD_SIZE):
@@ -137,10 +159,16 @@ def public_state(game, preset, last_move, rack_index=None, can_act=True,
     if game is None:
         return {"active": False}
     rack_owner = game.turn_index if rack_index is None else rack_index
+    lexicon_mode = normalize_lexicon_mode(game.mode)
+    lexicon = LEXICONS[lexicon_mode]
     state = {
         "active": True,
         "mode": mode,
-        "lexicon": LEXICON_LABEL,
+        "lexiconMode": lexicon_mode,
+        "lexicon": lexicon["label"],
+        "lexiconBadge": lexicon["badge"],
+        "lexiconDescription": lexicon["description"],
+        "lexiconBeta": lexicon["beta"],
         "preset": preset,
         "presetLabel": PRESETS[preset]["label"],
         "board": board_state(game),
@@ -213,8 +241,9 @@ class HotSeat:
             self.names = list(data.get("names") or ["Играч 1", "Играч 2"])[:2]
             self.last_move = data.get("lastMove")
             self.ai_enabled = bool(data.get("aiEnabled", False))
-            self.ai = MediumAI(self.word_status) if self.ai_enabled else None
             self.game = Game.from_snapshot(data["game"], word_status=self.word_status)
+            self.ai = (MediumAI(self.word_status, mode=self.game.mode)
+                       if self.ai_enabled else None)
             return True
         except (OSError, ValueError, KeyError, TypeError, json.JSONDecodeError):
             self.game = None
@@ -225,17 +254,20 @@ class HotSeat:
             self.ai = None
             return False
 
-    def new_game(self, preset="klasik", names=None, seed=None, vs_ai=False):
+    def new_game(self, preset="klasik", names=None, seed=None, vs_ai=False,
+                 lexicon_mode=DEFAULT_LEXICON_MODE):
         if preset not in PRESETS:
             raise MoveError("BAD_PRESET", "непознат пресет")
+        lexicon_mode = normalize_lexicon_mode(lexicon_mode)
         tiles = PRESETS[preset]["tiles"]
-        self.game = Game(2, seed=seed, mode="home",
+        self.game = Game(2, seed=seed, mode=lexicon_mode,
                          word_status=self.word_status,
                          bag_tiles=scaled_bag(tiles) if tiles else None)
         self.preset = preset
         self.names = (names or ["Играч 1", "Играч 2"])[:2]
         self.ai_enabled = bool(vs_ai)
-        self.ai = MediumAI(self.word_status) if self.ai_enabled else None
+        self.ai = (MediumAI(self.word_status, mode=lexicon_mode)
+                   if self.ai_enabled else None)
         if self.ai_enabled and len(self.names) > 1:
             self.names[1] = self.names[1] if self.names[1] != "Играч 2" else "AI"
         for p, n in zip(self.game.players, self.names):
@@ -358,11 +390,13 @@ class OnlineStore:
         """)
         self.con.commit()
 
-    def create_game(self, preset="klasik", names=None, seed=None):
+    def create_game(self, preset="klasik", names=None, seed=None,
+                    lexicon_mode=DEFAULT_LEXICON_MODE):
         if preset not in PRESETS:
             raise MoveError("BAD_PRESET", "непознат пресет")
+        lexicon_mode = normalize_lexicon_mode(lexicon_mode)
         tiles = PRESETS[preset]["tiles"]
-        game = Game(2, seed=seed, mode="home", word_status=self.word_status,
+        game = Game(2, seed=seed, mode=lexicon_mode, word_status=self.word_status,
                     bag_tiles=scaled_bag(tiles) if tiles else None)
         names = (names or ["Играч 1", "Играч 2"])[:2]
         for p, n in zip(game.players, names):
@@ -544,7 +578,8 @@ class Handler(BaseHTTPRequestHandler):
                 "letterPoints": LETTER_POINTS,
                 "premiums": {f"{r},{c}": t for (r, c), t in prem.items()},
                 "presets": {k: v["label"] for k, v in PRESETS.items()},
-                "lexicon": LEXICON_LABEL,
+                "lexicons": LEXICONS,
+                "defaultLexiconMode": DEFAULT_LEXICON_MODE,
                 "onlineCreateProtected": bool(online_create_key()),
                 "blank": BLANK,
             })
@@ -576,13 +611,17 @@ class Handler(BaseHTTPRequestHandler):
                     HOTSEAT.new_game(data.get("preset", "klasik"),
                                      data.get("playerNames"),
                                      seed=data.get("seed"),
-                                     vs_ai=bool(data.get("vsAi")))
+                                     vs_ai=bool(data.get("vsAi")),
+                                     lexicon_mode=data.get("lexiconMode",
+                                                           DEFAULT_LEXICON_MODE))
                     return self._json({"ok": True})
             if self.path == "/api/online/new-game":
                 require_online_create_key(data, self.headers)
                 created = ONLINE.create_game(data.get("preset", "klasik"),
                                              data.get("playerNames"),
-                                             seed=data.get("seed"))
+                                             seed=data.get("seed"),
+                                             lexicon_mode=data.get("lexiconMode",
+                                                                   DEFAULT_LEXICON_MODE))
                 links = self._online_links(created["gameId"], created["tokens"])
                 return self._json({"ok": True, "gameId": created["gameId"],
                                    "links": links,

@@ -103,7 +103,11 @@ class TestWebServer(unittest.TestCase):
         self.assertEqual(res["letterPoints"]["Џ"], 10)
         self.assertEqual(res["premiums"]["0,0"], "TW")
         self.assertIn("klasik", res["presets"])
-        self.assertIn("BETA", res["lexicon"])
+        self.assertEqual(res["defaultLexiconMode"], "home")
+        self.assertIn("home", res["lexicons"])
+        self.assertIn("competition", res["lexicons"])
+        self.assertTrue(res["lexicons"]["home"]["beta"])
+        self.assertFalse(res["lexicons"]["competition"]["beta"])
 
     def test_state_shape_and_hotseat_privacy(self):
         st, _ = call("/api/state")
@@ -113,7 +117,38 @@ class TestWebServer(unittest.TestCase):
         self.assertEqual(st["bagCount"], 102 - 14)
         self.assertEqual(st["currentIndex"], 0)
         self.assertFalse(st["over"])
-        self.assertIn("BETA", st["lexicon"])
+        self.assertEqual(st["lexiconMode"], "home")
+        self.assertIn("BETA", st["lexiconBadge"])
+
+    def test_can_start_competition_lexicon_game(self):
+        res, status = call("/api/new-game",
+                           {"preset": "klasik", "playerNames": ["Ана", "Бојан"],
+                            "seed": 42, "lexiconMode": "competition"})
+        self.assertEqual(status, 200)
+        self.assertTrue(res["ok"])
+        st, _ = call("/api/state")
+        self.assertEqual(st["lexiconMode"], "competition")
+        self.assertEqual(st["lexicon"], "competition")
+        self.assertFalse(st["lexiconBeta"])
+        placements = [
+            {"row": 7, "col": 4 + i, "letter": ch}
+            for i, ch in enumerate("МЕЛБУРН")
+        ]
+        res, status = call("/api/preview", {"placements": placements})
+        self.assertEqual(status, 400)
+        self.assertEqual(res["code"], "WORD_NOT_VALID")
+
+    def test_home_lexicon_accepts_beta_only_word(self):
+        call("/api/new-game",
+             {"preset": "klasik", "playerNames": ["Ана", "Бојан"],
+              "seed": 42, "lexiconMode": "home"})
+        placements = [
+            {"row": 7, "col": 4 + i, "letter": ch}
+            for i, ch in enumerate("МЕЛБУРН")
+        ]
+        res, status = call("/api/preview", {"placements": placements})
+        self.assertEqual(status, 200)
+        self.assertTrue(res["ok"])
 
     def test_presets_change_bag(self):
         for preset, expected in (("brza", 82 - 14), ("blic", 62 - 14)):
@@ -266,7 +301,7 @@ class TestWebServer(unittest.TestCase):
     def test_online_new_game_returns_private_links(self):
         res, status = call("/api/online/new-game",
                            {"preset": "klasik", "playerNames": ["Ана", "Бојан"],
-                            "seed": 42})
+                            "seed": 42, "lexiconMode": "competition"})
         self.assertEqual(status, 200)
         self.assertTrue(res["ok"])
         self.assertEqual(len(res["links"]), 2)
@@ -274,6 +309,8 @@ class TestWebServer(unittest.TestCase):
         game1, token1 = online_parts(res["links"][1])
         self.assertEqual(game0, game1)
         self.assertNotEqual(token0, token1)
+        st, _ = call(f"/api/online/state?game={game0}&token={token0}")
+        self.assertEqual(st["lexiconMode"], "competition")
 
     def test_online_new_game_can_require_creator_key(self):
         old_key = os.environ.get("SLOVOBOJ_ONLINE_CREATE_KEY")
