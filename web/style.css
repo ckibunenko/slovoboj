@@ -428,6 +428,69 @@ button.warn-action { background: #fff4d6; border-color: #d7a847; color: #6d4b08;
   box-shadow: inset 0 0 0 1px rgba(78,66,45,.12);
   font-size: .82rem; font-weight: 900;
 }
+.action-tooltip {
+  --tone: var(--accent);
+  position: fixed;
+  z-index: 45;
+  width: min(330px, calc(100vw - 20px));
+  padding: 12px 13px;
+  border: 1px solid #eadfcb;
+  border-radius: 12px;
+  background: #fffbf6;
+  color: var(--ink);
+  box-shadow: 0 14px 36px rgba(22,18,12,.24);
+  pointer-events: none;
+}
+.action-tooltip[hidden] { display: none; }
+.action-tooltip.tone-neutral { --tone: #6d675a; }
+.action-tooltip.tone-success { --tone: var(--accent); }
+.action-tooltip.tone-warn { --tone: #9a680d; }
+.action-tooltip.tone-danger { --tone: var(--danger); }
+.tip-head {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 9px;
+  align-items: center;
+  margin-bottom: 7px;
+}
+.tip-icon {
+  width: 28px; height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  background: var(--tone);
+  color: #fff;
+  font-weight: 900;
+}
+.tip-kicker {
+  display: block;
+  color: var(--tone);
+  font-size: .66rem;
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.tip-head strong {
+  display: block;
+  font-size: .94rem;
+  line-height: 1.15;
+}
+.action-tooltip p {
+  color: #4b4336;
+  font-size: .84rem;
+  line-height: 1.35;
+}
+.action-tooltip ul {
+  display: grid;
+  gap: 4px;
+  margin-top: 8px;
+  padding-left: 1rem;
+  color: #5d5445;
+  font-size: .8rem;
+  line-height: 1.25;
+}
 
 #rack.can-reorder .tile { cursor: grab; touch-action: none; }
 #rack.reorder-active .tile { cursor: grabbing; }
@@ -442,17 +505,7 @@ button.warn-action { background: #fff4d6; border-color: #d7a847; color: #6d4b08;
 
 #history li .move-text {
   min-width: 0; overflow-wrap: anywhere;
-  display: flex; flex-direction: column; gap: 5px;
 }
-#history li .move-text b { font-size: .78rem; color: #6d675a; }
-.history-words { display: flex; flex-wrap: wrap; gap: 4px; }
-.history-word {
-  display: inline-flex; align-items: center; min-height: 22px;
-  padding: 2px 7px; border-radius: 999px;
-  background: #fffaf0; border: 1px solid #eadfcb;
-  color: var(--ink); font-weight: 800; line-height: 1.15;
-}
-.history-note { color: #5d5445; }
 
 .overlay { background: rgba(30,26,18,.48); backdrop-filter: blur(4px); padding: 18px; }
 .action-card {

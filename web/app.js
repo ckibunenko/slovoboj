@@ -204,6 +204,54 @@ function showActionInfo(kind) {
   });
 }
 
+function ensureActionTooltip() {
+  let tooltip = $("action-tooltip");
+  if (tooltip) return tooltip;
+  tooltip = document.createElement("div");
+  tooltip.id = "action-tooltip";
+  tooltip.className = "action-tooltip";
+  tooltip.hidden = true;
+  tooltip.innerHTML = '<div class="tip-head"><span class="tip-icon"></span><div><span class="tip-kicker"></span><strong></strong></div></div><p></p><ul></ul>';
+  document.body.appendChild(tooltip);
+  return tooltip;
+}
+
+function showActionTooltip(kind, anchor) {
+  const info = ACTION_INFO[kind];
+  if (!info) return;
+  const tooltip = ensureActionTooltip();
+  tooltip.className = `action-tooltip tone-${info.tone || "neutral"}`;
+  tooltip.querySelector(".tip-icon").textContent = info.icon || "?";
+  tooltip.querySelector(".tip-kicker").textContent = info.kicker || "";
+  tooltip.querySelector("strong").textContent = info.title || "";
+  tooltip.querySelector("p").textContent = info.body || "";
+  const list = tooltip.querySelector("ul");
+  list.innerHTML = "";
+  (info.points || []).forEach((point) => {
+    const li = document.createElement("li");
+    li.textContent = point;
+    list.appendChild(li);
+  });
+  tooltip.hidden = false;
+
+  const anchorRect = anchor.getBoundingClientRect();
+  const tipRect = tooltip.getBoundingClientRect();
+  const gap = 10;
+  const left = Math.max(10, Math.min(
+    window.innerWidth - tipRect.width - 10,
+    anchorRect.left + anchorRect.width / 2 - tipRect.width / 2,
+  ));
+  let top = anchorRect.top - tipRect.height - gap;
+  if (top < 10) top = anchorRect.bottom + gap;
+  tooltip.style.left = `${Math.round(left)}px`;
+  tooltip.style.top = `${Math.round(top)}px`;
+}
+
+function hideActionTooltip() {
+  const tooltip = $("action-tooltip");
+  if (tooltip) tooltip.hidden = true;
+}
+
 function premiumOf(r, c) { return CONFIG.premiums[`${r},${c}`] || null; }
 
 function selectedLexiconMode() {
@@ -267,15 +315,15 @@ function playTurnBellSound() {
   const now = ctx.currentTime;
   const master = ctx.createGain();
   master.gain.setValueAtTime(0.0001, now);
-  master.gain.exponentialRampToValueAtTime(0.5, now + 0.012);
+  master.gain.exponentialRampToValueAtTime(0.72, now + 0.012);
   master.gain.exponentialRampToValueAtTime(0.001, now + 1.35);
   master.connect(ctx.destination);
 
   [0, 0.16].forEach((offset) => {
     [
-      {freq: 880, gain: 0.24},
-      {freq: 1320, gain: 0.18},
-      {freq: 1760, gain: 0.11},
+      {freq: 880, gain: 0.32},
+      {freq: 1320, gain: 0.24},
+      {freq: 1760, gain: 0.14},
     ].forEach(({freq, gain}) => {
       const osc = ctx.createOscillator();
       const toneGain = ctx.createGain();
@@ -611,15 +659,12 @@ function renderSide() {
       const words = Array.isArray(h.words) && h.words.length
         ? h.words
         : String(h.detail || "").split(",").map((w) => w.trim()).filter(Boolean);
-      li.innerHTML = `<span class="move-text"><b>${escapeHtml(h.player)}</b>` +
-        `<span class="history-words">${words.map((w) =>
-          `<span class="history-word">${escapeHtml(w)}</span>`).join("")}</span></span>` +
+      li.innerHTML = `<span class="move-text">${escapeHtml(h.player)}: ${escapeHtml(words.join(", "))}</span>` +
         `<span class="pts">+${h.score}</span>`;
     } else {
       const what = h.action === "exchange" ? `замена (${h.detail})`
         : h.action === "pass" ? "прескочен потез" : h.detail;
-      li.innerHTML = `<span class="move-text"><b>${escapeHtml(h.player)}</b>` +
-        `<span class="history-note">${escapeHtml(what)}</span></span><span></span>`;
+      li.innerHTML = `<span class="move-text">${escapeHtml(h.player)}: ${escapeHtml(what)}</span><span></span>`;
     }
     hist.appendChild(li);
   });
@@ -966,10 +1011,24 @@ async function init() {
     $("btn-delete-game").addEventListener("click", deleteOnlineGame);
   }
   document.querySelectorAll("[data-action-info]").forEach((btn) => {
-    btn.addEventListener("click", () => showActionInfo(btn.dataset.actionInfo));
+    btn.addEventListener("pointerenter", (e) => {
+      if (e.pointerType === "mouse") showActionTooltip(btn.dataset.actionInfo, btn);
+    });
+    btn.addEventListener("pointerleave", hideActionTooltip);
+    btn.addEventListener("focus", () => showActionTooltip(btn.dataset.actionInfo, btn));
+    btn.addEventListener("blur", hideActionTooltip);
+    btn.addEventListener("click", () => {
+      hideActionTooltip();
+      showActionInfo(btn.dataset.actionInfo);
+    });
   });
+  window.addEventListener("scroll", hideActionTooltip, true);
+  window.addEventListener("resize", hideActionTooltip);
   $("dlg-action").addEventListener("keydown", (e) => {
-    if (e.key === "Escape") $("action-cancel").click();
+    if (e.key === "Escape") {
+      hideActionTooltip();
+      $("action-cancel").click();
+    }
   });
   $("btn-submit").addEventListener("click", submitMove);
   $("btn-recall").addEventListener("click", recall);
