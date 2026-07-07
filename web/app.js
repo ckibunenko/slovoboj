@@ -25,12 +25,13 @@ const IS_ONLINE = Boolean(ONLINE_GAME && ONLINE_TOKEN);
 let pollTimer = null;
 let lastRevision = null;
 let lastCanAct = null;
+const DESKTOP_FULLSCREEN_QUERY = "(min-width: 901px) and (hover: hover) and (pointer: fine)";
 
 const ACTION_INFO = {
   submit: {
     title: "Потврди потез",
     kicker: "Главна акција",
-    icon: "✓",
+    iconKey: "submit",
     tone: "success",
     body: "Одиграва привремено постављене плочице ако је потез дозвољен.",
     points: ["Уписује освојене поене.", "Допуњава сталак новим плочицама из кесе.", "Потез прелази следећем играчу."],
@@ -38,7 +39,7 @@ const ACTION_INFO = {
   recall: {
     title: "Врати плочице",
     kicker: "Без последица",
-    icon: "↩",
+    iconKey: "recall",
     tone: "neutral",
     body: "Враћа на сталак само плочице које си тренутно поставио/ла на таблу.",
     points: ["Не троши потез.", "Не мења поене, кесу или таблу.", "Корисно је док још слажеш потез."],
@@ -46,7 +47,7 @@ const ACTION_INFO = {
   exchange: {
     title: "Замени плочице",
     kicker: "Троши потез после потврде",
-    icon: "⟳",
+    iconKey: "exchange",
     tone: "warn",
     body: "Улази у режим избора плочица које желиш да замениш новим плочицама из кесе.",
     points: ["Коначна замена даје 0 поена.", "Коначна замена троши потез и ред прелази противнику.", "Могућа је само док у кеси има бар 7 плочица."],
@@ -54,11 +55,18 @@ const ACTION_INFO = {
   pass: {
     title: "Прескочи потез",
     kicker: "Ризична акција",
-    icon: "⏭",
+    iconKey: "pass",
     tone: "danger",
     body: "Одустајеш од овог потеза без одигравања плочица.",
     points: ["Добијаш 0 поена.", "Потез прелази противнику.", "Повећава низ потеза без поена; 6 таквих заредом завршава партију."],
   },
+};
+
+const ACTION_ICON_SVG = {
+  submit: '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg>',
+  recall: '<svg viewBox="0 0 24 24"><path d="M9 7l-5 5 5 5"/><path d="M4 12h10a5 5 0 1 1 0 10h-2"/></svg>',
+  exchange: '<svg viewBox="0 0 24 24"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg>',
+  pass: '<svg viewBox="0 0 24 24"><path d="M5 6v4a4 4 0 0 0 4 4h10"/><path d="M15 10l4 4-4 4"/></svg>',
 };
 
 /* ---------------------------------------------------------------- util */
@@ -97,6 +105,15 @@ function toast(msg, isErr = true) {
   t._timer = setTimeout(() => { t.hidden = true; }, 3200);
 }
 
+function setActionIcon(el, iconKey, fallback = "?") {
+  const svg = ACTION_ICON_SVG[iconKey];
+  if (svg) {
+    el.innerHTML = svg;
+    return;
+  }
+  el.textContent = fallback;
+}
+
 function sameTileMultiset(a, b) {
   if (!a || !b || a.length !== b.length) return false;
   const counts = new Map();
@@ -114,6 +131,7 @@ function openActionDialog({
   title,
   kicker = "",
   icon = "?",
+  iconKey = "",
   tone = "neutral",
   body,
   points = [],
@@ -141,7 +159,7 @@ function openActionDialog({
     card.className = `card action-card tone-${tone}` +
       (options.length ? " has-options" : "") +
       (!showCancel && showConfirm ? " info-only" : "");
-    iconEl.textContent = icon;
+    setActionIcon(iconEl, iconKey, icon);
     kickerEl.textContent = kicker;
     kickerEl.hidden = !kicker;
     titleEl.textContent = title || "";
@@ -204,6 +222,15 @@ function showActionInfo(kind) {
   });
 }
 
+function openRules() {
+  $("dlg-rules").hidden = false;
+  $("rules-ok").focus();
+}
+
+function closeRules() {
+  $("dlg-rules").hidden = true;
+}
+
 function ensureActionTooltip() {
   let tooltip = $("action-tooltip");
   if (tooltip) return tooltip;
@@ -221,7 +248,7 @@ function showActionTooltip(kind, anchor) {
   if (!info) return;
   const tooltip = ensureActionTooltip();
   tooltip.className = `action-tooltip tone-${info.tone || "neutral"}`;
-  tooltip.querySelector(".tip-icon").textContent = info.icon || "?";
+  setActionIcon(tooltip.querySelector(".tip-icon"), info.iconKey, "?");
   tooltip.querySelector(".tip-kicker").textContent = info.kicker || "";
   tooltip.querySelector("strong").textContent = info.title || "";
   tooltip.querySelector("p").textContent = info.body || "";
@@ -256,7 +283,36 @@ function premiumOf(r, c) { return CONFIG.premiums[`${r},${c}`] || null; }
 
 function selectedLexiconMode() {
   const checked = document.querySelector('input[name="lexicon-mode"]:checked');
-  return checked ? checked.value : (CONFIG.defaultLexiconMode || "home");
+  return checked ? checked.value : (CONFIG.defaultLexiconMode || "strict");
+}
+
+function formatWordCount(count) {
+  return Number.isInteger(count) ? `${count.toLocaleString("sr-RS")} речи` : "";
+}
+
+function syncLexiconChoices() {
+  const defaultMode = CONFIG.defaultLexiconMode || "strict";
+  let defaultInput = null;
+  document.querySelectorAll('input[name="lexicon-mode"]').forEach((input) => {
+    const info = CONFIG.lexicons && CONFIG.lexicons[input.value];
+    const label = input.closest("label");
+    const unavailable = Boolean(info && info.available === false);
+    input.disabled = unavailable;
+    if (label) {
+      label.classList.toggle("disabled", unavailable);
+      label.title = unavailable ? "Локални речник није генерисан на овом уређају." : "";
+      const small = label.querySelector("small");
+      if (small) {
+        if (!small.dataset.baseText) small.dataset.baseText = small.textContent;
+        const countText = (info && info.wordCountLabel) || formatWordCount(info && info.wordCount);
+        small.textContent = countText
+          ? `${small.dataset.baseText} · ${countText}`
+          : small.dataset.baseText;
+      }
+    }
+    if (input.value === defaultMode && !unavailable) defaultInput = input;
+  });
+  if (defaultInput) defaultInput.checked = true;
 }
 
 function addCellLabel(cell, text) {
@@ -273,6 +329,36 @@ function syncSoundButton() {
   btn.title = soundEnabled ? "Искључи звук плочица и звона" : "Укључи звук плочица и звона";
 }
 
+function canUseDesktopFullscreen() {
+  return Boolean(document.fullscreenEnabled &&
+    window.matchMedia(DESKTOP_FULLSCREEN_QUERY).matches);
+}
+
+function syncFullscreenButton() {
+  const btn = $("btn-fullscreen");
+  if (!btn) return;
+  const available = canUseDesktopFullscreen();
+  document.body.classList.toggle("fullscreen-capable", available);
+  btn.hidden = !available;
+  const active = document.fullscreenElement === document.documentElement;
+  document.body.classList.toggle("is-fullscreen", active);
+  btn.setAttribute("aria-pressed", active ? "true" : "false");
+  btn.textContent = active ? "Изађи" : "Пун екран";
+  btn.title = active ? "Изађи из приказа преко целог екрана" : "Прикажи таблу преко целог екрана";
+}
+
+async function toggleFullscreen() {
+  if (!canUseDesktopFullscreen()) return;
+  try {
+    if (document.fullscreenElement) await document.exitFullscreen();
+    else await document.documentElement.requestFullscreen();
+  } catch {
+    toast("Прегледач није дозволио приказ преко целог екрана.");
+  } finally {
+    syncFullscreenButton();
+  }
+}
+
 function syncLexiconBadge() {
   const badge = $("lexicon-badge");
   const lexicon = STATE && STATE.active
@@ -281,10 +367,33 @@ function syncLexiconBadge() {
         description: STATE.lexiconDescription || "",
         beta: STATE.lexiconBeta,
       }
-    : CONFIG.lexicons[CONFIG.defaultLexiconMode || "home"];
+    : (CONFIG.lexicons[CONFIG.defaultLexiconMode || "strict"] || CONFIG.lexicons.strict);
   badge.textContent = lexicon.badge || `речник: ${lexicon.label}`;
   badge.title = lexicon.description || "";
   badge.className = "badge" + (lexicon.beta ? " beta" : " strict");
+}
+
+function canCloseNewDialog() {
+  return Boolean(STATE && STATE.active);
+}
+
+function syncNewDialogCloseControls() {
+  const canClose = canCloseNewDialog();
+  const closeBtn = $("btn-new-close");
+  const backBtn = $("btn-new-back");
+  if (closeBtn) closeBtn.hidden = !canClose;
+  if (backBtn) backBtn.hidden = !canClose;
+}
+
+function openNewDialog() {
+  syncNewDialogCloseControls();
+  $("dlg-new").hidden = false;
+}
+
+function closeNewDialog(force = false) {
+  if (!force && !canCloseNewDialog()) return false;
+  $("dlg-new").hidden = true;
+  return true;
 }
 
 function toggleSound() {
@@ -700,8 +809,7 @@ function renderTurnNotice() {
   const current = STATE.players[STATE.currentIndex].name;
   const box = $("preview");
   box.hidden = false;
-  box.className = "preview wait";
-  box.textContent = `Чека се потез: ${current}`;
+  setPreviewMessage(box, "wait", "Чека се потез", current, "·");
 }
 
 /* --------------------------------------------------------- interakcije */
@@ -763,6 +871,23 @@ function openBlankPicker() {
 }
 
 let previewTimer = null;
+function setPreviewMessage(box, tone, title, message, icon) {
+  box.className = `preview ${tone}`;
+  box.innerHTML = "";
+  const iconEl = document.createElement("span");
+  iconEl.className = "preview-icon";
+  iconEl.setAttribute("aria-hidden", "true");
+  iconEl.textContent = icon;
+  const copy = document.createElement("span");
+  copy.className = "preview-copy";
+  const titleEl = document.createElement("strong");
+  titleEl.textContent = title;
+  const messageEl = document.createElement("span");
+  messageEl.textContent = message;
+  copy.append(titleEl, messageEl);
+  box.append(iconEl, copy);
+}
+
 function refreshPreview() {
   const box = $("preview");
   clearTimeout(previewTimer);
@@ -777,12 +902,10 @@ function refreshPreview() {
     box.hidden = false;
     if (res.ok) {
       previewValid = true;
-      box.className = "preview ok";
-      box.textContent = `Добар потез: ${moveSummary(res.words, res.score, res.bingo)}`;
+      setPreviewMessage(box, "ok", "Добар потез", moveSummary(res.words, res.score, res.bingo), "✓");
     } else {
       previewValid = false;
-      box.className = "preview err";
-      box.textContent = `Није дозвољено: ${res.message}`;
+      setPreviewMessage(box, "err", "Није дозвољено", res.message, "!");
     }
     renderControls();
   }, 220);
@@ -810,7 +933,7 @@ async function doExchange() {
   const ok = await openActionDialog({
     title: "Заменити изабране плочице?",
     kicker: "Потврда замене",
-    icon: "⟳",
+    iconKey: "exchange",
     tone: "warn",
     body: `Заменићеш ${tiles.length} ${tiles.length === 1 ? "плочицу" : "плочице"} новим плочицама из кесе.`,
     points: [
@@ -832,7 +955,7 @@ async function doPass() {
   const ok = await openActionDialog({
     title: "Прескочити потез?",
     kicker: "Потврда прескакања",
-    icon: "⏭",
+    iconKey: "pass",
     tone: "danger",
     body: "Одустајеш од овог потеза без постављања плочица.",
     points: [
@@ -868,7 +991,7 @@ async function refreshState() {
   const oldRevision = lastRevision;
   const oldCanAct = lastCanAct;
   STATE = await api("/api/state");
-  if (!STATE.active) { $("dlg-new").hidden = false; return; }
+  if (!STATE.active) { openNewDialog(); return; }
   $("main").hidden = false;
   if (!sameTileMultiset(rackOrder, STATE.rack)) rackOrder = [...STATE.rack];
   temp = []; selectedRack = null; previewValid = false;
@@ -937,7 +1060,7 @@ async function newGame() {
   const names = [$("name1").value, $("name2").value];
   const res = await api("/api/new-game", {preset, playerNames: names, lexiconMode});
   if (!res.ok) { toast(res.message); return; }
-  $("dlg-new").hidden = true;
+  closeNewDialog(true);
   $("dlg-end").hidden = true;
   knownPlayerIndex = null;
   await refreshState();
@@ -949,7 +1072,7 @@ async function newAiGame() {
   const names = [$("name1").value || "Играч", "AI"];
   const res = await api("/api/new-game", {preset, playerNames: names, vsAi: true, lexiconMode});
   if (!res.ok) { toast(res.message); return; }
-  $("dlg-new").hidden = true;
+  closeNewDialog(true);
   $("dlg-end").hidden = true;
   knownPlayerIndex = null;
   await refreshState();
@@ -990,6 +1113,7 @@ async function newOnlineGame() {
 
 async function init() {
   CONFIG = await api("/api/config");
+  syncLexiconChoices();
   buildBoard();
   syncLexiconBadge();
   $("online-key-wrap").hidden = !CONFIG.onlineCreateProtected;
@@ -998,13 +1122,37 @@ async function init() {
     window.addEventListener(eventName, unlockAudio, {once: true, passive: true});
   });
   $("btn-sound").addEventListener("click", toggleSound);
+  $("btn-fullscreen").addEventListener("click", toggleFullscreen);
+  document.addEventListener("fullscreenchange", syncFullscreenButton);
+  const fullscreenQuery = window.matchMedia(DESKTOP_FULLSCREEN_QUERY);
+  if (fullscreenQuery.addEventListener) fullscreenQuery.addEventListener("change", syncFullscreenButton);
+  else if (fullscreenQuery.addListener) fullscreenQuery.addListener(syncFullscreenButton);
+  syncFullscreenButton();
+  $("btn-rules").addEventListener("click", openRules);
+  $("btn-rules-from-new").addEventListener("click", openRules);
+  $("rules-close").addEventListener("click", closeRules);
+  $("rules-ok").addEventListener("click", closeRules);
+  $("dlg-rules").addEventListener("click", (e) => {
+    if (e.target === $("dlg-rules")) closeRules();
+  });
+  $("dlg-rules").addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeRules();
+  });
   $("btn-start").addEventListener("click", newGame);
   $("btn-ai-start").addEventListener("click", newAiGame);
   $("btn-online-start").addEventListener("click", newOnlineGame);
-  $("btn-again").addEventListener("click", () => {
-    $("dlg-end").hidden = true; $("dlg-new").hidden = false;
+  $("btn-new-close").addEventListener("click", () => closeNewDialog());
+  $("btn-new-back").addEventListener("click", () => closeNewDialog());
+  $("dlg-new").addEventListener("click", (e) => {
+    if (e.target === $("dlg-new")) closeNewDialog();
   });
-  $("btn-new").addEventListener("click", () => { $("dlg-new").hidden = false; });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !$("dlg-new").hidden) closeNewDialog();
+  });
+  $("btn-again").addEventListener("click", () => {
+    $("dlg-end").hidden = true; openNewDialog();
+  });
+  $("btn-new").addEventListener("click", openNewDialog);
   if (IS_ONLINE) {
     $("btn-new").hidden = true;
     $("btn-delete-game").hidden = false;
@@ -1048,13 +1196,13 @@ async function init() {
   if (STATE.active) {
     knownPlayerIndex = STATE.currentIndex;
     $("main").hidden = false;
-    $("dlg-new").hidden = true;
+    closeNewDialog(true);
     rackOrder = [...STATE.rack];
     renderAll();
     if (STATE.over) showEnd();
     startOnlinePolling();
   } else {
-    $("dlg-new").hidden = false;
+    openNewDialog();
   }
 }
 init();

@@ -21,7 +21,7 @@ AZBUKA = list("АБВГДЂЕЖЗИЈКЛЉМНЊОПРСТЋУФХЦЧЏШ")
 
 def load_sig_words(mode="home"):
     names = ["accepted-competition-v1.txt.gz"]
-    if mode == "home":
+    if mode in ("home", "beta"):
         names.append("home-beta-only-forms-v1.txt.gz")
     sig = defaultdict(list)
     for name in names:

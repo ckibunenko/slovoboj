@@ -3,7 +3,7 @@
 """Локални валидатор речи за српску игру речи. Ради потпуно офлајн.
 
     from word_validator import validate_word
-    r = validate_word("ljubav", mode="home")
+    r = validate_word("ljubav", mode="strict")
 
 Правила укратко:
   * ауторитативни облик је велика ћирилица (NFC); Љ/Њ/Џ су једно слово;
@@ -14,7 +14,7 @@
 
 CLI:
     python3 src/word_validator.py љубав
-    python3 src/word_validator.py Beograd --mode competition
+    python3 src/word_validator.py Beograd --mode strict
 """
 import json
 import sqlite3
@@ -31,7 +31,7 @@ LEXICON_VERSION = "serbian-game-lexicon-v1"
 POLICY_VERSION = "competition-hardening-v1"
 DEFAULT_DB = Path(__file__).resolve().parent.parent / "data" / "lexicon" / "processed" / "lexicon-v1.sqlite"
 MIN_LEN = 2
-MODES = ("home", "competition")
+MODES = ("home", "competition", "standard", "strict", "beta")
 
 REASONS = {
     "VALID": "Реч постоји у активном лексикону.",
@@ -126,12 +126,13 @@ def _get_default_lexicon():
 
 
 def _accepts(status, mode, allow_vulgar):
+    beta_mode = mode in ("home", "beta")
     if status == "ok":
         return True
     if status == "home_only":
-        return mode == "home"
+        return beta_mode
     if status == "vulgar":
-        return mode == "home" and allow_vulgar
+        return beta_mode and allow_vulgar
     return False
 
 
@@ -274,7 +275,8 @@ def main():
         if a == "--mode" and i + 1 < len(sys.argv):
             mode = sys.argv[i + 1]
     if not args or args[0] == mode:
-        print("употреба: python3 src/word_validator.py <реч> [--mode home|competition] [--allow-vulgar]")
+        print("употреба: python3 src/word_validator.py <реч> "
+              "[--mode standard|strict|beta] [--allow-vulgar]")
         sys.exit(2)
     r = validate_word(args[0], mode=mode, allow_vulgar=allow_vulgar)
     print(json.dumps(r.to_dict(), ensure_ascii=False, indent=2))

@@ -12,8 +12,10 @@
 <header>
   <h1>Српска игра речи</h1>
   <div class="header-right">
-    <span id="lexicon-badge" class="badge beta" title="Шири playtest речник">речник: home_beta · BETA</span>
+    <span id="lexicon-badge" class="badge strict" title="Основни речник">речник: standard</span>
     <button id="btn-sound" class="icon-toggle" type="button" aria-pressed="true" title="Звук плочица">Звук</button>
+    <button id="btn-fullscreen" class="ghost desktop-only" type="button" aria-pressed="false" hidden>Пун екран</button>
+    <button id="btn-rules" class="ghost" type="button">Правила</button>
     <button id="btn-new" class="ghost">Нова партија</button>
     <button id="btn-delete-game" class="ghost danger" hidden>Обриши партију</button>
   </div>
@@ -59,7 +61,7 @@
         <button class="info-btn" type="button" data-action-info="exchange" aria-label="Шта ради Замени?"></button>
       </div>
       <div id="action-pass" class="action-group action-danger">
-        <button id="btn-pass" class="danger action-main" aria-label="Прескочи потез"><span class="btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 6v4a4 4 0 0 0 4 4h10"/><path d="M15 10l4 4-4 4"/><path d="M5 18h.01"/></svg></span>Прескочи</button>
+        <button id="btn-pass" class="danger action-main" aria-label="Прескочи потез"><span class="btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 6v4a4 4 0 0 0 4 4h10"/><path d="M15 10l4 4-4 4"/></svg></span>Прескочи</button>
         <button class="info-btn" type="button" data-action-info="pass" aria-label="Шта ради Прескочи?"></button>
       </div>
     </div>
@@ -73,8 +75,11 @@
 
 <!-- нова партија -->
 <div id="dlg-new" class="overlay">
-  <div class="card">
-    <h2>Нова партија — 2 играча</h2>
+  <div class="card new-game-card">
+    <div class="new-game-head">
+      <h2>Нова партија — 2 играча</h2>
+      <button id="btn-new-close" class="dialog-close" type="button" aria-label="Врати се на партију" hidden>×</button>
+    </div>
     <label>Име првог играча <input id="name1" value="Играч 1" maxlength="20"></label>
     <label>Име другог играча <input id="name2" value="Играч 2" maxlength="20"></label>
     <fieldset>
@@ -86,22 +91,30 @@
     <fieldset class="lexicon-choice">
       <legend>Речник</legend>
       <label>
-        <input type="radio" name="lexicon-mode" value="home" checked>
-        <span><b>home_beta</b><small>шири playtest речник, прихвата beta облике</small></span>
+        <input type="radio" name="lexicon-mode" value="standard" checked>
+        <span><b>standard</b><small>основни речник, без имена и топонима</small></span>
       </label>
       <label>
-        <input type="radio" name="lexicon-mode" value="competition">
-        <span><b>competition</b><small>строжи речник, без beta/review речи</small></span>
+        <input type="radio" name="lexicon-mode" value="strict">
+        <span><b>strict</b><small>строжи јавни речник, без beta/review речи</small></span>
+      </label>
+      <label>
+        <input type="radio" name="lexicon-mode" value="beta">
+        <span><b>beta</b><small>шири playtest речник за спорне облике</small></span>
       </label>
     </fieldset>
     <p class="hint">Casual правила: нелегалан потез се одбија без казне. Савет за меч:
       играјте паран број партија и мењајте ко почиње.</p>
+    <button id="btn-rules-from-new" class="link-button" type="button">Како се игра?</button>
     <label id="online-key-wrap" hidden>Beta kod za online
       <input id="online-key" type="password" autocomplete="off">
     </label>
-    <button id="btn-start" class="primary big">Почни партију</button>
-    <button id="btn-ai-start">Играј против AI</button>
-    <button id="btn-online-start">Направи online партију</button>
+    <div class="new-game-actions">
+      <button id="btn-start" class="primary big">Почни партију</button>
+      <button id="btn-ai-start">Играј против AI</button>
+      <button id="btn-online-start">Направи online партију</button>
+      <button id="btn-new-back" class="secondary" type="button" hidden>Назад</button>
+    </div>
     <div id="online-links" class="share-panel" hidden></div>
   </div>
 </div>
@@ -137,6 +150,43 @@
   <div class="card center">
     <h2>Партија је обрисана</h2>
     <p>Ни ти ни супарник не можете више да наставите ову партију.</p>
+  </div>
+</div>
+
+<!-- правила за новајлије -->
+<div id="dlg-rules" class="overlay" hidden>
+  <div class="card rules-card" role="dialog" aria-modal="true" aria-labelledby="rules-title">
+    <div class="rules-head">
+      <div>
+        <span class="rules-kicker">Основе</span>
+        <h2 id="rules-title">Правила игре</h2>
+      </div>
+      <button id="rules-close" class="action-close" type="button" aria-label="Затвори">×</button>
+    </div>
+    <div class="rules-grid">
+      <section>
+        <h3>Циљ игре</h3>
+        <p>Прави исправне речи на табли и освоји више поена од противника.</p>
+      </section>
+      <section>
+        <h3>Твој потез</h3>
+        <p>Можеш да поставиш реч, замениш плочице или прескочиш потез. Замена и прескакање дају 0 поена и троше потез.</p>
+      </section>
+      <section>
+        <h3>Како се поставља реч</h3>
+        <p>Плочице иду у један ред или колону. Први потез мора прећи преко звездице у центру, а сваки следећи мора додирнути бар једну плочицу на табли.</p>
+      </section>
+      <section>
+        <h3>Поени и поља</h3>
+        <p>Свако слово има вредност. 2×/3× слово множи слово, а 2×/3× реч множи целу реч. Обојено поље важи само када на њега први пут ставиш плочицу.</p>
+      </section>
+      <section>
+        <h3>Бонуси и крај</h3>
+        <p>Бонус је БИНГО +50 ако одиграш свих 7 плочица у једном потезу. Бланко вреди 0, али може бити било које слово. Игра се завршава кад неко потроши плочице уз празну кесу или после 6 потеза без поена.</p>
+      </section>
+    </div>
+    <p class="rules-note">Апликација сама проверава речник. Ако потез направи више речи одједном, све морају бити исправне и све доносе поене.</p>
+    <button id="rules-ok" class="primary big" type="button">Разумем</button>
   </div>
 </div>
 

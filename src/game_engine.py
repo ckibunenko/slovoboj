@@ -121,12 +121,13 @@ class Board:
 
 
 def _accepts(status, mode, allow_vulgar):
+    beta_mode = mode in ("home", "beta")
     if status == "ok":
         return True
     if status == "home_only":
-        return mode == "home"
+        return beta_mode
     if status == "vulgar":
-        return mode == "home" and allow_vulgar
+        return beta_mode and allow_vulgar
     return False
 
 

@@ -10,16 +10,27 @@
 - дужина се броји по словима азбуке: ЉУБАВ = 5, ЊИВА = 4, ЏЕП = 3;
 - минимална дужина речи за игру: **2 слова**.
 
-## Два режима
+## Јавни профили и технички скупови
 
-### home (породична игра)
+Апликација кориснику приказује три профила: `standard`, `strict` и `beta`.
+Производна правила за те профиле су у
+[lexicon-product-strategy.md](lexicon-product-strategy.md).
+
+У build pipeline-у и даље постоје технички скупови `accepted_competition` и
+`accepted_home_beta`. `strict` користи competition семантику, `beta` користи
+home_beta семантику, а `standard` може да користи приватни локални
+reference-filtered индекс када је доступан.
+
+## Технички режими
+
+### home / beta (playtest)
 
 Прихвата: стандардне савремене речи, правилне падежне облике, множине,
 редовне глаголске облике, партиципе/радне придеве, компаративе и суперлативе,
 стандардизоване позајмљенице — све како их изводи ревидирани извор.
 Вулгаризми: **опциони флег `allow_vulgar`, подразумевано искључен**.
 
-### competition (такмичарска игра)
+### competition / strict
 
 Прихвата **искључиво облике експлицитно присутне у верзионисаном
 `accepted_competition` снапшоту**. Граматичка могућност облика НИЈЕ основ за
@@ -29,7 +40,7 @@
 **Однос скупова од фазе 3.5 (`competition-hardening-v1`):**
 `accepted_competition ⊂ accepted_home_beta`. Разлика су парадигме хомографа
 без лексикографске одлуке (мала лема са Titlecase близанцем у извору) — оне
-су играбилне само у home режиму, уз експлицитан reasonCode
+су играбилне само у home/beta режиму, уз експлицитан reasonCode
 `VALID_HOME_BETA_ONLY`, и чекају одлуку кроз
 `overrides/homograph-decisions-v1.json`. Детаљи:
 [phase-3-5-competition-lexicon-hardening.md](phase-3-5-competition-lexicon-hardening.md).

@@ -14,7 +14,7 @@
     POST /api/pass
 
 Hot-seat приватност: state враћа плочице САМО играча који је на потезу.
-Подразумевано: 2 играча, кеса 100+2 (класик), home_beta речник (beta ознака),
+Подразумевано: 2 играча, кеса 100+2 (класик), standard речник,
 casual валидација — нелегалан потез се одбија без казне.
 """
 import json
@@ -43,27 +43,96 @@ SAVE_PATH = LOCAL_DIR / "saves" / "hotseat-current.json"
 ONLINE_DB = Path(os.environ.get(
     "SLOVOBOJ_ONLINE_DB",
     LOCAL_DIR / "online" / "slovoboj-online.sqlite"))
+LOCAL_REFERENCE_LEXICON_DB = Path(os.environ.get(
+    "SLOVOBOJ_LOCAL_REFERENCE_LEXICON_DB",
+    LOCAL_DIR / "lexicon" / "local-reference-filtered-v1" / "lexicon.sqlite"))
+LEXICON_MANIFEST = ROOT / "data" / "lexicon" / "manifest.json"
 TURSO_DATABASE_URL = os.environ.get("TURSO_DATABASE_URL", "").strip()
 TURSO_AUTH_TOKEN = os.environ.get("TURSO_AUTH_TOKEN", "").strip()
+
+
+def lexicon_sqlite_word_count(path):
+    if not path.exists():
+        return None
+    con = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
+    try:
+        row = con.execute("SELECT COUNT(*) FROM words").fetchone()
+        return int(row[0]) if row else None
+    finally:
+        con.close()
+
+
+def manifest_artifact_entries(key):
+    try:
+        with LEXICON_MANIFEST.open(encoding="utf-8") as f:
+            manifest = json.load(f)
+        entries = manifest.get("artifacts", {}).get(key, {}).get("entries")
+        return int(entries) if entries is not None else None
+    except (OSError, ValueError, TypeError):
+        return None
+
+
+def count_label(count):
+    if count is None:
+        return ""
+    return f"{count:,}".replace(",", ".") + " речи"
+
+
+STANDARD_WORD_COUNT = lexicon_sqlite_word_count(LOCAL_REFERENCE_LEXICON_DB)
+STRICT_WORD_COUNT = manifest_artifact_entries("competition")
+BETA_WORD_COUNT = manifest_artifact_entries("home_beta")
 LEXICONS = {
-    "home": {
-        "label": "home_beta",
-        "badge": "речник: home_beta · BETA",
-        "short": "Шири playtest речник",
-        "description": ("Прихвата competition речи + нерешене home_beta облике. "
-                        "Најбољи је за кућно тестирање, али није ауторитативан."),
-        "beta": True,
-    },
-    "competition": {
-        "label": "competition",
-        "badge": "речник: competition",
-        "short": "Строжи такмичарски речник",
-        "description": ("Прихвата само очишћене/потврђене облике. Не прихвата "
-                        "home_beta, review_required и вулгарне речи."),
+    "standard": {
+        "label": "standard",
+        "badge": "речник: standard",
+        "short": "Основни речник",
+        "description": ("Основни речник за нормалну игру: конзервативан, "
+                        "верзионисан и без личних имена и топонима. На овом "
+                        "уређају користи локални reference-filtered индекс "
+                        "када је генерисан."),
         "beta": False,
+        "localOnly": True,
+        "available": LOCAL_REFERENCE_LEXICON_DB.exists(),
+        "wordCount": STANDARD_WORD_COUNT,
+        "wordCountLabel": count_label(STANDARD_WORD_COUNT),
+    },
+    "strict": {
+        "label": "strict",
+        "badge": "речник: strict",
+        "short": "Строжи речник",
+        "description": ("Прихвата само очишћене/потврђене облике. Не прихвата "
+                        "beta, review_required, лична имена, топониме и "
+                        "вулгарне речи."),
+        "beta": False,
+        "available": True,
+        "wordCount": STRICT_WORD_COUNT,
+        "wordCountLabel": count_label(STRICT_WORD_COUNT),
+    },
+    "beta": {
+        "label": "beta",
+        "badge": "речник: beta · PLAYTEST",
+        "short": "Шири playtest речник",
+        "description": ("Шири playtest речник за хватање спорних случајева. "
+                        "Прихвата strict речи + нерешене beta облике; није "
+                        "ауторитативан за озбиљне партије."),
+        "beta": True,
+        "available": True,
+        "wordCount": BETA_WORD_COUNT,
+        "wordCountLabel": count_label(BETA_WORD_COUNT),
     },
 }
-DEFAULT_LEXICON_MODE = "home"
+LEGACY_LEXICON_ALIASES = {
+    "v1": "standard",
+    "competition": "strict",
+    "home": "beta",
+    "home_beta": "beta",
+}
+ENGINE_LEXICON_MODES = {
+    "standard": "standard",
+    "strict": "competition",
+    "beta": "home",
+}
+DEFAULT_LEXICON_MODE = "standard" if LEXICONS["standard"]["available"] else "strict"
 
 PRESETS = {
     "klasik": {"label": "Класик (100+2)", "tiles": None},
@@ -140,7 +209,28 @@ def scaled_bag(target):
 
 
 def normalize_lexicon_mode(mode):
-    return mode if mode in LEXICONS else DEFAULT_LEXICON_MODE
+    mode = LEGACY_LEXICON_ALIASES.get(mode, mode)
+    if mode in LEXICONS and LEXICONS[mode].get("available", True):
+        return mode
+    return DEFAULT_LEXICON_MODE
+
+
+def engine_lexicon_mode(mode):
+    return ENGINE_LEXICON_MODES[normalize_lexicon_mode(mode)]
+
+
+WORD_STATUS_CACHE = {}
+
+
+def word_status_for_mode(mode):
+    mode = normalize_lexicon_mode(mode)
+    cache_key = mode
+    if cache_key not in WORD_STATUS_CACHE:
+        if mode == "standard":
+            WORD_STATUS_CACHE[cache_key] = SqliteWordStatus(LOCAL_REFERENCE_LEXICON_DB)
+        else:
+            WORD_STATUS_CACHE[cache_key] = SqliteWordStatus()
+    return WORD_STATUS_CACHE[cache_key]
 
 
 def board_state(game):
@@ -172,6 +262,7 @@ def public_state(game, preset, last_move, rack_index=None, can_act=True,
         "active": True,
         "mode": mode,
         "lexiconMode": lexicon_mode,
+        "engineLexiconMode": engine_lexicon_mode(lexicon_mode),
         "lexicon": lexicon["label"],
         "lexiconBadge": lexicon["badge"],
         "lexiconDescription": lexicon["description"],
@@ -203,7 +294,6 @@ class HotSeat:
 
     def __init__(self, save_path=SAVE_PATH, autoload=True):
         self.lock = threading.Lock()
-        self.word_status = SqliteWordStatus()
         self.game = None
         self.save_path = Path(save_path)
         self.preset = "klasik"
@@ -246,8 +336,11 @@ class HotSeat:
             self.names = list(data.get("names") or ["Играч 1", "Играч 2"])[:2]
             self.last_move = data.get("lastMove")
             self.ai_enabled = bool(data.get("aiEnabled", False))
-            self.game = Game.from_snapshot(data["game"], word_status=self.word_status)
-            self.ai = (MediumAI(self.word_status, mode=self.game.mode)
+            mode = normalize_lexicon_mode(data["game"].get("mode", DEFAULT_LEXICON_MODE))
+            status = word_status_for_mode(mode)
+            data["game"]["mode"] = mode
+            self.game = Game.from_snapshot(data["game"], word_status=status)
+            self.ai = (MediumAI(status, mode=self.game.mode)
                        if self.ai_enabled else None)
             return True
         except (OSError, ValueError, KeyError, TypeError, json.JSONDecodeError):
@@ -264,14 +357,15 @@ class HotSeat:
         if preset not in PRESETS:
             raise MoveError("BAD_PRESET", "непознат пресет")
         lexicon_mode = normalize_lexicon_mode(lexicon_mode)
+        status = word_status_for_mode(lexicon_mode)
         tiles = PRESETS[preset]["tiles"]
         self.game = Game(2, seed=seed, mode=lexicon_mode,
-                         word_status=self.word_status,
+                         word_status=status,
                          bag_tiles=scaled_bag(tiles) if tiles else None)
         self.preset = preset
         self.names = (names or ["Играч 1", "Играч 2"])[:2]
         self.ai_enabled = bool(vs_ai)
-        self.ai = (MediumAI(self.word_status, mode=lexicon_mode)
+        self.ai = (MediumAI(status, mode=lexicon_mode)
                    if self.ai_enabled else None)
         if self.ai_enabled and len(self.names) > 1:
             self.names[1] = self.names[1] if self.names[1] != "Играч 2" else "AI"
@@ -297,7 +391,7 @@ class HotSeat:
         g = self.game
         placements = self._placements(data)
         # као validate_and_score, али без промене стања и без сталка
-        result = validate_and_score(g.board, placements, self.word_status,
+        result = validate_and_score(g.board, placements, g.word_status,
                                     mode=g.mode, allow_vulgar=g.allow_vulgar)
         return {"ok": True, "words": [{"word": w, "score": s}
                                       for w, s in result.words],
@@ -372,7 +466,7 @@ class OnlineStore:
             raise RuntimeError(
                 "TURSO_DATABASE_URL и TURSO_AUTH_TOKEN морају бити "
                 "постављени заједно.")
-        self.word_status = word_status or SqliteWordStatus()
+        self.word_status = word_status
         self.lock = threading.Lock()
         if turso_url and turso_token:
             self.db_path = None
@@ -400,8 +494,9 @@ class OnlineStore:
         if preset not in PRESETS:
             raise MoveError("BAD_PRESET", "непознат пресет")
         lexicon_mode = normalize_lexicon_mode(lexicon_mode)
+        status = self.word_status or word_status_for_mode(lexicon_mode)
         tiles = PRESETS[preset]["tiles"]
-        game = Game(2, seed=seed, mode=lexicon_mode, word_status=self.word_status,
+        game = Game(2, seed=seed, mode=lexicon_mode, word_status=status,
                     bag_tiles=scaled_bag(tiles) if tiles else None)
         names = (names or ["Играч 1", "Играч 2"])[:2]
         for p, n in zip(game.players, names):
@@ -436,7 +531,11 @@ class OnlineStore:
         raise MoveError("BAD_TOKEN")
 
     def _load_game(self, row):
-        return Game.from_snapshot(json.loads(row[4]), word_status=self.word_status)
+        data = json.loads(row[4])
+        mode = normalize_lexicon_mode(data.get("mode", DEFAULT_LEXICON_MODE))
+        status = self.word_status or word_status_for_mode(mode)
+        data["mode"] = mode
+        return Game.from_snapshot(data, word_status=status)
 
     def _save_game(self, game_id, game, last_move):
         self.con.execute(
@@ -463,7 +562,7 @@ class OnlineStore:
             game = self._load_game(row)
             if game.turn_index != player_index:
                 raise MoveError("NOT_YOUR_TURN")
-            result = validate_and_score(game.board, placements, self.word_status,
+            result = validate_and_score(game.board, placements, game.word_status,
                                         mode=game.mode, allow_vulgar=game.allow_vulgar)
             return {"ok": True, "words": [{"word": w, "score": s}
                                           for w, s in result.words],

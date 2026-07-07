@@ -103,11 +103,21 @@ class TestWebServer(unittest.TestCase):
         self.assertEqual(res["letterPoints"]["Џ"], 10)
         self.assertEqual(res["premiums"]["0,0"], "TW")
         self.assertIn("klasik", res["presets"])
-        self.assertEqual(res["defaultLexiconMode"], "home")
-        self.assertIn("home", res["lexicons"])
-        self.assertIn("competition", res["lexicons"])
-        self.assertTrue(res["lexicons"]["home"]["beta"])
-        self.assertFalse(res["lexicons"]["competition"]["beta"])
+        self.assertEqual(res["defaultLexiconMode"], web_server.DEFAULT_LEXICON_MODE)
+        self.assertEqual(next(iter(res["lexicons"])), "standard")
+        self.assertIn("standard", res["lexicons"])
+        self.assertIn("strict", res["lexicons"])
+        self.assertIn("beta", res["lexicons"])
+        self.assertEqual(res["lexicons"]["standard"]["label"], "standard")
+        self.assertTrue(res["lexicons"]["beta"]["beta"])
+        self.assertFalse(res["lexicons"]["strict"]["beta"])
+        if web_server.LEXICONS["standard"]["available"]:
+            self.assertGreater(res["lexicons"]["standard"]["wordCount"], 0)
+            self.assertTrue(res["lexicons"]["standard"]["wordCountLabel"].endswith(" речи"))
+        self.assertEqual(res["lexicons"]["strict"]["wordCount"],
+                         web_server.STRICT_WORD_COUNT)
+        self.assertEqual(res["lexicons"]["beta"]["wordCount"],
+                         web_server.BETA_WORD_COUNT)
 
     def test_state_shape_and_hotseat_privacy(self):
         st, _ = call("/api/state")
@@ -117,8 +127,12 @@ class TestWebServer(unittest.TestCase):
         self.assertEqual(st["bagCount"], 102 - 14)
         self.assertEqual(st["currentIndex"], 0)
         self.assertFalse(st["over"])
-        self.assertEqual(st["lexiconMode"], "home")
-        self.assertIn("BETA", st["lexiconBadge"])
+        self.assertEqual(st["lexiconMode"], web_server.DEFAULT_LEXICON_MODE)
+        if web_server.DEFAULT_LEXICON_MODE == "beta":
+            self.assertIn("BETA", st["lexiconBadge"])
+        else:
+            self.assertIn(st["lexicon"], ("standard", "strict"))
+            self.assertFalse(st["lexiconBeta"])
 
     def test_state_history_returns_all_moves_and_play_words(self):
         web_server.HOTSEAT.game.history = [
@@ -129,15 +143,15 @@ class TestWebServer(unittest.TestCase):
         self.assertEqual(st["history"][0]["words"], ["РЕЧ0", "ДАР0"])
         self.assertEqual(st["history"][-1]["words"], ["РЕЧ12", "ДАР12"])
 
-    def test_can_start_competition_lexicon_game(self):
+    def test_can_start_strict_lexicon_game(self):
         res, status = call("/api/new-game",
                            {"preset": "klasik", "playerNames": ["Ана", "Бојан"],
-                            "seed": 42, "lexiconMode": "competition"})
+                            "seed": 42, "lexiconMode": "strict"})
         self.assertEqual(status, 200)
         self.assertTrue(res["ok"])
         st, _ = call("/api/state")
-        self.assertEqual(st["lexiconMode"], "competition")
-        self.assertEqual(st["lexicon"], "competition")
+        self.assertEqual(st["lexiconMode"], "strict")
+        self.assertEqual(st["lexicon"], "strict")
         self.assertFalse(st["lexiconBeta"])
         placements = [
             {"row": 7, "col": 4 + i, "letter": ch}
@@ -147,10 +161,30 @@ class TestWebServer(unittest.TestCase):
         self.assertEqual(status, 400)
         self.assertEqual(res["code"], "WORD_NOT_VALID")
 
-    def test_home_lexicon_accepts_beta_only_word(self):
+    def test_can_start_standard_lexicon_game_when_available(self):
+        if not web_server.LEXICONS["standard"]["available"]:
+            self.skipTest("local standard lexicon is not generated")
+        res, status = call("/api/new-game",
+                           {"preset": "klasik", "playerNames": ["Ана", "Бојан"],
+                            "seed": 42, "lexiconMode": "standard"})
+        self.assertEqual(status, 200)
+        self.assertTrue(res["ok"])
+        st, _ = call("/api/state")
+        self.assertEqual(st["lexiconMode"], "standard")
+        self.assertEqual(st["lexicon"], "standard")
+        self.assertFalse(st["lexiconBeta"])
+        placements = [
+            {"row": 7, "col": 4 + i, "letter": ch}
+            for i, ch in enumerate("МЕЛБУРН")
+        ]
+        res, status = call("/api/preview", {"placements": placements})
+        self.assertEqual(status, 400)
+        self.assertEqual(res["code"], "WORD_NOT_VALID")
+
+    def test_beta_lexicon_accepts_beta_only_word(self):
         call("/api/new-game",
              {"preset": "klasik", "playerNames": ["Ана", "Бојан"],
-              "seed": 42, "lexiconMode": "home"})
+              "seed": 42, "lexiconMode": "beta"})
         placements = [
             {"row": 7, "col": 4 + i, "letter": ch}
             for i, ch in enumerate("МЕЛБУРН")
@@ -158,6 +192,21 @@ class TestWebServer(unittest.TestCase):
         res, status = call("/api/preview", {"placements": placements})
         self.assertEqual(status, 200)
         self.assertTrue(res["ok"])
+
+    def test_legacy_lexicon_names_are_mapped(self):
+        for legacy, expected in (
+            ("v1", "standard" if web_server.LEXICONS["standard"]["available"]
+             else web_server.DEFAULT_LEXICON_MODE),
+            ("competition", "strict"),
+            ("home", "beta"),
+        ):
+            res, status = call("/api/new-game",
+                               {"preset": "klasik", "playerNames": ["Ана", "Бојан"],
+                                "seed": 42, "lexiconMode": legacy})
+            self.assertEqual(status, 200)
+            self.assertTrue(res["ok"])
+            st, _ = call("/api/state")
+            self.assertEqual(st["lexiconMode"], expected)
 
     def test_presets_change_bag(self):
         for preset, expected in (("brza", 82 - 14), ("blic", 62 - 14)):
@@ -310,7 +359,7 @@ class TestWebServer(unittest.TestCase):
     def test_online_new_game_returns_private_links(self):
         res, status = call("/api/online/new-game",
                            {"preset": "klasik", "playerNames": ["Ана", "Бојан"],
-                            "seed": 42, "lexiconMode": "competition"})
+                            "seed": 42, "lexiconMode": "strict"})
         self.assertEqual(status, 200)
         self.assertTrue(res["ok"])
         self.assertEqual(len(res["links"]), 2)
@@ -319,7 +368,7 @@ class TestWebServer(unittest.TestCase):
         self.assertEqual(game0, game1)
         self.assertNotEqual(token0, token1)
         st, _ = call(f"/api/online/state?game={game0}&token={token0}")
-        self.assertEqual(st["lexiconMode"], "competition")
+        self.assertEqual(st["lexiconMode"], "strict")
 
     def test_online_new_game_can_require_creator_key(self):
         old_key = os.environ.get("SLOVOBOJ_ONLINE_CREATE_KEY")
@@ -436,6 +485,7 @@ class TestWebServer(unittest.TestCase):
         with urllib.request.urlopen(req) as res:
             body = res.read().decode("utf-8")
         self.assertIn("Српска игра речи", body)
+        self.assertIn("Правила игре", body)
         self.assertEqual(res.headers["Content-Type"], "text/html; charset=utf-8")
 
     def test_path_traversal_blocked(self):
