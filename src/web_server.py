@@ -207,6 +207,13 @@ def require_online_create_key(data, headers):
         raise MoveError("CREATE_FORBIDDEN")
 
 
+def require_online_admin_key(data, headers):
+    expected = online_create_key()
+    supplied = str(data.get("createKey") or headers.get("X-Slovoboj-Create-Key") or "")
+    if not expected or not secrets.compare_digest(supplied, expected):
+        raise MoveError("CREATE_FORBIDDEN")
+
+
 def scaled_bag(target):
     from analyze_two_player_experience import scaled_bag as _s
     return _s(target)
@@ -561,6 +568,43 @@ class OnlineStore:
              json.dumps(last_move, ensure_ascii=False), time.time(), game_id))
         self.con.commit()
 
+    def active_games(self):
+        with self.lock:
+            cursor = self.con.execute(
+                "SELECT id, token0, token1, preset, snapshot, created_at, updated_at "
+                "FROM games ORDER BY updated_at DESC")
+            out = []
+            while True:
+                row = cursor.fetchone()
+                if row is None:
+                    break
+                snapshot = json.loads(row[4])
+                if snapshot.get("over"):
+                    continue
+                preset = row[3] if row[3] in PRESETS else "klasik"
+                lexicon_mode = normalize_lexicon_mode(
+                    snapshot.get("mode", DEFAULT_LEXICON_MODE))
+                players = []
+                for index, player in enumerate(snapshot.get("players", [])[:2]):
+                    players.append({
+                        "index": index,
+                        "name": str(player.get("name") or f"Играч {index + 1}"),
+                        "score": int(player.get("score") or 0),
+                    })
+                out.append({
+                    "gameId": row[0],
+                    "tokens": [row[1], row[2]],
+                    "preset": preset,
+                    "presetLabel": PRESETS[preset]["label"],
+                    "lexiconMode": lexicon_mode,
+                    "players": players,
+                    "currentIndex": int(snapshot.get("turnIndex") or 0),
+                    "over": False,
+                    "createdAt": row[5],
+                    "updatedAt": row[6],
+                })
+            return out
+
     def state(self, game_id, token):
         with self.lock:
             row = self._row(game_id)
@@ -752,6 +796,18 @@ class Handler(BaseHTTPRequestHandler):
                                    "links": links,
                                    "playerLinks": [{"player": i, "url": link}
                                                    for i, link in enumerate(links)]})
+            if self.path == "/api/online/admin/games":
+                require_online_admin_key(data, self.headers)
+                games = []
+                for game in ONLINE.active_games():
+                    links = self._online_links(game["gameId"], game["tokens"])
+                    item = {k: v for k, v in game.items() if k != "tokens"}
+                    item["links"] = [
+                        {"player": i, "token": token, "url": links[i]}
+                        for i, token in enumerate(game["tokens"])
+                    ]
+                    games.append(item)
+                return self._json({"ok": True, "games": games})
             if self.path.startswith("/api/online/"):
                 game_id = str(data.get("game") or "")
                 token = str(data.get("token") or "")

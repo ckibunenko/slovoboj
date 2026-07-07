@@ -443,6 +443,69 @@ class TestWebServer(unittest.TestCase):
             else:
                 os.environ["SLOVOBOJ_ONLINE_CREATE_KEY"] = old_key
 
+    def test_online_admin_games_requires_configured_creator_key(self):
+        os.environ.pop("SLOVOBOJ_ONLINE_CREATE_KEY", None)
+        res, status = call("/api/online/admin/games", {"createKey": "tajni-kod"})
+        self.assertEqual(status, 403)
+        self.assertEqual(res["code"], "CREATE_FORBIDDEN")
+
+    def test_online_admin_games_requires_correct_creator_key(self):
+        os.environ["SLOVOBOJ_ONLINE_CREATE_KEY"] = "tajni-kod"
+        res, status = call("/api/online/admin/games", {"createKey": "pogresno"})
+        self.assertEqual(status, 403)
+        self.assertEqual(res["code"], "CREATE_FORBIDDEN")
+
+    def test_online_admin_games_returns_active_links_only(self):
+        os.environ["SLOVOBOJ_ONLINE_CREATE_KEY"] = "tajni-kod"
+        active, status = call("/api/online/new-game",
+                              {"preset": "klasik",
+                               "playerNames": ["Ана", "Бојан"],
+                               "seed": 42,
+                               "createKey": "tajni-kod",
+                               "lexiconMode": "strict"})
+        self.assertEqual(status, 200)
+        active_game, active_token0 = online_parts(active["links"][0])
+        _, active_token1 = online_parts(active["links"][1])
+
+        finished, status = call("/api/online/new-game",
+                                {"preset": "klasik",
+                                 "playerNames": ["Вера", "Горан"],
+                                 "seed": 43,
+                                 "createKey": "tajni-kod"})
+        self.assertEqual(status, 200)
+        finished_game, finished_token0 = online_parts(finished["links"][0])
+        _, finished_token1 = online_parts(finished["links"][1])
+        for token in [finished_token0, finished_token1] * 3:
+            res, status = online_call("/api/online/pass", finished_game, token)
+            self.assertEqual(status, 200)
+            self.assertTrue(res["ok"])
+
+        admin, status = call("/api/online/admin/games", {"createKey": "tajni-kod"})
+        self.assertEqual(status, 200)
+        self.assertTrue(admin["ok"])
+        games = {game["gameId"]: game for game in admin["games"]}
+        self.assertIn(active_game, games)
+        self.assertNotIn(finished_game, games)
+
+        item = games[active_game]
+        self.assertEqual(item["preset"], "klasik")
+        self.assertEqual(item["lexiconMode"], "strict")
+        self.assertEqual([p["name"] for p in item["players"]], ["Ана", "Бојан"])
+        self.assertEqual(len(item["links"]), 2)
+        self.assertEqual(item["links"][0]["token"], active_token0)
+        self.assertEqual(item["links"][1]["token"], active_token1)
+        linked_game0, linked_token0 = online_parts(item["links"][0]["url"])
+        linked_game1, linked_token1 = online_parts(item["links"][1]["url"])
+        self.assertEqual(linked_game0, active_game)
+        self.assertEqual(linked_game1, active_game)
+        self.assertNotEqual(linked_token0, linked_token1)
+        st0, status0 = call(f"/api/online/state?game={linked_game0}&token={linked_token0}")
+        st1, status1 = call(f"/api/online/state?game={linked_game1}&token={linked_token1}")
+        self.assertEqual(status0, 200)
+        self.assertEqual(status1, 200)
+        self.assertEqual(st0["yourIndex"], 0)
+        self.assertEqual(st1["yourIndex"], 1)
+
     def test_online_rack_privacy_and_turn_enforcement(self):
         res, _ = call("/api/online/new-game",
                       {"preset": "klasik", "playerNames": ["Ана", "Бојан"],

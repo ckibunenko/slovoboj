@@ -66,7 +66,9 @@ Online invite партије се чувају у једном од два backe
 За затворену beta верзију може да се постави env променљива
 `SLOVOBOJ_ONLINE_CREATE_KEY`. Када је постављена, online партију може да
 креира само особа која зна тај creator код; играчима се шаљу само invite
-линкови са њиховим player token-ом.
+линкови са њиховим player token-ом. Исти creator код отвара admin листу
+активних online партија, па admin може поново да копира изгубљене invite
+линкове без откривања ове листе играчима.
 
 ## API
 
@@ -94,10 +96,12 @@ Online API:
 | `POST /api/online/move` | одигра online потез и снима snapshot (локални SQLite или Turso) |
 | `POST /api/online/exchange` | замена плочица у online партији |
 | `POST /api/online/pass` | прескакање online потеза |
+| `POST /api/online/admin/games` | admin листа активних online партија и оба player линка |
 
 Ако је `SLOVOBOJ_ONLINE_CREATE_KEY` активан, `POST /api/online/new-game` мора
 послати `createKey` у JSON телу или `X-Slovoboj-Create-Key` header. Остале
-online руте користе player token из invite линка.
+online руте користе player token из invite линка. Admin рута увек захтева
+подешен и исправан creator код.
 
 ## UX детаљи
 

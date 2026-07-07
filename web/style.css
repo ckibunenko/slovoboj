@@ -383,6 +383,52 @@ body.is-fullscreen #board {
 }
 .share-panel a { color: var(--accent); overflow-wrap: anywhere; font-weight: 700; }
 .share-panel .share-row { display: flex; flex-direction: column; gap: 2px; }
+.admin-games-panel {
+  max-height: 300px;
+  overflow: auto;
+}
+.admin-games-panel p {
+  margin: 0;
+  color: #5f574c;
+}
+.admin-game {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 0;
+  border-top: 1px solid #d9cbb0;
+}
+.admin-game-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: baseline;
+}
+.admin-game-head span {
+  color: #6d675a;
+  font-size: .78rem;
+  white-space: nowrap;
+}
+.admin-link-row {
+  display: grid;
+  grid-template-columns: minmax(70px, .7fr) minmax(0, 1fr) auto;
+  gap: 6px;
+  align-items: center;
+}
+.admin-link-row a {
+  grid-column: 1 / -1;
+  font-size: .78rem;
+}
+.admin-link-row code {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  background: rgba(46,83,57,.08);
+  border: 1px solid rgba(46,83,57,.14);
+  border-radius: 6px;
+  padding: 4px 6px;
+  color: #2e5339;
+  font-size: .75rem;
+}
 .rules-card {
   width: min(92vw, 680px);
   max-height: min(86vh, 720px);

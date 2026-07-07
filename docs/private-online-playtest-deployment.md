@@ -54,6 +54,9 @@ Očekivani odgovor:
 3. Klikni "Направи online партију".
 4. Pošalji svakom testeru samo njegov invite link.
 5. Ne deli creator kod testerima.
+6. Ako zaboraviš linkove, isti creator kod unesi u "Beta kod za online" i
+   klikni "Admin: online partije" da vidiš aktivne partije i ponovo kopiraš
+   oba player linka.
 
 Ko ima player invite link može da igra kao taj igrač. Ako link procuri, treba
 napraviti novu partiju i poslati nove linkove.

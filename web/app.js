@@ -871,6 +871,15 @@ function escapeHtml(s) {
     ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[ch]));
 }
 
+async function copyText(value, successMessage = "Линк је копиран.") {
+  try {
+    await navigator.clipboard.writeText(value);
+    toast(successMessage, false);
+  } catch {
+    toast("Копирање није успело; текст можеш ручно да копираш.");
+  }
+}
+
 function moveSummary(words, score, bingo) {
   return words.map((w) => `${w.word} (${w.score})`).join(" + ") +
     ` = ${score} поена` + (bingo ? " · БИНГО +50!" : "");
@@ -1197,21 +1206,84 @@ async function newOnlineGame() {
   }
   const box = $("online-links");
   box.hidden = false;
+  box.classList.remove("admin-games-panel");
   box.innerHTML = `<b>Пошаљи линкове играчима:</b>` +
     res.playerLinks.map((item, i) =>
       `<div class="share-row"><span>Играч ${i + 1}</span>` +
       `<a href="${escapeHtml(item.url)}">${escapeHtml(item.url)}</a>` +
       `<button type="button" data-copy="${escapeHtml(item.url)}">Копирај линк</button></div>`).join("");
   box.querySelectorAll("button[data-copy]").forEach((btn) => {
-    btn.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(btn.dataset.copy);
-        toast("Линк је копиран.", false);
-      } catch {
-        toast("Копирање није успело; линк можеш ручно да копираш.");
-      }
-    });
+    btn.addEventListener("click", () => copyText(btn.dataset.copy));
   });
+}
+
+function formatAdminTime(value) {
+  const timestamp = Number(value);
+  if (!Number.isFinite(timestamp)) return "";
+  return new Date(timestamp * 1000).toLocaleString("sr-RS", {
+    dateStyle: "short",
+    timeStyle: "short",
+  });
+}
+
+function renderAdminGames(games) {
+  const box = $("online-links");
+  box.hidden = false;
+  box.classList.add("admin-games-panel");
+  if (!games.length) {
+    box.innerHTML = "<b>Активне online партије</b><p>Нема активних online партија.</p>";
+    return;
+  }
+  box.innerHTML = `<b>Активне online партије</b>` + games.map((game) => {
+    const current = game.players.find((player) => player.index === game.currentIndex);
+    const score = game.players
+      .map((player) => `${escapeHtml(player.name)} ${player.score}`)
+      .join(" · ");
+    const updated = formatAdminTime(game.updatedAt);
+    const links = game.links.map((link) => {
+      const player = game.players.find((item) => item.index === link.player);
+      const name = player ? player.name : `Играч ${link.player + 1}`;
+      return `<div class="admin-link-row">` +
+        `<span>${escapeHtml(name)}</span>` +
+        `<code>${escapeHtml(link.token)}</code>` +
+        `<a href="${escapeHtml(link.url)}">${escapeHtml(link.url)}</a>` +
+        `<button type="button" data-copy="${escapeHtml(link.url)}">Копирај линк</button>` +
+        `</div>`;
+    }).join("");
+    return `<section class="admin-game">` +
+      `<div class="admin-game-head">` +
+      `<strong>${escapeHtml(game.players.map((player) => player.name).join(" vs "))}</strong>` +
+      `<span>${escapeHtml(game.presetLabel || game.preset)}</span>` +
+      `</div>` +
+      `<p>${score}</p>` +
+      `<p>На потезу: <b>${escapeHtml(current ? current.name : "непознато")}</b>` +
+      (updated ? ` · Ажурирано: ${escapeHtml(updated)}` : "") + `</p>` +
+      links +
+      `</section>`;
+  }).join("");
+  box.querySelectorAll("button[data-copy]").forEach((btn) => {
+    btn.addEventListener("click", () => copyText(btn.dataset.copy));
+  });
+}
+
+async function showOnlineAdminGames() {
+  const createKey = $("online-key") ? $("online-key").value : "";
+  const box = $("online-links");
+  box.hidden = false;
+  box.classList.add("admin-games-panel");
+  box.innerHTML = "<b>Активне online партије</b><p>Учитавање...</p>";
+  const res = await fetch("/api/online/admin/games", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({createKey}),
+  }).then((r) => r.json());
+  if (!res.ok) {
+    toast(res.message);
+    if (res.code === "CREATE_FORBIDDEN" && $("online-key")) $("online-key").focus();
+    box.innerHTML = "<b>Активне online партије</b><p>Унеси исправан beta код.</p>";
+    return;
+  }
+  renderAdminGames(res.games || []);
 }
 
 async function init() {
@@ -1221,6 +1293,7 @@ async function init() {
   buildBoard();
   syncLexiconBadge();
   $("online-key-wrap").hidden = !CONFIG.onlineCreateProtected;
+  $("btn-online-admin").hidden = !CONFIG.onlineCreateProtected;
   syncSoundButton();
   ["pointerdown", "keydown"].forEach((eventName) => {
     window.addEventListener(eventName, unlockAudio, {once: true, passive: true});
@@ -1245,6 +1318,7 @@ async function init() {
   $("btn-start").addEventListener("click", newGame);
   $("btn-ai-start").addEventListener("click", newAiGame);
   $("btn-online-start").addEventListener("click", newOnlineGame);
+  $("btn-online-admin").addEventListener("click", showOnlineAdminGames);
   $("btn-new-close").addEventListener("click", () => closeNewDialog());
   $("btn-new-back").addEventListener("click", () => closeNewDialog());
   $("dlg-new").addEventListener("click", (e) => {
