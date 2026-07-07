@@ -26,6 +26,10 @@ let pollTimer = null;
 let lastRevision = null;
 let lastCanAct = null;
 let turnAlertTimer = null;
+let turnAlertSessionKey = null;
+let turnAlertVisibleRings = 0;
+let turnAlertSilencedForSession = false;
+const MAX_VISIBLE_TURN_ALERT_RINGS = 3;
 const DESKTOP_FULLSCREEN_QUERY = "(min-width: 901px) and (hover: hover) and (pointer: fine)";
 
 const ACTION_INFO = {
@@ -467,9 +471,27 @@ function playTurnBellSound() {
   });
 }
 
+function getTurnAlertSessionKey() {
+  if (!STATE) return "";
+  return `${STATE.revision || ""}:${STATE.currentIndex || 0}`;
+}
+
+function syncTurnAlertSession() {
+  const sessionKey = getTurnAlertSessionKey();
+  if (turnAlertSessionKey === sessionKey) return;
+  turnAlertSessionKey = sessionKey;
+  turnAlertVisibleRings = 0;
+  turnAlertSilencedForSession = false;
+}
+
+function isGameTabActive() {
+  return document.visibilityState === "visible";
+}
+
 function shouldRepeatTurnAlert() {
+  syncTurnAlertSession();
   return Boolean(IS_ONLINE && soundEnabled && STATE && STATE.active &&
-    STATE.canAct && !STATE.over);
+    STATE.canAct && !STATE.over && !turnAlertSilencedForSession);
 }
 
 function stopTurnAlertLoop() {
@@ -478,19 +500,30 @@ function stopTurnAlertLoop() {
   turnAlertTimer = null;
 }
 
+function ringTurnAlert() {
+  playTurnBellSound();
+  if (!isGameTabActive()) return;
+  turnAlertVisibleRings += 1;
+  if (turnAlertVisibleRings >= MAX_VISIBLE_TURN_ALERT_RINGS) {
+    turnAlertSilencedForSession = true;
+    stopTurnAlertLoop();
+  }
+}
+
 function startTurnAlertLoop() {
   if (!shouldRepeatTurnAlert()) {
     stopTurnAlertLoop();
     return;
   }
   if (turnAlertTimer) return;
-  playTurnBellSound();
+  ringTurnAlert();
+  if (!shouldRepeatTurnAlert()) return;
   turnAlertTimer = setInterval(() => {
     if (!shouldRepeatTurnAlert()) {
       stopTurnAlertLoop();
       return;
     }
-    playTurnBellSound();
+    ringTurnAlert();
   }, 8000);
 }
 
