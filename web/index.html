@@ -37,6 +37,7 @@
     <div id="players"></div>
     <div id="game-info" class="panel"></div>
     <div id="bag-info" class="panel"></div>
+    <div id="best-word" class="panel" hidden></div>
     <div id="last-move" class="panel" hidden></div>
     <div class="panel history-panel">
       <h3>Ток партије</h3>
@@ -101,6 +102,25 @@
       <label>
         <input type="radio" name="lexicon-mode" value="beta">
         <span><b>beta</b><small>шири playtest речник за спорне облике</small></span>
+      </label>
+    </fieldset>
+    <fieldset class="ai-difficulty-choice">
+      <legend>AI тежина</legend>
+      <label>
+        <input type="radio" name="ai-difficulty" value="easy">
+        <span><b>Лак</b><small>опуштенији противник, често бира средње потезе</small></span>
+      </label>
+      <label>
+        <input type="radio" name="ai-difficulty" value="normal" checked>
+        <span><b>Нормалан</b><small>солидан противник без сталног максимума</small></span>
+      </label>
+      <label>
+        <input type="radio" name="ai-difficulty" value="hard">
+        <span><b>Јак</b><small>често игра из врха листе потеза</small></span>
+      </label>
+      <label>
+        <input type="radio" name="ai-difficulty" value="expert">
+        <span><b>Експерт</b><small>најближе greedy/max-score игри</small></span>
       </label>
     </fieldset>
     <p class="hint">Casual правила: нелегалан потез се одбија без казне. Савет за меч:

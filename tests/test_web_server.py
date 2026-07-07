@@ -111,6 +111,11 @@ class TestWebServer(unittest.TestCase):
         self.assertEqual(res["lexicons"]["standard"]["label"], "standard")
         self.assertTrue(res["lexicons"]["beta"]["beta"])
         self.assertFalse(res["lexicons"]["strict"]["beta"])
+        self.assertEqual(res["defaultAiDifficulty"], "normal")
+        self.assertEqual(res["aiDifficulties"]["easy"]["label"], "Лак")
+        self.assertEqual(res["aiDifficulties"]["normal"]["label"], "Нормалан")
+        self.assertEqual(res["aiDifficulties"]["hard"]["label"], "Јак")
+        self.assertEqual(res["aiDifficulties"]["expert"]["label"], "Експерт")
         if web_server.LEXICONS["standard"]["available"]:
             self.assertGreater(res["lexicons"]["standard"]["wordCount"], 0)
             self.assertTrue(res["lexicons"]["standard"]["wordCountLabel"].endswith(" речи"))
@@ -314,6 +319,8 @@ class TestWebServer(unittest.TestCase):
             self.assertTrue(res["ok"])
             st, _ = call("/api/state")
             self.assertEqual(st["mode"], "ai")
+            self.assertEqual(st["aiDifficulty"], "normal")
+            self.assertEqual(st["aiDifficultyLabel"], "Нормалан")
             self.assertEqual(st["currentIndex"], 0)
             self.assertTrue(st["lastMove"]["ai"])
             self.assertTrue(st["lastMove"]["pass"])
@@ -349,6 +356,46 @@ class TestWebServer(unittest.TestCase):
         self.assertEqual(after["board"], before["board"])
         self.assertEqual(after["history"], before["history"])
         self.assertEqual(after["lastMove"], before["lastMove"])
+
+    def test_ai_difficulty_is_saved_and_restored(self):
+        old_ai = web_server.MediumAI
+        web_server.MediumAI = PassingAI
+        try:
+            res, status = call("/api/new-game",
+                               {"preset": "klasik",
+                                "playerNames": ["Ана", "AI"],
+                                "seed": 42, "vsAi": True,
+                                "aiDifficulty": "easy"})
+            self.assertEqual(status, 200)
+            self.assertTrue(res["ok"])
+            before, _ = call("/api/state")
+            self.assertEqual(before["aiDifficulty"], "easy")
+            self.assertEqual(before["aiDifficultyLabel"], "Лак")
+
+            web_server.HOTSEAT = web_server.HotSeat(save_path=SAVE_PATH,
+                                                    autoload=True)
+            after, _ = call("/api/state")
+            self.assertEqual(after["aiDifficulty"], "easy")
+            self.assertEqual(after["aiDifficultyLabel"], "Лак")
+        finally:
+            web_server.MediumAI = old_ai
+
+    def test_unknown_ai_difficulty_defaults_to_normal(self):
+        old_ai = web_server.MediumAI
+        web_server.MediumAI = PassingAI
+        try:
+            res, status = call("/api/new-game",
+                               {"preset": "klasik",
+                                "playerNames": ["Ана", "AI"],
+                                "seed": 42, "vsAi": True,
+                                "aiDifficulty": "nemoguce"})
+            self.assertEqual(status, 200)
+            self.assertTrue(res["ok"])
+            st, _ = call("/api/state")
+            self.assertEqual(st["aiDifficulty"], "normal")
+            self.assertEqual(st["aiDifficultyLabel"], "Нормалан")
+        finally:
+            web_server.MediumAI = old_ai
 
     def test_corrupt_save_starts_without_active_game(self):
         bad_path = Path(TMP.name) / "broken-save.json"

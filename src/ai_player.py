@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Средње тежак AI играч за runtime игру.
+"""AI играч за runtime игру са више нивоа тежине.
 
 Користи исти приступ као симулације: генерише кандидате преко анаграм индекса,
 а сваки кандидат пролази кроз прави validate_and_score.
 """
 import gzip
+import math
 import random
 from collections import defaultdict
 from itertools import combinations
@@ -17,6 +18,21 @@ from game_engine import (BLANK, BOARD_SIZE, CENTER, MoveError, Placement,
 ROOT = Path(__file__).resolve().parent.parent
 MAX_SPAN = 8
 AZBUKA = list("АБВГДЂЕЖЗИЈКЛЉМНЊОПРСТЋУФХЦЧЏШ")
+DEFAULT_DIFFICULTY = "normal"
+AI_DIFFICULTIES = {
+    "easy": {"label": "Лак", "primary": (0.35, 1.0), "fallback": (0.0, 0.35),
+             "fallbackChance": 0.10, "bestChance": 0.0},
+    "normal": {"label": "Нормалан", "primary": (0.15, 0.65), "fallback": (0.0, 0.15),
+               "fallbackChance": 0.20, "bestChance": 0.0},
+    "hard": {"label": "Јак", "primary": (0.0, 0.35), "fallback": (0.35, 0.60),
+             "fallbackChance": 0.12, "bestChance": 0.0},
+    "expert": {"label": "Експерт", "primary": (0.0, 0.10), "fallback": (0.0, 0.10),
+               "fallbackChance": 0.0, "bestChance": 0.65},
+}
+
+
+def normalize_difficulty(difficulty):
+    return difficulty if difficulty in AI_DIFFICULTIES else DEFAULT_DIFFICULTY
 
 
 def load_sig_words(mode="home"):
@@ -136,9 +152,24 @@ class MoveGenerator:
 
 
 class MediumAI:
-    def __init__(self, word_status, mode="home", seed=20260705):
+    def __init__(self, word_status, mode="home", seed=20260705, difficulty=DEFAULT_DIFFICULTY):
         self.rng = random.Random(seed)
+        self.difficulty = normalize_difficulty(difficulty)
         self.generator = MoveGenerator(load_sig_words(mode), word_status, mode=mode)
+
+    def _rank_slice(self, moves, start_pct, end_pct):
+        n = len(moves)
+        start = min(n - 1, max(0, int(math.floor(n * start_pct))))
+        end = min(n, max(start + 1, int(math.ceil(n * end_pct))))
+        return moves[start:end]
+
+    def _pick_move(self, moves):
+        profile = AI_DIFFICULTIES[self.difficulty]
+        if profile["bestChance"] and self.rng.random() < profile["bestChance"]:
+            return moves[0]
+        span = profile["fallback"] if self.rng.random() < profile["fallbackChance"] else profile["primary"]
+        pool = self._rank_slice(moves, span[0], span[1])
+        return self.rng.choice(pool)
 
     def choose(self, game):
         moves = self.generator.all_moves(game.board, game.current.rack)
@@ -146,9 +177,5 @@ class MediumAI:
             return {"action": "exchange" if len(game.bag) >= 7 else "pass",
                     "tiles": list(game.current.rack)}
         moves.sort(key=lambda item: item[0].score, reverse=True)
-        top_n = max(1, min(8, max(1, len(moves) * 3 // 10)))
-        pool = moves[:top_n]
-        if len(pool) > 1 and self.rng.random() < 0.12:
-            pool = moves[:min(len(moves), top_n + 6)]
-        result, placements = self.rng.choice(pool)
+        result, placements = self._pick_move(moves)
         return {"action": "move", "result": result, "placements": placements}

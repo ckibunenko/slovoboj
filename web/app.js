@@ -287,6 +287,11 @@ function selectedLexiconMode() {
   return checked ? checked.value : (CONFIG.defaultLexiconMode || "strict");
 }
 
+function selectedAiDifficulty() {
+  const checked = document.querySelector('input[name="ai-difficulty"]:checked');
+  return checked ? checked.value : (CONFIG.defaultAiDifficulty || "normal");
+}
+
 function formatWordCount(count) {
   return Number.isInteger(count) ? `${count.toLocaleString("sr-RS")} речи` : "";
 }
@@ -313,6 +318,14 @@ function syncLexiconChoices() {
     }
     if (input.value === defaultMode && !unavailable) defaultInput = input;
   });
+  if (defaultInput) defaultInput.checked = true;
+}
+
+function syncAiDifficultyChoices() {
+  const defaultDifficulty = CONFIG.defaultAiDifficulty || "normal";
+  const defaultInput = document.querySelector(
+    `input[name="ai-difficulty"][value="${defaultDifficulty}"]`,
+  );
   if (defaultInput) defaultInput.checked = true;
 }
 
@@ -772,7 +785,9 @@ function renderSide() {
       <div class="score">${p.score}</div>`;
     wrap.appendChild(div);
   });
-  const modeLabel = IS_ONLINE ? "Online" : STATE.mode === "ai" ? "Против AI" : "На истом уређају";
+  const modeLabel = IS_ONLINE ? "Online" : STATE.mode === "ai"
+    ? `Против AI · ${escapeHtml(STATE.aiDifficultyLabel || "Нормалан")}`
+    : "На истом уређају";
   $("game-info").innerHTML =
     `<h3>Партија</h3><div class="game-preset">${escapeHtml(STATE.presetLabel)}</div>` +
     `<div class="game-mode">${modeLabel}</div>` +
@@ -783,6 +798,14 @@ function renderSide() {
     `<span class="bag-label">број преосталих плочица</span></div></div>` +
     (STATE.scorelessStreak > 0
       ? `<small>${STATE.scorelessStreak}/6 потеза без поена</small>` : "");
+  const best = $("best-word");
+  if (STATE.bestWord) {
+    best.hidden = false;
+    best.innerHTML = `<h3>Најјача реч</h3><div class="best-word">` +
+      `<strong>${escapeHtml(STATE.bestWord.word)}</strong>` +
+      `<span>${STATE.bestWord.score} поена</span></div>` +
+      `<small>${escapeHtml(STATE.bestWord.player)}</small>`;
+  } else best.hidden = true;
   const lm = $("last-move");
   if (STATE.lastMove && STATE.lastMove.words) {
     lm.hidden = false;
@@ -1113,8 +1136,11 @@ async function newGame() {
 async function newAiGame() {
   const preset = document.querySelector('input[name="preset"]:checked').value;
   const lexiconMode = selectedLexiconMode();
+  const aiDifficulty = selectedAiDifficulty();
   const names = [$("name1").value || "Играч", "AI"];
-  const res = await api("/api/new-game", {preset, playerNames: names, vsAi: true, lexiconMode});
+  const res = await api("/api/new-game", {
+    preset, playerNames: names, vsAi: true, lexiconMode, aiDifficulty,
+  });
   if (!res.ok) { toast(res.message); return; }
   closeNewDialog(true);
   $("dlg-end").hidden = true;
@@ -1158,6 +1184,7 @@ async function newOnlineGame() {
 async function init() {
   CONFIG = await api("/api/config");
   syncLexiconChoices();
+  syncAiDifficultyChoices();
   buildBoard();
   syncLexiconBadge();
   $("online-key-wrap").hidden = !CONFIG.onlineCreateProtected;

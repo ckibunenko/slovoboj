@@ -106,6 +106,7 @@ class TestActions(unittest.TestCase):
         self.assertEqual(dict(result.words), {"ЋЕ": 19, "ЋУ": 20})
         self.assertEqual(result.score, 39)
         self.assertEqual(g.history[-1], ("Играч 1", "play", "ЋЕ, ЋУ", 39))
+        self.assertEqual(g.best_word, {"word": "ЋУ", "score": 20, "player": "Играч 1"})
 
     def test_snapshot_restore_preserves_game_state(self):
         g = new_game(seed=3)
@@ -123,6 +124,7 @@ class TestActions(unittest.TestCase):
         self.assertEqual(restored.scoreless_streak, g.scoreless_streak)
         self.assertEqual(restored.over, g.over)
         self.assertEqual(restored.history, g.history)
+        self.assertEqual(restored.best_word, g.best_word)
         self.assertEqual([(p.name, p.rack, p.score) for p in restored.players],
                          [(p.name, p.rack, p.score) for p in g.players])
 

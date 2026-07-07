@@ -31,7 +31,7 @@ from urllib.parse import parse_qs, urlencode, urlparse
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
-from ai_player import MediumAI  # noqa: E402
+from ai_player import AI_DIFFICULTIES, DEFAULT_DIFFICULTY, MediumAI, normalize_difficulty  # noqa: E402
 from game import Game, SqliteWordStatus  # noqa: E402
 from game_engine import (BLANK, BOARD_SIZE, LETTER_POINTS, MoveError,  # noqa: E402
                          Placement, load_premiums, validate_and_score)
@@ -139,6 +139,10 @@ PRESETS = {
     "brza": {"label": "Брза (80+2)", "tiles": 80},
     "blic": {"label": "Блиц (60+2)", "tiles": 60},
 }
+AI_DIFFICULTY_OPTIONS = {
+    key: {"label": value["label"]}
+    for key, value in AI_DIFFICULTIES.items()
+}
 
 # поруке за играча (машински код → српски)
 FRIENDLY = {
@@ -245,7 +249,8 @@ def board_state(game):
 
 
 def public_state(game, preset, last_move, rack_index=None, can_act=True,
-                 mode="hotseat", player_index=None, revision=None):
+                 mode="hotseat", player_index=None, revision=None,
+                 ai_difficulty=None):
     if game is None:
         return {"active": False}
     rack_owner = game.turn_index if rack_index is None else rack_index
@@ -267,6 +272,9 @@ def public_state(game, preset, last_move, rack_index=None, can_act=True,
         "lexiconBadge": lexicon["badge"],
         "lexiconDescription": lexicon["description"],
         "lexiconBeta": lexicon["beta"],
+        "aiDifficulty": normalize_difficulty(ai_difficulty) if mode == "ai" else None,
+        "aiDifficultyLabel": AI_DIFFICULTIES[normalize_difficulty(ai_difficulty)]["label"]
+                             if mode == "ai" else None,
         "preset": preset,
         "presetLabel": PRESETS[preset]["label"],
         "board": board_state(game),
@@ -283,6 +291,7 @@ def public_state(game, preset, last_move, rack_index=None, can_act=True,
         "canExchange": len(game.bag) >= 7 and not game.over and can_act,
         "canAct": bool(can_act and not game.over),
         "lastMove": last_move,
+        "bestWord": game.best_word,
         "history": [history_item(h) for h in game.history],
         "revision": revision if revision is not None else len(game.history),
     }
@@ -301,6 +310,7 @@ class HotSeat:
         self.last_move = None
         self.ai_enabled = False
         self.ai = None
+        self.ai_difficulty = DEFAULT_DIFFICULTY
         if autoload:
             self.load()
 
@@ -314,6 +324,7 @@ class HotSeat:
             "names": list(self.names),
             "lastMove": self.last_move,
             "aiEnabled": self.ai_enabled,
+            "aiDifficulty": self.ai_difficulty,
             "game": self.game.snapshot(),
         }
 
@@ -336,11 +347,13 @@ class HotSeat:
             self.names = list(data.get("names") or ["Играч 1", "Играч 2"])[:2]
             self.last_move = data.get("lastMove")
             self.ai_enabled = bool(data.get("aiEnabled", False))
+            self.ai_difficulty = normalize_difficulty(data.get("aiDifficulty"))
             mode = normalize_lexicon_mode(data["game"].get("mode", DEFAULT_LEXICON_MODE))
             status = word_status_for_mode(mode)
             data["game"]["mode"] = mode
             self.game = Game.from_snapshot(data["game"], word_status=status)
-            self.ai = (MediumAI(status, mode=self.game.mode)
+            self.ai = (MediumAI(status, mode=self.game.mode,
+                                difficulty=self.ai_difficulty)
                        if self.ai_enabled else None)
             return True
         except (OSError, ValueError, KeyError, TypeError, json.JSONDecodeError):
@@ -350,10 +363,11 @@ class HotSeat:
             self.last_move = None
             self.ai_enabled = False
             self.ai = None
+            self.ai_difficulty = DEFAULT_DIFFICULTY
             return False
 
     def new_game(self, preset="klasik", names=None, seed=None, vs_ai=False,
-                 lexicon_mode=DEFAULT_LEXICON_MODE):
+                 lexicon_mode=DEFAULT_LEXICON_MODE, ai_difficulty=DEFAULT_DIFFICULTY):
         if preset not in PRESETS:
             raise MoveError("BAD_PRESET", "непознат пресет")
         lexicon_mode = normalize_lexicon_mode(lexicon_mode)
@@ -365,7 +379,9 @@ class HotSeat:
         self.preset = preset
         self.names = (names or ["Играч 1", "Играч 2"])[:2]
         self.ai_enabled = bool(vs_ai)
-        self.ai = (MediumAI(status, mode=lexicon_mode)
+        self.ai_difficulty = normalize_difficulty(ai_difficulty) if self.ai_enabled else DEFAULT_DIFFICULTY
+        self.ai = (MediumAI(status, mode=lexicon_mode,
+                            difficulty=self.ai_difficulty)
                    if self.ai_enabled else None)
         if self.ai_enabled and len(self.names) > 1:
             self.names[1] = self.names[1] if self.names[1] != "Играч 2" else "AI"
@@ -378,7 +394,8 @@ class HotSeat:
         mode = "ai" if self.ai_enabled else "hotseat"
         return public_state(self.game, self.preset, self.last_move,
                             rack_index=self.game.turn_index if self.game else 0,
-                            can_act=True, mode=mode)
+                            can_act=True, mode=mode,
+                            ai_difficulty=self.ai_difficulty)
 
     def _placements(self, data):
         out = []
@@ -684,6 +701,8 @@ class Handler(BaseHTTPRequestHandler):
                 "presets": {k: v["label"] for k, v in PRESETS.items()},
                 "lexicons": LEXICONS,
                 "defaultLexiconMode": DEFAULT_LEXICON_MODE,
+                "aiDifficulties": AI_DIFFICULTY_OPTIONS,
+                "defaultAiDifficulty": DEFAULT_DIFFICULTY,
                 "onlineCreateProtected": bool(online_create_key()),
                 "blank": BLANK,
             })
@@ -717,7 +736,9 @@ class Handler(BaseHTTPRequestHandler):
                                      seed=data.get("seed"),
                                      vs_ai=bool(data.get("vsAi")),
                                      lexicon_mode=data.get("lexiconMode",
-                                                           DEFAULT_LEXICON_MODE))
+                                                           DEFAULT_LEXICON_MODE),
+                                     ai_difficulty=data.get("aiDifficulty",
+                                                            DEFAULT_DIFFICULTY))
                     return self._json({"ok": True})
             if self.path == "/api/online/new-game":
                 require_online_create_key(data, self.headers)

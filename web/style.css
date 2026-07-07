@@ -237,7 +237,8 @@ body.is-fullscreen #board {
 .icon-toggle::before { content: "♪ "; font-weight: 800; }
 .icon-toggle[aria-pressed="false"]::before { content: "× "; }
 
-.lexicon-choice label:has(input:checked) {
+.lexicon-choice label:has(input:checked),
+.ai-difficulty-choice label:has(input:checked) {
   border-color: var(--accent);
   box-shadow: 0 0 0 2px rgba(46,83,57,.1);
 }
@@ -249,6 +250,9 @@ body.is-fullscreen #board {
 .panel h3 { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em;
   color: #857e6c; margin-bottom: 6px; }
 .panel.history-panel { padding-right: 8px; }
+.best-word { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.best-word strong { font-size: 1.35rem; }
+.best-word span { color: var(--accent); font-weight: 800; white-space: nowrap; }
 #players { display: flex; flex-direction: column; gap: 8px; }
 .player { background: #fff; border: 1px solid var(--cell-border);
   border-radius: 10px; padding: 10px 12px; display: flex;
@@ -347,8 +351,10 @@ body.is-fullscreen #board {
 .card fieldset { border: 1px solid #ddd6c4; border-radius: 8px; padding: 10px 12px;
   display: flex; flex-direction: column; gap: 6px; }
 .card fieldset label { flex-direction: row; gap: 8px; align-items: center; }
-.card fieldset.lexicon-choice { gap: 8px; }
-.lexicon-choice label {
+.card fieldset.lexicon-choice,
+.card fieldset.ai-difficulty-choice { gap: 8px; }
+.lexicon-choice label,
+.ai-difficulty-choice label {
   border: 1px solid #e2dac7; border-radius: 8px; padding: 9px 10px;
   background: #fffaf0;
 }
@@ -356,9 +362,12 @@ body.is-fullscreen #board {
   opacity: .48;
   cursor: not-allowed;
 }
-.lexicon-choice input { margin-top: 2px; }
-.lexicon-choice span { display: flex; flex-direction: column; gap: 2px; line-height: 1.2; }
-.lexicon-choice small { color: #6d675a; font-size: .78rem; }
+.lexicon-choice input,
+.ai-difficulty-choice input { margin-top: 2px; }
+.lexicon-choice span,
+.ai-difficulty-choice span { display: flex; flex-direction: column; gap: 2px; line-height: 1.2; }
+.lexicon-choice small,
+.ai-difficulty-choice small { color: #6d675a; font-size: .78rem; }
 .new-game-actions { display: grid; gap: 8px; }
 .new-game-actions button { width: 100%; }
 .new-game-actions .secondary {

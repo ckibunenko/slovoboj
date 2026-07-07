@@ -106,6 +106,7 @@ class Game:
         self.over = False
         self.finisher = None      # играч који је „изашао”
         self.history = []
+        self.best_word = None
 
     # ------------------------------------------------------------------ helpers
     @property
@@ -171,6 +172,9 @@ class Game:
         player.score += result.score
         history_detail = ", ".join(word for word, _ in result.words)
         self.history.append((player.name, "play", history_detail, result.score))
+        for word, score in result.words:
+            if self.best_word is None or score > self.best_word["score"]:
+                self.best_word = {"word": word, "score": score, "player": player.name}
         if not player.rack and len(self.bag) == 0:
             self._finish(finisher=player)
         else:
@@ -231,6 +235,7 @@ class Game:
             "over": self.over,
             "finisherIndex": finisher_index,
             "history": [list(h) for h in self.history],
+            "bestWord": self.best_word,
         }
 
     @classmethod
@@ -258,6 +263,7 @@ class Game:
         finisher_index = data.get("finisherIndex")
         game.finisher = None if finisher_index is None else game.players[int(finisher_index)]
         game.history = [tuple(h) for h in data.get("history", [])]
+        game.best_word = data.get("bestWord")
         return game
 
 
