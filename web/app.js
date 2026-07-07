@@ -25,6 +25,7 @@ const IS_ONLINE = Boolean(ONLINE_GAME && ONLINE_TOKEN);
 let pollTimer = null;
 let lastRevision = null;
 let lastCanAct = null;
+let turnAlertTimer = null;
 const DESKTOP_FULLSCREEN_QUERY = "(min-width: 901px) and (hover: hover) and (pointer: fine)";
 
 const ACTION_INFO = {
@@ -399,8 +400,12 @@ function closeNewDialog(force = false) {
 function toggleSound() {
   soundEnabled = !soundEnabled;
   localStorage.setItem("slovobojSound", soundEnabled ? "on" : "off");
+  if (!soundEnabled) stopTurnAlertLoop();
   syncSoundButton();
   unlockAudio();
+  if (soundEnabled && IS_ONLINE && STATE && STATE.active && STATE.canAct && !STATE.over) {
+    startTurnAlertLoop();
+  }
 }
 
 function getAudioContext() {
@@ -424,29 +429,56 @@ function playTurnBellSound() {
   const now = ctx.currentTime;
   const master = ctx.createGain();
   master.gain.setValueAtTime(0.0001, now);
-  master.gain.exponentialRampToValueAtTime(0.72, now + 0.012);
-  master.gain.exponentialRampToValueAtTime(0.001, now + 1.35);
+  master.gain.exponentialRampToValueAtTime(0.95, now + 0.025);
+  master.gain.exponentialRampToValueAtTime(0.001, now + 1.9);
   master.connect(ctx.destination);
 
-  [0, 0.16].forEach((offset) => {
+  [0, 0.2, 0.4].forEach((offset) => {
     [
-      {freq: 880, gain: 0.32},
-      {freq: 1320, gain: 0.24},
-      {freq: 1760, gain: 0.14},
-    ].forEach(({freq, gain}) => {
+      {freq: 740, gain: 0.42, type: "triangle"},
+      {freq: 1110, gain: 0.32, type: "sine"},
+      {freq: 1665, gain: 0.2, type: "square"},
+    ].forEach(({freq, gain, type}) => {
       const osc = ctx.createOscillator();
       const toneGain = ctx.createGain();
-      osc.type = "sine";
+      osc.type = type || "sine";
       osc.frequency.setValueAtTime(freq, now + offset);
       toneGain.gain.setValueAtTime(0.0001, now + offset);
-      toneGain.gain.exponentialRampToValueAtTime(gain, now + offset + 0.01);
-      toneGain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.82);
+      toneGain.gain.exponentialRampToValueAtTime(gain, now + offset + 0.018);
+      toneGain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.72);
       osc.connect(toneGain);
       toneGain.connect(master);
       osc.start(now + offset);
-      osc.stop(now + offset + 0.9);
+      osc.stop(now + offset + 0.8);
     });
   });
+}
+
+function shouldRepeatTurnAlert() {
+  return Boolean(IS_ONLINE && soundEnabled && STATE && STATE.active &&
+    STATE.canAct && !STATE.over);
+}
+
+function stopTurnAlertLoop() {
+  if (!turnAlertTimer) return;
+  clearInterval(turnAlertTimer);
+  turnAlertTimer = null;
+}
+
+function startTurnAlertLoop() {
+  if (!shouldRepeatTurnAlert()) {
+    stopTurnAlertLoop();
+    return;
+  }
+  if (turnAlertTimer) return;
+  playTurnBellSound();
+  turnAlertTimer = setInterval(() => {
+    if (!shouldRepeatTurnAlert()) {
+      stopTurnAlertLoop();
+      return;
+    }
+    playTurnBellSound();
+  }, 8000);
 }
 
 function playTilePlaceSound() {
@@ -819,6 +851,7 @@ function placeFromRack(rackIndex, r, c) {
     toast("Сачекај свој потез.");
     return;
   }
+  stopTurnAlertLoop();
   if (STATE.board[r][c] || temp.some((p) => p.row === r && p.col === c)) {
     toast("Поље је заузето."); return;
   }
@@ -912,6 +945,7 @@ function refreshPreview() {
 }
 
 async function submitMove() {
+  stopTurnAlertLoop();
   const res = await api("/api/move", {placements: temp});
   if (!res.ok) { toast(`Потез није одигран: ${res.message}`); return; }   // casual: без казне, исправи потез
   temp = [];
@@ -945,6 +979,7 @@ async function doExchange() {
     confirmClass: "primary warn-action",
   });
   if (!ok) return;
+  stopTurnAlertLoop();
   const res = await api("/api/exchange", {tiles});
   if (!res.ok) { toast(res.message); return; }
   exchangeMode = false; exchangePicks.clear();
@@ -967,6 +1002,7 @@ async function doPass() {
     confirmClass: "danger",
   });
   if (!ok) return;
+  stopTurnAlertLoop();
   const res = await api("/api/pass", {});
   if (!res.ok) { toast(res.message); return; }
   await refreshState();
@@ -980,6 +1016,7 @@ async function deleteOnlineGame() {
     body: JSON.stringify({game: ONLINE_GAME, token: ONLINE_TOKEN}),
   }).then((r) => r.json());
   if (!res.ok) { toast(res.message); return; }
+  stopTurnAlertLoop();
   if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
   document.querySelectorAll(".overlay").forEach((el) => { el.hidden = true; });
   $("main").hidden = true;
@@ -991,7 +1028,11 @@ async function refreshState() {
   const oldRevision = lastRevision;
   const oldCanAct = lastCanAct;
   STATE = await api("/api/state");
-  if (!STATE.active) { openNewDialog(); return; }
+  if (!STATE.active) {
+    stopTurnAlertLoop();
+    openNewDialog();
+    return;
+  }
   $("main").hidden = false;
   if (!sameTileMultiset(rackOrder, STATE.rack)) rackOrder = [...STATE.rack];
   temp = []; selectedRack = null; previewValid = false;
@@ -1000,12 +1041,15 @@ async function refreshState() {
     if (oldRevision !== null && STATE.revision !== oldRevision &&
         STATE.canAct && oldCanAct === false) {
       toast("Противник је одиграо. Ти си на потезу.", false);
-      playTurnBellSound();
+      startTurnAlertLoop();
+    } else if (!STATE.canAct) {
+      stopTurnAlertLoop();
     }
     lastRevision = STATE.revision;
     lastCanAct = STATE.canAct;
   }
   if (STATE.over) {
+    stopTurnAlertLoop();
     renderAll(); showEnd();
     return;
   }
@@ -1201,7 +1245,9 @@ async function init() {
     renderAll();
     if (STATE.over) showEnd();
     startOnlinePolling();
+    if (IS_ONLINE && STATE.canAct) startTurnAlertLoop();
   } else {
+    stopTurnAlertLoop();
     openNewDialog();
   }
 }

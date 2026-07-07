@@ -39,6 +39,9 @@ def main():
         note = d.get("note", "").strip()
         reason = f"строга ревизија четворословних речи: {label}"
         if note:
+            prefix = label + "; "
+            if note.startswith(prefix):
+                note = note[len(prefix):]
             reason += f"; {note}"
         removals["entries"].append({
             "word": word,

@@ -198,8 +198,9 @@ HOST=0.0.0.0 PORT=8787 python3 src/web_server.py
 - табла 15×15 са премијумима, drag-and-drop/клик полагање, бланко-picker;
 - **live preview** речи и поена пре потврде потеза (casual);
 - **hot-seat приватност**: „предај уређај” екран крије сталак између играча;
-- преети дужине (класик 100+2 / брза 80+2 / блиц 60+2), beta ознака речника;
-- **online invite**: приватан линк по играчу, SQLite storage, polling
+- пресети дужине (класик 100+2 / брза 80+2 / блиц 60+2), избор речника
+  (`standard` када је локални индекс присутан, иначе `strict`, плус `beta`);
+- **online invite**: приватан линк по играчу, Turso/SQLite storage, polling
   обавештење када је твој ред;
 - **private beta gate**: `SLOVOBOJ_ONLINE_CREATE_KEY` ограничава ко може да
   прави нове online партије;
@@ -209,8 +210,9 @@ HOST=0.0.0.0 PORT=8787 python3 src/web_server.py
 За приватно online тестирање преко интернета види
 [private online playtest deployment](docs/private-online-playtest-deployment.md).
 
-Подразумевано (по [2-player валидацији](reports/two-player-experience.md)):
-2 играча · класик 100+2 · home_beta · casual (нелегалан потез без казне).
+Подразумевано: 2 играча · класик 100+2 · `standard` ако је локални
+reference-filtered индекс присутан, иначе `strict` · casual (нелегалан потез
+без казне).
 
 ## Фаза 5.5 (завршена): бесплатан јавни online deployment
 
