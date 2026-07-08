@@ -107,6 +107,13 @@ function toast(msg, isErr = true) {
   t._timer = setTimeout(() => { t.hidden = true; }, 3200);
 }
 
+function leaveOnlineUrlForLocalGame() {
+  if (!IS_ONLINE) return false;
+  const cleanPath = window.location.pathname || "/";
+  window.location.replace(cleanPath + (window.location.hash || ""));
+  return true;
+}
+
 function setActionIcon(el, iconKey, fallback = "?") {
   const svg = ACTION_ICON_SVG[iconKey];
   if (svg) {
@@ -1204,6 +1211,7 @@ async function newGame() {
   closeNewDialog(true);
   $("dlg-end").hidden = true;
   knownPlayerIndex = null;
+  if (leaveOnlineUrlForLocalGame()) return;
   await refreshState();
 }
 
@@ -1219,6 +1227,7 @@ async function newAiGame() {
   closeNewDialog(true);
   $("dlg-end").hidden = true;
   knownPlayerIndex = null;
+  if (leaveOnlineUrlForLocalGame()) return;
   await refreshState();
 }
 
