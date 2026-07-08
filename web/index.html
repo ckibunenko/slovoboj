@@ -16,6 +16,7 @@
     <button id="btn-sound" class="icon-toggle" type="button" aria-pressed="true" title="Звук плочица">Звук</button>
     <button id="btn-fullscreen" class="ghost desktop-only" type="button" aria-pressed="false" hidden>Пун екран</button>
     <button id="btn-rules" class="ghost" type="button">Правила</button>
+    <button id="btn-profile" class="ghost" type="button">Партије</button>
     <button id="btn-new" class="ghost">Нова партија</button>
     <button id="btn-delete-game" class="ghost danger" hidden>Обриши партију</button>
   </div>
@@ -81,6 +82,7 @@
       <h2>Нова партија — 2 играча</h2>
       <button id="btn-new-close" class="dialog-close" type="button" aria-label="Врати се на партију" hidden>×</button>
     </div>
+    <label>Мој надимак <input id="profile-name" value="Играч 1" maxlength="20"></label>
     <label>Име првог играча <input id="name1" value="Играч 1" maxlength="20"></label>
     <label>Име другог играча <input id="name2" value="Играч 2" maxlength="20"></label>
     <fieldset>
@@ -136,7 +138,27 @@
       <button id="btn-online-admin" type="button" hidden>Admin: online partije</button>
       <button id="btn-new-back" class="secondary" type="button" hidden>Назад</button>
     </div>
-    <div id="online-links" class="share-panel" hidden></div>
+<div id="online-links" class="share-panel" hidden></div>
+  </div>
+</div>
+
+<!-- профил / партије -->
+<div id="dlg-profile" class="overlay" hidden>
+  <div class="card profile-card">
+    <div class="new-game-head">
+      <h2>Партије и рекорди</h2>
+      <button id="profile-close" class="dialog-close" type="button" aria-label="Затвори">×</button>
+    </div>
+    <div class="profile-summary">
+      <label>Мој надимак <input id="profile-name-main" maxlength="20"></label>
+      <span id="profile-id-note"></span>
+    </div>
+    <div class="profile-tabs" role="tablist" aria-label="Партије">
+      <button type="button" class="active" data-profile-tab="active">Активне</button>
+      <button type="button" data-profile-tab="history">Историја</button>
+      <button type="button" data-profile-tab="records">Рекорди</button>
+    </div>
+    <div id="profile-content" class="profile-content"></div>
   </div>
 </div>
 

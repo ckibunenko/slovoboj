@@ -638,6 +638,53 @@ class TestWebServer(unittest.TestCase):
         finally:
             web_server.ONLINE = old_store
 
+    def test_player_active_games_history_and_leaderboard_hide_tokens(self):
+        created, status = call("/api/online/new-game",
+                               {"preset": "klasik",
+                                "playerNames": ["Ана", "Бојан"],
+                                "playerIds": ["ana-local", "bojan-local"],
+                                "displayNames": ["Ана", "Бојан"],
+                                "seed": 42})
+        self.assertEqual(status, 200)
+        game, token0 = online_parts(created["links"][0])
+        _, token1 = online_parts(created["links"][1])
+
+        active, status = call("/api/player/active-games",
+                              {"playerId": "ana-local", "displayName": "Ана",
+                               "games": [{"gameId": game, "token": token0},
+                                         {"gameId": game, "token": "bad"}]})
+        self.assertEqual(status, 200)
+        self.assertTrue(active["ok"])
+        self.assertEqual(len(active["activeGames"]), 1)
+        self.assertEqual(active["activeGames"][0]["gameId"], game)
+        self.assertNotIn("token", json.dumps(active, ensure_ascii=False).lower())
+
+        for token in [token0, token1] * 3:
+            res, status = online_call("/api/online/pass", game, token)
+            self.assertEqual(status, 200)
+            self.assertTrue(res["ok"])
+
+        history, status = call("/api/player/history", {"playerId": "ana-local"})
+        self.assertEqual(status, 200)
+        self.assertTrue(history["ok"])
+        matching = [item for item in history["games"] if item["gameId"] == game]
+        self.assertEqual(len(matching), 1)
+        self.assertIn(matching[0]["result"], {"win", "loss", "tie"})
+
+        history_again, _ = call("/api/player/history", {"playerId": "ana-local"})
+        matching_again = [item for item in history_again["games"] if item["gameId"] == game]
+        self.assertEqual(len(matching_again), 1)
+
+        leaderboard, status = call("/api/leaderboard")
+        self.assertEqual(status, 200)
+        self.assertTrue(leaderboard["ok"])
+        dumped = json.dumps(leaderboard, ensure_ascii=False)
+        self.assertIn("highestScore", leaderboard["records"])
+        self.assertNotIn(token0, dumped)
+        self.assertNotIn(token1, dumped)
+        self.assertNotIn("ana-local", dumped)
+        self.assertNotIn("bojan-local", dumped)
+
     def test_six_scoreless_ends_game(self):
         for _ in range(6):
             call("/api/pass", {})

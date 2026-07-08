@@ -23,12 +23,16 @@ const URL_PARAMS = new URLSearchParams(window.location.search);
 const ONLINE_GAME = URL_PARAMS.get("game");
 const ONLINE_TOKEN = URL_PARAMS.get("token");
 const IS_ONLINE = Boolean(ONLINE_GAME && ONLINE_TOKEN);
+const PLAYER_ID_KEY = "slovobojPlayerId";
+const PLAYER_NAME_KEY = "slovobojPlayerName";
+const KNOWN_GAMES_KEY = "slovobojKnownOnlineGames";
 let pollTimer = null;
 let lastRevision = null;
 let lastCanAct = null;
 let turnAlertTimer = null;
 let turnAlertSessionKey = null;
 const DESKTOP_FULLSCREEN_QUERY = "(min-width: 901px) and (hover: hover) and (pointer: fine)";
+let profileTab = "active";
 
 const ACTION_INFO = {
   submit: {
@@ -99,6 +103,62 @@ async function api(path, body) {
   });
   return res.json();
 }
+
+function getPlayerId() {
+  let id = localStorage.getItem(PLAYER_ID_KEY);
+  if (!id) {
+    const rand = crypto && crypto.getRandomValues
+      ? Array.from(crypto.getRandomValues(new Uint8Array(12)), (b) => b.toString(16).padStart(2, "0")).join("")
+      : `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+    id = `p_${rand}`;
+    localStorage.setItem(PLAYER_ID_KEY, id);
+  }
+  return id;
+}
+
+function getPlayerName() {
+  return (localStorage.getItem(PLAYER_NAME_KEY) || $("name1")?.value || "Играч 1").trim().slice(0, 20) || "Играч 1";
+}
+
+function setPlayerName(value) {
+  const name = String(value || "").trim().slice(0, 20) || "Играч 1";
+  localStorage.setItem(PLAYER_NAME_KEY, name);
+  ["profile-name", "profile-name-main", "name1"].forEach((id) => {
+    const input = $(id);
+    if (input && input.value !== name) input.value = name;
+  });
+  return name;
+}
+
+function knownOnlineGames() {
+  try {
+    const games = JSON.parse(localStorage.getItem(KNOWN_GAMES_KEY) || "[]");
+    return Array.isArray(games) ? games.filter((g) => g && g.gameId && g.token) : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveKnownOnlineGames(games) {
+  localStorage.setItem(KNOWN_GAMES_KEY, JSON.stringify(games.slice(0, 80)));
+}
+
+function rememberOnlineGame({gameId, token, playerIndex = 0, playerName = ""}) {
+  if (!gameId || !token) return;
+  const games = knownOnlineGames().filter((g) => !(g.gameId === gameId && g.token === token));
+  games.unshift({
+    gameId, token, playerIndex,
+    playerName: playerName || getPlayerName(),
+    savedAt: Date.now(),
+  });
+  saveKnownOnlineGames(games);
+}
+
+function currentOnlineUrl(gameId, token) {
+  const q = new URLSearchParams({game: gameId, token});
+  return `${window.location.origin}${window.location.pathname}?${q}`;
+}
+
 function toast(msg, isErr = true) {
   const t = $("toast");
   t.textContent = msg;
@@ -1254,7 +1314,7 @@ function showEnd() {
 async function newGame() {
   const preset = document.querySelector('input[name="preset"]:checked').value;
   const lexiconMode = selectedLexiconMode();
-  const names = [$("name1").value, $("name2").value];
+  const names = [setPlayerName($("profile-name").value || $("name1").value), $("name2").value];
   const res = await api("/api/new-game", {preset, playerNames: names, lexiconMode});
   if (!res.ok) { toast(res.message); return; }
   closeNewDialog(true);
@@ -1268,7 +1328,7 @@ async function newAiGame() {
   const preset = document.querySelector('input[name="preset"]:checked').value;
   const lexiconMode = selectedLexiconMode();
   const aiDifficulty = selectedAiDifficulty();
-  const names = [$("name1").value || "Играч", "AI"];
+  const names = [setPlayerName($("profile-name").value || $("name1").value), "AI"];
   const res = await api("/api/new-game", {
     preset, playerNames: names, vsAi: true, lexiconMode, aiDifficulty,
   });
@@ -1283,11 +1343,16 @@ async function newAiGame() {
 async function newOnlineGame() {
   const preset = document.querySelector('input[name="preset"]:checked').value;
   const lexiconMode = selectedLexiconMode();
-  const names = [$("name1").value, $("name2").value];
+  const myName = setPlayerName($("profile-name").value || $("name1").value);
+  const names = [myName, $("name2").value];
   const createKey = $("online-key") ? $("online-key").value : "";
   const res = await fetch("/api/online/new-game", {
     method: "POST", headers: {"Content-Type": "application/json"},
-    body: JSON.stringify({preset, playerNames: names, createKey, lexiconMode}),
+    body: JSON.stringify({
+      preset, playerNames: names, createKey, lexiconMode,
+      playerIds: [getPlayerId(), ""],
+      displayNames: [myName, names[1]],
+    }),
   }).then((r) => r.json());
   if (!res.ok) {
     toast(res.message);
@@ -1295,6 +1360,15 @@ async function newOnlineGame() {
     return;
   }
   const box = $("online-links");
+  if (res.playerLinks && res.playerLinks[0]) {
+    const playerUrl = new URL(res.playerLinks[0].url, window.location.origin);
+    rememberOnlineGame({
+      gameId: res.gameId,
+      token: playerUrl.searchParams.get("token"),
+      playerIndex: 0,
+      playerName: myName,
+    });
+  }
   box.hidden = false;
   box.classList.remove("admin-games-panel");
   box.innerHTML = `<b>Пошаљи линкове играчима:</b>` +
@@ -1376,8 +1450,130 @@ async function showOnlineAdminGames() {
   renderAdminGames(res.games || []);
 }
 
+function formatProfileTime(value) {
+  const timestamp = Number(value);
+  if (!Number.isFinite(timestamp)) return "";
+  return new Date(timestamp * 1000).toLocaleString("sr-RS", {
+    dateStyle: "short",
+    timeStyle: "short",
+  });
+}
+
+function profileEmpty(title, body) {
+  return `<div class="profile-empty"><strong>${escapeHtml(title)}</strong><p>${escapeHtml(body)}</p></div>`;
+}
+
+function renderActiveGames(games) {
+  if (!games.length) {
+    return profileEmpty("Нема активних партија", "Када направиш или отвориш online партију, појавиће се овде.");
+  }
+  const known = new Map(knownOnlineGames().map((g) => [g.gameId, g]));
+  return games.map((game) => {
+    const local = known.get(game.gameId) || {};
+    const me = game.players[game.playerIndex] || {};
+    const opponent = game.players.find((_, i) => i !== game.playerIndex) || {};
+    const status = game.canAct ? "Ти си на потезу" : "Чека се противник";
+    const statusClass = game.canAct ? "ready" : "waiting";
+    const score = game.players.map((p) => `${escapeHtml(p.name)} ${p.score}`).join(" · ");
+    const last = game.lastMove && game.lastMove.words
+      ? `${game.lastMove.player}: ${game.lastMove.words.map((w) => w.word).join(", ")}`
+      : game.lastMove && game.lastMove.pass ? `${game.lastMove.player}: прескочен потез`
+        : game.lastMove && game.lastMove.exchange ? `${game.lastMove.player}: замена`
+          : "Још нема потеза";
+    return `<article class="profile-game ${statusClass}">` +
+      `<div><span class="profile-pill">${status}</span><h3>${escapeHtml(me.name || "Ти")} vs ${escapeHtml(opponent.name || "Противник")}</h3>` +
+      `<p>${score}</p><small>${escapeHtml(last)}${game.updatedAt ? " · " + escapeHtml(formatProfileTime(game.updatedAt)) : ""}</small></div>` +
+      `<a class="profile-continue" href="${escapeHtml(currentOnlineUrl(game.gameId, local.token || ""))}">Настави</a>` +
+      `</article>`;
+  }).join("");
+}
+
+function renderHistoryGames(games) {
+  if (!games.length) {
+    return profileEmpty("Историја је празна", "Завршене online партије ће овде добити свој мали recap.");
+  }
+  return games.map((game) => {
+    const resultLabel = game.result === "win" ? "Победа" : game.result === "loss" ? "Пораз" : "Нерешено";
+    const score = game.standings.map(([name, sc]) => `${escapeHtml(name)} ${sc}`).join(" · ");
+    const best = game.bestWord
+      ? `<span class="profile-badge">Најјача реч: ${escapeHtml(game.bestWord.word)} +${game.bestWord.score}</span>`
+      : "";
+    const bingo = game.bingoCount ? `<span class="profile-badge">БИНГО x${game.bingoCount}</span>` : "";
+    return `<article class="profile-game history-${game.result}">` +
+      `<div><span class="profile-pill">${resultLabel}</span><h3>${score}</h3>` +
+      `<p>${escapeHtml(game.presetLabel)} · ${game.moveCount} потеза · разлика ${game.scoreMargin}</p>` +
+      `<div class="profile-badges">${best}${bingo}</div>` +
+      `<small>${escapeHtml(formatProfileTime(game.completedAt))}</small></div>` +
+      `</article>`;
+  }).join("");
+}
+
+function recordList(title, items, formatter) {
+  const body = items.length
+    ? items.map((item, i) => `<li><span>${i + 1}</span>${formatter(item)}</li>`).join("")
+    : "<li><span>–</span><em>Још нема података</em></li>";
+  return `<section class="record-card"><h3>${escapeHtml(title)}</h3><ol>${body}</ol></section>`;
+}
+
+function renderLeaderboard(records) {
+  records = records || {};
+  return `<div class="records-grid">` +
+    recordList("Највише поена", records.highestScore || [],
+      (r) => `<strong>${escapeHtml(r.name)}</strong><b>${r.score}</b>`) +
+    recordList("Најјача реч", records.bestWord || [],
+      (r) => `<strong>${escapeHtml(r.word || "")}</strong><small>${escapeHtml(r.name)} · +${r.score}</small>`) +
+    recordList("Највише победа", records.mostWins || [],
+      (r) => `<strong>${escapeHtml(r.name)}</strong><b>${r.wins}</b>`) +
+    recordList("Win rate", records.bestWinRate || [],
+      (r) => `<strong>${escapeHtml(r.name)}</strong><b>${Math.round((r.winRate || 0) * 100)}%</b>`) +
+    recordList("БИНГО мајстори", records.mostBingos || [],
+      (r) => `<strong>${escapeHtml(r.name)}</strong><b>${r.bingos}</b>`) +
+    recordList("Највећа разлика", records.biggestMargin || [],
+      (r) => `<strong>${escapeHtml(r.winner || "Нерешено")}</strong><b>+${r.margin}</b>`) +
+    `</div>`;
+}
+
+async function loadProfileTab(tab = profileTab) {
+  profileTab = tab;
+  document.querySelectorAll("[data-profile-tab]").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.profileTab === profileTab);
+  });
+  const content = $("profile-content");
+  content.innerHTML = "<p class=\"profile-loading\">Учитавање...</p>";
+  const playerId = getPlayerId();
+  const displayName = getPlayerName();
+  if (profileTab === "active") {
+    const res = await api("/api/player/active-games", {
+      playerId, displayName,
+      games: knownOnlineGames().map((g) => ({gameId: g.gameId, token: g.token})),
+    });
+    content.innerHTML = renderActiveGames(res.activeGames || []);
+  } else if (profileTab === "history") {
+    const res = await api("/api/player/history", {playerId});
+    content.innerHTML = renderHistoryGames(res.games || []);
+  } else {
+    const res = await fetch("/api/leaderboard").then((r) => r.json());
+    content.innerHTML = renderLeaderboard(res.records || {});
+  }
+}
+
+function openProfileDialog(tab = "active") {
+  $("profile-name-main").value = getPlayerName();
+  $("profile-id-note").textContent = "Локални профил без налога";
+  $("dlg-profile").hidden = false;
+  loadProfileTab(tab).catch(() => {
+    $("profile-content").innerHTML = profileEmpty("Није успело учитавање", "Пробај поново за који тренутак.");
+  });
+}
+
+function closeProfileDialog() {
+  $("dlg-profile").hidden = true;
+}
+
 async function init() {
   CONFIG = await api("/api/config");
+  const initialName = getPlayerName();
+  setPlayerName(initialName);
   syncLexiconChoices();
   syncAiDifficultyChoices();
   buildBoard();
@@ -1399,6 +1595,18 @@ async function init() {
   window.addEventListener("focus", syncTurnAlertLoop);
   window.addEventListener("blur", syncTurnAlertLoop);
   $("btn-rules").addEventListener("click", openRules);
+  $("btn-profile").addEventListener("click", () => openProfileDialog("active"));
+  $("profile-close").addEventListener("click", closeProfileDialog);
+  $("dlg-profile").addEventListener("click", (e) => {
+    if (e.target === $("dlg-profile")) closeProfileDialog();
+  });
+  document.querySelectorAll("[data-profile-tab]").forEach((btn) => {
+    btn.addEventListener("click", () => loadProfileTab(btn.dataset.profileTab));
+  });
+  ["profile-name", "profile-name-main"].forEach((id) => {
+    $(id).addEventListener("change", (e) => setPlayerName(e.target.value));
+  });
+  $("name1").addEventListener("change", (e) => setPlayerName(e.target.value));
   $("btn-rules-from-new").addEventListener("click", openRules);
   $("rules-close").addEventListener("click", closeRules);
   $("rules-ok").addEventListener("click", closeRules);
@@ -1465,6 +1673,20 @@ async function init() {
   });
   STATE = await api("/api/state");
   if (STATE.active) {
+    if (IS_ONLINE) {
+      const player = STATE.players[STATE.yourIndex] || {};
+      rememberOnlineGame({
+        gameId: ONLINE_GAME,
+        token: ONLINE_TOKEN,
+        playerIndex: STATE.yourIndex,
+        playerName: player.name || getPlayerName(),
+      });
+      api("/api/player/active-games", {
+        playerId: getPlayerId(),
+        displayName: getPlayerName(),
+        games: [{gameId: ONLINE_GAME, token: ONLINE_TOKEN}],
+      }).catch(() => {});
+    }
     knownPlayerIndex = STATE.currentIndex;
     $("main").hidden = false;
     closeNewDialog(true);

@@ -443,6 +443,82 @@ body.is-fullscreen #board {
   color: #2e5339;
   font-size: .75rem;
 }
+
+.profile-card {
+  width: min(920px, calc(100vw - 28px));
+  max-height: min(86vh, 760px);
+  overflow: auto;
+}
+.profile-summary {
+  display: flex; align-items: end; justify-content: space-between; gap: 12px;
+  margin: 8px 0 12px;
+}
+.profile-summary label { flex: 1; margin: 0; }
+.profile-summary span { color: #857e6c; font-size: .82rem; white-space: nowrap; }
+.profile-tabs {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+  background: #f4efe6; border: 1px solid var(--cell-border);
+  border-radius: 9px; padding: 5px; margin: 8px 0 12px;
+}
+.profile-tabs button { border: 0; background: transparent; color: #6d675a; }
+.profile-tabs button.active {
+  background: #fff; color: var(--accent);
+  box-shadow: 0 1px 4px rgba(58,45,19,.12);
+}
+.profile-content { display: grid; gap: 10px; }
+.profile-empty, .profile-loading {
+  background: #fffaf0; border: 1px dashed #dacaa7; border-radius: 9px;
+  padding: 16px; color: #6d675a;
+}
+.profile-empty p { margin-top: 4px; }
+.profile-game {
+  display: flex; justify-content: space-between; gap: 14px; align-items: center;
+  background: #fff; border: 1px solid var(--cell-border); border-radius: 10px;
+  padding: 12px 14px; box-shadow: 0 2px 8px rgba(58,45,19,.05);
+}
+.profile-game.ready { border-color: #98b99b; background: #f7fbf5; }
+.profile-game.waiting { background: #fbfaf7; }
+.profile-game h3 { margin: 5px 0 4px; font-size: 1rem; }
+.profile-game p, .profile-game small { color: #6d675a; }
+.profile-pill {
+  display: inline-flex; align-items: center; border-radius: 999px;
+  padding: 3px 8px; font-size: .72rem; font-weight: 800;
+  background: #edf4ed; color: var(--accent);
+}
+.profile-game.waiting .profile-pill { background: #f0ebe0; color: #6d675a; }
+.profile-continue {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 92px; padding: 8px 12px; border-radius: 8px;
+  background: var(--accent); color: #fff; text-decoration: none; font-weight: 800;
+}
+.profile-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+.profile-badge {
+  font-size: .78rem; font-weight: 800; color: #6d4b08;
+  background: #fff4d6; border-radius: 999px; padding: 3px 8px;
+}
+.records-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
+}
+.record-card {
+  background: #fff; border: 1px solid var(--cell-border);
+  border-radius: 10px; padding: 12px;
+}
+.record-card h3 {
+  font-size: .82rem; text-transform: uppercase; color: #857e6c;
+  letter-spacing: .05em; margin-bottom: 8px;
+}
+.record-card ol { list-style: none; display: grid; gap: 6px; }
+.record-card li {
+  display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 8px;
+  align-items: center; color: #6d675a;
+}
+.record-card li > span:first-child {
+  width: 24px; height: 24px; border-radius: 50%; display: inline-flex;
+  align-items: center; justify-content: center; background: #f4efe6;
+  color: var(--accent); font-weight: 900; font-size: .75rem;
+}
+.record-card strong { color: var(--ink); overflow-wrap: anywhere; }
+.record-card b { color: var(--accent); }
 .rules-card {
   width: min(92vw, 680px);
   max-height: min(86vh, 720px);
@@ -926,6 +1002,17 @@ button.warn-action { background: #fff4d6; border-color: #d7a847; color: #6d4b08;
   #exchange-bar { width: 100%; flex-wrap: wrap; justify-content: center; text-align: center; }
   #exchange-bar span { flex: 1 0 100%; }
   .overlay { align-items: flex-end; padding: 10px; }
+  .profile-card {
+    width: 100%; max-height: min(88vh, 760px);
+    border-radius: 20px 20px 14px 14px;
+    padding-inline: 14px;
+  }
+  .profile-summary { display: grid; gap: 6px; align-items: stretch; }
+  .profile-summary span { white-space: normal; }
+  .profile-tabs { grid-template-columns: 1fr; }
+  .profile-game { align-items: stretch; flex-direction: column; }
+  .profile-continue { width: 100%; }
+  .records-grid { grid-template-columns: 1fr; }
   .rules-card {
     width: 100%; max-height: min(88vh, 760px);
     border-radius: 20px 20px 14px 14px;

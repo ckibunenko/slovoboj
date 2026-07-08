@@ -236,6 +236,19 @@ def require_online_admin_key(data, headers):
         raise MoveError("CREATE_FORBIDDEN")
 
 
+def clean_player_id(value):
+    text = str(value or "").strip()
+    if not text:
+        return ""
+    allowed = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-:"
+    return "".join(ch for ch in text[:80] if ch in allowed)
+
+
+def clean_player_name(value, fallback="Играч"):
+    text = str(value or "").strip()
+    return text[:20] or fallback
+
+
 def scaled_bag(target):
     from analyze_two_player_experience import scaled_bag as _s
     return _s(target)
@@ -535,10 +548,81 @@ class OnlineStore:
                 updated_at REAL NOT NULL
             )
         """)
+        self.con.execute("""
+            CREATE TABLE IF NOT EXISTS game_players (
+                game_id TEXT NOT NULL,
+                player_index INTEGER NOT NULL,
+                player_id TEXT,
+                display_name TEXT NOT NULL,
+                updated_at REAL NOT NULL,
+                PRIMARY KEY (game_id, player_index)
+            )
+        """)
+        self.con.execute("""
+            CREATE TABLE IF NOT EXISTS game_events (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                game_id TEXT NOT NULL,
+                player_index INTEGER NOT NULL,
+                player_name TEXT NOT NULL,
+                action TEXT NOT NULL,
+                words TEXT,
+                score INTEGER NOT NULL DEFAULT 0,
+                bingo INTEGER NOT NULL DEFAULT 0,
+                created_at REAL NOT NULL
+            )
+        """)
+        self.con.execute("""
+            CREATE TABLE IF NOT EXISTS completed_games (
+                game_id TEXT PRIMARY KEY,
+                preset TEXT NOT NULL,
+                lexicon_mode TEXT NOT NULL,
+                players TEXT NOT NULL,
+                standings TEXT NOT NULL,
+                winner_player_id TEXT,
+                winner_name TEXT,
+                best_word TEXT,
+                move_count INTEGER NOT NULL,
+                bingo_count INTEGER NOT NULL,
+                highest_score INTEGER NOT NULL,
+                score_margin INTEGER NOT NULL,
+                snapshot TEXT NOT NULL,
+                last_move TEXT,
+                created_at REAL NOT NULL,
+                completed_at REAL NOT NULL
+            )
+        """)
+        self.con.execute("""
+            CREATE TABLE IF NOT EXISTS completed_players (
+                game_id TEXT NOT NULL,
+                player_index INTEGER NOT NULL,
+                player_id TEXT NOT NULL,
+                display_name TEXT NOT NULL,
+                score INTEGER NOT NULL,
+                result TEXT NOT NULL,
+                PRIMARY KEY (game_id, player_index)
+            )
+        """)
+        self.con.execute("""
+            CREATE TABLE IF NOT EXISTS player_stats (
+                player_id TEXT PRIMARY KEY,
+                display_name TEXT NOT NULL,
+                games INTEGER NOT NULL DEFAULT 0,
+                wins INTEGER NOT NULL DEFAULT 0,
+                losses INTEGER NOT NULL DEFAULT 0,
+                ties INTEGER NOT NULL DEFAULT 0,
+                total_score INTEGER NOT NULL DEFAULT 0,
+                best_game_score INTEGER NOT NULL DEFAULT 0,
+                best_word TEXT,
+                best_word_score INTEGER NOT NULL DEFAULT 0,
+                bingos INTEGER NOT NULL DEFAULT 0,
+                updated_at REAL NOT NULL
+            )
+        """)
         self.con.commit()
 
     def create_game(self, preset="klasik", names=None, seed=None,
-                    lexicon_mode=DEFAULT_LEXICON_MODE):
+                    lexicon_mode=DEFAULT_LEXICON_MODE, player_ids=None,
+                    display_names=None):
         if preset not in PRESETS:
             raise MoveError("BAD_PRESET", "непознат пресет")
         lexicon_mode = normalize_lexicon_mode(lexicon_mode)
@@ -547,8 +631,10 @@ class OnlineStore:
         game = Game(2, seed=seed, mode=lexicon_mode, word_status=status,
                     bag_tiles=scaled_bag(tiles) if tiles else None)
         names = (names or ["Играч 1", "Играч 2"])[:2]
+        display_names = (display_names or names)[:2]
+        player_ids = (player_ids or [])[:2]
         for p, n in zip(game.players, names):
-            p.name = (n or p.name).strip()[:20] or p.name
+            p.name = clean_player_name(n, p.name)
         game_id = secrets.token_urlsafe(9)
         token0 = secrets.token_urlsafe(18)
         token1 = secrets.token_urlsafe(18)
@@ -559,16 +645,63 @@ class OnlineStore:
                 (game_id, token0, token1, preset,
                  json.dumps(game.snapshot(), ensure_ascii=False),
                  json.dumps(None), now, now))
+            for index, player in enumerate(game.players):
+                player_id = clean_player_id(player_ids[index] if index < len(player_ids) else "")
+                display_name = clean_player_name(
+                    display_names[index] if index < len(display_names) else player.name,
+                    player.name)
+                self._upsert_game_player(game_id, index, player_id, display_name, now)
             self.con.commit()
         return {"gameId": game_id, "tokens": [token0, token1]}
 
     def _row(self, game_id):
         row = self.con.execute(
-            "SELECT id, token0, token1, preset, snapshot, last_move, updated_at "
+            "SELECT id, token0, token1, preset, snapshot, last_move, updated_at, created_at "
             "FROM games WHERE id = ?", (game_id,)).fetchone()
         if not row:
             raise MoveError("GAME_NOT_FOUND")
         return row
+
+    def _upsert_game_player(self, game_id, player_index, player_id, display_name, now=None):
+        now = now if now is not None else time.time()
+        display_name = clean_player_name(display_name, f"Играч {player_index + 1}")
+        current = self.con.execute(
+            "SELECT player_id, display_name FROM game_players "
+            "WHERE game_id = ? AND player_index = ?",
+            (game_id, int(player_index))).fetchone()
+        if current:
+            next_player_id = clean_player_id(player_id) or str(current[0] or "")
+            self.con.execute(
+                "UPDATE game_players SET player_id = ?, display_name = ?, updated_at = ? "
+                "WHERE game_id = ? AND player_index = ?",
+                (next_player_id, display_name, now, game_id, int(player_index)))
+        else:
+            self.con.execute(
+                "INSERT INTO game_players VALUES (?, ?, ?, ?, ?)",
+                (game_id, int(player_index), clean_player_id(player_id),
+                 display_name, now))
+
+    def _game_player_meta(self, game_id, game):
+        rows = {}
+        cursor = self.con.execute(
+            "SELECT player_index, player_id, display_name FROM game_players "
+            "WHERE game_id = ?", (game_id,))
+        while True:
+            row = cursor.fetchone()
+            if row is None:
+                break
+            rows[int(row[0])] = {"playerId": str(row[1] or ""),
+                                 "name": clean_player_name(row[2], f"Играч {int(row[0]) + 1}")}
+        out = []
+        for index, player in enumerate(game.players):
+            meta = rows.get(index, {})
+            out.append({
+                "index": index,
+                "playerId": meta.get("playerId") or f"game:{game_id}:{index}",
+                "name": meta.get("name") or player.name,
+                "score": int(player.score),
+            })
+        return out
 
     @staticmethod
     def _player_index(row, token):
@@ -590,6 +723,104 @@ class OnlineStore:
             "UPDATE games SET snapshot = ?, last_move = ?, updated_at = ? WHERE id = ?",
             (json.dumps(game.snapshot(), ensure_ascii=False),
              json.dumps(last_move, ensure_ascii=False), time.time(), game_id))
+        self.con.commit()
+
+    def _record_event(self, game_id, player_index, player_name, action,
+                      words=None, score=0, bingo=False):
+        self.con.execute(
+            "INSERT INTO game_events "
+            "(game_id, player_index, player_name, action, words, score, bingo, created_at) "
+            "VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+            (game_id, int(player_index), clean_player_name(player_name),
+             action, json.dumps(words or [], ensure_ascii=False), int(score),
+             1 if bingo else 0, time.time()))
+
+    def _player_bingos(self, game_id):
+        out = {}
+        cursor = self.con.execute(
+            "SELECT player_index, SUM(bingo) FROM game_events "
+            "WHERE game_id = ? GROUP BY player_index", (game_id,))
+        while True:
+            row = cursor.fetchone()
+            if row is None:
+                break
+            out[int(row[0])] = int(row[1] or 0)
+        return out
+
+    def _update_player_stats(self, player, result, best_word, bingos):
+        existing = self.con.execute(
+            "SELECT games, wins, losses, ties, total_score, best_game_score, "
+            "best_word, best_word_score, bingos FROM player_stats WHERE player_id = ?",
+            (player["playerId"],)).fetchone()
+        wins = 1 if result == "win" else 0
+        losses = 1 if result == "loss" else 0
+        ties = 1 if result == "tie" else 0
+        best_word_text = best_word["word"] if best_word else None
+        best_word_score = int(best_word["score"]) if best_word else 0
+        if existing:
+            games = int(existing[0]) + 1
+            total_score = int(existing[4]) + int(player["score"])
+            best_game_score = max(int(existing[5]), int(player["score"]))
+            if int(existing[7] or 0) > best_word_score:
+                best_word_text = existing[6]
+                best_word_score = int(existing[7] or 0)
+            self.con.execute(
+                "UPDATE player_stats SET display_name = ?, games = ?, wins = ?, "
+                "losses = ?, ties = ?, total_score = ?, best_game_score = ?, "
+                "best_word = ?, best_word_score = ?, bingos = ?, updated_at = ? "
+                "WHERE player_id = ?",
+                (player["name"], games, int(existing[1]) + wins,
+                 int(existing[2]) + losses, int(existing[3]) + ties, total_score,
+                 best_game_score, best_word_text, best_word_score,
+                 int(existing[8] or 0) + int(bingos), time.time(), player["playerId"]))
+        else:
+            self.con.execute(
+                "INSERT INTO player_stats VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                (player["playerId"], player["name"], 1, wins, losses, ties,
+                 int(player["score"]), int(player["score"]), best_word_text,
+                 best_word_score, int(bingos), time.time()))
+
+    def _record_completion_if_needed(self, row, game, last_move):
+        if not game.over:
+            return
+        game_id = row[0]
+        if self.con.execute(
+                "SELECT game_id FROM completed_games WHERE game_id = ?",
+                (game_id,)).fetchone():
+            return
+        players = self._game_player_meta(game_id, game)
+        standings = game.standings()
+        top_score = standings[0][1] if standings else 0
+        winners = [name for name, score in standings if score == top_score]
+        score_values = sorted((p["score"] for p in players), reverse=True)
+        score_margin = score_values[0] - score_values[1] if len(score_values) > 1 else 0
+        winner_name = winners[0] if len(winners) == 1 else ""
+        winner = next((p for p in players if p["name"] == winner_name), None)
+        best_word = game.best_word or None
+        bingos = self._player_bingos(game_id)
+        completed_at = time.time()
+        self.con.execute(
+            "INSERT INTO completed_games VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            (game_id, row[3], normalize_lexicon_mode(game.mode),
+             json.dumps(players, ensure_ascii=False),
+             json.dumps(standings, ensure_ascii=False),
+             winner["playerId"] if winner else None, winner_name,
+             json.dumps(best_word, ensure_ascii=False),
+             len(game.history), sum(bingos.values()), score_values[0] if score_values else 0,
+             score_margin, json.dumps(game.snapshot(), ensure_ascii=False),
+             json.dumps(last_move, ensure_ascii=False), row[7], completed_at))
+        for player in players:
+            if len(winners) != 1:
+                result = "tie"
+            else:
+                result = "win" if player["name"] == winner_name else "loss"
+            self.con.execute(
+                "INSERT INTO completed_players VALUES (?, ?, ?, ?, ?, ?)",
+                (game_id, player["index"], player["playerId"], player["name"],
+                 player["score"], result))
+            player_best = best_word if best_word and best_word.get("player") == player["name"] else None
+            self._update_player_stats(player, result, player_best,
+                                      bingos.get(player["index"], 0))
         self.con.commit()
 
     def active_games(self):
@@ -629,6 +860,138 @@ class OnlineStore:
                 })
             return out
 
+    def player_active_games(self, entries, player_id="", display_name=""):
+        player_id = clean_player_id(player_id)
+        display_name = clean_player_name(display_name, "Играч")
+        active = []
+        missing = []
+        with self.lock:
+            for entry in entries[:50]:
+                game_id = str(entry.get("gameId") or entry.get("game") or "")
+                token = str(entry.get("token") or "")
+                if not game_id or not token:
+                    continue
+                try:
+                    row = self._row(game_id)
+                    player_index = self._player_index(row, token)
+                except MoveError:
+                    missing.append(game_id)
+                    continue
+                if player_id:
+                    self._upsert_game_player(game_id, player_index, player_id, display_name)
+                    self.con.commit()
+                game = self._load_game(row)
+                if game.over:
+                    continue
+                last_move = json.loads(row[5]) if row[5] else None
+                active.append({
+                    "gameId": game_id,
+                    "playerIndex": player_index,
+                    "preset": row[3],
+                    "presetLabel": PRESETS.get(row[3], PRESETS["klasik"])["label"],
+                    "lexiconMode": normalize_lexicon_mode(game.mode),
+                    "lexicon": LEXICONS[normalize_lexicon_mode(game.mode)]["label"],
+                    "players": [{"name": p.name, "score": p.score}
+                                for p in game.players],
+                    "currentIndex": game.turn_index,
+                    "canAct": game.turn_index == player_index,
+                    "lastMove": last_move,
+                    "createdAt": row[7],
+                    "updatedAt": row[6],
+                })
+        return {"ok": True, "activeGames": active, "missingGameIds": missing}
+
+    def player_history(self, player_id):
+        player_id = clean_player_id(player_id)
+        if not player_id:
+            return {"ok": True, "games": []}
+        games = []
+        with self.lock:
+            cursor = self.con.execute(
+                "SELECT cg.game_id, cg.preset, cg.lexicon_mode, cg.players, "
+                "cg.standings, cg.winner_name, cg.best_word, cg.move_count, "
+                "cg.bingo_count, cg.highest_score, cg.score_margin, cg.completed_at, "
+                "cp.result, cp.score "
+                "FROM completed_games cg JOIN completed_players cp ON cg.game_id = cp.game_id "
+                "WHERE cp.player_id = ? ORDER BY cg.completed_at DESC LIMIT 50",
+                (player_id,))
+            while True:
+                row = cursor.fetchone()
+                if row is None:
+                    break
+                games.append({
+                    "gameId": row[0],
+                    "preset": row[1],
+                    "presetLabel": PRESETS.get(row[1], PRESETS["klasik"])["label"],
+                    "lexiconMode": row[2],
+                    "players": json.loads(row[3]),
+                    "standings": json.loads(row[4]),
+                    "winnerName": row[5],
+                    "bestWord": json.loads(row[6]) if row[6] else None,
+                    "moveCount": int(row[7]),
+                    "bingoCount": int(row[8]),
+                    "highestScore": int(row[9]),
+                    "scoreMargin": int(row[10]),
+                    "completedAt": row[11],
+                    "result": row[12],
+                    "myScore": int(row[13]),
+                })
+        return {"ok": True, "games": games}
+
+    def leaderboard(self):
+        def rows(sql, params=()):
+            out = []
+            cursor = self.con.execute(sql, params)
+            while True:
+                row = cursor.fetchone()
+                if row is None:
+                    break
+                out.append(row)
+            return out
+
+        with self.lock:
+            highest_scores = [{
+                "name": row[1], "score": int(row[2]),
+            } for row in rows(
+                "SELECT player_id, display_name, best_game_score FROM player_stats "
+                "ORDER BY best_game_score DESC, wins DESC LIMIT 10")]
+            best_words = [{
+                "name": row[1], "word": row[2], "score": int(row[3]),
+            } for row in rows(
+                "SELECT player_id, display_name, best_word, best_word_score FROM player_stats "
+                "WHERE best_word_score > 0 ORDER BY best_word_score DESC LIMIT 10")]
+            most_wins = [{
+                "name": row[1], "wins": int(row[2]), "games": int(row[3]),
+            } for row in rows(
+                "SELECT player_id, display_name, wins, games FROM player_stats "
+                "ORDER BY wins DESC, games ASC LIMIT 10")]
+            best_win_rate = [{
+                "name": row[1], "wins": int(row[2]), "games": int(row[3]),
+                "winRate": round(float(row[2]) / float(row[3]), 3) if int(row[3]) else 0,
+            } for row in rows(
+                "SELECT player_id, display_name, wins, games FROM player_stats "
+                "WHERE games >= 2 ORDER BY (wins * 1.0 / games) DESC, wins DESC LIMIT 10")]
+            most_bingos = [{
+                "name": row[1], "bingos": int(row[2]),
+            } for row in rows(
+                "SELECT player_id, display_name, bingos FROM player_stats "
+                "ORDER BY bingos DESC, wins DESC LIMIT 10")]
+            biggest_margins = [{
+                "gameId": row[0], "winner": row[1], "margin": int(row[2]),
+                "completedAt": row[3],
+            } for row in rows(
+                "SELECT game_id, winner_name, score_margin, completed_at FROM completed_games "
+                "WHERE winner_name IS NOT NULL AND winner_name != '' "
+                "ORDER BY score_margin DESC LIMIT 10")]
+        return {"ok": True, "records": {
+            "highestScore": highest_scores,
+            "bestWord": best_words,
+            "mostWins": most_wins,
+            "bestWinRate": best_win_rate,
+            "mostBingos": most_bingos,
+            "biggestMargin": biggest_margins,
+        }}
+
     def state(self, game_id, token):
         with self.lock:
             row = self._row(game_id)
@@ -660,12 +1023,17 @@ class OnlineStore:
             game = self._load_game(row)
             if game.turn_index != player_index:
                 raise MoveError("NOT_YOUR_TURN")
+            player_name = game.current.name
             result = game.play_move(placements)
             last_move = {"player": game.history[-1][0],
                          "words": [{"word": w, "score": s} for w, s in result.words],
                          "cells": [[p.row, p.col] for p in placements],
                          "score": result.score, "bingo": result.bingo}
+            self._record_event(game_id, player_index, player_name, "play",
+                               [{"word": w, "score": s} for w, s in result.words],
+                               result.score, result.bingo)
             self._save_game(game_id, game, last_move)
+            self._record_completion_if_needed(row, game, last_move)
             return {"ok": True, "score": result.score,
                     "words": [{"word": w, "score": s} for w, s in result.words],
                     "bingo": result.bingo}
@@ -677,9 +1045,13 @@ class OnlineStore:
             game = self._load_game(row)
             if game.turn_index != player_index:
                 raise MoveError("NOT_YOUR_TURN")
+            player_name = game.current.name
             game.exchange(tiles)
             last_move = {"player": game.history[-1][0], "exchange": len(tiles)}
+            self._record_event(game_id, player_index, player_name, "exchange",
+                               [], 0, False)
             self._save_game(game_id, game, last_move)
+            self._record_completion_if_needed(row, game, last_move)
             return {"ok": True}
 
     def pass_turn(self, game_id, token):
@@ -689,9 +1061,13 @@ class OnlineStore:
             game = self._load_game(row)
             if game.turn_index != player_index:
                 raise MoveError("NOT_YOUR_TURN")
+            player_name = game.current.name
             game.pass_turn()
             last_move = {"player": game.history[-1][0], "pass": True}
+            self._record_event(game_id, player_index, player_name, "pass",
+                               [], 0, False)
             self._save_game(game_id, game, last_move)
+            self._record_completion_if_needed(row, game, last_move)
             return {"ok": True}
 
     def delete_game(self, game_id, token):
@@ -774,6 +1150,8 @@ class Handler(BaseHTTPRequestHandler):
                 "onlineCreateProtected": bool(online_create_key()),
                 "blank": BLANK,
             })
+        if path == "/api/leaderboard":
+            return self._json(ONLINE.leaderboard())
         if path == "/api/health":
             return self._json({"ok": True, "service": "slovoboj"})
         # статика
@@ -814,12 +1192,19 @@ class Handler(BaseHTTPRequestHandler):
                                              data.get("playerNames"),
                                              seed=data.get("seed"),
                                              lexicon_mode=data.get("lexiconMode",
-                                                                   DEFAULT_LEXICON_MODE))
+                                                                   DEFAULT_LEXICON_MODE),
+                                             player_ids=data.get("playerIds"),
+                                             display_names=data.get("displayNames"))
                 links = self._online_links(created["gameId"], created["tokens"])
                 return self._json({"ok": True, "gameId": created["gameId"],
                                    "links": links,
                                    "playerLinks": [{"player": i, "url": link}
                                                    for i, link in enumerate(links)]})
+            if self.path == "/api/player/active-games":
+                return self._json(ONLINE.player_active_games(
+                    data.get("games") or [], data.get("playerId"), data.get("displayName")))
+            if self.path == "/api/player/history":
+                return self._json(ONLINE.player_history(data.get("playerId")))
             if self.path == "/api/online/admin/games":
                 require_online_admin_key(data, self.headers)
                 games = []
