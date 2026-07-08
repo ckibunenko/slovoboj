@@ -1509,9 +1509,17 @@ function renderHistoryGames(games) {
 }
 
 function recordList(title, items, formatter) {
+  items = (items || []).filter((item) => {
+    if (Object.prototype.hasOwnProperty.call(item, "score")) return Number(item.score) > 0;
+    if (Object.prototype.hasOwnProperty.call(item, "wins")) return Number(item.wins) > 0;
+    if (Object.prototype.hasOwnProperty.call(item, "winRate")) return Number(item.winRate) > 0;
+    if (Object.prototype.hasOwnProperty.call(item, "bingos")) return Number(item.bingos) > 0;
+    if (Object.prototype.hasOwnProperty.call(item, "margin")) return Number(item.margin) > 0;
+    return true;
+  });
   const body = items.length
     ? items.map((item, i) => `<li><span>${i + 1}</span>${formatter(item)}</li>`).join("")
-    : "<li><span>–</span><em>Још нема података</em></li>";
+    : "<li class=\"record-empty\"><span>–</span><em>Још нема података</em></li>";
   return `<section class="record-card"><h3>${escapeHtml(title)}</h3><ol>${body}</ol></section>`;
 }
 

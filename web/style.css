@@ -445,30 +445,44 @@ body.is-fullscreen #board {
 }
 
 .profile-card {
-  width: min(920px, calc(100vw - 28px));
-  max-height: min(86vh, 760px);
+  width: min(760px, calc(100vw - 28px));
+  max-height: min(84vh, 720px);
   overflow: auto;
+  padding: 26px;
 }
 .profile-summary {
-  display: flex; align-items: end; justify-content: space-between; gap: 12px;
-  margin: 8px 0 12px;
+  display: grid; grid-template-columns: minmax(220px, 360px) minmax(0, 1fr);
+  align-items: end; gap: 14px;
+  margin: 6px 0 18px;
 }
-.profile-summary label { flex: 1; margin: 0; }
-.profile-summary span { color: #857e6c; font-size: .82rem; white-space: nowrap; }
+.profile-summary label { margin: 0; }
+.profile-summary input { height: 40px; font-size: .95rem; }
+.profile-summary span {
+  color: #857e6c; font-size: .78rem; white-space: nowrap;
+  justify-self: end; padding-bottom: 10px;
+}
 .profile-tabs {
   display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
   background: #f4efe6; border: 1px solid var(--cell-border);
-  border-radius: 9px; padding: 5px; margin: 8px 0 12px;
+  border-radius: 10px; padding: 4px; margin: 8px 0 18px;
 }
-.profile-tabs button { border: 0; background: transparent; color: #6d675a; }
+.profile-tabs button {
+  border: 0; background: transparent; color: #6d675a;
+  min-height: 42px; padding: 8px 10px; border-radius: 8px;
+  box-shadow: none;
+}
 .profile-tabs button.active {
   background: #fff; color: var(--accent);
   box-shadow: 0 1px 4px rgba(58,45,19,.12);
 }
+.profile-tabs button:focus-visible {
+  outline: 2px solid rgba(232,163,61,.75);
+  outline-offset: -4px;
+}
 .profile-content { display: grid; gap: 10px; }
 .profile-empty, .profile-loading {
   background: #fffaf0; border: 1px dashed #dacaa7; border-radius: 9px;
-  padding: 16px; color: #6d675a;
+  padding: 14px 16px; color: #6d675a;
 }
 .profile-empty p { margin-top: 4px; }
 .profile-game {
@@ -497,11 +511,11 @@ body.is-fullscreen #board {
   background: #fff4d6; border-radius: 999px; padding: 3px 8px;
 }
 .records-grid {
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;
 }
 .record-card {
   background: #fff; border: 1px solid var(--cell-border);
-  border-radius: 10px; padding: 12px;
+  border-radius: 10px; padding: 14px;
 }
 .record-card h3 {
   font-size: .82rem; text-transform: uppercase; color: #857e6c;
@@ -511,6 +525,9 @@ body.is-fullscreen #board {
 .record-card li {
   display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 8px;
   align-items: center; color: #6d675a;
+}
+.record-card li.record-empty {
+  grid-template-columns: 28px minmax(0, 1fr);
 }
 .record-card li > span:first-child {
   width: 24px; height: 24px; border-radius: 50%; display: inline-flex;

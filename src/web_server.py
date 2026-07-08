@@ -954,7 +954,7 @@ class OnlineStore:
                 "name": row[1], "score": int(row[2]),
             } for row in rows(
                 "SELECT player_id, display_name, best_game_score FROM player_stats "
-                "ORDER BY best_game_score DESC, wins DESC LIMIT 10")]
+                "WHERE best_game_score > 0 ORDER BY best_game_score DESC, wins DESC LIMIT 10")]
             best_words = [{
                 "name": row[1], "word": row[2], "score": int(row[3]),
             } for row in rows(
@@ -964,7 +964,7 @@ class OnlineStore:
                 "name": row[1], "wins": int(row[2]), "games": int(row[3]),
             } for row in rows(
                 "SELECT player_id, display_name, wins, games FROM player_stats "
-                "ORDER BY wins DESC, games ASC LIMIT 10")]
+                "WHERE wins > 0 ORDER BY wins DESC, games ASC LIMIT 10")]
             best_win_rate = [{
                 "name": row[1], "wins": int(row[2]), "games": int(row[3]),
                 "winRate": round(float(row[2]) / float(row[3]), 3) if int(row[3]) else 0,
@@ -975,13 +975,13 @@ class OnlineStore:
                 "name": row[1], "bingos": int(row[2]),
             } for row in rows(
                 "SELECT player_id, display_name, bingos FROM player_stats "
-                "ORDER BY bingos DESC, wins DESC LIMIT 10")]
+                "WHERE bingos > 0 ORDER BY bingos DESC, wins DESC LIMIT 10")]
             biggest_margins = [{
                 "gameId": row[0], "winner": row[1], "margin": int(row[2]),
                 "completedAt": row[3],
             } for row in rows(
                 "SELECT game_id, winner_name, score_margin, completed_at FROM completed_games "
-                "WHERE winner_name IS NOT NULL AND winner_name != '' "
+                "WHERE winner_name IS NOT NULL AND winner_name != '' AND score_margin > 0 "
                 "ORDER BY score_margin DESC LIMIT 10")]
         return {"ok": True, "records": {
             "highestScore": highest_scores,
