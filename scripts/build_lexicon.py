@@ -47,6 +47,7 @@ RAW = ROOT / "data" / "lexicon" / "raw"
 PROCESSED = ROOT / "data" / "lexicon" / "processed"
 OVERRIDES = ROOT / "data" / "lexicon" / "overrides"
 OUT = ROOT / "data" / "lexicon"
+REPORTS = ROOT / "reports"
 
 MIN_LEN = 2
 FREQ_RANK_LIMIT = 5000
@@ -100,6 +101,29 @@ def load_overrides():
     return additions, removals, vulgar, homograph
 
 
+def load_short_word_decisions():
+    """Учитава ручно валидиране 2-3 словне речи као allow/deny листу."""
+    path = REPORTS / "short-word-decisions-v1.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    keep = set()
+    remove = set()
+    for item in data.get("items", []):
+        word = to_canonical(item.get("word", ""))
+        decision = item.get("decision")
+        if len(word) not in (2, 3):
+            raise SystemExit(f"{path}: кратка реч мора имати 2-3 слова: {item!r}")
+        if decision == "keep":
+            keep.add(word)
+        elif decision == "remove":
+            remove.add(word)
+        else:
+            raise SystemExit(f"{path}: непозната одлука {decision!r} за {word}")
+    overlap = keep & remove
+    if overlap:
+        raise SystemExit(f"{path}: конфликт keep/remove за {sorted(overlap)[:20]}")
+    return keep, remove
+
+
 def titlecase_twins(dic_path):
     """Ћириличне леме малим словом које у извору постоје и као Titlecase.
 
@@ -147,6 +171,7 @@ def main():
     PROCESSED.mkdir(parents=True, exist_ok=True)
     sfx, pfx = parse_aff(RAW / "sr.aff")
     additions, removals, vulgar_entries, homograph = load_overrides()
+    short_keep, short_remove = load_short_word_decisions()
     vulgar_lemmas = {nfc(e["lemma"]) for e in vulgar_entries}
     removal_lemmas = {nfc(e["lemma"]) for e in removals if e.get("lemma")}
     removal_words = {to_canonical(e["word"]) for e in removals if e.get("word")}
@@ -245,8 +270,17 @@ def main():
     review_forms |= removal_words
     review_forms -= forms_clean
 
+    # Aleksandrova ручна ревизија свих 2-3 словних речи је ауторитативна.
+    # Ово намерно има јачи приоритет од titlecase/homograph heuristike.
+    forms_clean |= short_keep
+    forms_clean -= short_remove
+    forms_amb -= short_keep | short_remove
+    review_forms |= short_remove
+    review_forms -= short_keep
+
     competition = forms_clean
     home_beta = forms_clean | forms_amb
+    forms_amb = home_beta - competition
 
     # review кандидати: честе речи са фреквенцијске листе које нису нигде
     freq_missing = {}
@@ -311,7 +345,9 @@ def main():
         },
         "overrides": {"additions": len(additions), "removals": len(removals),
                       "removal_lemmas": sorted(removal_lemmas),
-                      "vulgar_lemmas": sorted(vulgar_lemmas)},
+                      "vulgar_lemmas": sorted(vulgar_lemmas),
+                      "short_word_keep": len(short_keep),
+                      "short_word_remove": len(short_remove)},
     }
     (PROCESSED / "build-stats-v1.json").write_text(
         json.dumps(stats, ensure_ascii=False, indent=2), encoding="utf-8")

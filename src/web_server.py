@@ -46,6 +46,9 @@ ONLINE_DB = Path(os.environ.get(
 LOCAL_REFERENCE_LEXICON_DB = Path(os.environ.get(
     "SLOVOBOJ_LOCAL_REFERENCE_LEXICON_DB",
     LOCAL_DIR / "lexicon" / "local-reference-filtered-v1" / "lexicon.sqlite"))
+PRAVI_RECNIK_DB = Path(os.environ.get(
+    "SLOVOBOJ_PRAVI_RECNIK_DB",
+    LOCAL_DIR / "lexicon" / "pravi-recnik" / "lexicon.sqlite"))
 LEXICON_MANIFEST = ROOT / "data" / "lexicon" / "manifest.json"
 TURSO_DATABASE_URL = os.environ.get("TURSO_DATABASE_URL", "").strip()
 TURSO_AUTH_TOKEN = os.environ.get("TURSO_AUTH_TOKEN", "").strip()
@@ -79,9 +82,25 @@ def count_label(count):
 
 
 STANDARD_WORD_COUNT = lexicon_sqlite_word_count(LOCAL_REFERENCE_LEXICON_DB)
+PRAVI_WORD_COUNT = lexicon_sqlite_word_count(PRAVI_RECNIK_DB)
 STRICT_WORD_COUNT = manifest_artifact_entries("competition")
 BETA_WORD_COUNT = manifest_artifact_entries("home_beta")
 LEXICONS = {
+    "pravi": {
+        "label": "Прави речник",
+        "badge": "речник: Прави",
+        "short": "Локални речник из Матице",
+        "description": ("Локални речник направљен из приватног PDF-а Речника "
+                        "српскога језика Матице српске. Садржи све издвојене "
+                        "играчке одреднице и поуздано генерисане облике за њих, "
+                        "без властитих имена и скраћеница; артефакт је само за "
+                        "овај уређај."),
+        "beta": False,
+        "localOnly": True,
+        "available": PRAVI_RECNIK_DB.exists(),
+        "wordCount": PRAVI_WORD_COUNT,
+        "wordCountLabel": count_label(PRAVI_WORD_COUNT),
+    },
     "standard": {
         "label": "standard",
         "badge": "речник: standard",
@@ -128,11 +147,14 @@ LEGACY_LEXICON_ALIASES = {
     "home_beta": "beta",
 }
 ENGINE_LEXICON_MODES = {
+    "pravi": "pravi",
     "standard": "standard",
     "strict": "competition",
     "beta": "home",
 }
-DEFAULT_LEXICON_MODE = "standard" if LEXICONS["standard"]["available"] else "strict"
+DEFAULT_LEXICON_MODE = ("pravi" if LEXICONS["pravi"]["available"]
+                        else "standard" if LEXICONS["standard"]["available"]
+                        else "strict")
 
 PRESETS = {
     "klasik": {"label": "Класик (100+2)", "tiles": None},
@@ -237,7 +259,9 @@ def word_status_for_mode(mode):
     mode = normalize_lexicon_mode(mode)
     cache_key = mode
     if cache_key not in WORD_STATUS_CACHE:
-        if mode == "standard":
+        if mode == "pravi":
+            WORD_STATUS_CACHE[cache_key] = SqliteWordStatus(PRAVI_RECNIK_DB)
+        elif mode == "standard":
             WORD_STATUS_CACHE[cache_key] = SqliteWordStatus(LOCAL_REFERENCE_LEXICON_DB)
         else:
             WORD_STATUS_CACHE[cache_key] = SqliteWordStatus()

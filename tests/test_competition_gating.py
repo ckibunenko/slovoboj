@@ -108,8 +108,19 @@ class TestHomographPolicy(unittest.TestCase):
 
     def test_general_word_not_blocked_by_toponym_twin(self):
         # општа реч се НЕ блокира само зато што постоји истоимени топоним
-        for w in ("град", "земља", "поље", "река", "сунце"):
+        for w in ("град", "земља", "поље", "река", "сунце", "рак", "раке", "југ"):
             self.assertTrue(validate_word(w, mode="competition").isValid, w)
+
+    def test_short_word_manual_decisions_are_authoritative(self):
+        path = ROOT / "reports" / "short-word-decisions-v1.json"
+        items = json.loads(path.read_text(encoding="utf-8"))["items"]
+        for item in items:
+            word = item["word"]
+            result = validate_word(word, mode="competition")
+            if item["decision"] == "keep":
+                self.assertTrue(result.isValid, f"{word}: {result.reasonCode}")
+            else:
+                self.assertFalse(result.isValid, word)
 
     def test_ktetic_adjectives_allowed(self):
         for w in ("српски", "амерички", "београдски", "дунавски"):

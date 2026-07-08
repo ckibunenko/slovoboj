@@ -3,12 +3,12 @@
   "policy_version": "competition-hardening-v1",
   "set": "review_required",
   "description": "Уноси који чекају лексикографску одлуку. НИКАД нису валидни у competition режиму; 'homeAllowed': true значи да су облици леме привремено играбилни САМО у home_beta režimu. Одлука се доноси искључиво кроз overrides/homograph-decisions или removals.",
-  "form_index_count": 1689,
+  "form_index_count": 1688,
   "full_forms": {
     "path": "data/lexicon/processed/review-required-forms-v1.txt.gz",
-    "entries": 1689,
-    "sha256_uncompressed": "9a6f1485e34466fd82c378d6faf5218715a85295a8a3fd207e9f5de55e51a276",
-    "sha256_gzip": "a727ba56e9252e43f832440767b6b46973c9f07657a28730460931d2df58f87a"
+    "entries": 1688,
+    "sha256_uncompressed": "ce77f6bbbc46d7870149b34be69867cc755305fe8bd710d481e5ab7d26f1cc4f",
+    "sha256_gzip": "39336977d1ceb6738e552e602518f2cea8f757a9e0e5f75ee247fd52e292c069"
   },
   "sections": {
     "removed_or_confirmed_proper": {
@@ -159,7 +159,7 @@
     },
     "ambiguous_homographs_pending": {
       "description": "хомографи без одлуке — облици играбилни само у home_beta; детекција: мала лема + Titlecase близанац у извору",
-      "entry_count": 7332,
+      "entry_count": 7330,
       "entries": [
         {
           "word": "А",
@@ -51332,16 +51332,6 @@
           "homeAllowed": true
         },
         {
-          "word": "РАК",
-          "scope": "lemma_paradigm",
-          "reason": "POSSIBLE_PROPER_NOUN",
-          "source": "hunspell",
-          "detectedBy": "titlecase-twin-heuristic",
-          "reviewPriority": "medium",
-          "competitionAllowed": false,
-          "homeAllowed": true
-        },
-        {
           "word": "РАКА",
           "scope": "lemma_paradigm",
           "reason": "POSSIBLE_PROPER_NOUN",
@@ -72153,16 +72143,6 @@
         },
         {
           "word": "ЈУАН",
-          "scope": "lemma_paradigm",
-          "reason": "POSSIBLE_PROPER_NOUN",
-          "source": "hunspell",
-          "detectedBy": "titlecase-twin-heuristic",
-          "reviewPriority": "medium",
-          "competitionAllowed": false,
-          "homeAllowed": true
-        },
-        {
-          "word": "ЈУГ",
           "scope": "lemma_paradigm",
           "reason": "POSSIBLE_PROPER_NOUN",
           "source": "hunspell",

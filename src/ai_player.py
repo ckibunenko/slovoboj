@@ -36,6 +36,17 @@ def normalize_difficulty(difficulty):
 
 
 def load_sig_words(mode="home"):
+    if mode == "pravi":
+        path = ROOT / ".local" / "lexicon" / "pravi-recnik" / "accepted-pravi-recnik.txt.gz"
+        if path.exists():
+            sig = defaultdict(list)
+            with gzip.open(path, "rt", encoding="utf-8") as f:
+                for line in f:
+                    word = line.strip()
+                    if 2 <= len(word) <= MAX_SPAN:
+                        sig["".join(sorted(word))].append(word)
+            return dict(sig)
+
     names = ["accepted-competition-v1.txt.gz"]
     if mode in ("home", "beta"):
         names.append("home-beta-only-forms-v1.txt.gz")

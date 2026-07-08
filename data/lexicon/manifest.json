@@ -34,21 +34,21 @@
   "artifacts": {
     "competition": {
       "path": "data/lexicon/processed/accepted-competition-v1.txt.gz",
-      "entries": 2316323,
-      "sha256_uncompressed": "7623529092b5489b21a59719fb60d526d79b27ca3c315a7c4e6eebaa3136d6c9",
-      "sha256_gzip": "9a2fd418338b70a85c8120aaa65224a1b2fb81d71064bc453c3e3a781541abab"
+      "entries": 2316410,
+      "sha256_uncompressed": "0d85e8be6a9e980ef330dd5b398d521150805ae1e4401b493691aad1232237ae",
+      "sha256_gzip": "36b8d5c047646053307ac1a3bfd37a30c94339dd7f893fb36b4cf71644ede1a6"
     },
     "home_beta": {
       "path": "data/lexicon/processed/accepted-home-beta-v1.txt.gz",
-      "entries": 2353328,
-      "sha256_uncompressed": "2f49a2301ea1a375da9475d94b61ebf4245b413a9f54e82c344cd17324f23b16",
-      "sha256_gzip": "3e3c705c4b72c37abbfc944cd6f9808ee88ee83dc62f19492ce8fca8331b2bee"
+      "entries": 2353329,
+      "sha256_uncompressed": "f0a5f4aae34f65b62203b4623d430e2b6a5de2ff072a031668a8da6b4913d549",
+      "sha256_gzip": "6a706298425f6cb2f9ed1b1a40178f65c81cc7cc488da4bb57aaf79a2db88914"
     },
     "home_beta_only": {
       "path": "data/lexicon/processed/home-beta-only-forms-v1.txt.gz",
-      "entries": 37005,
-      "sha256_uncompressed": "c29c431cd45ca0f9e6f06c623482167ddc3d4e1358667a8d4dfadb02bc3821de",
-      "sha256_gzip": "848b9c6d6ce26e0f893cc7353eb810f4c82f3c870f4326014a1f8cddf5b01fb2"
+      "entries": 36919,
+      "sha256_uncompressed": "161cc233bba217e937667a531961dc503f353386c73511276205c0ca142c786d",
+      "sha256_gzip": "02b344788fbdf83ba422f3480437a499728f7923ec3c04447084f3f260f9210c"
     },
     "vulgar_flagged": {
       "path": "data/lexicon/processed/vulgar-flagged-v1.txt.gz",
@@ -58,9 +58,9 @@
     },
     "review_required_forms": {
       "path": "data/lexicon/processed/review-required-forms-v1.txt.gz",
-      "entries": 1689,
-      "sha256_uncompressed": "9a6f1485e34466fd82c378d6faf5218715a85295a8a3fd207e9f5de55e51a276",
-      "sha256_gzip": "a727ba56e9252e43f832440767b6b46973c9f07657a28730460931d2df58f87a"
+      "entries": 1688,
+      "sha256_uncompressed": "ce77f6bbbc46d7870149b34be69867cc755305fe8bd710d481e5ab7d26f1cc4f",
+      "sha256_gzip": "39336977d1ceb6738e552e602518f2cea8f757a9e0e5f75ee247fd52e292c069"
     }
   },
   "stats": {
@@ -75,21 +75,21 @@
     },
     "accepted_lemmas": 185347,
     "hunspell_generated_forms_total": 2355086,
-    "accepted_competition": 2316323,
-    "accepted_home_beta": 2353328,
-    "home_beta_only": 37005,
+    "accepted_competition": 2316410,
+    "accepted_home_beta": 2353329,
+    "home_beta_only": 36919,
     "vulgar_flagged": 69,
-    "review_required_forms": 1689,
+    "review_required_forms": 1688,
     "review_frequent_missing": 231,
-    "ambiguous_lemmas_pending": 7332,
+    "ambiguous_lemmas_pending": 7330,
     "homograph_decisions": {
-      "GENERAL_WORD_CONFIRMED": 100,
+      "GENERAL_WORD_CONFIRMED": 102,
       "PROPER_NOUN_CONFIRMED": 4,
-      "AMBIGUOUS_NEEDS_REVIEW_default": 7332
+      "AMBIGUOUS_NEEDS_REVIEW_default": 7330
     },
     "overrides": {
-      "additions": 36,
-      "removals": 1407,
+      "additions": 37,
+      "removals": 1406,
       "removal_lemmas": [
         "америка",
         "београд",
@@ -106,7 +106,9 @@
         "курац",
         "пичка",
         "јебати"
-      ]
+      ],
+      "short_word_keep": 891,
+      "short_word_remove": 359
     }
   }
 }

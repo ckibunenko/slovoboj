@@ -17,6 +17,7 @@ CLI:
     python3 src/word_validator.py Beograd --mode strict
 """
 import json
+import os
 import sqlite3
 import sys
 from dataclasses import dataclass, field
@@ -30,8 +31,11 @@ from serbian_text import (cyrillic_to_latin, detect_script, has_foreign_letters,
 LEXICON_VERSION = "serbian-game-lexicon-v1"
 POLICY_VERSION = "competition-hardening-v1"
 DEFAULT_DB = Path(__file__).resolve().parent.parent / "data" / "lexicon" / "processed" / "lexicon-v1.sqlite"
+PRAVI_RECNIK_DB = Path(os.environ.get(
+    "SLOVOBOJ_PRAVI_RECNIK_DB",
+    Path(__file__).resolve().parent.parent / ".local" / "lexicon" / "pravi-recnik" / "lexicon.sqlite"))
 MIN_LEN = 2
-MODES = ("home", "competition", "standard", "strict", "beta")
+MODES = ("home", "competition", "standard", "strict", "beta", "pravi")
 
 REASONS = {
     "VALID": "Реч постоји у активном лексикону.",
@@ -116,6 +120,7 @@ class InMemoryLexicon:
 
 
 _default_lexicon = None
+_pravi_lexicon = None
 
 
 def _get_default_lexicon():
@@ -123,6 +128,13 @@ def _get_default_lexicon():
     if _default_lexicon is None:
         _default_lexicon = SqliteLexicon()
     return _default_lexicon
+
+
+def _get_pravi_lexicon():
+    global _pravi_lexicon
+    if _pravi_lexicon is None:
+        _pravi_lexicon = SqliteLexicon(PRAVI_RECNIK_DB)
+    return _pravi_lexicon
 
 
 def _accepts(status, mode, allow_vulgar):
@@ -147,7 +159,7 @@ def validate_word(word: str, mode: str = "competition", input_script: str = "aut
     """
     if mode not in MODES:
         raise ValueError(f"mode мора бити један од {MODES}")
-    lex = lexicon or _get_default_lexicon()
+    lex = lexicon or (_get_pravi_lexicon() if mode == "pravi" else _get_default_lexicon())
 
     raw = word if isinstance(word, str) else ""
     normalized = nfc(raw).strip()
@@ -276,7 +288,7 @@ def main():
             mode = sys.argv[i + 1]
     if not args or args[0] == mode:
         print("употреба: python3 src/word_validator.py <реч> "
-              "[--mode standard|strict|beta] [--allow-vulgar]")
+              "[--mode pravi|standard|strict|beta] [--allow-vulgar]")
         sys.exit(2)
     r = validate_word(args[0], mode=mode, allow_vulgar=allow_vulgar)
     print(json.dumps(r.to_dict(), ensure_ascii=False, indent=2))

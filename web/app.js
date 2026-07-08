@@ -300,7 +300,38 @@ function formatWordCount(count) {
   return Number.isInteger(count) ? `${count.toLocaleString("sr-RS")} речи` : "";
 }
 
+function lexiconDescriptionText(info) {
+  if (!info) return "";
+  const base = info.short || info.description || "";
+  const count = info.wordCountLabel || formatWordCount(info.wordCount);
+  return count ? `${base} · ${count}` : base;
+}
+
+function renderLexiconChoices() {
+  const fieldset = $("lexicon-choice");
+  if (!fieldset || !CONFIG.lexicons) return;
+  const legend = fieldset.querySelector("legend");
+  fieldset.innerHTML = "";
+  if (legend) fieldset.appendChild(legend);
+  Object.entries(CONFIG.lexicons).forEach(([mode, info]) => {
+    const label = document.createElement("label");
+    const input = document.createElement("input");
+    const text = document.createElement("span");
+    const title = document.createElement("b");
+    const description = document.createElement("small");
+    input.type = "radio";
+    input.name = "lexicon-mode";
+    input.value = mode;
+    title.textContent = info.label || mode;
+    description.textContent = lexiconDescriptionText(info);
+    text.append(title, description);
+    label.append(input, text);
+    fieldset.appendChild(label);
+  });
+}
+
 function syncLexiconChoices() {
+  renderLexiconChoices();
   const defaultMode = CONFIG.defaultLexiconMode || "strict";
   let defaultInput = null;
   document.querySelectorAll('input[name="lexicon-mode"]').forEach((input) => {
@@ -313,11 +344,7 @@ function syncLexiconChoices() {
       label.title = unavailable ? "Локални речник није генерисан на овом уређају." : "";
       const small = label.querySelector("small");
       if (small) {
-        if (!small.dataset.baseText) small.dataset.baseText = small.textContent;
-        const countText = (info && info.wordCountLabel) || formatWordCount(info && info.wordCount);
-        small.textContent = countText
-          ? `${small.dataset.baseText} · ${countText}`
-          : small.dataset.baseText;
+        small.textContent = lexiconDescriptionText(info);
       }
     }
     if (input.value === defaultMode && !unavailable) defaultInput = input;

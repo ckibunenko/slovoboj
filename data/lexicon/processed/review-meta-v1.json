@@ -51313,16 +51313,6 @@
       "homeAllowed": true
     },
     {
-      "word": "РАК",
-      "scope": "lemma_paradigm",
-      "reason": "POSSIBLE_PROPER_NOUN",
-      "source": "hunspell",
-      "detectedBy": "titlecase-twin-heuristic",
-      "reviewPriority": "medium",
-      "competitionAllowed": false,
-      "homeAllowed": true
-    },
-    {
       "word": "РАКА",
       "scope": "lemma_paradigm",
       "reason": "POSSIBLE_PROPER_NOUN",
@@ -72134,16 +72124,6 @@
     },
     {
       "word": "ЈУАН",
-      "scope": "lemma_paradigm",
-      "reason": "POSSIBLE_PROPER_NOUN",
-      "source": "hunspell",
-      "detectedBy": "titlecase-twin-heuristic",
-      "reviewPriority": "medium",
-      "competitionAllowed": false,
-      "homeAllowed": true
-    },
-    {
-      "word": "ЈУГ",
       "scope": "lemma_paradigm",
       "reason": "POSSIBLE_PROPER_NOUN",
       "source": "hunspell",

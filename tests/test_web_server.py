@@ -2,6 +2,7 @@
 """Тестови hot-seat web сервера кроз прави HTTP (ephemeral порт)."""
 import json
 import os
+import sqlite3
 import sys
 import tempfile
 import threading
@@ -14,6 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 import web_server  # noqa: E402
+from serbian_text import to_canonical  # noqa: E402
 
 TMP = tempfile.TemporaryDirectory()
 SAVE_PATH = Path(TMP.name) / "hotseat-current.json"
@@ -104,10 +106,12 @@ class TestWebServer(unittest.TestCase):
         self.assertEqual(res["premiums"]["0,0"], "TW")
         self.assertIn("klasik", res["presets"])
         self.assertEqual(res["defaultLexiconMode"], web_server.DEFAULT_LEXICON_MODE)
-        self.assertEqual(next(iter(res["lexicons"])), "standard")
+        self.assertEqual(next(iter(res["lexicons"])), "pravi")
+        self.assertIn("pravi", res["lexicons"])
         self.assertIn("standard", res["lexicons"])
         self.assertIn("strict", res["lexicons"])
         self.assertIn("beta", res["lexicons"])
+        self.assertEqual(res["lexicons"]["pravi"]["label"], "Прави речник")
         self.assertEqual(res["lexicons"]["standard"]["label"], "standard")
         self.assertTrue(res["lexicons"]["beta"]["beta"])
         self.assertFalse(res["lexicons"]["strict"]["beta"])
@@ -116,6 +120,9 @@ class TestWebServer(unittest.TestCase):
         self.assertEqual(res["aiDifficulties"]["normal"]["label"], "Нормалан")
         self.assertEqual(res["aiDifficulties"]["hard"]["label"], "Јак")
         self.assertEqual(res["aiDifficulties"]["expert"]["label"], "Експерт")
+        if web_server.LEXICONS["pravi"]["available"]:
+            self.assertGreater(res["lexicons"]["pravi"]["wordCount"], 0)
+            self.assertTrue(res["lexicons"]["pravi"]["wordCountLabel"].endswith(" речи"))
         if web_server.LEXICONS["standard"]["available"]:
             self.assertGreater(res["lexicons"]["standard"]["wordCount"], 0)
             self.assertTrue(res["lexicons"]["standard"]["wordCountLabel"].endswith(" речи"))
@@ -136,7 +143,7 @@ class TestWebServer(unittest.TestCase):
         if web_server.DEFAULT_LEXICON_MODE == "beta":
             self.assertIn("BETA", st["lexiconBadge"])
         else:
-            self.assertIn(st["lexicon"], ("standard", "strict"))
+            self.assertIn(st["lexicon"], ("Прави речник", "standard", "strict"))
             self.assertFalse(st["lexiconBeta"])
 
     def test_state_history_returns_all_moves_and_play_words(self):
@@ -185,6 +192,55 @@ class TestWebServer(unittest.TestCase):
         res, status = call("/api/preview", {"placements": placements})
         self.assertEqual(status, 400)
         self.assertEqual(res["code"], "WORD_NOT_VALID")
+
+    def test_can_start_pravi_recnik_game_when_available(self):
+        if not web_server.LEXICONS["pravi"]["available"]:
+            self.skipTest("local pravi recnik is not generated")
+        res, status = call("/api/new-game",
+                           {"preset": "klasik", "playerNames": ["Ана", "Бојан"],
+                            "seed": 42, "lexiconMode": "pravi"})
+        self.assertEqual(status, 200)
+        self.assertTrue(res["ok"])
+        st, _ = call("/api/state")
+        self.assertEqual(st["lexiconMode"], "pravi")
+        self.assertEqual(st["lexicon"], "Прави речник")
+        self.assertFalse(st["lexiconBeta"])
+        placements = [
+            {"row": 7, "col": 6 + i, "letter": ch}
+            for i, ch in enumerate("ТРН")
+        ]
+        res, status = call("/api/preview", {"placements": placements})
+        self.assertEqual(status, 200)
+        self.assertTrue(res["ok"])
+        placements = [
+            {"row": 7, "col": 5 + i, "letter": ch}
+            for i, ch in enumerate("АДАМ")
+        ]
+        res, status = call("/api/preview", {"placements": placements})
+        self.assertEqual(status, 400)
+        self.assertEqual(res["code"], "WORD_NOT_VALID")
+
+    def test_pravi_recnik_short_words_follow_manual_decisions(self):
+        if not web_server.LEXICONS["pravi"]["available"]:
+            self.skipTest("local pravi recnik is not generated")
+        items = json.loads(
+            (ROOT / "reports" / "short-word-decisions-v1.json").read_text(
+                encoding="utf-8"))["items"]
+        con = sqlite3.connect(f"file:{web_server.PRAVI_RECNIK_DB}?mode=ro", uri=True)
+        try:
+            for item in items:
+                word = to_canonical(item["word"])
+                row = con.execute(
+                    "SELECT status FROM words WHERE word = ?", (word,)).fetchone()
+                if item["decision"] == "keep":
+                    self.assertEqual(row, ("ok",), word)
+                else:
+                    self.assertIsNone(row, word)
+            rows = con.execute(
+                "SELECT word FROM words WHERE length(word) IN (2, 3)").fetchall()
+            self.assertEqual(len(rows), sum(1 for i in items if i["decision"] == "keep"))
+        finally:
+            con.close()
 
     def test_beta_lexicon_accepts_beta_only_word(self):
         call("/api/new-game",

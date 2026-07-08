@@ -288,6 +288,14 @@
       "source": "стандардна граматика српског језика; manual quality gate v1",
       "type": "add_word",
       "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "word": "РАКЕ",
+      "reason": "облик опште речи рака/рак који је playtest погрешно затекао као home_beta/review; мора бити валидан у стандардној игри",
+      "date": "2026-07-07",
+      "source": "playtest примедба: РАКЕ је било погрешно одбијено као review/home_beta",
+      "type": "add_word",
+      "author": "Codex, одобрио Aleksandar"
     }
   ]
 }

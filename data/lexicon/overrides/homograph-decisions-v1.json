@@ -851,6 +851,22 @@
       "author": "Claude (Fable 5), одобрио Aleksandar"
     },
     {
+      "lemma": "рак",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица (животиња; болест); општа реч не сме бити блокирана због хомографа са властитим именом",
+      "date": "2026-07-07",
+      "source": "playtest примедба: РАК и РАКЕ су били погрешно одбијени као review/home_beta",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "lemma": "југ",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "именица (страна света); општа реч не сме бити блокирана због хомографа са властитим именом",
+      "date": "2026-07-07",
+      "source": "playtest примедба: ЈУГ је био погрешно одбијен као review/home_beta",
+      "author": "Codex, одобрио Aleksandar"
+    },
+    {
       "lemma": "саш",
       "classification": "PROPER_NOUN_CONFIRMED",
       "reason": "није потврђена општа српска реч; playtest је показао да home_beta прихвата САШ као сумњив унос, док је ШАШ засебна општа реч (биљка)",
