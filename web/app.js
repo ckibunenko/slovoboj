@@ -27,9 +27,6 @@ let lastRevision = null;
 let lastCanAct = null;
 let turnAlertTimer = null;
 let turnAlertSessionKey = null;
-let turnAlertVisibleRings = 0;
-let turnAlertSilencedForSession = false;
-const MAX_VISIBLE_TURN_ALERT_RINGS = 3;
 const DESKTOP_FULLSCREEN_QUERY = "(min-width: 901px) and (hover: hover) and (pointer: fine)";
 
 const ACTION_INFO = {
@@ -507,18 +504,16 @@ function syncTurnAlertSession() {
   const sessionKey = getTurnAlertSessionKey();
   if (turnAlertSessionKey === sessionKey) return;
   turnAlertSessionKey = sessionKey;
-  turnAlertVisibleRings = 0;
-  turnAlertSilencedForSession = false;
 }
 
 function isGameTabActive() {
-  return document.visibilityState === "visible";
+  return document.visibilityState === "visible" && document.hasFocus();
 }
 
 function shouldRepeatTurnAlert() {
   syncTurnAlertSession();
   return Boolean(IS_ONLINE && soundEnabled && STATE && STATE.active &&
-    STATE.canAct && !STATE.over && !turnAlertSilencedForSession);
+    STATE.canAct && !STATE.over && !isGameTabActive());
 }
 
 function stopTurnAlertLoop() {
@@ -528,13 +523,8 @@ function stopTurnAlertLoop() {
 }
 
 function ringTurnAlert() {
+  if (isGameTabActive()) return;
   playTurnBellSound();
-  if (!isGameTabActive()) return;
-  turnAlertVisibleRings += 1;
-  if (turnAlertVisibleRings >= MAX_VISIBLE_TURN_ALERT_RINGS) {
-    turnAlertSilencedForSession = true;
-    stopTurnAlertLoop();
-  }
 }
 
 function startTurnAlertLoop() {
@@ -552,6 +542,11 @@ function startTurnAlertLoop() {
     }
     ringTurnAlert();
   }, 8000);
+}
+
+function syncTurnAlertLoop() {
+  if (shouldRepeatTurnAlert()) startTurnAlertLoop();
+  else stopTurnAlertLoop();
 }
 
 function playTilePlaceSound() {
@@ -936,6 +931,17 @@ function renderTurnNotice() {
   setPreviewMessage(box, "wait", "Чека се потез", current, "·");
 }
 
+function hasLocalTurnInteraction() {
+  return Boolean(temp.length || selectedRack !== null || exchangeMode ||
+    exchangePicks.size || pendingBlankCell || rackDrag);
+}
+
+function shouldDeferOnlineRefresh() {
+  if (!IS_ONLINE || !STATE || STATE.canAct === false) return false;
+  const blankOpen = $("dlg-blank") && !$("dlg-blank").hidden;
+  return Boolean(blankOpen || hasLocalTurnInteraction());
+}
+
 /* --------------------------------------------------------- interakcije */
 function placeFromRack(rackIndex, r, c) {
   if (STATE.over || exchangeMode) return;
@@ -1156,8 +1162,7 @@ async function refreshState() {
 function startOnlinePolling() {
   if (!IS_ONLINE || pollTimer) return;
   pollTimer = setInterval(() => {
-    if (!$("dlg-blank").hidden) return;
-    if (temp.length) return;
+    if (shouldDeferOnlineRefresh()) return;
     refreshState().catch(() => {});
   }, 4000);
 }
@@ -1332,6 +1337,9 @@ async function init() {
   if (fullscreenQuery.addEventListener) fullscreenQuery.addEventListener("change", syncFullscreenButton);
   else if (fullscreenQuery.addListener) fullscreenQuery.addListener(syncFullscreenButton);
   syncFullscreenButton();
+  document.addEventListener("visibilitychange", syncTurnAlertLoop);
+  window.addEventListener("focus", syncTurnAlertLoop);
+  window.addEventListener("blur", syncTurnAlertLoop);
   $("btn-rules").addEventListener("click", openRules);
   $("btn-rules-from-new").addEventListener("click", openRules);
   $("rules-close").addEventListener("click", closeRules);
