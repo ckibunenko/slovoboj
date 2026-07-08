@@ -22,6 +22,14 @@
   </div>
 </header>
 
+<section id="start-screen" class="start-screen" hidden>
+  <div>
+    <h2>Спреман за нову партију?</h2>
+    <p>Отвори мени када желиш да изабереш режим, речник и противника.</p>
+    <button id="btn-open-new-empty" class="primary big" type="button">Нова партија</button>
+  </div>
+</section>
+
 <main id="main" hidden>
   <section id="board-wrap">
     <div id="board" aria-label="табла 15 са 15"></div>
@@ -80,7 +88,7 @@
   <div class="card new-game-card">
     <div class="new-game-head">
       <h2>Нова партија — 2 играча</h2>
-      <button id="btn-new-close" class="dialog-close" type="button" aria-label="Врати се на партију" hidden>×</button>
+      <button id="btn-new-close" class="dialog-close" type="button" aria-label="Затвори">×</button>
     </div>
     <label>Мој надимак <input id="profile-name" value="Играч 1" maxlength="20"></label>
     <label>Име првог играча <input id="name1" value="Играч 1" maxlength="20"></label>
@@ -136,7 +144,7 @@
       <button id="btn-ai-start">Играј против AI</button>
       <button id="btn-online-start">Направи online партију</button>
       <button id="btn-online-admin" type="button" hidden>Admin: online partije</button>
-      <button id="btn-new-back" class="secondary" type="button" hidden>Назад</button>
+      <button id="btn-new-back" class="secondary" type="button">Назад</button>
     </div>
 <div id="online-links" class="share-panel" hidden></div>
   </div>

@@ -496,18 +496,27 @@ function syncLexiconBadge() {
 }
 
 function canCloseNewDialog() {
-  return Boolean(STATE && STATE.active);
+  return true;
 }
 
 function syncNewDialogCloseControls() {
-  const canClose = canCloseNewDialog();
   const closeBtn = $("btn-new-close");
   const backBtn = $("btn-new-back");
-  if (closeBtn) closeBtn.hidden = !canClose;
-  if (backBtn) backBtn.hidden = !canClose;
+  if (closeBtn) closeBtn.hidden = false;
+  if (backBtn) backBtn.hidden = false;
+}
+
+function showStartScreen() {
+  $("main").hidden = true;
+  $("start-screen").hidden = false;
+}
+
+function hideStartScreen() {
+  $("start-screen").hidden = true;
 }
 
 function openNewDialog() {
+  hideStartScreen();
   syncNewDialogCloseControls();
   $("dlg-new").hidden = false;
 }
@@ -515,6 +524,7 @@ function openNewDialog() {
 function closeNewDialog(force = false) {
   if (!force && !canCloseNewDialog()) return false;
   $("dlg-new").hidden = true;
+  if (!STATE || !STATE.active) showStartScreen();
   return true;
 }
 
@@ -1247,6 +1257,7 @@ async function refreshState() {
     openNewDialog();
     return;
   }
+  hideStartScreen();
   $("main").hidden = false;
   if (!sameTileMultiset(rackOrder, STATE.rack)) rackOrder = [...STATE.rack];
   temp = []; selectedRack = null; previewValid = false;
@@ -1318,6 +1329,7 @@ async function newGame() {
   const res = await api("/api/new-game", {preset, playerNames: names, lexiconMode});
   if (!res.ok) { toast(res.message); return; }
   closeNewDialog(true);
+  hideStartScreen();
   $("dlg-end").hidden = true;
   knownPlayerIndex = null;
   if (leaveOnlineUrlForLocalGame()) return;
@@ -1334,6 +1346,7 @@ async function newAiGame() {
   });
   if (!res.ok) { toast(res.message); return; }
   closeNewDialog(true);
+  hideStartScreen();
   $("dlg-end").hidden = true;
   knownPlayerIndex = null;
   if (leaveOnlineUrlForLocalGame()) return;
@@ -1640,6 +1653,7 @@ async function init() {
     $("dlg-end").hidden = true; openNewDialog();
   });
   $("btn-new").addEventListener("click", openNewDialog);
+  $("btn-open-new-empty").addEventListener("click", openNewDialog);
   if (IS_ONLINE) {
     $("btn-new").hidden = true;
     $("btn-delete-game").hidden = false;
@@ -1696,6 +1710,7 @@ async function init() {
       }).catch(() => {});
     }
     knownPlayerIndex = STATE.currentIndex;
+    hideStartScreen();
     $("main").hidden = false;
     closeNewDialog(true);
     rackOrder = [...STATE.rack];

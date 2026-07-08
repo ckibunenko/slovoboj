@@ -59,6 +59,31 @@ main {
   grid-template-areas: "board side" "rack side";
   max-width: 1160px; margin: 0 auto; width: 100%;
 }
+.start-screen {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 28px 14px;
+}
+.start-screen > div {
+  width: min(92vw, 460px);
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+  text-align: center;
+  background: rgba(255,255,255,.72);
+  border: 1px solid var(--cell-border);
+  border-radius: 12px;
+  padding: 26px 22px;
+  box-shadow: 0 8px 22px rgba(58,45,19,.08);
+}
+.start-screen h2 {
+  font-size: 1.35rem;
+}
+.start-screen p {
+  color: #6d675a;
+  line-height: 1.35;
+}
 #board-wrap { grid-area: board; }
 #side { grid-area: side; display: flex; flex-direction: column; gap: 10px; }
 #rack-area { grid-area: rack; }
