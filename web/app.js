@@ -14,6 +14,7 @@ let knownPlayerIndex = null; // за детекцију смене играча 
 let rackOrder = [];          // локални редослед сталка (промешај)
 let pendingBlankCell = null;
 let previewValid = false;
+let pendingAction = null;
 let rackDrag = null;
 let suppressRackClick = false;
 let soundEnabled = localStorage.getItem("slovobojSound") !== "off";
@@ -356,6 +357,18 @@ function syncLexiconChoices() {
   if (defaultInput) defaultInput.checked = true;
 }
 
+function beginAction(name) {
+  if (pendingAction) return false;
+  pendingAction = name;
+  renderControls();
+  return true;
+}
+
+function endAction(name) {
+  if (pendingAction === name) pendingAction = null;
+  renderControls();
+}
+
 function syncAiDifficultyChoices() {
   const defaultDifficulty = CONFIG.defaultAiDifficulty || "normal";
   const defaultInput = document.querySelector(
@@ -670,7 +683,8 @@ function renderBoard() {
 }
 
 function canReorderRack() {
-  return Boolean(STATE && !STATE.over && !exchangeMode && temp.length === 0 && STATE.canAct !== false);
+  return Boolean(STATE && !STATE.over && !pendingAction && !exchangeMode &&
+    temp.length === 0 && STATE.canAct !== false);
 }
 
 function reorderRack(fromIndex, toIndex) {
@@ -916,10 +930,20 @@ function moveSummary(words, score, bingo) {
 
 function renderControls() {
   const canAct = STATE.canAct !== false;
-  $("btn-submit").disabled = temp.length === 0 || STATE.over || !previewValid || !canAct;
-  $("btn-recall").disabled = temp.length === 0 || !canAct;
-  $("btn-exchange").disabled = !STATE.canExchange || temp.length > 0 || !canAct;
-  $("btn-pass").disabled = STATE.over || !canAct;
+  const busy = Boolean(pendingAction);
+  $("btn-submit").disabled = busy || temp.length === 0 || STATE.over || !previewValid || !canAct;
+  $("btn-recall").disabled = busy || temp.length === 0 || !canAct;
+  $("btn-exchange").disabled = busy || !STATE.canExchange || temp.length > 0 || !canAct;
+  $("btn-pass").disabled = busy || STATE.over || !canAct;
+  ["submit", "exchange", "pass"].forEach((name) => {
+    const btn = $({submit: "btn-submit", exchange: "btn-exchange", pass: "btn-pass"}[name]);
+    btn.classList.toggle("is-busy", pendingAction === name);
+    btn.setAttribute("aria-busy", pendingAction === name ? "true" : "false");
+  });
+  $("btn-exchange-ok").disabled = busy;
+  $("btn-exchange-cancel").disabled = busy;
+  $("btn-exchange-ok").classList.toggle("is-busy", pendingAction === "exchange");
+  $("btn-exchange-ok").setAttribute("aria-busy", pendingAction === "exchange" ? "true" : "false");
   $("exchange-bar").hidden = !exchangeMode;
   $("controls").style.display = exchangeMode ? "none" : "";
 }
@@ -939,7 +963,7 @@ function renderTurnNotice() {
 }
 
 function hasLocalTurnInteraction() {
-  return Boolean(temp.length || selectedRack !== null || exchangeMode ||
+  return Boolean(pendingAction || temp.length || selectedRack !== null || exchangeMode ||
     exchangePicks.size || pendingBlankCell || rackDrag);
 }
 
@@ -951,7 +975,7 @@ function shouldDeferOnlineRefresh() {
 
 /* --------------------------------------------------------- interakcije */
 function placeFromRack(rackIndex, r, c) {
-  if (STATE.over || exchangeMode) return;
+  if (pendingAction || STATE.over || exchangeMode) return;
   if (STATE.canAct === false) {
     toast("Сачекај свој потез.");
     return;
@@ -975,6 +999,7 @@ function placeFromRack(rackIndex, r, c) {
 }
 
 function onCellClick(r, c) {
+  if (pendingAction) return;
   const tempHere = temp.findIndex((p) => p.row === r && p.col === c);
   if (tempHere >= 0) {           // врати привремену плочицу на сталак
     temp.splice(tempHere, 1);
@@ -1009,6 +1034,7 @@ function openBlankPicker() {
 }
 
 let previewTimer = null;
+let previewSeq = 0;
 function setPreviewMessage(box, tone, title, message, icon) {
   box.className = `preview ${tone}`;
   box.innerHTML = "";
@@ -1029,6 +1055,8 @@ function setPreviewMessage(box, tone, title, message, icon) {
 function refreshPreview() {
   const box = $("preview");
   clearTimeout(previewTimer);
+  previewSeq += 1;
+  const seq = previewSeq;
   if (temp.length === 0) {
     previewValid = false;
     box.hidden = true;
@@ -1036,7 +1064,10 @@ function refreshPreview() {
     return;
   }
   previewTimer = setTimeout(async () => {
-    const res = await api("/api/preview", {placements: temp});
+    const placements = temp.map((p) => Object.assign({}, p));
+    const res = await api("/api/preview", {placements});
+    if (seq !== previewSeq || pendingAction ||
+        JSON.stringify(placements) !== JSON.stringify(temp)) return;
     box.hidden = false;
     if (res.ok) {
       previewValid = true;
@@ -1050,14 +1081,22 @@ function refreshPreview() {
 }
 
 async function submitMove() {
+  if (!beginAction("submit")) return;
   stopTurnAlertLoop();
-  const res = await api("/api/move", {placements: temp});
-  if (!res.ok) { toast(`Потез није одигран: ${res.message}`); return; }   // casual: без казне, исправи потез
-  temp = [];
-  $("preview").hidden = true;
-  toast(`Одиграно: ${res.words.map((w) => w.word).join(", ")} — ${res.score} поена` +
-        (res.bingo ? " · БИНГО!" : ""), false);
-  await refreshState();
+  clearTimeout(previewTimer);
+  previewSeq += 1;
+  const placements = temp.map((p) => Object.assign({}, p));
+  try {
+    const res = await api("/api/move", {placements});
+    if (!res.ok) { toast(`Потез није одигран: ${res.message}`); return; }   // casual: без казне, исправи потез
+    temp = [];
+    $("preview").hidden = true;
+    toast(`Одиграно: ${res.words.map((w) => w.word).join(", ")} — ${res.score} поена` +
+          (res.bingo ? " · БИНГО!" : ""), false);
+    await refreshState();
+  } finally {
+    endAction("submit");
+  }
 }
 
 function recall() {
@@ -1084,11 +1123,16 @@ async function doExchange() {
     confirmClass: "primary warn-action",
   });
   if (!ok) return;
+  if (!beginAction("exchange")) return;
   stopTurnAlertLoop();
-  const res = await api("/api/exchange", {tiles});
-  if (!res.ok) { toast(res.message); return; }
-  exchangeMode = false; exchangePicks.clear();
-  await refreshState();
+  try {
+    const res = await api("/api/exchange", {tiles});
+    if (!res.ok) { toast(res.message); return; }
+    exchangeMode = false; exchangePicks.clear();
+    await refreshState();
+  } finally {
+    endAction("exchange");
+  }
 }
 
 async function doPass() {
@@ -1107,10 +1151,15 @@ async function doPass() {
     confirmClass: "danger",
   });
   if (!ok) return;
+  if (!beginAction("pass")) return;
   stopTurnAlertLoop();
-  const res = await api("/api/pass", {});
-  if (!res.ok) { toast(res.message); return; }
-  await refreshState();
+  try {
+    const res = await api("/api/pass", {});
+    if (!res.ok) { toast(res.message); return; }
+    await refreshState();
+  } finally {
+    endAction("pass");
+  }
 }
 
 async function deleteOnlineGame() {

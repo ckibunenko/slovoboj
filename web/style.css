@@ -177,6 +177,20 @@ button {
 }
 button:hover:not(:disabled) { filter: brightness(.96); }
 button:disabled { opacity: .45; cursor: default; }
+button.is-busy {
+  position: relative;
+  opacity: .78;
+}
+button.is-busy::after {
+  content: "";
+  width: .75em;
+  height: .75em;
+  margin-left: .5em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: button-spin .75s linear infinite;
+}
 button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
 button.danger { color: var(--danger); border-color: var(--danger); }
 button.ghost {
@@ -653,6 +667,10 @@ button.warn-action { background: #fff4d6; border-color: #d7a847; color: #6d4b08;
   stroke-linejoin: round;
 }
 .action-primary .btn-icon svg { stroke-width: 2.65; }
+
+@keyframes button-spin {
+  to { transform: rotate(360deg); }
+}
 .info-btn {
   width: 34px; height: 100%; min-height: 40px; padding: 0;
   border-left: 1px solid var(--action-divider);

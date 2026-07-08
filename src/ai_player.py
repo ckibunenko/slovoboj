@@ -9,6 +9,7 @@ import gzip
 import math
 import random
 from collections import defaultdict
+from functools import lru_cache
 from itertools import combinations
 from pathlib import Path
 
@@ -35,6 +36,7 @@ def normalize_difficulty(difficulty):
     return difficulty if difficulty in AI_DIFFICULTIES else DEFAULT_DIFFICULTY
 
 
+@lru_cache(maxsize=4)
 def load_sig_words(mode="home"):
     if mode == "pravi":
         path = ROOT / ".local" / "lexicon" / "pravi-recnik" / "accepted-pravi-recnik.txt.gz"
