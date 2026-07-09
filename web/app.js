@@ -623,6 +623,22 @@ function unlockAudio() {
   getAudioContext();
 }
 
+let activeBellGains = [];
+
+function silenceTurnBell() {
+  if (!activeBellGains.length) return;
+  activeBellGains.forEach(({ctx, master}) => {
+    try {
+      const now = ctx.currentTime;
+      master.gain.cancelScheduledValues(now);
+      master.gain.setValueAtTime(Math.max(master.gain.value, 0.0001), now);
+      master.gain.exponentialRampToValueAtTime(0.0001, now + 0.06);
+      setTimeout(() => { try { master.disconnect(); } catch { /* već ugašeno */ } }, 120);
+    } catch { /* контекст може бити угашен */ }
+  });
+  activeBellGains = [];
+}
+
 function playTurnBellSound() {
   if (!soundEnabled) return;
   const ctx = getAudioContext();
@@ -634,6 +650,11 @@ function playTurnBellSound() {
   master.gain.exponentialRampToValueAtTime(0.95, now + 0.025);
   master.gain.exponentialRampToValueAtTime(0.001, now + 1.9);
   master.connect(ctx.destination);
+  const bellRef = {ctx, master};
+  activeBellGains.push(bellRef);
+  setTimeout(() => {
+    activeBellGains = activeBellGains.filter((b) => b !== bellRef);
+  }, 2000);
 
   [0, 0.2, 0.4].forEach((offset) => {
     [
@@ -678,6 +699,7 @@ function shouldRepeatTurnAlert() {
 }
 
 function stopTurnAlertLoop() {
+  silenceTurnBell();
   if (!turnAlertTimer) return;
   clearInterval(turnAlertTimer);
   turnAlertTimer = null;
