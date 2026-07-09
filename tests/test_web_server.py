@@ -248,7 +248,7 @@ class TestWebServer(unittest.TestCase):
               "seed": 42, "lexiconMode": "beta"})
         placements = [
             {"row": 7, "col": 4 + i, "letter": ch}
-            for i, ch in enumerate("МЕЛБУРН")
+            for i, ch in enumerate("ЧИКАГО")
         ]
         res, status = call("/api/preview", {"placements": placements})
         self.assertEqual(status, 200)

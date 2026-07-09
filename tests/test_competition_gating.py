@@ -60,7 +60,7 @@ class TestHomeBetaSemantics(unittest.TestCase):
     """Правило 3: home_beta је шири, али експлицитно означен као beta."""
 
     def test_beta_only_word_valid_in_home_with_beta_code(self):
-        r = validate_word("мелбурн", mode="home")
+        r = validate_word("вашингтон", mode="home")
         self.assertTrue(r.isValid)
         self.assertEqual(r.reasonCode, "VALID_HOME_BETA_ONLY")
 
@@ -102,7 +102,7 @@ class TestHomographPolicy(unittest.TestCase):
             self.assertFalse(validate_word(w, mode="home").isValid, w)
 
     def test_ambiguous_pending(self):
-        for w in ("стол", "мелбурн", "бирмингем"):
+        for w in ("стол", "вашингтон", "бирмингем"):
             self.assertFalse(validate_word(w, mode="competition").isValid, w)
             self.assertTrue(validate_word(w, mode="home").isValid, w)
 

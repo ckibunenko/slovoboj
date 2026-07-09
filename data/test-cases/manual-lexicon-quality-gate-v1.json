@@ -4345,11 +4345,11 @@
     {
       "word": "мелбурн",
       "category": "must_reject",
-      "expectedHome": true,
+      "expectedHome": false,
       "expectedCompetition": false,
       "expectedReasonCode": "REVIEW_REQUIRED",
-      "rationale": "нерешен хомограф: играбилан само у home beta",
-      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-04"
+      "rationale": "PROPER_NOUN_CONFIRMED хомограф одлука (ревизија хомографа, скуп 221-1000)",
+      "reviewedBy": "Aleksandar + Claude (Fable 5), 2026-07-09"
     },
     {
       "word": "бирмингем",
