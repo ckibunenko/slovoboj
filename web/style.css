@@ -312,6 +312,7 @@ body.is-fullscreen #board {
 .game-preset { font-size: 1rem; color: var(--ink); font-weight: 800; }
 .game-mode, .game-lexicon { margin-top: 2px; color: #6d675a; font-size: .84rem; }
 .game-lexicon strong { color: var(--accent); }
+.game-lexicon small { display: block; color: #928a79; font-size: .78rem; }
 .bag-count {
   display: flex; align-items: center; gap: 12px; margin: 2px 0 4px;
   color: var(--accent); font-weight: 800;

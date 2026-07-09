@@ -31,7 +31,8 @@ from urllib.parse import parse_qs, urlencode, urlparse
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
-from ai_player import AI_DIFFICULTIES, DEFAULT_DIFFICULTY, MediumAI, normalize_difficulty  # noqa: E402
+from ai_player import (AI_DIFFICULTIES, DEFAULT_DIFFICULTY, MediumAI,  # noqa: E402
+                       load_sig_words, normalize_difficulty)
 from game import Game, SqliteWordStatus  # noqa: E402
 from serbian_text import CYR_UPPER, to_canonical  # noqa: E402
 from game_engine import (BLANK, BOARD_SIZE, LETTER_POINTS, MoveError,  # noqa: E402
@@ -1333,6 +1334,23 @@ class Handler(BaseHTTPRequestHandler):
             return self._json({"ok": False, "message": f"грешка: {err}"}, 500)
 
 
+def warm_ai_caches():
+    """Учитава AI anagram-индекс унапред, у позадини, за сваки доступни речник.
+
+    load_sig_words чита цео (gzip) речник и групише облике по анаграм-потпису;
+    без овога тај трошак (десетине до стотине ms по режиму, знатно спорије на
+    хладном Render диску) пада на први клик „Играј против AI" и делује као да
+    се ништа не дешава.
+    """
+    for mode, info in LEXICONS.items():
+        if not info.get("available", True):
+            continue
+        try:
+            load_sig_words(mode)
+        except OSError:
+            pass
+
+
 def main():
     host = os.environ.get("HOST", "127.0.0.1")
     port = int(os.environ.get("PORT", "8787"))
@@ -1340,6 +1358,7 @@ def main():
         host = sys.argv[sys.argv.index("--host") + 1]
     if "--port" in sys.argv:
         port = int(sys.argv[sys.argv.index("--port") + 1])
+    threading.Thread(target=warm_ai_caches, daemon=True).start()
     server = ThreadingHTTPServer((host, port), Handler)
     print(f"Српска игра речи — сервер: http://{host}:{port}")
     print("Заустављање: Ctrl+C")

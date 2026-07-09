@@ -473,6 +473,33 @@ function endAction(name) {
   renderControls();
 }
 
+const START_BUTTON_IDS = ["btn-start", "btn-ai-start", "btn-online-start"];
+let startBusy = false;
+
+function beginStartBusy() {
+  if (startBusy) return false;
+  startBusy = true;
+  START_BUTTON_IDS.forEach((id) => {
+    const btn = $(id);
+    if (!btn) return;
+    btn.disabled = true;
+    btn.classList.add("is-busy");
+    btn.setAttribute("aria-busy", "true");
+  });
+  return true;
+}
+
+function endStartBusy() {
+  startBusy = false;
+  START_BUTTON_IDS.forEach((id) => {
+    const btn = $(id);
+    if (!btn) return;
+    btn.disabled = false;
+    btn.classList.remove("is-busy");
+    btn.setAttribute("aria-busy", "false");
+  });
+}
+
 function syncAiDifficultyChoices() {
   const defaultDifficulty = CONFIG.defaultAiDifficulty || "normal";
   const defaultInput = document.querySelector(
@@ -978,10 +1005,13 @@ function renderSide() {
   const modeLabel = IS_ONLINE ? "Online" : STATE.mode === "ai"
     ? `Против AI · ${escapeHtml(STATE.aiDifficultyLabel || "Нормалан")}`
     : "На истом уређају";
+  const lexiconInfo = CONFIG && CONFIG.lexicons && CONFIG.lexicons[STATE.lexiconMode];
+  const lexiconDesc = lexiconDescriptionText(lexiconInfo);
   $("game-info").innerHTML =
     `<h3>Партија</h3><div class="game-preset">${escapeHtml(STATE.presetLabel)}</div>` +
     `<div class="game-mode">${modeLabel}</div>` +
-    `<div class="game-lexicon">Речник: <strong>${escapeHtml(STATE.lexicon || "")}</strong></div>`;
+    `<div class="game-lexicon">Речник: <strong>${escapeHtml(STATE.lexicon || "")}</strong>` +
+    (lexiconDesc ? `<small>${escapeHtml(lexiconDesc)}</small>` : "") + `</div>`;
   $("bag-info").innerHTML =
     `<h3>Кеса</h3><div class="bag-count"><span class="bag-icon" aria-hidden="true"><span></span></span>` +
     `<div class="bag-copy"><span class="bag-number">${STATE.bagCount}</span>` +
@@ -1374,75 +1404,90 @@ function showEnd() {
 
 /* --------------------------------------------------------------- start */
 async function newGame() {
-  const preset = document.querySelector('input[name="preset"]:checked').value;
-  const lexiconMode = selectedLexiconMode();
-  const names = [setPlayerName($("profile-name").value || $("name1").value), $("name2").value];
-  const res = await api("/api/new-game", {preset, playerNames: names, lexiconMode});
-  if (!res.ok) { toast(res.message); return; }
-  closeNewDialog(true);
-  hideStartScreen();
-  $("dlg-end").hidden = true;
-  knownPlayerIndex = null;
-  if (leaveOnlineUrlForLocalGame()) return;
-  await refreshState();
+  if (!beginStartBusy()) return;
+  try {
+    const preset = document.querySelector('input[name="preset"]:checked').value;
+    const lexiconMode = selectedLexiconMode();
+    const names = [setPlayerName($("profile-name").value || $("name1").value), $("name2").value];
+    const res = await api("/api/new-game", {preset, playerNames: names, lexiconMode});
+    if (!res.ok) { toast(res.message); return; }
+    closeNewDialog(true);
+    hideStartScreen();
+    $("dlg-end").hidden = true;
+    knownPlayerIndex = null;
+    if (leaveOnlineUrlForLocalGame()) return;
+    await refreshState();
+  } finally {
+    endStartBusy();
+  }
 }
 
 async function newAiGame() {
-  const preset = document.querySelector('input[name="preset"]:checked').value;
-  const lexiconMode = selectedLexiconMode();
-  const aiDifficulty = selectedAiDifficulty();
-  const names = [setPlayerName($("profile-name").value || $("name1").value), "AI"];
-  const res = await api("/api/new-game", {
-    preset, playerNames: names, vsAi: true, lexiconMode, aiDifficulty,
-  });
-  if (!res.ok) { toast(res.message); return; }
-  closeNewDialog(true);
-  hideStartScreen();
-  $("dlg-end").hidden = true;
-  knownPlayerIndex = null;
-  if (leaveOnlineUrlForLocalGame()) return;
-  await refreshState();
+  if (!beginStartBusy()) return;
+  try {
+    const preset = document.querySelector('input[name="preset"]:checked').value;
+    const lexiconMode = selectedLexiconMode();
+    const aiDifficulty = selectedAiDifficulty();
+    const names = [setPlayerName($("profile-name").value || $("name1").value), "AI"];
+    const res = await api("/api/new-game", {
+      preset, playerNames: names, vsAi: true, lexiconMode, aiDifficulty,
+    });
+    if (!res.ok) { toast(res.message); return; }
+    closeNewDialog(true);
+    hideStartScreen();
+    $("dlg-end").hidden = true;
+    knownPlayerIndex = null;
+    if (leaveOnlineUrlForLocalGame()) return;
+    await refreshState();
+  } finally {
+    endStartBusy();
+  }
 }
 
 async function newOnlineGame() {
-  const preset = document.querySelector('input[name="preset"]:checked').value;
-  const lexiconMode = selectedLexiconMode();
-  const myName = setPlayerName($("profile-name").value || $("name1").value);
-  const names = [myName, $("name2").value];
-  const createKey = $("online-key") ? $("online-key").value : "";
-  const res = await fetch("/api/online/new-game", {
-    method: "POST", headers: {"Content-Type": "application/json"},
-    body: JSON.stringify({
-      preset, playerNames: names, createKey, lexiconMode,
-      playerIds: [getPlayerId(), ""],
-      displayNames: [myName, names[1]],
-    }),
-  }).then((r) => r.json());
-  if (!res.ok) {
-    toast(res.message);
-    if (res.code === "CREATE_FORBIDDEN" && $("online-key")) $("online-key").focus();
-    return;
-  }
-  const box = $("online-links");
-  if (res.playerLinks && res.playerLinks[0]) {
-    const playerUrl = new URL(res.playerLinks[0].url, window.location.origin);
-    rememberOnlineGame({
-      gameId: res.gameId,
-      token: playerUrl.searchParams.get("token"),
-      playerIndex: 0,
-      playerName: myName,
+  if (!beginStartBusy()) return;
+  try {
+    const preset = document.querySelector('input[name="preset"]:checked').value;
+    const lexiconMode = selectedLexiconMode();
+    const myName = setPlayerName($("profile-name").value || $("name1").value);
+    const names = [myName, $("name2").value];
+    const createKey = $("online-key") ? $("online-key").value : "";
+    const res = await fetch("/api/online/new-game", {
+      method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({
+        preset, playerNames: names, createKey, lexiconMode,
+        playerIds: [getPlayerId(), ""],
+        displayNames: [myName, names[1]],
+      }),
+    }).then((r) => r.json());
+    if (!res.ok) {
+      toast(res.message);
+      if (res.code === "CREATE_FORBIDDEN" && $("online-key")) $("online-key").focus();
+      return;
+    }
+    const box = $("online-links");
+    if (res.playerLinks && res.playerLinks[0]) {
+      const playerUrl = new URL(res.playerLinks[0].url, window.location.origin);
+      rememberOnlineGame({
+        gameId: res.gameId,
+        token: playerUrl.searchParams.get("token"),
+        playerIndex: 0,
+        playerName: myName,
+      });
+    }
+    box.hidden = false;
+    box.classList.remove("admin-games-panel");
+    box.innerHTML = `<b>Пошаљи линкове играчима:</b>` +
+      res.playerLinks.map((item, i) =>
+        `<div class="share-row"><span>Играч ${i + 1}</span>` +
+        `<a href="${escapeHtml(item.url)}">${escapeHtml(item.url)}</a>` +
+        `<button type="button" data-copy="${escapeHtml(item.url)}">Копирај линк</button></div>`).join("");
+    box.querySelectorAll("button[data-copy]").forEach((btn) => {
+      btn.addEventListener("click", () => copyText(btn.dataset.copy));
     });
+  } finally {
+    endStartBusy();
   }
-  box.hidden = false;
-  box.classList.remove("admin-games-panel");
-  box.innerHTML = `<b>Пошаљи линкове играчима:</b>` +
-    res.playerLinks.map((item, i) =>
-      `<div class="share-row"><span>Играч ${i + 1}</span>` +
-      `<a href="${escapeHtml(item.url)}">${escapeHtml(item.url)}</a>` +
-      `<button type="button" data-copy="${escapeHtml(item.url)}">Копирај линк</button></div>`).join("");
-  box.querySelectorAll("button[data-copy]").forEach((btn) => {
-    btn.addEventListener("click", () => copyText(btn.dataset.copy));
-  });
 }
 
 function formatAdminTime(value) {
