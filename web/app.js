@@ -168,6 +168,50 @@ function toast(msg, isErr = true) {
   t._timer = setTimeout(() => { t.hidden = true; }, 3200);
 }
 
+/* ------------------------------------------------- пријава речи */
+function wordFromNotValidDetail(detail) {
+  const word = String(detail || "").split(" ")[0].trim();
+  return /^[А-ЯЂЈЉЊЋЏ]{2,15}$/.test(word) ? word : "";
+}
+
+async function reportWord(word, kind) {
+  if (!word) return;
+  try {
+    const res = await api("/api/report-word", {
+      word, kind,
+      lexiconMode: (STATE && STATE.lexiconMode) || "",
+      gameId: IS_ONLINE ? ONLINE_GAME : "",
+      playerName: getPlayerName(),
+    });
+    if (res.ok) toast(`Пријава за реч „${word}” је забележена. Хвала!`, false);
+    else toast("Пријава није успела.");
+  } catch {
+    toast("Пријава није успела.");
+  }
+}
+
+function makeReportButton(word, kind, label) {
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "report-word";
+  btn.textContent = label;
+  btn.title = kind === "wrongly_rejected"
+    ? `Пријави да реч „${word}” треба да буде у речнику`
+    : `Пријави да реч „${word}” не треба да буде у речнику`;
+  btn.addEventListener("click", () => {
+    btn.disabled = true;
+    reportWord(word, kind);
+  });
+  return btn;
+}
+
+function offerWordReport(box, res) {
+  if (!res || res.code !== "WORD_NOT_VALID") return;
+  const word = wordFromNotValidDetail(res.detail);
+  if (!word) return;
+  box.appendChild(makeReportButton(word, "wrongly_rejected", "Пријави реч"));
+}
+
 function leaveOnlineUrlForLocalGame() {
   if (!IS_ONLINE) return false;
   const cleanPath = window.location.pathname || "/";
@@ -958,6 +1002,12 @@ function renderSide() {
     lm.innerHTML = `<h3>Последњи потез</h3>${escapeHtml(STATE.lastMove.player)}: ` +
       STATE.lastMove.words.map((w) => `${w.word} (${w.score})`).join(", ") +
       ` — <b>${STATE.lastMove.score}</b>${STATE.lastMove.bingo ? " · БИНГО +50!" : ""}`;
+    const flags = document.createElement("div");
+    flags.className = "report-flags";
+    STATE.lastMove.words.forEach((w) => {
+      flags.appendChild(makeReportButton(w.word, "wrongly_accepted", `⚑ ${w.word}`));
+    });
+    lm.appendChild(flags);
   } else lm.hidden = true;
   const hist = $("history");
   hist.innerHTML = "";
@@ -1145,6 +1195,7 @@ function refreshPreview() {
     } else {
       previewValid = false;
       setPreviewMessage(box, "err", "Није дозвољено", res.message, "!");
+      offerWordReport(box, res);
     }
     renderControls();
   }, 220);

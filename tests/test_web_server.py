@@ -562,6 +562,46 @@ class TestWebServer(unittest.TestCase):
         self.assertEqual(st0["yourIndex"], 0)
         self.assertEqual(st1["yourIndex"], 1)
 
+    def test_report_word_is_stored(self):
+        res, status = call("/api/report-word",
+                           {"word": "југ", "kind": "wrongly_rejected",
+                            "lexiconMode": "strict", "gameId": "g1",
+                            "playerName": "Ана", "note": "основна реч"})
+        self.assertEqual(status, 200)
+        self.assertTrue(res["ok"])
+        reports = web_server.ONLINE.word_reports()
+        stored = [r for r in reports if r["word"] == "ЈУГ"]
+        self.assertTrue(stored)
+        self.assertEqual(stored[0]["kind"], "wrongly_rejected")
+        self.assertEqual(stored[0]["lexiconMode"], "strict")
+        self.assertEqual(stored[0]["playerName"], "Ана")
+        self.assertEqual(stored[0]["note"], "основна реч")
+
+    def test_report_word_rejects_junk(self):
+        for bad in [{"word": "X1", "kind": "wrongly_rejected"},
+                    {"word": "А", "kind": "wrongly_rejected"},
+                    {"word": "ЈУГ", "kind": "nesto"},
+                    {"word": "", "kind": "wrongly_accepted"},
+                    {"word": "PACMAN", "kind": "wrongly_accepted"}]:
+            res, status = call("/api/report-word", bad)
+            self.assertEqual(status, 400, bad)
+            self.assertEqual(res["code"], "BAD_WORD_REPORT", bad)
+
+    def test_report_word_admin_listing_requires_key(self):
+        os.environ["SLOVOBOJ_ONLINE_CREATE_KEY"] = "tajni-kod"
+        res, status = call("/api/online/admin/word-reports",
+                           {"createKey": "pogresno"})
+        self.assertEqual(status, 403)
+        self.assertEqual(res["code"], "CREATE_FORBIDDEN")
+        res, status = call("/api/report-word",
+                           {"word": "рак", "kind": "wrongly_rejected"})
+        self.assertEqual(status, 200)
+        res, status = call("/api/online/admin/word-reports",
+                           {"createKey": "tajni-kod"})
+        self.assertEqual(status, 200)
+        self.assertTrue(res["ok"])
+        self.assertIn("РАК", [r["word"] for r in res["reports"]])
+
     def test_online_rack_privacy_and_turn_enforcement(self):
         res, _ = call("/api/online/new-game",
                       {"preset": "klasik", "playerNames": ["Ана", "Бојан"],

@@ -33,6 +33,7 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
 from ai_player import AI_DIFFICULTIES, DEFAULT_DIFFICULTY, MediumAI, normalize_difficulty  # noqa: E402
 from game import Game, SqliteWordStatus  # noqa: E402
+from serbian_text import CYR_UPPER, to_canonical  # noqa: E402
 from game_engine import (BLANK, BOARD_SIZE, LETTER_POINTS, MoveError,  # noqa: E402
                          Placement, load_premiums, validate_and_score)
 from turso_http import TursoConnection, TursoHTTPError  # noqa: E402
@@ -191,6 +192,7 @@ FRIENDLY = {
     "AI_UNAVAILABLE": "AI тренутно нема потез.",
     "ONLINE_STORAGE_UNAVAILABLE": "Онлајн партија тренутно није доступна "
                                   "(мрежни проблем). Покушај поново за тренутак.",
+    "BAD_WORD_REPORT": "Пријава речи није исправна.",
 }
 
 
@@ -234,6 +236,24 @@ def require_online_admin_key(data, headers):
     supplied = str(data.get("createKey") or headers.get("X-Slovoboj-Create-Key") or "")
     if not expected or not secrets.compare_digest(supplied, expected):
         raise MoveError("CREATE_FORBIDDEN")
+
+
+WORD_REPORT_KINDS = ("wrongly_rejected", "wrongly_accepted")
+WORD_REPORT_MAX_ROWS = 5000
+
+
+def clean_report_word(value):
+    word = to_canonical(str(value or "").strip())
+    if not (2 <= len(word) <= 15) or any(ch not in CYR_UPPER for ch in word):
+        raise MoveError("BAD_WORD_REPORT", "реч мора имати 2–15 ћириличних слова")
+    return word
+
+
+def clean_report_kind(value):
+    kind = str(value or "").strip()
+    if kind not in WORD_REPORT_KINDS:
+        raise MoveError("BAD_WORD_REPORT", "непозната врста пријаве")
+    return kind
 
 
 def clean_player_id(value):
@@ -618,7 +638,56 @@ class OnlineStore:
                 updated_at REAL NOT NULL
             )
         """)
+        self.con.execute("""
+            CREATE TABLE IF NOT EXISTS word_reports (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                word TEXT NOT NULL,
+                kind TEXT NOT NULL,
+                lexicon_mode TEXT,
+                game_id TEXT,
+                player_name TEXT,
+                note TEXT,
+                created_at REAL NOT NULL
+            )
+        """)
         self.con.commit()
+
+    def add_word_report(self, word, kind, lexicon_mode="", game_id="",
+                        player_name="", note=""):
+        word = clean_report_word(word)
+        kind = clean_report_kind(kind)
+        lexicon_mode = str(lexicon_mode or "")[:20]
+        game_id = str(game_id or "")[:40]
+        player_name = clean_player_name(player_name, "")
+        note = str(note or "").strip()[:200]
+        with self.lock:
+            total = self.con.execute(
+                "SELECT COUNT(*) FROM word_reports").fetchone()
+            if int(total[0] or 0) >= WORD_REPORT_MAX_ROWS:
+                return  # тихи cap: не примамо нове пријаве преко лимита
+            self.con.execute(
+                "INSERT INTO word_reports "
+                "(word, kind, lexicon_mode, game_id, player_name, note, created_at) "
+                "VALUES (?, ?, ?, ?, ?, ?, ?)",
+                (word, kind, lexicon_mode, game_id, player_name, note, time.time()))
+            self.con.commit()
+
+    def word_reports(self):
+        with self.lock:
+            cursor = self.con.execute(
+                "SELECT word, kind, lexicon_mode, game_id, player_name, note, created_at "
+                "FROM word_reports ORDER BY created_at DESC")
+            out = []
+            while True:
+                row = cursor.fetchone()
+                if row is None:
+                    break
+                out.append({
+                    "word": row[0], "kind": row[1], "lexiconMode": row[2],
+                    "gameId": row[3], "playerName": row[4], "note": row[5],
+                    "createdAt": row[6],
+                })
+            return out
 
     def create_game(self, preset="klasik", names=None, seed=None,
                     lexicon_mode=DEFAULT_LEXICON_MODE, player_ids=None,
@@ -1217,6 +1286,16 @@ class Handler(BaseHTTPRequestHandler):
                     ]
                     games.append(item)
                 return self._json({"ok": True, "games": games})
+            if self.path == "/api/report-word":
+                ONLINE.add_word_report(data.get("word"), data.get("kind"),
+                                       lexicon_mode=data.get("lexiconMode"),
+                                       game_id=data.get("gameId"),
+                                       player_name=data.get("playerName"),
+                                       note=data.get("note"))
+                return self._json({"ok": True})
+            if self.path == "/api/online/admin/word-reports":
+                require_online_admin_key(data, self.headers)
+                return self._json({"ok": True, "reports": ONLINE.word_reports()})
             if self.path.startswith("/api/online/"):
                 game_id = str(data.get("game") or "")
                 token = str(data.get("token") or "")
