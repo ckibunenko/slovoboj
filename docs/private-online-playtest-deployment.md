@@ -32,7 +32,7 @@ pa Turso garantuje da partija preživi restart/redeploy/spin-down.
 
 1. U Render dashboardu napravi novi Blueprint/Web Service iz GitHub repo-a
    `ckibunenko/slovoboj`.
-2. Koristi branch `eksperimenti-sa-codex`.
+2. Koristi branch `eksperimenti-sa-codex-ui-prototip`.
 3. Render treba da pročita `render.yaml` iz root-a repo-a (`plan: free`, bez
    persistent diska).
 4. Kada zatraži secret env vrednosti, unesi:
