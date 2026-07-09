@@ -41,6 +41,15 @@ The local reference-filtered SQLite index may be used as the private local
 implementation of `standard` during development. Generated local artifacts stay
 under `.local/` and must not be committed or redistributed.
 
+Decision (2026-07-09): the production/public default stays `strict`, because
+the current `standard` implementation is a Matica-derived local artifact that
+must not be distributed (see `docs/source-and-license-audit.md`). `strict`
+quality is raised instead through the homograph review pipeline
+(`scripts/classify_ambiguous_homographs.py` → review HTML →
+`scripts/apply_homograph_decisions.py`) and in-game word reports
+(`scripts/export_word_reports.py`). `standard` and `pravi` remain local-only
+profiles.
+
 ## Proper names and toponyms
 
 Proper names and toponyms are not part of the core standard lexicon. Examples:
