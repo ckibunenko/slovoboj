@@ -1,6 +1,6 @@
 {
   "lexicon_version": "serbian-game-lexicon-v1",
-  "policy_version": "competition-hardening-v1",
+  "policy_version": "competition-hardening-v2",
   "set": "rejected",
   "description": "Уноси трајно одбачени при изградњи — никад валидни. Бројеви су на нивоу лема извора; узорци до 300 по разлогу.",
   "rejected_by_reason": {

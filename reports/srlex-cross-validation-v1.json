@@ -1,0 +1,6858 @@
+{
+  "description": "Укрштање Hunspell лема × srLex 1.3 (фаза 1 плана). auto_core/excluded_by_pos/hunspell_only/srlex_only_common НИСУ коначна лексикографска одлука — улаз су за фазу 3 (адјудикација). Пуне листе (без узорковања) у reports/srlex-cross-validation-full-lists-v1.json.",
+  "stats": {
+    "note_hunspell_count": "163.558 = ЈЕДИНСТВЕНИ низови лема после филтера (build_lexicon.py пријављује 185.347 — то је број ПРИХВАЋЕНИХ ЛИНИЈА у sr.dic, а не јединствених лема; иста лема се понавља за различите afiks-класе).",
+    "hunspell_lemmas_total": 163558,
+    "hunspell_rejected_by_reason": {
+      "nije_cirilica": 102,
+      "vlastito_ime_veliko_slovo": 66077,
+      "krace_od_2_slova": 7,
+      "crtica_ili_simbol": 16
+    },
+    "srlex_distinct_lemmas": 166102,
+    "srlex_parse_stats": {
+      "total_entries": 6905941,
+      "distinct_lemmas": 166102,
+      "skipped_untranslatable_lemma": 75748
+    },
+    "intersection_total": 48895,
+    "auto_core_size": 46963,
+    "excluded_by_pos_size": 1932,
+    "hunspell_only_size": 114663,
+    "srlex_only_common_size": 57317,
+    "core_pos_distribution_first_letter": {
+      "N": 28317,
+      "A": 16206,
+      "R": 11739,
+      "V": 8636,
+      "M": 93,
+      "S": 81,
+      "I": 78,
+      "P": 62,
+      "C": 37,
+      "Q": 32,
+      "Y": 1
+    },
+    "excluded_pos_distribution_first_letter": {
+      "N": 1916,
+      "Y": 17
+    },
+    "known_problems_excluded": 2,
+    "known_problems_confirmed_common": 5,
+    "known_problems_unresolved": 3,
+    "known_problems_total": 10
+  },
+  "known_problems": [
+    {
+      "lemma": "београд",
+      "note": "топоним, known-limitations т.1",
+      "in_hunspell": true,
+      "in_srlex": true,
+      "srlex_msd_prefixes": [
+        "Np"
+      ],
+      "srlex_upos": [
+        "PROPN"
+      ],
+      "verdict": "аутоматски решено (искључено — srLex потврђује само властито/бренд/резидуал)"
+    },
+    {
+      "lemma": "град",
+      "note": "хомограф-пример, known-limitations т.1 (заједничка реч постоји)",
+      "in_hunspell": true,
+      "in_srlex": true,
+      "srlex_msd_prefixes": [
+        "Nc"
+      ],
+      "srlex_upos": [
+        "NOUN"
+      ],
+      "verdict": "аутоматски потврђено као заједничка реч"
+    },
+    {
+      "lemma": "гугл",
+      "note": "адоптирана позајмљеница-бренд, known-limitations т.2",
+      "in_hunspell": true,
+      "in_srlex": false,
+      "srlex_msd_prefixes": [],
+      "srlex_upos": [],
+      "verdict": "нема srLex улаза — и даље нерешено"
+    },
+    {
+      "lemma": "долина",
+      "note": "хомограф-пример, known-limitations т.1 (постоји и као заједничка реч)",
+      "in_hunspell": true,
+      "in_srlex": true,
+      "srlex_msd_prefixes": [
+        "Nc"
+      ],
+      "srlex_upos": [
+        "NOUN"
+      ],
+      "verdict": "аутоматски потврђено као заједничка реч"
+    },
+    {
+      "lemma": "дунав",
+      "note": "топоним, known-limitations т.1",
+      "in_hunspell": true,
+      "in_srlex": true,
+      "srlex_msd_prefixes": [
+        "Np"
+      ],
+      "srlex_upos": [
+        "PROPN"
+      ],
+      "verdict": "аутоматски решено (искључено — srLex потврђује само властито/бренд/резидуал)"
+    },
+    {
+      "lemma": "нокиа",
+      "note": "адоптирана позајмљеница-бренд, known-limitations т.2",
+      "in_hunspell": true,
+      "in_srlex": false,
+      "srlex_msd_prefixes": [],
+      "srlex_upos": [],
+      "verdict": "нема srLex улаза — и даље нерешено"
+    },
+    {
+      "lemma": "самсунг",
+      "note": "адоптирана позајмљеница-бренд, known-limitations т.2",
+      "in_hunspell": true,
+      "in_srlex": false,
+      "srlex_msd_prefixes": [],
+      "srlex_upos": [],
+      "verdict": "нема srLex улаза — и даље нерешено"
+    },
+    {
+      "lemma": "твитер",
+      "note": "адоптирана позајмљеница-бренд, known-limitations т.2",
+      "in_hunspell": true,
+      "in_srlex": true,
+      "srlex_msd_prefixes": [
+        "Nc"
+      ],
+      "srlex_upos": [
+        "NOUN"
+      ],
+      "verdict": "аутоматски потврђено као заједничка реч"
+    },
+    {
+      "lemma": "тојота",
+      "note": "адоптирана позајмљеница-бренд, known-limitations т.2",
+      "in_hunspell": true,
+      "in_srlex": true,
+      "srlex_msd_prefixes": [
+        "Nc"
+      ],
+      "srlex_upos": [
+        "NOUN"
+      ],
+      "verdict": "аутоматски потврђено као заједничка реч"
+    },
+    {
+      "lemma": "фејсбук",
+      "note": "адоптирана позајмљеница-бренд, known-limitations т.2",
+      "in_hunspell": true,
+      "in_srlex": true,
+      "srlex_msd_prefixes": [
+        "Nc"
+      ],
+      "srlex_upos": [
+        "NOUN"
+      ],
+      "verdict": "аутоматски потврђено као заједничка реч"
+    }
+  ],
+  "auto_core_sample": [
+    "абакус",
+    "абдикација",
+    "абдицирати",
+    "абдицирање",
+    "абдомен",
+    "абдукција",
+    "аберација",
+    "абецеда",
+    "абецедариј",
+    "абецедни",
+    "абиогенеза",
+    "абиотички",
+    "аблатив",
+    "аблативни",
+    "аблација",
+    "абнормалност",
+    "аболирати",
+    "аболирање",
+    "аболиционист",
+    "аболиционистички",
+    "аболиција",
+    "абориџински",
+    "абортирати",
+    "абортирање",
+    "абортус",
+    "абразив",
+    "абразија",
+    "абхаски",
+    "аваз",
+    "авангарда",
+    "авангардизам",
+    "авангардист",
+    "авангардистички",
+    "аванзовати",
+    "аванс",
+    "авансирати",
+    "авансирање",
+    "авансни",
+    "авантура",
+    "авантуризам",
+    "авантурин",
+    "авантурист",
+    "авантуристички",
+    "авантуристкиња",
+    "аварски",
+    "аватар",
+    "авај",
+    "август",
+    "августовски",
+    "авенија",
+    "аверзија",
+    "авет",
+    "аветињски",
+    "аветњак",
+    "авиоиндустрија",
+    "авиокарта",
+    "авиокомпанија",
+    "авиомеханичар",
+    "авиомоделарство",
+    "авион",
+    "авионски",
+    "авиончић",
+    "авиопревозник",
+    "авиопромет",
+    "авиотранспортни",
+    "авитаминоза",
+    "авијатичар",
+    "авијатичарка",
+    "авијатичарски",
+    "авијација",
+    "авијацијски",
+    "авлија",
+    "авнојевски",
+    "авнојски",
+    "авокадо",
+    "ага",
+    "агава",
+    "агенда",
+    "агенс",
+    "агент",
+    "агентица",
+    "агентски",
+    "агентура",
+    "агенција",
+    "агенцијски",
+    "агилност",
+    "агитатор",
+    "агитација",
+    "агитирати",
+    "агитирање",
+    "агломерација",
+    "аглутинација",
+    "агностик",
+    "агностицизам",
+    "агностички",
+    "агонист",
+    "агонија",
+    "агора",
+    "агорафобија",
+    "аграмерски",
+    "аграр",
+    "аграрни",
+    "агрегат",
+    "агрегатни",
+    "агрегатор",
+    "агрегирати",
+    "агресивац",
+    "агресивност",
+    "агресија",
+    "агресор",
+    "агресорски",
+    "агрикултура",
+    "агрикултурни",
+    "агро",
+    "агробизнис",
+    "агроном",
+    "агрономија",
+    "агрономски",
+    "агротехника",
+    "агротехничар",
+    "агротехнички",
+    "агротуризам",
+    "агрум",
+    "ада",
+    "адактирати",
+    "адаптација",
+    "адаптацијски",
+    "адаптер",
+    "адаптибилност",
+    "адаптирати",
+    "адаптирање",
+    "адвент",
+    "адвентизам",
+    "адвентист",
+    "адвентистички",
+    "адвентски",
+    "адверб",
+    "адвертајзинг",
+    "адвокат",
+    "адвокатица",
+    "адвокатски",
+    "адвокатура",
+    "адекватност",
+    "аденин",
+    "аденовирус",
+    "аденозин",
+    "аденокарцином",
+    "аденом",
+    "адио",
+    "адитив",
+    "адиција",
+    "адијабатски",
+    "администратор",
+    "администраторски",
+    "администрација",
+    "администрацијски",
+    "администрирати",
+    "администрирање",
+    "адмирал",
+    "адмиралитет",
+    "адмиралитетски",
+    "адмиралски",
+    "аднекс",
+    "адолесцент",
+    "адолесценткиња",
+    "адолесцентни",
+    "адолесцентски",
+    "адолесценција",
+    "адоптирати",
+    "адорација",
+    "адреналин",
+    "адреналински",
+    "адренални",
+    "адреса",
+    "адресар",
+    "адресат",
+    "адресиран",
+    "адресирати",
+    "адресирање",
+    "адресни",
+    "адуктор",
+    "адут",
+    "адутски",
+    "адхезија",
+    "адјектив",
+    "адјункт",
+    "аеробик",
+    "аероглисер",
+    "аеродинамика",
+    "аеродинамички",
+    "аеродинамичност",
+    "аеродром",
+    "аеродромски",
+    "аерозагађење",
+    "аероклуб",
+    "аеромеханичар",
+    "аеромитинг",
+    "аеромоделарство",
+    "аеронаутика",
+    "аеронаутички",
+    "аероплан",
+    "аеропрофил",
+    "аеросол",
+    "аеросолни",
+    "ажурираност",
+    "ажурирати",
+    "ажурирање",
+    "ажурност",
+    "азалеја",
+    "азбест",
+    "азбестни",
+    "азбестоза",
+    "азбука",
+    "азбучни",
+    "азил",
+    "азилант",
+    "азилантски",
+    "азимут",
+    "азимутни",
+    "азијат",
+    "азијатски",
+    "азот",
+    "азотара",
+    "азотни",
+    "аикидо",
+    "академац",
+    "академизам",
+    "академик",
+    "академичар",
+    "академички",
+    "академија",
+    "академкиња",
+    "академски",
+    "акатист",
+    "акација",
+    "аквадукт",
+    "аквакултура",
+    "аквамарин",
+    "аквапарк",
+    "акварел",
+    "акварелист",
+    "акварист",
+    "акваристика",
+    "аквариј",
+    "акваријум",
+    "акватинта",
+    "акваториј",
+    "акведукт",
+    "аквизирати",
+    "аквизитер",
+    "аквизиција",
+    "аквилејски",
+    "аквитански",
+    "акламација",
+    "аклиматизација",
+    "акна",
+    "ако",
+    "акомодација",
+    "акомодирати",
+    "аконтација",
+    "аконтацијски",
+    "акорд",
+    "акредитација",
+    "акредитив",
+    "акредитован",
+    "акредитовати",
+    "акрибија",
+    "акрил",
+    "акрилик",
+    "акробат",
+    "акробатика",
+    "акробатски",
+    "акробација",
+    "акроним",
+    "акропола",
+    "акростих",
+    "аксесоар",
+    "аксиологија",
+    "аксиом",
+    "аксиоматски",
+    "акт",
+    "актер",
+    "актерски",
+    "актив",
+    "актива",
+    "активатор",
+    "активација",
+    "активацијски",
+    "активизам",
+    "активирати",
+    "активирајући",
+    "активирање",
+    "активист",
+    "активистички",
+    "активисткиња",
+    "активитет",
+    "активност",
+    "актиноид",
+    "актовка",
+    "актуализација"
+  ],
+  "excluded_by_pos_sample": [
+    {
+      "lemma": "београд",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 393885
+    },
+    {
+      "lemma": "европа",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 199532
+    },
+    {
+      "lemma": "косово",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 195074
+    },
+    {
+      "lemma": "русија",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 117636
+    },
+    {
+      "lemma": "хрватска",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 101191
+    },
+    {
+      "lemma": "немачка",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 77261
+    },
+    {
+      "lemma": "југославија",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 69092
+    },
+    {
+      "lemma": "америка",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 66019
+    },
+    {
+      "lemma": "км",
+      "msd_prefixes": [
+        "Y"
+      ],
+      "upos": [
+        "_"
+      ],
+      "freq_sum": 65005
+    },
+    {
+      "lemma": "драган",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 54286
+    },
+    {
+      "lemma": "нато",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 52061
+    },
+    {
+      "lemma": "француска",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 50690
+    },
+    {
+      "lemma": "босна",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 49896
+    },
+    {
+      "lemma": "балкан",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 47606
+    },
+    {
+      "lemma": "италија",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 47574
+    },
+    {
+      "lemma": "кина",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 46817
+    },
+    {
+      "lemma": "грчка",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 43206
+    },
+    {
+      "lemma": "словенија",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 37696
+    },
+    {
+      "lemma": "турска",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 37252
+    },
+    {
+      "lemma": "лондон",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 34621
+    },
+    {
+      "lemma": "суботица",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 34334
+    },
+    {
+      "lemma": "сава",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 34100
+    },
+    {
+      "lemma": "дунав",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 32687
+    },
+    {
+      "lemma": "британија",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 32464
+    },
+    {
+      "lemma": "сарајево",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 30757
+    },
+    {
+      "lemma": "мађарска",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 28340
+    },
+    {
+      "lemma": "шпанија",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 28248
+    },
+    {
+      "lemma": "брисел",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 28105
+    },
+    {
+      "lemma": "македонија",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 28099
+    },
+    {
+      "lemma": "рус",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 27861
+    },
+    {
+      "lemma": "приштина",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 27808
+    },
+    {
+      "lemma": "господ",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 27658
+    },
+    {
+      "lemma": "цм",
+      "msd_prefixes": [
+        "Y"
+      ],
+      "upos": [
+        "_"
+      ],
+      "freq_sum": 27520
+    },
+    {
+      "lemma": "херцеговина",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 27361
+    },
+    {
+      "lemma": "коштуница",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 27090
+    },
+    {
+      "lemma": "москва",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 27010
+    },
+    {
+      "lemma": "аустрија",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 26510
+    },
+    {
+      "lemma": "дејан",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 26448
+    },
+    {
+      "lemma": "загреб",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 26345
+    },
+    {
+      "lemma": "поповић",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 25932
+    },
+    {
+      "lemma": "американац",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 25919
+    },
+    {
+      "lemma": "бугарска",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 25513
+    },
+    {
+      "lemma": "јапан",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 25059
+    },
+    {
+      "lemma": "париз",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 24272
+    },
+    {
+      "lemma": "кг",
+      "msd_prefixes": [
+        "Y"
+      ],
+      "upos": [
+        "_"
+      ],
+      "freq_sum": 22681
+    },
+    {
+      "lemma": "румунија",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 22537
+    },
+    {
+      "lemma": "пољска",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 19666
+    },
+    {
+      "lemma": "беч",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 19431
+    },
+    {
+      "lemma": "албанија",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 19169
+    },
+    {
+      "lemma": "африка",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 19055
+    },
+    {
+      "lemma": "вашингтон",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 18044
+    },
+    {
+      "lemma": "ап",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 17708
+    },
+    {
+      "lemma": "митровица",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 17447
+    },
+    {
+      "lemma": "израел",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 16923
+    },
+    {
+      "lemma": "рим",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 16728
+    },
+    {
+      "lemma": "сребреница",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 16427
+    },
+    {
+      "lemma": "земун",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 16062
+    },
+    {
+      "lemma": "индија",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 15896
+    },
+    {
+      "lemma": "холандија",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 15587
+    },
+    {
+      "lemma": "украјина",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 15377
+    },
+    {
+      "lemma": "аустралија",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 15332
+    },
+    {
+      "lemma": "швајцарска",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 15213
+    },
+    {
+      "lemma": "иран",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 15145
+    },
+    {
+      "lemma": "азија",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 15092
+    },
+    {
+      "lemma": "берлин",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 14490
+    },
+    {
+      "lemma": "сирија",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 14317
+    },
+    {
+      "lemma": "итд",
+      "msd_prefixes": [
+        "Y"
+      ],
+      "upos": [
+        "_"
+      ],
+      "freq_sum": 13932
+    },
+    {
+      "lemma": "канада",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 13388
+    },
+    {
+      "lemma": "шведска",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 13336
+    },
+    {
+      "lemma": "грк",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 13003
+    },
+    {
+      "lemma": "бразил",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 12728
+    },
+    {
+      "lemma": "чешка",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 12379
+    },
+    {
+      "lemma": "ирак",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 11754
+    },
+    {
+      "lemma": "кореја",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 11680
+    },
+    {
+      "lemma": "божић",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 11659
+    },
+    {
+      "lemma": "словачка",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 10341
+    },
+    {
+      "lemma": "либија",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 10254
+    },
+    {
+      "lemma": "белгија",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 10244
+    },
+    {
+      "lemma": "стр",
+      "msd_prefixes": [
+        "Y"
+      ],
+      "upos": [
+        "_"
+      ],
+      "freq_sum": 9931
+    },
+    {
+      "lemma": "дрина",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 9469
+    },
+    {
+      "lemma": "норвешка",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 9383
+    },
+    {
+      "lemma": "златибор",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 9356
+    },
+    {
+      "lemma": "кнежевић",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 9340
+    },
+    {
+      "lemma": "мартин",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 8877
+    },
+    {
+      "lemma": "ирска",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 8839
+    },
+    {
+      "lemma": "данска",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 8745
+    },
+    {
+      "lemma": "палић",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 8697
+    },
+    {
+      "lemma": "мадрид",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 8495
+    },
+    {
+      "lemma": "софија",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 8467
+    },
+    {
+      "lemma": "љубљана",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 8013
+    },
+    {
+      "lemma": "бања",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 7895
+    },
+    {
+      "lemma": "подгорица",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 7876
+    },
+    {
+      "lemma": "бошњак",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 7843
+    },
+    {
+      "lemma": "атина",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 7754
+    },
+    {
+      "lemma": "дубровник",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 7750
+    },
+    {
+      "lemma": "инђија",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 7612
+    },
+    {
+      "lemma": "мексико",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 7253
+    },
+    {
+      "lemma": "вуковић",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 6809
+    },
+    {
+      "lemma": "бого",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 6737
+    },
+    {
+      "lemma": "аргентина",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 6701
+    },
+    {
+      "lemma": "мркоњић",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 6638
+    },
+    {
+      "lemma": "истанбул",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 6322
+    },
+    {
+      "lemma": "ауди",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 6172
+    },
+    {
+      "lemma": "будимпешта",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 6159
+    },
+    {
+      "lemma": "далмација",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 6141
+    },
+    {
+      "lemma": "милетић",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 5983
+    },
+    {
+      "lemma": "ватикан",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 5939
+    },
+    {
+      "lemma": "сплит",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 5733
+    },
+    {
+      "lemma": "хајдук",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 5482
+    },
+    {
+      "lemma": "грузија",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 5418
+    },
+    {
+      "lemma": "пекинг",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 5303
+    },
+    {
+      "lemma": "солун",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 5295
+    },
+    {
+      "lemma": "куба",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 4928
+    },
+    {
+      "lemma": "португал",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 4920
+    },
+    {
+      "lemma": "калифорнија",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 4870
+    },
+    {
+      "lemma": "нпр",
+      "msd_prefixes": [
+        "Y"
+      ],
+      "upos": [
+        "_"
+      ],
+      "freq_sum": 4828
+    },
+    {
+      "lemma": "мостар",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 4766
+    },
+    {
+      "lemma": "чанак",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 4761
+    },
+    {
+      "lemma": "женева",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 4743
+    },
+    {
+      "lemma": "врбас",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 4716
+    },
+    {
+      "lemma": "јадран",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 4604
+    },
+    {
+      "lemma": "лесковац",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 4440
+    },
+    {
+      "lemma": "литванија",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 4402
+    },
+    {
+      "lemma": "венеција",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 4335
+    },
+    {
+      "lemma": "призрен",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 4314
+    },
+    {
+      "lemma": "вуковар",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 4273
+    },
+    {
+      "lemma": "зорица",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 4157
+    },
+    {
+      "lemma": "пожаревац",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 4105
+    },
+    {
+      "lemma": "исланд",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 4091
+    },
+    {
+      "lemma": "пакистан",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 4022
+    },
+    {
+      "lemma": "будва",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 3927
+    },
+    {
+      "lemma": "тунис",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 3881
+    },
+    {
+      "lemma": "арабија",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 3812
+    },
+    {
+      "lemma": "станић",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 3798
+    },
+    {
+      "lemma": "викторија",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 3788
+    },
+    {
+      "lemma": "петровац",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 3787
+    },
+    {
+      "lemma": "ускрс",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 3728
+    },
+    {
+      "lemma": "франкфурт",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 3640
+    },
+    {
+      "lemma": "котор",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 3611
+    },
+    {
+      "lemma": "амстердам",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 3589
+    },
+    {
+      "lemma": "ивањица",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 3547
+    },
+    {
+      "lemma": "никшић",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 3491
+    },
+    {
+      "lemma": "ранковић",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 3450
+    },
+    {
+      "lemma": "хан",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 3440
+    },
+    {
+      "lemma": "естонија",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 3410
+    },
+    {
+      "lemma": "емир",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 3384
+    },
+    {
+      "lemma": "луксембург",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 3349
+    },
+    {
+      "lemma": "тасић",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 3331
+    },
+    {
+      "lemma": "азербејџан",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 3321
+    },
+    {
+      "lemma": "јордан",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 3282
+    },
+    {
+      "lemma": "ријека",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 3272
+    },
+    {
+      "lemma": "бостон",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 3247
+    },
+    {
+      "lemma": "шкотска",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 3219
+    },
+    {
+      "lemma": "славонија",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 3160
+    },
+    {
+      "lemma": "медитеран",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 3157
+    },
+    {
+      "lemma": "словен",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 3154
+    },
+    {
+      "lemma": "задар",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 3153
+    },
+    {
+      "lemma": "тузла",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 3137
+    },
+    {
+      "lemma": "колумбија",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 3094
+    },
+    {
+      "lemma": "станишић",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 3069
+    },
+    {
+      "lemma": "це",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 3039
+    },
+    {
+      "lemma": "дел",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 3024
+    },
+    {
+      "lemma": "гајић",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 3021
+    },
+    {
+      "lemma": "грант",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 2964
+    },
+    {
+      "lemma": "ел",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 2962
+    },
+    {
+      "lemma": "конго",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 2959
+    },
+    {
+      "lemma": "букурешт",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 2898
+    },
+    {
+      "lemma": "казахстан",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 2898
+    },
+    {
+      "lemma": "индонезија",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 2846
+    },
+    {
+      "lemma": "истра",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 2831
+    },
+    {
+      "lemma": "нил",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 2826
+    },
+    {
+      "lemma": "кијев",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 2809
+    },
+    {
+      "lemma": "обилић",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 2791
+    },
+    {
+      "lemma": "малта",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 2768
+    },
+    {
+      "lemma": "тј",
+      "msd_prefixes": [
+        "Y"
+      ],
+      "upos": [
+        "_"
+      ],
+      "freq_sum": 2756
+    },
+    {
+      "lemma": "молдавија",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 2684
+    },
+    {
+      "lemma": "трст",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 2668
+    },
+    {
+      "lemma": "рен",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 2648
+    },
+    {
+      "lemma": "бабовић",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 2647
+    },
+    {
+      "lemma": "грлић",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 2636
+    },
+    {
+      "lemma": "брадић",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 2624
+    },
+    {
+      "lemma": "марибор",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 2588
+    },
+    {
+      "lemma": "варшава",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 2581
+    },
+    {
+      "lemma": "богољуб",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 2546
+    },
+    {
+      "lemma": "каиро",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 2538
+    },
+    {
+      "lemma": "тајланд",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 2533
+    },
+    {
+      "lemma": "бр",
+      "msd_prefixes": [
+        "Y"
+      ],
+      "upos": [
+        "_"
+      ],
+      "freq_sum": 2530
+    },
+    {
+      "lemma": "техеран",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 2498
+    },
+    {
+      "lemma": "анкара",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 2494
+    },
+    {
+      "lemma": "косјерић",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 2441
+    },
+    {
+      "lemma": "наполеон",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 2436
+    },
+    {
+      "lemma": "флорида",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 2394
+    },
+    {
+      "lemma": "копенхаген",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 2387
+    },
+    {
+      "lemma": "зворник",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 2381
+    },
+    {
+      "lemma": "месић",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 2366
+    },
+    {
+      "lemma": "торино",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 2331
+    },
+    {
+      "lemma": "лисабон",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 2281
+    },
+    {
+      "lemma": "јасеновац",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 2267
+    },
+    {
+      "lemma": "књаз",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 2194
+    },
+    {
+      "lemma": "осло",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 2177
+    },
+    {
+      "lemma": "либан",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 2117
+    },
+    {
+      "lemma": "книн",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 2114
+    },
+    {
+      "lemma": "хамбург",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 2088
+    },
+    {
+      "lemma": "лепосавић",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 2086
+    },
+    {
+      "lemma": "вељковић",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 2075
+    },
+    {
+      "lemma": "кавказ",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 2036
+    },
+    {
+      "lemma": "радичевић",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 2006
+    },
+    {
+      "lemma": "лола",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1990
+    },
+    {
+      "lemma": "мароко",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1963
+    },
+    {
+      "lemma": "осетија",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1934
+    },
+    {
+      "lemma": "радиша",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1923
+    },
+    {
+      "lemma": "брајан",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1918
+    },
+    {
+      "lemma": "тирана",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1914
+    },
+    {
+      "lemma": "сец",
+      "msd_prefixes": [
+        "Np",
+        "Y"
+      ],
+      "upos": [
+        "PROPN",
+        "_"
+      ],
+      "freq_sum": 1909
+    },
+    {
+      "lemma": "леон",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1903
+    },
+    {
+      "lemma": "тајван",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1884
+    },
+    {
+      "lemma": "пентагон",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1874
+    },
+    {
+      "lemma": "хамилтон",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1866
+    },
+    {
+      "lemma": "охрид",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1838
+    },
+    {
+      "lemma": "хоргош",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1838
+    },
+    {
+      "lemma": "бојић",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1829
+    },
+    {
+      "lemma": "нигерија",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1805
+    },
+    {
+      "lemma": "басара",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1760
+    },
+    {
+      "lemma": "рајковић",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1757
+    },
+    {
+      "lemma": "пан",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1751
+    },
+    {
+      "lemma": "тел",
+      "msd_prefixes": [
+        "Y"
+      ],
+      "upos": [
+        "_"
+      ],
+      "freq_sum": 1740
+    },
+    {
+      "lemma": "морава",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1732
+    },
+    {
+      "lemma": "љубић",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1726
+    },
+    {
+      "lemma": "пула",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1726
+    },
+    {
+      "lemma": "кант",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1694
+    },
+    {
+      "lemma": "дучић",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1665
+    },
+    {
+      "lemma": "лалић",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1664
+    },
+    {
+      "lemma": "бач",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1652
+    },
+    {
+      "lemma": "ружић",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1652
+    },
+    {
+      "lemma": "марица",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1649
+    },
+    {
+      "lemma": "франко",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1644
+    },
+    {
+      "lemma": "хаџи",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1577
+    },
+    {
+      "lemma": "швајцарац",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1577
+    },
+    {
+      "lemma": "султан",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1563
+    },
+    {
+      "lemma": "аман",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1561
+    },
+    {
+      "lemma": "минић",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1560
+    },
+    {
+      "lemma": "гвозденовић",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1536
+    },
+    {
+      "lemma": "сицилија",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1532
+    },
+    {
+      "lemma": "нелсон",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1523
+    },
+    {
+      "lemma": "лион",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1518
+    },
+    {
+      "lemma": "церић",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1514
+    },
+    {
+      "lemma": "добој",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1505
+    },
+    {
+      "lemma": "каролина",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1499
+    },
+    {
+      "lemma": "херцег",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1475
+    },
+    {
+      "lemma": "неретва",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1463
+    },
+    {
+      "lemma": "кочић",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1451
+    },
+    {
+      "lemma": "багдад",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1449
+    },
+    {
+      "lemma": "богатић",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1438
+    },
+    {
+      "lemma": "каталонија",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1438
+    },
+    {
+      "lemma": "братислава",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1424
+    },
+    {
+      "lemma": "малезија",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1419
+    },
+    {
+      "lemma": "хелсинки",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1409
+    },
+    {
+      "lemma": "аранђеловац",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1406
+    },
+    {
+      "lemma": "миомир",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1405
+    },
+    {
+      "lemma": "бистрица",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1398
+    },
+    {
+      "lemma": "димић",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1384
+    },
+    {
+      "lemma": "дортмунд",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1364
+    },
+    {
+      "lemma": "дипл",
+      "msd_prefixes": [
+        "Y"
+      ],
+      "upos": [
+        "_"
+      ],
+      "freq_sum": 1361
+    },
+    {
+      "lemma": "белић",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1335
+    },
+    {
+      "lemma": "ратковић",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1323
+    },
+    {
+      "lemma": "раденковић",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1313
+    },
+    {
+      "lemma": "ћурчић",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1309
+    },
+    {
+      "lemma": "врање",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1306
+    },
+    {
+      "lemma": "кенија",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1303
+    },
+    {
+      "lemma": "зеница",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1297
+    },
+    {
+      "lemma": "штрбац",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1295
+    },
+    {
+      "lemma": "аризона",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1294
+    },
+    {
+      "lemma": "пожега",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1292
+    },
+    {
+      "lemma": "фиренца",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1289
+    },
+    {
+      "lemma": "дракулић",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1285
+    },
+    {
+      "lemma": "скандинавија",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1279
+    },
+    {
+      "lemma": "карловац",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1272
+    },
+    {
+      "lemma": "оџак",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1262
+    },
+    {
+      "lemma": "сен",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1256
+    },
+    {
+      "lemma": "лиман",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1217
+    },
+    {
+      "lemma": "монтреал",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1211
+    },
+    {
+      "lemma": "каленић",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1209
+    },
+    {
+      "lemma": "лагумџија",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1186
+    },
+    {
+      "lemma": "судан",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1185
+    },
+    {
+      "lemma": "хаити",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1163
+    },
+    {
+      "lemma": "слађан",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1157
+    },
+    {
+      "lemma": "бихаћ",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1148
+    },
+    {
+      "lemma": "јарић",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1141
+    },
+    {
+      "lemma": "напуљ",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1138
+    },
+    {
+      "lemma": "ем",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1126
+    },
+    {
+      "lemma": "етиопија",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1101
+    },
+    {
+      "lemma": "тибет",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1092
+    },
+    {
+      "lemma": "токио",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1089
+    },
+    {
+      "lemma": "радмиловић",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1060
+    },
+    {
+      "lemma": "борово",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1058
+    },
+    {
+      "lemma": "балинт",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1058
+    },
+    {
+      "lemma": "дарвин",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1058
+    },
+    {
+      "lemma": "делија",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1043
+    },
+    {
+      "lemma": "уругвај",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1043
+    },
+    {
+      "lemma": "рашковић",
+      "msd_prefixes": [
+        "Np"
+      ],
+      "upos": [
+        "PROPN"
+      ],
+      "freq_sum": 1020
+    }
+  ],
+  "hunspell_only_review_sample": [
+    "абажур",
+    "абажурски",
+    "абак",
+    "абаксијални",
+    "абаџилук",
+    "абаџијски",
+    "абдикатор",
+    "абдикациони",
+    "абдиковати",
+    "абдициран",
+    "абдицирајући",
+    "абдоменални",
+    "абдоменски",
+    "абдоминални",
+    "абдукован",
+    "абдуктив",
+    "абдуктивни",
+    "абдуктивност",
+    "абдуктор",
+    "абдукциони",
+    "абер",
+    "аберантни",
+    "аберантност",
+    "аберациони",
+    "аберацијски",
+    "абердар",
+    "абердин",
+    "абецедар",
+    "абецедаријум",
+    "абецедарни",
+    "абецедиран",
+    "абецедирати",
+    "абецедирање",
+    "абзац",
+    "абилин",
+    "абинизам",
+    "абиогенетски",
+    "абиолошки",
+    "абиотски",
+    "абиоцен",
+    "абисал",
+    "абисални",
+    "абисалност",
+    "абитуријент",
+    "абитуријенткиња",
+    "абиџан",
+    "аблактација",
+    "аблактирати",
+    "аблактирање",
+    "аблативност",
+    "аблатор",
+    "аблаут",
+    "аблациони",
+    "аблегат",
+    "аблегација",
+    "аблегирати",
+    "аблендер",
+    "аблендовати",
+    "аблендовање",
+    "аблендуша",
+    "аблоцирати",
+    "абнормални",
+    "абнормитет",
+    "абнормни",
+    "абнормност",
+    "аболиран",
+    "аболициони",
+    "аболиционизам",
+    "аболиционисткиња",
+    "аболицијски",
+    "абонент",
+    "абоненткиња",
+    "абонентски",
+    "абониран",
+    "абонирати",
+    "абонирац",
+    "абонирање",
+    "абонман",
+    "абоновати",
+    "абоновина",
+    "абонос",
+    "абоносни",
+    "абоносовина",
+    "абордажа",
+    "абортер",
+    "абортерка",
+    "абортив",
+    "абортивни",
+    "абортивност",
+    "абортиран",
+    "абортирајући",
+    "абразивни",
+    "абразивност",
+    "абразиони",
+    "абразијски",
+    "абракадабра",
+    "абрашевићевац",
+    "абреаговати",
+    "абреаговање",
+    "абреакција",
+    "абревијатура",
+    "абревијација",
+    "абрихтер",
+    "абрихтерски",
+    "абрихтован",
+    "абрихтовати",
+    "абрихтовање",
+    "аброгациони",
+    "аброгација",
+    "аброгирати",
+    "аброноша",
+    "абрупција",
+    "абруцо",
+    "абсентизам",
+    "абсорбер",
+    "абуличар",
+    "абулија",
+    "абуџа",
+    "ав",
+    "авакс",
+    "авал",
+    "авала",
+    "авалиран",
+    "авалирати",
+    "авалирање",
+    "авалист",
+    "авалит",
+    "аван",
+    "авангардисткиња",
+    "авангардни",
+    "авангардност",
+    "аванзиран",
+    "аванзман",
+    "аванзован",
+    "аванзовање",
+    "авансиран",
+    "авански",
+    "авансман",
+    "авансован",
+    "авансовати",
+    "авансовање",
+    "авантурица",
+    "аванче",
+    "аваруа",
+    "аваскуларни",
+    "авганистан",
+    "августинац",
+    "августинка",
+    "августиновски",
+    "августински",
+    "авдес",
+    "авдесни",
+    "авдест",
+    "авенсис",
+    "авенџер",
+    "аверзивни",
+    "аверзивност",
+    "аверзиони",
+    "аверс",
+    "аверсни",
+    "авертисман",
+    "аветиња",
+    "аветлук",
+    "аветни",
+    "аветски",
+    "авиза",
+    "авизиран",
+    "авизирати",
+    "авизирање",
+    "авизни",
+    "авио",
+    "авиобаза",
+    "авиобиологија",
+    "авиобомба",
+    "авиогигант",
+    "авиогориво",
+    "авиогрупа",
+    "авиодиверзија",
+    "авиодивизија",
+    "авиоелектроника",
+    "авиоизвиђање",
+    "авиоизградња",
+    "авиоинжењер",
+    "авиоинжињер",
+    "авиокатастрофа",
+    "авиокомапнија",
+    "авиоконструктор",
+    "авиоконструкторски",
+    "авиокосмички",
+    "авиолинија",
+    "авиомеханика",
+    "авиомеханичарски",
+    "авиомитинг",
+    "авиомодел",
+    "авиомоделар",
+    "авиомоделарка",
+    "авиомоделарски",
+    "авиомотор",
+    "авионавигатор",
+    "авионавигација",
+    "авионапад",
+    "авионаутика",
+    "авионаутички",
+    "авионет",
+    "авионика",
+    "авиооперација",
+    "авиоопрема",
+    "авиопарк",
+    "авиопревоз",
+    "авиопријевозник",
+    "авиопроизводни",
+    "авиопук",
+    "авиоремонтни",
+    "авиосабраћај",
+    "авиосалон",
+    "авиосаобраћај",
+    "авиослужба",
+    "авиоснимак",
+    "авиотакси",
+    "авиотанкер",
+    "авиотехничар",
+    "авиотехнички",
+    "авиотехнологија",
+    "авиотранспорт",
+    "авиотуризам",
+    "авиофизиолог",
+    "авиофизиологија",
+    "авиофлота",
+    "авиофобија",
+    "авиохемијски",
+    "авиохигијена",
+    "авиоцентар",
+    "авиоцистерна",
+    "авиоједриличар",
+    "авирулентни",
+    "авирулентност",
+    "авитаминозни",
+    "авијаријум",
+    "авијарни",
+    "авијатика",
+    "авијатички",
+    "авијатор",
+    "авијациони",
+    "авлијанер",
+    "авлијанерка",
+    "авлијанерски",
+    "авлијара",
+    "авлијетина",
+    "авлијица",
+    "авлијски",
+    "авокација",
+    "аволиција",
+    "авр",
+    "автовац",
+    "авулзија",
+    "агадир",
+    "агалактија",
+    "агалук",
+    "агамаглобулинемија",
+    "агамист",
+    "агамисткиња",
+    "агамија",
+    "агамоспермија",
+    "агваскалијентес",
+    "агенезија",
+    "агентивни",
+    "агенткиња",
+    "агентни",
+    "агентност",
+    "агентурни",
+    "агентурност",
+    "агентурски",
+    "агеографски",
+    "агилитет",
+    "агилни",
+    "агиница",
+    "агински",
+    "агинци",
+    "агитанс",
+    "агитаторка",
+    "агитаторски",
+    "агитациони",
+    "агитацијски",
+    "агитиран",
+    "агитираност",
+    "агитован",
+    "агитовати",
+    "агитовање",
+    "агитпроповац",
+    "агитпроповски",
+    "агитујући",
+    "агићи",
+    "аглобулија",
+    "агломерат",
+    "агломеративни",
+    "агломерациони",
+    "агломерацијски",
+    "агломериран",
+    "агломерирати",
+    "агломерисан"
+  ],
+  "srlex_only_review_sample": [
+    {
+      "lemma": "и",
+      "msd_prefixes": [
+        "Cc",
+        "I",
+        "Mr",
+        "Qo"
+      ],
+      "upos": [
+        "CCONJ",
+        "INTJ",
+        "NUM",
+        "PART"
+      ],
+      "common_freq_sum": 18998139
+    },
+    {
+      "lemma": "у",
+      "msd_prefixes": [
+        "Sa",
+        "Sg",
+        "Sl"
+      ],
+      "upos": [
+        "ADP"
+      ],
+      "common_freq_sum": 13977223
+    },
+    {
+      "lemma": "а",
+      "msd_prefixes": [
+        "Cc"
+      ],
+      "upos": [
+        "CCONJ"
+      ],
+      "common_freq_sum": 3185452
+    },
+    {
+      "lemma": "што",
+      "msd_prefixes": [
+        "Cs",
+        "Pi",
+        "Pq",
+        "Qo"
+      ],
+      "upos": [
+        "PART",
+        "PRON",
+        "SCONJ"
+      ],
+      "common_freq_sum": 2956557
+    },
+    {
+      "lemma": "о",
+      "msd_prefixes": [
+        "Sa",
+        "Sl"
+      ],
+      "upos": [
+        "ADP"
+      ],
+      "common_freq_sum": 1888766
+    },
+    {
+      "lemma": "они",
+      "msd_prefixes": [
+        "Pp"
+      ],
+      "upos": [
+        "PRON"
+      ],
+      "common_freq_sum": 1527401
+    },
+    {
+      "lemma": "много",
+      "msd_prefixes": [
+        "Rg"
+      ],
+      "upos": [
+        "ADV"
+      ],
+      "common_freq_sum": 1304824
+    },
+    {
+      "lemma": "како",
+      "msd_prefixes": [
+        "Cs",
+        "Qo",
+        "Rg"
+      ],
+      "upos": [
+        "ADV",
+        "PART",
+        "SCONJ"
+      ],
+      "common_freq_sum": 1192129
+    },
+    {
+      "lemma": "добар",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 699301
+    },
+    {
+      "lemma": "српски",
+      "msd_prefixes": [
+        "Ag",
+        "Rg"
+      ],
+      "upos": [
+        "ADJ",
+        "ADV"
+      ],
+      "common_freq_sum": 543083
+    },
+    {
+      "lemma": "мало",
+      "msd_prefixes": [
+        "Rg"
+      ],
+      "upos": [
+        "ADV"
+      ],
+      "common_freq_sum": 512930
+    },
+    {
+      "lemma": "сада",
+      "msd_prefixes": [
+        "Rg"
+      ],
+      "upos": [
+        "ADV"
+      ],
+      "common_freq_sum": 510216
+    },
+    {
+      "lemma": "нешто",
+      "msd_prefixes": [
+        "Pi"
+      ],
+      "upos": [
+        "PRON"
+      ],
+      "common_freq_sum": 332601
+    },
+    {
+      "lemma": "далеко",
+      "msd_prefixes": [
+        "Rg"
+      ],
+      "upos": [
+        "ADV"
+      ],
+      "common_freq_sum": 312057
+    },
+    {
+      "lemma": "колико",
+      "msd_prefixes": [
+        "Rg"
+      ],
+      "upos": [
+        "ADV"
+      ],
+      "common_freq_sum": 309988
+    },
+    {
+      "lemma": "неколико",
+      "msd_prefixes": [
+        "Rg"
+      ],
+      "upos": [
+        "ADV"
+      ],
+      "common_freq_sum": 285536
+    },
+    {
+      "lemma": "потребан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 271423
+    },
+    {
+      "lemma": "тко",
+      "msd_prefixes": [
+        "Pi",
+        "Pq"
+      ],
+      "upos": [
+        "PRON"
+      ],
+      "common_freq_sum": 269340
+    },
+    {
+      "lemma": "током",
+      "msd_prefixes": [
+        "Sg"
+      ],
+      "upos": [
+        "ADP"
+      ],
+      "common_freq_sum": 253654
+    },
+    {
+      "lemma": "цел",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 244972
+    },
+    {
+      "lemma": "јаван",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 244744
+    },
+    {
+      "lemma": "те",
+      "msd_prefixes": [
+        "Cc"
+      ],
+      "upos": [
+        "CCONJ"
+      ],
+      "common_freq_sum": 240692
+    },
+    {
+      "lemma": "важан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 231220
+    },
+    {
+      "lemma": "често",
+      "msd_prefixes": [
+        "Rg"
+      ],
+      "upos": [
+        "ADV"
+      ],
+      "common_freq_sum": 216853
+    },
+    {
+      "lemma": "врло",
+      "msd_prefixes": [
+        "Rg"
+      ],
+      "upos": [
+        "ADV"
+      ],
+      "common_freq_sum": 182297
+    },
+    {
+      "lemma": "националан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 180282
+    },
+    {
+      "lemma": "локалан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 174495
+    },
+    {
+      "lemma": "толико",
+      "msd_prefixes": [
+        "Rg"
+      ],
+      "upos": [
+        "ADV"
+      ],
+      "common_freq_sum": 162631
+    },
+    {
+      "lemma": "нитко",
+      "msd_prefixes": [
+        "Pi"
+      ],
+      "upos": [
+        "PRON"
+      ],
+      "common_freq_sum": 150653
+    },
+    {
+      "lemma": "к",
+      "msd_prefixes": [
+        "Sd"
+      ],
+      "upos": [
+        "ADP"
+      ],
+      "common_freq_sum": 149711
+    },
+    {
+      "lemma": "посебно",
+      "msd_prefixes": [
+        "Rg"
+      ],
+      "upos": [
+        "ADV"
+      ],
+      "common_freq_sum": 148579
+    },
+    {
+      "lemma": "потпуно",
+      "msd_prefixes": [
+        "Rg"
+      ],
+      "upos": [
+        "ADV"
+      ],
+      "common_freq_sum": 142774
+    },
+    {
+      "lemma": "лако",
+      "msd_prefixes": [
+        "Rg"
+      ],
+      "upos": [
+        "ADV"
+      ],
+      "common_freq_sum": 140557
+    },
+    {
+      "lemma": "посебан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 140059
+    },
+    {
+      "lemma": "касно",
+      "msd_prefixes": [
+        "Rg"
+      ],
+      "upos": [
+        "ADV"
+      ],
+      "common_freq_sum": 136340
+    },
+    {
+      "lemma": "амерички",
+      "msd_prefixes": [
+        "Ag",
+        "Rg"
+      ],
+      "upos": [
+        "ADJ",
+        "ADV"
+      ],
+      "common_freq_sum": 135497
+    },
+    {
+      "lemma": "тешко",
+      "msd_prefixes": [
+        "Rg"
+      ],
+      "upos": [
+        "ADV"
+      ],
+      "common_freq_sum": 133906
+    },
+    {
+      "lemma": "волити",
+      "msd_prefixes": [
+        "Ap",
+        "Rr",
+        "Vm"
+      ],
+      "upos": [
+        "ADJ",
+        "ADV",
+        "VERB"
+      ],
+      "common_freq_sum": 132465
+    },
+    {
+      "lemma": "значајан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 126600
+    },
+    {
+      "lemma": "наредан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 124545
+    },
+    {
+      "lemma": "довољно",
+      "msd_prefixes": [
+        "Rg"
+      ],
+      "upos": [
+        "ADV"
+      ],
+      "common_freq_sum": 121873
+    },
+    {
+      "lemma": "послован",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 121161
+    },
+    {
+      "lemma": "претходан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 114760
+    },
+    {
+      "lemma": "једном",
+      "msd_prefixes": [
+        "Rg"
+      ],
+      "upos": [
+        "ADV"
+      ],
+      "common_freq_sum": 113792
+    },
+    {
+      "lemma": "сличан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 110734
+    },
+    {
+      "lemma": "исто",
+      "msd_prefixes": [
+        "Rg"
+      ],
+      "upos": [
+        "ADV"
+      ],
+      "common_freq_sum": 110421
+    },
+    {
+      "lemma": "скоро",
+      "msd_prefixes": [
+        "Qo",
+        "Rg"
+      ],
+      "upos": [
+        "ADV",
+        "PART"
+      ],
+      "common_freq_sum": 109923
+    },
+    {
+      "lemma": "јако",
+      "msd_prefixes": [
+        "Rg"
+      ],
+      "upos": [
+        "ADV"
+      ],
+      "common_freq_sum": 107909
+    },
+    {
+      "lemma": "руски",
+      "msd_prefixes": [
+        "Ag",
+        "Rg"
+      ],
+      "upos": [
+        "ADJ",
+        "ADV"
+      ],
+      "common_freq_sum": 107732
+    },
+    {
+      "lemma": "брзо",
+      "msd_prefixes": [
+        "Rg"
+      ],
+      "upos": [
+        "ADV"
+      ],
+      "common_freq_sum": 106203
+    },
+    {
+      "lemma": "вероватно",
+      "msd_prefixes": [
+        "Rg"
+      ],
+      "upos": [
+        "ADV"
+      ],
+      "common_freq_sum": 103398
+    },
+    {
+      "lemma": "то",
+      "msd_prefixes": [
+        "Qo"
+      ],
+      "upos": [
+        "PART"
+      ],
+      "common_freq_sum": 102745
+    },
+    {
+      "lemma": "минута",
+      "msd_prefixes": [
+        "Nc"
+      ],
+      "upos": [
+        "NOUN"
+      ],
+      "common_freq_sum": 102556
+    },
+    {
+      "lemma": "битан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 101415
+    },
+    {
+      "lemma": "рано",
+      "msd_prefixes": [
+        "Rg"
+      ],
+      "upos": [
+        "ADV"
+      ],
+      "common_freq_sum": 100445
+    },
+    {
+      "lemma": "сигурно",
+      "msd_prefixes": [
+        "Rg"
+      ],
+      "upos": [
+        "ADV"
+      ],
+      "common_freq_sum": 98919
+    },
+    {
+      "lemma": "животан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 98328
+    },
+    {
+      "lemma": "социјалан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 97957
+    },
+    {
+      "lemma": "дуго",
+      "msd_prefixes": [
+        "Rg"
+      ],
+      "upos": [
+        "ADV"
+      ],
+      "common_freq_sum": 96138
+    },
+    {
+      "lemma": "културан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 94846
+    },
+    {
+      "lemma": "прво",
+      "msd_prefixes": [
+        "Rg"
+      ],
+      "upos": [
+        "ADV"
+      ],
+      "common_freq_sum": 94827
+    },
+    {
+      "lemma": "личан",
+      "msd_prefixes": [
+        "Ag",
+        "Np"
+      ],
+      "upos": [
+        "ADJ",
+        "PROPN"
+      ],
+      "common_freq_sum": 93354
+    },
+    {
+      "lemma": "јасан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 93172
+    },
+    {
+      "lemma": "стручан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 92984
+    },
+    {
+      "lemma": "јасно",
+      "msd_prefixes": [
+        "Rg"
+      ],
+      "upos": [
+        "ADV"
+      ],
+      "common_freq_sum": 92657
+    },
+    {
+      "lemma": "готово",
+      "msd_prefixes": [
+        "Rg"
+      ],
+      "upos": [
+        "ADV"
+      ],
+      "common_freq_sum": 92495
+    },
+    {
+      "lemma": "приликом",
+      "msd_prefixes": [
+        "Sg"
+      ],
+      "upos": [
+        "ADP"
+      ],
+      "common_freq_sum": 89750
+    },
+    {
+      "lemma": "сигуран",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 89057
+    },
+    {
+      "lemma": "тренутно",
+      "msd_prefixes": [
+        "Rg"
+      ],
+      "upos": [
+        "ADV"
+      ],
+      "common_freq_sum": 88258
+    },
+    {
+      "lemma": "озбиљан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 87417
+    },
+    {
+      "lemma": "кратак",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 85685
+    },
+    {
+      "lemma": "слободан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 85212
+    },
+    {
+      "lemma": "лепо",
+      "msd_prefixes": [
+        "Rg"
+      ],
+      "upos": [
+        "ADV"
+      ],
+      "common_freq_sum": 84064
+    },
+    {
+      "lemma": "одличан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 83829
+    },
+    {
+      "lemma": "неопходан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 83016
+    },
+    {
+      "lemma": "природан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 82624
+    },
+    {
+      "lemma": "једноставно",
+      "msd_prefixes": [
+        "Rg"
+      ],
+      "upos": [
+        "ADV"
+      ],
+      "common_freq_sum": 82619
+    },
+    {
+      "lemma": "приватан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 82161
+    },
+    {
+      "lemma": "београдски",
+      "msd_prefixes": [
+        "Ag",
+        "Rg"
+      ],
+      "upos": [
+        "ADJ",
+        "ADV"
+      ],
+      "common_freq_sum": 80680
+    },
+    {
+      "lemma": "нарочито",
+      "msd_prefixes": [
+        "Rg"
+      ],
+      "upos": [
+        "ADV"
+      ],
+      "common_freq_sum": 80339
+    },
+    {
+      "lemma": "једино",
+      "msd_prefixes": [
+        "Cc",
+        "Qo",
+        "Rg"
+      ],
+      "upos": [
+        "ADV",
+        "CCONJ",
+        "PART"
+      ],
+      "common_freq_sum": 78571
+    },
+    {
+      "lemma": "додатан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 78265
+    },
+    {
+      "lemma": "огроман",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 76894
+    },
+    {
+      "lemma": "укупан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 75218
+    },
+    {
+      "lemma": "нетко",
+      "msd_prefixes": [
+        "Pi"
+      ],
+      "upos": [
+        "PRON"
+      ],
+      "common_freq_sum": 75020
+    },
+    {
+      "lemma": "успешан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 74721
+    },
+    {
+      "lemma": "пуно",
+      "msd_prefixes": [
+        "Rg"
+      ],
+      "upos": [
+        "ADV"
+      ],
+      "common_freq_sum": 74655
+    },
+    {
+      "lemma": "изузетно",
+      "msd_prefixes": [
+        "Rg"
+      ],
+      "upos": [
+        "ADV"
+      ],
+      "common_freq_sum": 72435
+    },
+    {
+      "lemma": "немачки",
+      "msd_prefixes": [
+        "Ag",
+        "Rg"
+      ],
+      "upos": [
+        "ADJ",
+        "ADV"
+      ],
+      "common_freq_sum": 72398
+    },
+    {
+      "lemma": "квалитетан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 72135
+    },
+    {
+      "lemma": "тачно",
+      "msd_prefixes": [
+        "Rg"
+      ],
+      "upos": [
+        "ADV"
+      ],
+      "common_freq_sum": 69241
+    },
+    {
+      "lemma": "нормалан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 69186
+    },
+    {
+      "lemma": "хрватски",
+      "msd_prefixes": [
+        "Ag",
+        "Rg"
+      ],
+      "upos": [
+        "ADJ",
+        "ADV"
+      ],
+      "common_freq_sum": 68842
+    },
+    {
+      "lemma": "стварно",
+      "msd_prefixes": [
+        "Rg"
+      ],
+      "upos": [
+        "ADV"
+      ],
+      "common_freq_sum": 65263
+    },
+    {
+      "lemma": "позитиван",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 64356
+    },
+    {
+      "lemma": "присутан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 63840
+    },
+    {
+      "lemma": "регионалан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 63806
+    },
+    {
+      "lemma": "истовремено",
+      "msd_prefixes": [
+        "Rg"
+      ],
+      "upos": [
+        "ADV"
+      ],
+      "common_freq_sum": 63505
+    },
+    {
+      "lemma": "модеран",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 63430
+    },
+    {
+      "lemma": "централан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 63323
+    },
+    {
+      "lemma": "научан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 60039
+    },
+    {
+      "lemma": "одговоран",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 59019
+    },
+    {
+      "lemma": "кључан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 56885
+    },
+    {
+      "lemma": "стално",
+      "msd_prefixes": [
+        "Rg"
+      ],
+      "upos": [
+        "ADV"
+      ],
+      "common_freq_sum": 56710
+    },
+    {
+      "lemma": "обичан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 55239
+    },
+    {
+      "lemma": "обично",
+      "msd_prefixes": [
+        "Rg"
+      ],
+      "upos": [
+        "ADV"
+      ],
+      "common_freq_sum": 54994
+    },
+    {
+      "lemma": "једноставан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 54892
+    },
+    {
+      "lemma": "православан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 53628
+    },
+    {
+      "lemma": "недавно",
+      "msd_prefixes": [
+        "Rg"
+      ],
+      "upos": [
+        "ADV"
+      ],
+      "common_freq_sum": 53540
+    },
+    {
+      "lemma": "довољан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 53490
+    },
+    {
+      "lemma": "реалан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 53251
+    },
+    {
+      "lemma": "званичан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 53199
+    },
+    {
+      "lemma": "француски",
+      "msd_prefixes": [
+        "Ag",
+        "Rg"
+      ],
+      "upos": [
+        "ADJ",
+        "ADV"
+      ],
+      "common_freq_sum": 52408
+    },
+    {
+      "lemma": "активан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 52291
+    },
+    {
+      "lemma": "надлежан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 52156
+    },
+    {
+      "lemma": "коначно",
+      "msd_prefixes": [
+        "Rg"
+      ],
+      "upos": [
+        "ADV"
+      ],
+      "common_freq_sum": 51884
+    },
+    {
+      "lemma": "редован",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 51482
+    },
+    {
+      "lemma": "укупно",
+      "msd_prefixes": [
+        "Rg"
+      ],
+      "upos": [
+        "ADV"
+      ],
+      "common_freq_sum": 51025
+    },
+    {
+      "lemma": "јужан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 50954
+    },
+    {
+      "lemma": "мобилан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 50357
+    },
+    {
+      "lemma": "доступан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 50179
+    },
+    {
+      "lemma": "специјалан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 49763
+    },
+    {
+      "lemma": "популаран",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 49250
+    },
+    {
+      "lemma": "професионалан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 49082
+    },
+    {
+      "lemma": "актуелан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 49039
+    },
+    {
+      "lemma": "крајем",
+      "msd_prefixes": [
+        "Sg"
+      ],
+      "upos": [
+        "ADP"
+      ],
+      "common_freq_sum": 48940
+    },
+    {
+      "lemma": "сталан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 48701
+    },
+    {
+      "lemma": "задовољан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 48584
+    },
+    {
+      "lemma": "искључиво",
+      "msd_prefixes": [
+        "Rg"
+      ],
+      "upos": [
+        "ADV"
+      ],
+      "common_freq_sum": 48199
+    },
+    {
+      "lemma": "почетком",
+      "msd_prefixes": [
+        "Sg"
+      ],
+      "upos": [
+        "ADP"
+      ],
+      "common_freq_sum": 47889
+    },
+    {
+      "lemma": "конкретан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 47820
+    },
+    {
+      "lemma": "глобалан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 47344
+    },
+    {
+      "lemma": "директно",
+      "msd_prefixes": [
+        "Rg"
+      ],
+      "upos": [
+        "ADV"
+      ],
+      "common_freq_sum": 47286
+    },
+    {
+      "lemma": "сјајан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 46421
+    },
+    {
+      "lemma": "генералан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 46299
+    },
+    {
+      "lemma": "ефикасан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 46166
+    },
+    {
+      "lemma": "просечан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 45776
+    },
+    {
+      "lemma": "вредан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 45428
+    },
+    {
+      "lemma": "протекао",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 44620
+    },
+    {
+      "lemma": "традиционалан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 44395
+    },
+    {
+      "lemma": "комплетан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 44164
+    },
+    {
+      "lemma": "финансије",
+      "msd_prefixes": [
+        "Nc"
+      ],
+      "upos": [
+        "NOUN"
+      ],
+      "common_freq_sum": 42879
+    },
+    {
+      "lemma": "негативан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 42862
+    },
+    {
+      "lemma": "директан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 42829
+    },
+    {
+      "lemma": "бесплатан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 42409
+    },
+    {
+      "lemma": "тачан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 41572
+    },
+    {
+      "lemma": "косовски",
+      "msd_prefixes": [
+        "Ag",
+        "Rg"
+      ],
+      "upos": [
+        "ADJ",
+        "ADV"
+      ],
+      "common_freq_sum": 41496
+    },
+    {
+      "lemma": "знатно",
+      "msd_prefixes": [
+        "Rg"
+      ],
+      "upos": [
+        "ADV"
+      ],
+      "common_freq_sum": 41431
+    },
+    {
+      "lemma": "успешно",
+      "msd_prefixes": [
+        "Rg"
+      ],
+      "upos": [
+        "ADV"
+      ],
+      "common_freq_sum": 40937
+    },
+    {
+      "lemma": "срећан",
+      "msd_prefixes": [
+        "Ag",
+        "Np"
+      ],
+      "upos": [
+        "ADJ",
+        "PROPN"
+      ],
+      "common_freq_sum": 40914
+    },
+    {
+      "lemma": "паметан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 40434
+    },
+    {
+      "lemma": "лично",
+      "msd_prefixes": [
+        "Rg"
+      ],
+      "upos": [
+        "ADV"
+      ],
+      "common_freq_sum": 40352
+    },
+    {
+      "lemma": "годишње",
+      "msd_prefixes": [
+        "Rg"
+      ],
+      "upos": [
+        "ADV"
+      ],
+      "common_freq_sum": 40347
+    },
+    {
+      "lemma": "златан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 40291
+    },
+    {
+      "lemma": "снажан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 39902
+    },
+    {
+      "lemma": "независан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 39817
+    },
+    {
+      "lemma": "управан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 38999
+    },
+    {
+      "lemma": "класичан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 38953
+    },
+    {
+      "lemma": "уставан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 38403
+    },
+    {
+      "lemma": "изузетан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 38244
+    },
+    {
+      "lemma": "практично",
+      "msd_prefixes": [
+        "Rg"
+      ],
+      "upos": [
+        "ADV"
+      ],
+      "common_freq_sum": 37701
+    },
+    {
+      "lemma": "електричан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 37527
+    },
+    {
+      "lemma": "прилично",
+      "msd_prefixes": [
+        "Rg"
+      ],
+      "upos": [
+        "ADV"
+      ],
+      "common_freq_sum": 37291
+    },
+    {
+      "lemma": "ии",
+      "msd_prefixes": [
+        "Mr"
+      ],
+      "upos": [
+        "NUM"
+      ],
+      "common_freq_sum": 37004
+    },
+    {
+      "lemma": "британски",
+      "msd_prefixes": [
+        "Ag",
+        "Rg"
+      ],
+      "upos": [
+        "ADJ",
+        "ADV"
+      ],
+      "common_freq_sum": 36999
+    },
+    {
+      "lemma": "турски",
+      "msd_prefixes": [
+        "Ag",
+        "Rg"
+      ],
+      "upos": [
+        "ADJ",
+        "ADV"
+      ],
+      "common_freq_sum": 36781
+    },
+    {
+      "lemma": "духован",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 36511
+    },
+    {
+      "lemma": "италијански",
+      "msd_prefixes": [
+        "Ag",
+        "Rg"
+      ],
+      "upos": [
+        "ADJ",
+        "ADV"
+      ],
+      "common_freq_sum": 35687
+    },
+    {
+      "lemma": "независност",
+      "msd_prefixes": [
+        "Nc"
+      ],
+      "upos": [
+        "NOUN"
+      ],
+      "common_freq_sum": 35683
+    },
+    {
+      "lemma": "коначан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 35471
+    },
+    {
+      "lemma": "практичан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 35227
+    },
+    {
+      "lemma": "хладан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 35024
+    },
+    {
+      "lemma": "просто",
+      "msd_prefixes": [
+        "Rg"
+      ],
+      "upos": [
+        "ADV"
+      ],
+      "common_freq_sum": 34770
+    },
+    {
+      "lemma": "очигледно",
+      "msd_prefixes": [
+        "Rg"
+      ],
+      "upos": [
+        "ADV"
+      ],
+      "common_freq_sum": 34681
+    },
+    {
+      "lemma": "свакодневан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 34658
+    },
+    {
+      "lemma": "извршан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 34605
+    },
+    {
+      "lemma": "интересантан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 34065
+    },
+    {
+      "lemma": "редовно",
+      "msd_prefixes": [
+        "Rg"
+      ],
+      "upos": [
+        "ADV"
+      ],
+      "common_freq_sum": 34051
+    },
+    {
+      "lemma": "слично",
+      "msd_prefixes": [
+        "Rg"
+      ],
+      "upos": [
+        "ADV"
+      ],
+      "common_freq_sum": 33961
+    },
+    {
+      "lemma": "озбиљно",
+      "msd_prefixes": [
+        "Rg"
+      ],
+      "upos": [
+        "ADV"
+      ],
+      "common_freq_sum": 33857
+    },
+    {
+      "lemma": "другачије",
+      "msd_prefixes": [
+        "Rg"
+      ],
+      "upos": [
+        "ADV"
+      ],
+      "common_freq_sum": 33430
+    },
+    {
+      "lemma": "лоше",
+      "msd_prefixes": [
+        "Rg"
+      ],
+      "upos": [
+        "ADV"
+      ],
+      "common_freq_sum": 33317
+    },
+    {
+      "lemma": "повољан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 33044
+    },
+    {
+      "lemma": "кинески",
+      "msd_prefixes": [
+        "Ag",
+        "Rg"
+      ],
+      "upos": [
+        "ADJ",
+        "ADV"
+      ],
+      "common_freq_sum": 32950
+    },
+    {
+      "lemma": "идеалан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 32949
+    },
+    {
+      "lemma": "некадашњи",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 32657
+    },
+    {
+      "lemma": "ретко",
+      "msd_prefixes": [
+        "Rg"
+      ],
+      "upos": [
+        "ADV"
+      ],
+      "common_freq_sum": 32384
+    },
+    {
+      "lemma": "дневно",
+      "msd_prefixes": [
+        "Rg"
+      ],
+      "upos": [
+        "ADV"
+      ],
+      "common_freq_sum": 32223
+    },
+    {
+      "lemma": "специфичан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 32102
+    },
+    {
+      "lemma": "грчки",
+      "msd_prefixes": [
+        "Ag",
+        "Rg"
+      ],
+      "upos": [
+        "ADJ",
+        "ADV"
+      ],
+      "common_freq_sum": 31771
+    },
+    {
+      "lemma": "дужан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 31504
+    },
+    {
+      "lemma": "потенцијалан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 30991
+    },
+    {
+      "lemma": "књижеван",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 30769
+    },
+    {
+      "lemma": "значајно",
+      "msd_prefixes": [
+        "Rg"
+      ],
+      "upos": [
+        "ADV"
+      ],
+      "common_freq_sum": 30581
+    },
+    {
+      "lemma": "јавно",
+      "msd_prefixes": [
+        "Rg"
+      ],
+      "upos": [
+        "ADV"
+      ],
+      "common_freq_sum": 30429
+    },
+    {
+      "lemma": "апсолутно",
+      "msd_prefixes": [
+        "Rg"
+      ],
+      "upos": [
+        "ADV"
+      ],
+      "common_freq_sum": 30361
+    },
+    {
+      "lemma": "моћан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 30216
+    },
+    {
+      "lemma": "материјалан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 30014
+    },
+    {
+      "lemma": "наводно",
+      "msd_prefixes": [
+        "Rg"
+      ],
+      "upos": [
+        "ADV"
+      ],
+      "common_freq_sum": 29973
+    },
+    {
+      "lemma": "непријатељ",
+      "msd_prefixes": [
+        "Nc"
+      ],
+      "upos": [
+        "NOUN"
+      ],
+      "common_freq_sum": 29917
+    },
+    {
+      "lemma": "додатно",
+      "msd_prefixes": [
+        "Rg"
+      ],
+      "upos": [
+        "ADV"
+      ],
+      "common_freq_sum": 29673
+    },
+    {
+      "lemma": "процент",
+      "msd_prefixes": [
+        "Nc"
+      ],
+      "upos": [
+        "NOUN"
+      ],
+      "common_freq_sum": 29615
+    },
+    {
+      "lemma": "вредити",
+      "msd_prefixes": [
+        "Rr",
+        "Vm"
+      ],
+      "upos": [
+        "ADV",
+        "VERB"
+      ],
+      "common_freq_sum": 29322
+    },
+    {
+      "lemma": "тренутан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 29321
+    },
+    {
+      "lemma": "напредан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 29078
+    },
+    {
+      "lemma": "дигиталан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 29076
+    },
+    {
+      "lemma": "завршан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 28742
+    },
+    {
+      "lemma": "празан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 28692
+    },
+    {
+      "lemma": "максималан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 28657
+    },
+    {
+      "lemma": "такозвани",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 28564
+    },
+    {
+      "lemma": "целокупан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 28460
+    },
+    {
+      "lemma": "дубоко",
+      "msd_prefixes": [
+        "Rg"
+      ],
+      "upos": [
+        "ADV"
+      ],
+      "common_freq_sum": 28393
+    },
+    {
+      "lemma": "способан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 28240
+    },
+    {
+      "lemma": "самосталан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 28143
+    },
+    {
+      "lemma": "моралан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 28142
+    },
+    {
+      "lemma": "србин",
+      "msd_prefixes": [
+        "Nc",
+        "Np"
+      ],
+      "upos": [
+        "NOUN",
+        "PROPN"
+      ],
+      "common_freq_sum": 28071
+    },
+    {
+      "lemma": "комуналан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 28014
+    },
+    {
+      "lemma": "чудан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 27997
+    },
+    {
+      "lemma": "погрешан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 27929
+    },
+    {
+      "lemma": "миран",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 27870
+    },
+    {
+      "lemma": "креативан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 27792
+    },
+    {
+      "lemma": "оперативан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 27626
+    },
+    {
+      "lemma": "стандардан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 27544
+    },
+    {
+      "lemma": "супротан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 27523
+    },
+    {
+      "lemma": "свакодневно",
+      "msd_prefixes": [
+        "Rg"
+      ],
+      "upos": [
+        "ADV"
+      ],
+      "common_freq_sum": 27515
+    },
+    {
+      "lemma": "планет",
+      "msd_prefixes": [
+        "Nc"
+      ],
+      "upos": [
+        "NOUN"
+      ],
+      "common_freq_sum": 27477
+    },
+    {
+      "lemma": "лажан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 27352
+    },
+    {
+      "lemma": "сексуалан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 27310
+    },
+    {
+      "lemma": "одлично",
+      "msd_prefixes": [
+        "Rg"
+      ],
+      "upos": [
+        "ADV"
+      ],
+      "common_freq_sum": 27243
+    },
+    {
+      "lemma": "тајан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 26711
+    },
+    {
+      "lemma": "југословенски",
+      "msd_prefixes": [
+        "Ag",
+        "Rg"
+      ],
+      "upos": [
+        "ADJ",
+        "ADV"
+      ],
+      "common_freq_sum": 26530
+    },
+    {
+      "lemma": "појединачан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 26438
+    },
+    {
+      "lemma": "црногорски",
+      "msd_prefixes": [
+        "Ag",
+        "Rg"
+      ],
+      "upos": [
+        "ADJ",
+        "ADV"
+      ],
+      "common_freq_sum": 26398
+    },
+    {
+      "lemma": "очигледан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 26389
+    },
+    {
+      "lemma": "ситан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 26002
+    },
+    {
+      "lemma": "квалитета",
+      "msd_prefixes": [
+        "Nc"
+      ],
+      "upos": [
+        "NOUN"
+      ],
+      "common_freq_sum": 25808
+    },
+    {
+      "lemma": "матичан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 25652
+    },
+    {
+      "lemma": "ванредан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 25612
+    },
+    {
+      "lemma": "адекватан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 25604
+    },
+    {
+      "lemma": "претходно",
+      "msd_prefixes": [
+        "Rg"
+      ],
+      "upos": [
+        "ADV"
+      ],
+      "common_freq_sum": 25488
+    },
+    {
+      "lemma": "евентуалан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 25341
+    },
+    {
+      "lemma": "оригиналан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 25307
+    },
+    {
+      "lemma": "невероватан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 25255
+    },
+    {
+      "lemma": "искрено",
+      "msd_prefixes": [
+        "Rg"
+      ],
+      "upos": [
+        "ADV"
+      ],
+      "common_freq_sum": 25217
+    },
+    {
+      "lemma": "развојан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 25207
+    },
+    {
+      "lemma": "страшан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 25019
+    },
+    {
+      "lemma": "немогућ",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 24958
+    },
+    {
+      "lemma": "слободно",
+      "msd_prefixes": [
+        "Rg"
+      ],
+      "upos": [
+        "ADV"
+      ],
+      "common_freq_sum": 24939
+    },
+    {
+      "lemma": "сиромашан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 24810
+    },
+    {
+      "lemma": "необичан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 24727
+    },
+    {
+      "lemma": "релативно",
+      "msd_prefixes": [
+        "Rg"
+      ],
+      "upos": [
+        "ADV"
+      ],
+      "common_freq_sum": 24554
+    },
+    {
+      "lemma": "непосредан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 24438
+    },
+    {
+      "lemma": "хитан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 24410
+    },
+    {
+      "lemma": "минималан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 24398
+    },
+    {
+      "lemma": "несрећа",
+      "msd_prefixes": [
+        "Nc"
+      ],
+      "upos": [
+        "NOUN"
+      ],
+      "common_freq_sum": 24303
+    },
+    {
+      "lemma": "званично",
+      "msd_prefixes": [
+        "Rg"
+      ],
+      "upos": [
+        "ADV"
+      ],
+      "common_freq_sum": 24079
+    },
+    {
+      "lemma": "масован",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 24079
+    },
+    {
+      "lemma": "дин",
+      "msd_prefixes": [
+        "Nc"
+      ],
+      "upos": [
+        "NOUN"
+      ],
+      "common_freq_sum": 23893
+    },
+    {
+      "lemma": "цивилан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 23579
+    },
+    {
+      "lemma": "новосадски",
+      "msd_prefixes": [
+        "Ag",
+        "Rg"
+      ],
+      "upos": [
+        "ADJ",
+        "ADV"
+      ],
+      "common_freq_sum": 23569
+    },
+    {
+      "lemma": "просека",
+      "msd_prefixes": [
+        "Nc"
+      ],
+      "upos": [
+        "NOUN"
+      ],
+      "common_freq_sum": 23063
+    },
+    {
+      "lemma": "балкански",
+      "msd_prefixes": [
+        "Ag",
+        "Rg"
+      ],
+      "upos": [
+        "ADJ",
+        "ADV"
+      ],
+      "common_freq_sum": 23024
+    },
+    {
+      "lemma": "мађарски",
+      "msd_prefixes": [
+        "Ag",
+        "Rg"
+      ],
+      "upos": [
+        "ADJ",
+        "ADV"
+      ],
+      "common_freq_sum": 22819
+    },
+    {
+      "lemma": "стабилан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 22791
+    },
+    {
+      "lemma": "почетан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 22730
+    },
+    {
+      "lemma": "колективан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 22715
+    },
+    {
+      "lemma": "неопходно",
+      "msd_prefixes": [
+        "Rg"
+      ],
+      "upos": [
+        "ADV"
+      ],
+      "common_freq_sum": 22616
+    },
+    {
+      "lemma": "прецизан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 22417
+    },
+    {
+      "lemma": "албански",
+      "msd_prefixes": [
+        "Ag",
+        "Rg"
+      ],
+      "upos": [
+        "ADJ",
+        "ADV"
+      ],
+      "common_freq_sum": 22315
+    },
+    {
+      "lemma": "дефинитивно",
+      "msd_prefixes": [
+        "Rg"
+      ],
+      "upos": [
+        "ADV"
+      ],
+      "common_freq_sum": 22110
+    },
+    {
+      "lemma": "детаљан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 22091
+    },
+    {
+      "lemma": "штетан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 21977
+    },
+    {
+      "lemma": "многобројан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 21634
+    },
+    {
+      "lemma": "детаљно",
+      "msd_prefixes": [
+        "Rg"
+      ],
+      "upos": [
+        "ADV"
+      ],
+      "common_freq_sum": 21490
+    },
+    {
+      "lemma": "комерцијалан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 21421
+    },
+    {
+      "lemma": "хуманитаран",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 21363
+    },
+    {
+      "lemma": "обавезно",
+      "msd_prefixes": [
+        "Rg"
+      ],
+      "upos": [
+        "ADV"
+      ],
+      "common_freq_sum": 21252
+    },
+    {
+      "lemma": "касан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 21241
+    },
+    {
+      "lemma": "првенствено",
+      "msd_prefixes": [
+        "Rg"
+      ],
+      "upos": [
+        "ADV"
+      ],
+      "common_freq_sum": 21147
+    },
+    {
+      "lemma": "толик",
+      "msd_prefixes": [
+        "Pd"
+      ],
+      "upos": [
+        "DET"
+      ],
+      "common_freq_sum": 21127
+    },
+    {
+      "lemma": "индивидуалан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 20893
+    },
+    {
+      "lemma": "непосредно",
+      "msd_prefixes": [
+        "Rg"
+      ],
+      "upos": [
+        "ADV"
+      ],
+      "common_freq_sum": 20831
+    },
+    {
+      "lemma": "римски",
+      "msd_prefixes": [
+        "Ag",
+        "Rg"
+      ],
+      "upos": [
+        "ADJ",
+        "ADV"
+      ],
+      "common_freq_sum": 20644
+    },
+    {
+      "lemma": "оштар",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 20266
+    },
+    {
+      "lemma": "међусобан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 20262
+    },
+    {
+      "lemma": "споран",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 20173
+    },
+    {
+      "lemma": "иии",
+      "msd_prefixes": [
+        "Mr"
+      ],
+      "upos": [
+        "NUM"
+      ],
+      "common_freq_sum": 19990
+    },
+    {
+      "lemma": "шпански",
+      "msd_prefixes": [
+        "Ag",
+        "Rg"
+      ],
+      "upos": [
+        "ADJ",
+        "ADV"
+      ],
+      "common_freq_sum": 19944
+    },
+    {
+      "lemma": "реално",
+      "msd_prefixes": [
+        "Rg"
+      ],
+      "upos": [
+        "ADV"
+      ],
+      "common_freq_sum": 19792
+    },
+    {
+      "lemma": "јапански",
+      "msd_prefixes": [
+        "Ag",
+        "Rg"
+      ],
+      "upos": [
+        "ADJ",
+        "ADV"
+      ],
+      "common_freq_sum": 19748
+    },
+    {
+      "lemma": "таман",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 19641
+    },
+    {
+      "lemma": "пријатан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 19615
+    },
+    {
+      "lemma": "фискалан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 19610
+    },
+    {
+      "lemma": "случајно",
+      "msd_prefixes": [
+        "Rg"
+      ],
+      "upos": [
+        "ADV"
+      ],
+      "common_freq_sum": 19553
+    },
+    {
+      "lemma": "искусан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 19510
+    },
+    {
+      "lemma": "кредитан",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 19448
+    },
+    {
+      "lemma": "парламентаран",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 19402
+    },
+    {
+      "lemma": "месечно",
+      "msd_prefixes": [
+        "Rg"
+      ],
+      "upos": [
+        "ADV"
+      ],
+      "common_freq_sum": 19236
+    },
+    {
+      "lemma": "хашки",
+      "msd_prefixes": [
+        "Ag",
+        "Rg"
+      ],
+      "upos": [
+        "ADJ",
+        "ADV"
+      ],
+      "common_freq_sum": 19154
+    },
+    {
+      "lemma": "нуклеаран",
+      "msd_prefixes": [
+        "Ag"
+      ],
+      "upos": [
+        "ADJ"
+      ],
+      "common_freq_sum": 19068
+    }
+  ]
+}

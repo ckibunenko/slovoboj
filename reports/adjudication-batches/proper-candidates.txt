@@ -1,0 +1,965 @@
+косово · srlex=PROPER-only/Np cf=0 f=195074 · ref
+русија · srlex=PROPER-only/Np cf=0 f=117636 · ref
+југославија · srlex=PROPER-only/Np cf=0 f=69092 · ref
+америка · srlex=PROPER-only/Np cf=0 f=66019 · ref
+драган · srlex=PROPER-only/Np cf=0 f=54286 · MATICA+ref
+босна · srlex=PROPER-only/Np cf=0 f=49896 · ref
+балкан · srlex=PROPER-only/Np cf=0 f=47606 · MATICA+ref
+италија · srlex=PROPER-only/Np cf=0 f=47574 · ref
+кина · srlex=PROPER-only/Np cf=0 f=46817 · ref
+словенија · srlex=PROPER-only/Np cf=0 f=37696 · ref
+суботица · srlex=PROPER-only/Np cf=0 f=34334
+сава · srlex=PROPER-only/Np cf=0 f=34100 · ref
+британија · srlex=PROPER-only/Np cf=0 f=32464
+сарајево · srlex=PROPER-only/Np cf=0 f=30757 · ref
+шпанија · srlex=PROPER-only/Np cf=0 f=28248 · ref
+македонија · srlex=PROPER-only/Np cf=0 f=28099 · ref
+рус · srlex=PROPER-only/Np cf=0 f=27861 · MATICA+ref
+приштина · srlex=PROPER-only/Np cf=0 f=27808
+херцеговина · srlex=PROPER-only/Np cf=0 f=27361 · ref
+коштуница · srlex=PROPER-only/Np cf=0 f=27090 · MATICA+ref
+дејан · srlex=PROPER-only/Np cf=0 f=26448
+загреб · srlex=PROPER-only/Np cf=0 f=26345
+поповић · srlex=PROPER-only/Np cf=0 f=25932
+јапан · srlex=PROPER-only/Np cf=0 f=25059
+румунија · srlex=PROPER-only/Np cf=0 f=22537
+албанија · srlex=PROPER-only/Np cf=0 f=19169
+африка · srlex=PROPER-only/Np cf=0 f=19055 · ref
+вашингтон · srlex=PROPER-only/Np cf=0 f=18044
+митровица · srlex=PROPER-only/Np cf=0 f=17447
+рим · srlex=PROPER-only/Np cf=0 f=16728 · MATICA+ref
+сребреница · srlex=PROPER-only/Np cf=0 f=16427
+земун · srlex=PROPER-only/Np cf=0 f=16062 · ref
+украјина · srlex=PROPER-only/Np cf=0 f=15377
+азија · srlex=PROPER-only/Np cf=0 f=15092 · ref
+берлин · srlex=PROPER-only/Np cf=0 f=14490
+сирија · srlex=PROPER-only/Np cf=0 f=14317
+либија · srlex=PROPER-only/Np cf=0 f=10254 · ref
+дрина · srlex=PROPER-only/Np cf=0 f=9469 · ref
+златибор · srlex=PROPER-only/Np cf=0 f=9356 · ref
+кнежевић · srlex=PROPER-only/Np cf=0 f=9340 · MATICA+ref
+палић · srlex=PROPER-only/Np cf=0 f=8697
+софија · srlex=PROPER-only/Np cf=0 f=8467
+љубљана · srlex=PROPER-only/Np cf=0 f=8013
+подгорица · srlex=PROPER-only/Np cf=0 f=7876
+бошњак · srlex=PROPER-only/Np cf=0 f=7843 · ref
+дубровник · srlex=PROPER-only/Np cf=0 f=7750 · ref
+инђија · srlex=PROPER-only/Np cf=0 f=7612
+мексико · srlex=PROPER-only/Np cf=0 f=7253
+вуковић · srlex=PROPER-only/Np cf=0 f=6809
+мркоњић · srlex=PROPER-only/Np cf=0 f=6638
+будимпешта · srlex=PROPER-only/Np cf=0 f=6159
+далмација · srlex=PROPER-only/Np cf=0 f=6141 · ref
+милетић · srlex=PROPER-only/Np cf=0 f=5983
+сплит · srlex=PROPER-only/Np cf=0 f=5733
+хајдук · srlex=PROPER-only/Np cf=0 f=5482 · MATICA+ref
+грузија · srlex=PROPER-only/Np cf=0 f=5418
+солун · srlex=PROPER-only/Np cf=0 f=5295
+калифорнија · srlex=PROPER-only/Np cf=0 f=4870
+мостар · srlex=PROPER-only/Np cf=0 f=4766 · ref
+чанак · srlex=PROPER-only/Np cf=0 f=4761 · MATICA+ref
+женева · srlex=PROPER-only/Np cf=0 f=4743
+врбас · srlex=PROPER-only/Np cf=0 f=4716
+јадран · srlex=PROPER-only/Np cf=0 f=4604 · ref
+лесковац · srlex=PROPER-only/Np cf=0 f=4440
+литванија · srlex=PROPER-only/Np cf=0 f=4402
+призрен · srlex=PROPER-only/Np cf=0 f=4314 · ref
+вуковар · srlex=PROPER-only/Np cf=0 f=4273
+зорица · srlex=PROPER-only/Np cf=0 f=4157
+пожаревац · srlex=PROPER-only/Np cf=0 f=4105
+будва · srlex=PROPER-only/Np cf=0 f=3927
+тунис · srlex=PROPER-only/Np cf=0 f=3881
+станић · srlex=PROPER-only/Np cf=0 f=3798
+викторија · srlex=PROPER-only/Np cf=0 f=3788
+петровац · srlex=PROPER-only/Np cf=0 f=3787 · MATICA+ref
+ускрс · srlex=PROPER-only/Np cf=0 f=3728 · ref
+франкфурт · srlex=PROPER-only/Np cf=0 f=3640
+котор · srlex=PROPER-only/Np cf=0 f=3611
+ивањица · srlex=PROPER-only/Np cf=0 f=3547
+никшић · srlex=PROPER-only/Np cf=0 f=3491
+ранковић · srlex=PROPER-only/Np cf=0 f=3450
+хан · srlex=PROPER-only/Np cf=0 f=3440 · MATICA+ref
+естонија · srlex=PROPER-only/Np cf=0 f=3410
+луксембург · srlex=PROPER-only/Np cf=0 f=3349
+тасић · srlex=PROPER-only/Np cf=0 f=3331 · MATICA+ref
+азербејџан · srlex=PROPER-only/Np cf=0 f=3321
+јордан · srlex=PROPER-only/Np cf=0 f=3282
+бостон · srlex=PROPER-only/Np cf=0 f=3247 · MATICA+ref
+славонија · srlex=PROPER-only/Np cf=0 f=3160 · ref
+медитеран · srlex=PROPER-only/Np cf=0 f=3157 · ref
+словен · srlex=PROPER-only/Np cf=0 f=3154 · ref
+задар · srlex=PROPER-only/Np cf=0 f=3153
+тузла · srlex=PROPER-only/Np cf=0 f=3137 · ref
+станишић · srlex=PROPER-only/Np cf=0 f=3069
+дел · srlex=PROPER-only/Np cf=0 f=3024
+гајић · srlex=PROPER-only/Np cf=0 f=3021 · MATICA+ref
+грант · srlex=PROPER-only/Np cf=0 f=2964
+ел · srlex=PROPER-only/Np cf=0 f=2962 · MATICA+ref
+букурешт · srlex=PROPER-only/Np cf=0 f=2898
+казахстан · srlex=PROPER-only/Np cf=0 f=2898
+индонезија · srlex=PROPER-only/Np cf=0 f=2846
+истра · srlex=PROPER-only/Np cf=0 f=2831 · ref
+нил · srlex=PROPER-only/Np cf=0 f=2826 · ref
+кијев · srlex=PROPER-only/Np cf=0 f=2809
+обилић · srlex=PROPER-only/Np cf=0 f=2791
+малта · srlex=PROPER-only/Np cf=0 f=2768
+молдавија · srlex=PROPER-only/Np cf=0 f=2684
+трст · srlex=PROPER-only/Np cf=0 f=2668
+бабовић · srlex=PROPER-only/Np cf=0 f=2647 · MATICA+ref
+грлић · srlex=PROPER-only/Np cf=0 f=2636 · MATICA+ref
+брадић · srlex=PROPER-only/Np cf=0 f=2624
+марибор · srlex=PROPER-only/Np cf=0 f=2588
+варшава · srlex=PROPER-only/Np cf=0 f=2581
+богољуб · srlex=PROPER-only/Np cf=0 f=2546
+техеран · srlex=PROPER-only/Np cf=0 f=2498
+анкара · srlex=PROPER-only/Np cf=0 f=2494
+косјерић · srlex=PROPER-only/Np cf=0 f=2441
+зворник · srlex=PROPER-only/Np cf=0 f=2381
+месић · srlex=PROPER-only/Np cf=0 f=2366
+торино · srlex=PROPER-only/Np cf=0 f=2331
+лисабон · srlex=PROPER-only/Np cf=0 f=2281
+јасеновац · srlex=PROPER-only/Np cf=0 f=2267 · MATICA+ref
+осло · srlex=PROPER-only/Np cf=0 f=2177 · ref
+либан · srlex=PROPER-only/Np cf=0 f=2117
+книн · srlex=PROPER-only/Np cf=0 f=2114
+хамбург · srlex=PROPER-only/Np cf=0 f=2088 · MATICA+ref
+лепосавић · srlex=PROPER-only/Np cf=0 f=2086
+вељковић · srlex=PROPER-only/Np cf=0 f=2075
+кавказ · srlex=PROPER-only/Np cf=0 f=2036
+радичевић · srlex=PROPER-only/Np cf=0 f=2006
+лола · srlex=PROPER-only/Np cf=0 f=1990 · MATICA+ref
+осетија · srlex=PROPER-only/Np cf=0 f=1934
+радиша · srlex=PROPER-only/Np cf=0 f=1923
+брајан · srlex=PROPER-only/Np cf=0 f=1918
+тирана · srlex=PROPER-only/Np cf=0 f=1914
+леон · srlex=PROPER-only/Np cf=0 f=1903
+тајван · srlex=PROPER-only/Np cf=0 f=1884
+охрид · srlex=PROPER-only/Np cf=0 f=1838
+хоргош · srlex=PROPER-only/Np cf=0 f=1838
+бојић · srlex=PROPER-only/Np cf=0 f=1829
+нигерија · srlex=PROPER-only/Np cf=0 f=1805
+басара · srlex=PROPER-only/Np cf=0 f=1760
+рајковић · srlex=PROPER-only/Np cf=0 f=1757
+морава · srlex=PROPER-only/Np cf=0 f=1732 · ref
+пула · srlex=PROPER-only/Np cf=0 f=1726
+љубић · srlex=PROPER-only/Np cf=0 f=1726 · MATICA+ref
+кант · srlex=PROPER-only/Np cf=0 f=1694 · MATICA+ref
+дучић · srlex=PROPER-only/Np cf=0 f=1665 · ref
+лалић · srlex=PROPER-only/Np cf=0 f=1664
+бач · srlex=PROPER-only/Np cf=0 f=1652 · ref
+ружић · srlex=PROPER-only/Np cf=0 f=1652
+марица · srlex=PROPER-only/Np cf=0 f=1649 · MATICA+ref
+хаџи · srlex=PROPER-only/Np cf=0 f=1577 · MATICA+ref
+швајцарац · srlex=PROPER-only/Np cf=0 f=1577 · MATICA+ref
+минић · srlex=PROPER-only/Np cf=0 f=1560 · MATICA+ref
+гвозденовић · srlex=PROPER-only/Np cf=0 f=1536
+сицилија · srlex=PROPER-only/Np cf=0 f=1532
+нелсон · srlex=PROPER-only/Np cf=0 f=1523
+лион · srlex=PROPER-only/Np cf=0 f=1518 · ref
+церић · srlex=PROPER-only/Np cf=0 f=1514 · MATICA+ref
+добој · srlex=PROPER-only/Np cf=0 f=1505
+херцег · srlex=PROPER-only/Np cf=0 f=1475 · MATICA+ref
+неретва · srlex=PROPER-only/Np cf=0 f=1463 · ref
+кочић · srlex=PROPER-only/Np cf=0 f=1451 · MATICA+ref
+богатић · srlex=PROPER-only/Np cf=0 f=1438
+каталонија · srlex=PROPER-only/Np cf=0 f=1438
+братислава · srlex=PROPER-only/Np cf=0 f=1424
+малезија · srlex=PROPER-only/Np cf=0 f=1419
+хелсинки · srlex=PROPER-only/Np cf=0 f=1409
+аранђеловац · srlex=PROPER-only/Np cf=0 f=1406
+миомир · srlex=PROPER-only/Np cf=0 f=1405
+бистрица · srlex=PROPER-only/Np cf=0 f=1398 · MATICA+ref
+димић · srlex=PROPER-only/Np cf=0 f=1384 · MATICA+ref
+дортмунд · srlex=PROPER-only/Np cf=0 f=1364
+белић · srlex=PROPER-only/Np cf=0 f=1335 · ref
+ратковић · srlex=PROPER-only/Np cf=0 f=1323
+раденковић · srlex=PROPER-only/Np cf=0 f=1313
+ћурчић · srlex=PROPER-only/Np cf=0 f=1309 · MATICA+ref
+врање · srlex=PROPER-only/Np cf=0 f=1306 · ref
+штрбац · srlex=PROPER-only/Np cf=0 f=1295
+пожега · srlex=PROPER-only/Np cf=0 f=1292
+дракулић · srlex=PROPER-only/Np cf=0 f=1285
+скандинавија · srlex=PROPER-only/Np cf=0 f=1279
+карловац · srlex=PROPER-only/Np cf=0 f=1272
+лиман · srlex=PROPER-only/Np cf=0 f=1217 · MATICA+ref
+каленић · srlex=PROPER-only/Np cf=0 f=1209
+лагумџија · srlex=PROPER-only/Np cf=0 f=1186 · MATICA+ref
+судан · srlex=PROPER-only/Np cf=0 f=1185
+слађан · srlex=PROPER-only/Np cf=0 f=1157 · MATICA+ref
+бихаћ · srlex=PROPER-only/Np cf=0 f=1148
+јарић · srlex=PROPER-only/Np cf=0 f=1141
+етиопија · srlex=PROPER-only/Np cf=0 f=1101
+радмиловић · srlex=PROPER-only/Np cf=0 f=1060
+борово · srlex=PROPER-only/Np cf=0 f=1058 · ref
+уругвај · srlex=PROPER-only/Np cf=0 f=1043
+рашковић · srlex=PROPER-only/Np cf=0 f=1020
+ница · srlex=PROPER-only/Np cf=0 f=1019 · MATICA+ref
+европејац · srlex=PROPER-only/Np cf=0 f=1010
+костреш · srlex=PROPER-only/Np cf=0 f=1010 · MATICA+ref
+шибеник · srlex=PROPER-only/Np cf=0 f=1008
+бангладеш · srlex=PROPER-only/Np cf=0 f=1003
+барања · srlex=PROPER-only/Np cf=0 f=989 · ref
+атос · srlex=PROPER-only/Np cf=0 f=973
+лечић · srlex=PROPER-only/Np cf=0 f=968
+панонија · srlex=PROPER-only/Np cf=0 f=961
+пантелеј · srlex=PROPER-only/Np cf=0 f=943
+куран · srlex=PROPER-only/Np cf=0 f=941 · ref
+вирџинија · srlex=PROPER-only/Np cf=0 f=910 · MATICA+ref
+бах · srlex=PROPER-only/Np cf=0 f=904 · ref
+чик · srlex=PROPER-only/Np cf=0 f=892 · MATICA+ref
+маша · srlex=PROPER-only/Np cf=0 f=884 · MATICA+ref
+јања · srlex=PROPER-only/Np cf=0 f=881 · MATICA+ref
+хонгконг · srlex=PROPER-only/Np cf=0 f=878
+озрен · srlex=PROPER-only/Np cf=0 f=849 · ref
+берн · srlex=PROPER-only/Np cf=0 f=845
+попадић · srlex=PROPER-only/Np cf=0 f=845
+иванић · srlex=PROPER-only/Np cf=0 f=844
+цеље · srlex=PROPER-only/Np cf=0 f=840
+госпић · srlex=PROPER-only/Np cf=0 f=834
+смедерево · srlex=PROPER-only/Np cf=0 f=831 · ref
+монголија · srlex=PROPER-only/Np cf=0 f=830
+малић · srlex=PROPER-only/Np cf=0 f=828 · MATICA+ref
+узбекистан · srlex=PROPER-only/Np cf=0 f=822
+рајна · srlex=PROPER-only/Np cf=0 f=812 · ref
+лихтенштајн · srlex=PROPER-only/Np cf=0 f=811
+сента · srlex=PROPER-only/Np cf=0 f=785
+дудић · srlex=PROPER-only/Np cf=0 f=778 · MATICA+ref
+хирошима · srlex=PROPER-only/Np cf=0 f=765
+хас · srlex=PROPER-only/Np cf=0 f=751
+вранић · srlex=PROPER-only/Np cf=0 f=741
+дурмитор · srlex=PROPER-only/Np cf=0 f=733 · ref
+велебит · srlex=PROPER-only/Np cf=0 f=731
+драгаш · srlex=PROPER-only/Np cf=0 f=721
+ранка · srlex=PROPER-only/Np cf=0 f=718 · MATICA+ref
+травник · srlex=PROPER-only/Np cf=0 f=717
+ровињ · srlex=PROPER-only/Np cf=0 f=713
+хвар · srlex=PROPER-only/Np cf=0 f=711 · ref
+чеченија · srlex=PROPER-only/Np cf=0 f=709
+лена · srlex=PROPER-only/Np cf=0 f=695 · ref
+ангола · srlex=PROPER-only/Np cf=0 f=691
+грчић · srlex=PROPER-only/Np cf=0 f=671
+радан · srlex=PROPER-only/Np cf=0 f=671 · MATICA+ref
+тршић · srlex=PROPER-only/Np cf=0 f=670
+алах · srlex=PROPER-only/Np cf=0 f=668 · MATICA+ref
+балтик · srlex=PROPER-only/Np cf=0 f=662 · ref
+верона · srlex=PROPER-only/Np cf=0 f=652
+норман · srlex=PROPER-only/Np cf=0 f=647 · ref
+болоња · srlex=PROPER-only/Np cf=0 f=642
+улм · srlex=PROPER-only/Np cf=0 f=640
+лозана · srlex=PROPER-only/Np cf=0 f=628
+монтевидео · srlex=PROPER-only/Np cf=0 f=627
+карпати · srlex=PROPER-only/Np cf=0 f=619
+кир · srlex=PROPER-only/Np cf=0 f=616 · ref
+галиција · srlex=PROPER-only/Np cf=0 f=613
+драва · srlex=PROPER-only/Np cf=0 f=605
+сардинија · srlex=PROPER-only/Np cf=0 f=605
+синај · srlex=PROPER-only/Np cf=0 f=597
+кокан · srlex=PROPER-only/Np cf=0 f=595
+савковић · srlex=PROPER-only/Np cf=0 f=566
+камерун · srlex=PROPER-only/Np cf=0 f=560
+ћеран · srlex=PROPER-only/Np cf=0 f=558
+велес · srlex=PROPER-only/Np cf=0 f=550
+буквић · srlex=PROPER-only/Np cf=0 f=539 · MATICA+ref
+ресник · srlex=PROPER-only/Np cf=0 f=538
+бољевац · srlex=PROPER-only/Np cf=0 f=532
+паг · srlex=PROPER-only/Np cf=0 f=532
+бурић · srlex=PROPER-only/Np cf=0 f=524
+вараждин · srlex=PROPER-only/Np cf=0 f=522
+добрић · srlex=PROPER-only/Np cf=0 f=513 · MATICA+ref
+таџикистан · srlex=PROPER-only/Np cf=0 f=505
+гари · srlex=PROPER-only/Np cf=0 f=499 · MATICA+ref
+маглић · srlex=PROPER-only/Np cf=0 f=495
+парагвај · srlex=PROPER-only/Np cf=0 f=495
+влашић · srlex=PROPER-only/Np cf=0 f=482
+меденица · srlex=PROPER-only/Np cf=0 f=480 · MATICA+ref
+туркменистан · srlex=PROPER-only/Np cf=0 f=474
+линц · srlex=PROPER-only/Np cf=0 f=468
+брестовац · srlex=PROPER-only/Np cf=0 f=461 · MATICA+ref
+гибралтар · srlex=PROPER-only/Np cf=0 f=460
+вировитица · srlex=PROPER-only/Np cf=0 f=455
+варна · srlex=PROPER-only/Np cf=0 f=446
+сечањ · srlex=PROPER-only/Np cf=0 f=442
+корзика · srlex=PROPER-only/Np cf=0 f=439
+порторож · srlex=PROPER-only/Np cf=0 f=438
+сана · srlex=PROPER-only/Np cf=0 f=427 · ref
+млађен · srlex=PROPER-only/Np cf=0 f=425
+андалузија · srlex=PROPER-only/Np cf=0 f=421
+теслић · srlex=PROPER-only/Np cf=0 f=417
+тир · srlex=PROPER-only/Np cf=0 f=417 · MATICA+ref
+романија · srlex=PROPER-only/Np cf=0 f=407 · ref
+буковица · srlex=PROPER-only/Np cf=0 f=403
+богић · srlex=PROPER-only/Np cf=0 f=397 · MATICA+ref
+загорка · srlex=PROPER-only/Np cf=0 f=397 · MATICA+ref
+фата · srlex=PROPER-only/Np cf=0 f=397
+стапар · srlex=PROPER-only/Np cf=0 f=395
+фекетић · srlex=PROPER-only/Np cf=0 f=395
+висла · srlex=PROPER-only/Np cf=0 f=393
+косић · srlex=PROPER-only/Np cf=0 f=386 · MATICA+ref
+мозамбик · srlex=PROPER-only/Np cf=0 f=377
+бјеловар · srlex=PROPER-only/Np cf=0 f=374
+сандаљ · srlex=PROPER-only/Np cf=0 f=373
+глоговац · srlex=PROPER-only/Np cf=0 f=366 · MATICA+ref
+ломбардија · srlex=PROPER-only/Np cf=0 f=365
+сантрач · srlex=PROPER-only/Np cf=0 f=365 · MATICA+ref
+домазет · srlex=PROPER-only/Np cf=0 f=362
+полић · srlex=PROPER-only/Np cf=0 f=359 · MATICA
+балабан · srlex=PROPER-only/Np cf=0 f=356
+дервента · srlex=PROPER-only/Np cf=0 f=354
+волга · srlex=PROPER-only/Np cf=0 f=353
+птуј · srlex=PROPER-only/Np cf=0 f=352
+лелић · srlex=PROPER-only/Np cf=0 f=350
+животић · srlex=PROPER-only/Np cf=0 f=346 · MATICA+ref
+солар · srlex=PROPER-only/Np cf=0 f=344
+лестер · srlex=PROPER-only/Np cf=0 f=343
+миљевић · srlex=PROPER-only/Np cf=0 f=343
+каблар · srlex=PROPER-only/Np cf=0 f=342 · MATICA+ref
+јункер · srlex=PROPER-only/Np cf=0 f=342 · MATICA+ref
+моровић · srlex=PROPER-only/Np cf=0 f=339
+кири · srlex=PROPER-only/Np cf=0 f=336 · ref
+витина · srlex=PROPER-only/Np cf=0 f=332 · MATICA+ref
+ријад · srlex=PROPER-only/Np cf=0 f=329
+шаранчић · srlex=PROPER-only/Np cf=0 f=324
+бразилија · srlex=PROPER-only/Np cf=0 f=322
+елемир · srlex=PROPER-only/Np cf=0 f=322
+жежељ · srlex=PROPER-only/Np cf=0 f=321 · MATICA+ref
+ченгић · srlex=PROPER-only/Np cf=0 f=321
+барич · srlex=PROPER-only/Np cf=0 f=320
+морача · srlex=PROPER-only/Np cf=0 f=318 · ref
+голић · srlex=PROPER-only/Np cf=0 f=317
+рогић · srlex=PROPER-only/Np cf=0 f=314
+царевић · srlex=PROPER-only/Np cf=0 f=310 · MATICA+ref
+аурора · srlex=PROPER-only/Np cf=0 f=305
+краснодар · srlex=PROPER-only/Np cf=0 f=301
+моравац · srlex=PROPER-only/Np cf=0 f=301 · ref
+планинка · srlex=PROPER-only/Np cf=0 f=300
+игман · srlex=PROPER-only/Np cf=0 f=297
+пакрац · srlex=PROPER-only/Np cf=0 f=297
+маргита · srlex=PROPER-only/Np cf=0 f=296
+балатон · srlex=PROPER-only/Np cf=0 f=289
+дафина · srlex=PROPER-only/Np cf=0 f=288 · MATICA+ref
+костајница · srlex=PROPER-only/Np cf=0 f=288
+венето · srlex=PROPER-only/Np cf=0 f=287
+шушњар · srlex=PROPER-only/Np cf=0 f=285 · MATICA+ref
+купрес · srlex=PROPER-only/Np cf=0 f=283
+малиша · srlex=PROPER-only/Np cf=0 f=281 · MATICA+ref
+пинтер · srlex=PROPER-only/Np cf=0 f=281 · MATICA+ref
+констанца · srlex=PROPER-only/Np cf=0 f=278
+краљевица · srlex=PROPER-only/Np cf=0 f=278
+филипини · srlex=PROPER-only/Np cf=0 f=272
+јелача · srlex=PROPER-only/Np cf=0 f=270
+шербеџија · srlex=PROPER-only/Np cf=0 f=269 · MATICA+ref
+цинцар · srlex=PROPER-only/Np cf=0 f=268 · ref
+копер · srlex=PROPER-only/Np cf=0 f=267
+липовац · srlex=PROPER-only/Np cf=0 f=265 · MATICA+ref
+кечкемет · srlex=PROPER-only/Np cf=0 f=264
+луизијана · srlex=PROPER-only/Np cf=0 f=264
+раковац · srlex=PROPER-only/Np cf=0 f=264
+ребрача · srlex=PROPER-only/Np cf=0 f=264 · MATICA+ref
+дубица · srlex=PROPER-only/Np cf=0 f=263
+гак · srlex=PROPER-only/Np cf=0 f=261 · MATICA+ref
+поповац · srlex=PROPER-only/Np cf=0 f=257
+мајур · srlex=PROPER-only/Np cf=0 f=256 · MATICA+ref
+дебрецин · srlex=PROPER-only/Np cf=0 f=253
+лубарда · srlex=PROPER-only/Np cf=0 f=252 · MATICA+ref
+клагенфурт · srlex=PROPER-only/Np cf=0 f=246
+орашац · srlex=PROPER-only/Np cf=0 f=245
+тепавац · srlex=PROPER-only/Np cf=0 f=241 · MATICA+ref
+мираш · srlex=PROPER-only/Np cf=0 f=239
+черевић · srlex=PROPER-only/Np cf=0 f=239
+гиза · srlex=PROPER-only/Np cf=0 f=237
+брдар · srlex=PROPER-only/Np cf=0 f=236 · MATICA+ref
+димчић · srlex=PROPER-only/Np cf=0 f=235 · MATICA+ref
+буковац · srlex=PROPER-only/Np cf=0 f=234 · MATICA+ref
+кичић · srlex=PROPER-only/Np cf=0 f=234
+кубанац · srlex=PROPER-only/Np cf=0 f=233 · ref
+сефер · srlex=PROPER-only/Np cf=0 f=233
+корчула · srlex=PROPER-only/Np cf=0 f=232
+ремс · srlex=PROPER-only/Np cf=0 f=231
+брно · srlex=PROPER-only/Np cf=0 f=228
+велење · srlex=PROPER-only/Np cf=0 f=226
+каштел · srlex=PROPER-only/Np cf=0 f=226
+октавија · srlex=PROPER-only/Np cf=0 f=226
+глорија · srlex=PROPER-only/Np cf=0 f=225
+прпа · srlex=PROPER-only/Np cf=0 f=225 · MATICA+ref
+халас · srlex=PROPER-only/Np cf=0 f=224 · MATICA+ref
+егеј · srlex=PROPER-only/Np cf=0 f=223
+грабовица · srlex=PROPER-only/Np cf=0 f=220
+калабрија · srlex=PROPER-only/Np cf=0 f=220
+кузмин · srlex=PROPER-only/Np cf=0 f=217
+хорст · srlex=PROPER-only/Np cf=0 f=217
+цетина · srlex=PROPER-only/Np cf=0 f=217
+копривница · srlex=PROPER-only/Np cf=0 f=216
+бован · srlex=PROPER-only/Np cf=0 f=215
+вишњица · srlex=PROPER-only/Np cf=0 f=215 · MATICA+ref
+биоград · srlex=PROPER-only/Np cf=0 f=211
+негован · srlex=PROPER-only/Np cf=0 f=211
+корман · srlex=PROPER-only/Np cf=0 f=207
+шаренац · srlex=PROPER-only/Np cf=0 f=207
+темза · srlex=PROPER-only/Np cf=0 f=206
+личина · srlex=PROPER-only/Np cf=0 f=205 · ref
+смирна · srlex=PROPER-only/Np cf=0 f=204
+шљивић · srlex=PROPER-only/Np cf=0 f=204
+ћурић · srlex=PROPER-only/Np cf=0 f=204 · ref
+лешић · srlex=PROPER-only/Np cf=0 f=202
+огулин · srlex=PROPER-only/Np cf=0 f=201
+миџор · srlex=PROPER-only/Np cf=0 f=194
+варадин · srlex=PROPER-only/Np cf=0 f=190
+самарџија · srlex=PROPER-only/Np cf=0 f=190 · MATICA+ref
+аранђел · srlex=PROPER-only/Np cf=0 f=188 · MATICA+ref
+дреновац · srlex=PROPER-only/Np cf=0 f=187 · MATICA+ref
+павлица · srlex=PROPER-only/Np cf=0 f=187
+нагоја · srlex=PROPER-only/Np cf=0 f=185
+полинезија · srlex=PROPER-only/Np cf=0 f=185
+козарац · srlex=PROPER-only/Np cf=0 f=184
+пушара · srlex=PROPER-only/Np cf=0 f=182 · MATICA+ref
+виторија · srlex=PROPER-only/Np cf=0 f=181
+метковић · srlex=PROPER-only/Np cf=0 f=181
+грачац · srlex=PROPER-only/Np cf=0 f=179
+изола · srlex=PROPER-only/Np cf=0 f=179 · ref
+липар · srlex=PROPER-only/Np cf=0 f=177 · MATICA+ref
+нева · srlex=PROPER-only/Np cf=0 f=177 · ref
+одеса · srlex=PROPER-only/Np cf=0 f=176
+кусовац · srlex=PROPER-only/Np cf=0 f=175
+машан · srlex=PROPER-only/Np cf=0 f=175 · ref
+шапоња · srlex=PROPER-only/Np cf=0 f=175
+васиљ · srlex=PROPER-only/Np cf=0 f=173
+доминго · srlex=PROPER-only/Np cf=0 f=172
+цејлон · srlex=PROPER-only/Np cf=0 f=170
+краш · srlex=PROPER-only/Np cf=0 f=164 · MATICA+ref
+тумбас · srlex=PROPER-only/Np cf=0 f=164 · MATICA+ref
+варда · srlex=PROPER-only/Np cf=0 f=163
+шобот · srlex=PROPER-only/Np cf=0 f=163
+галовић · srlex=PROPER-only/Np cf=0 f=162
+латковић · srlex=PROPER-only/Np cf=0 f=162
+врачевић · srlex=PROPER-only/Np cf=0 f=159
+гредељ · srlex=PROPER-only/Np cf=0 f=159 · MATICA+ref
+кадија · srlex=PROPER-only/Np cf=0 f=159 · MATICA+ref
+баук · srlex=PROPER-only/Np cf=0 f=158 · MATICA+ref
+дрниш · srlex=PROPER-only/Np cf=0 f=158
+ћулум · srlex=PROPER-only/Np cf=0 f=157
+полак · srlex=PROPER-only/Np cf=0 f=155
+челебија · srlex=PROPER-only/Np cf=0 f=155 · MATICA+ref
+крупа · srlex=PROPER-only/Np cf=0 f=154 · ref
+ђокица · srlex=PROPER-only/Np cf=0 f=152
+потпара · srlex=PROPER-only/Np cf=0 f=149
+лошињ · srlex=PROPER-only/Np cf=0 f=148
+звончица · srlex=PROPER-only/Np cf=0 f=147
+гаус · srlex=PROPER-only/Np cf=0 f=146 · MATICA+ref
+доминика · srlex=PROPER-only/Np cf=0 f=146
+јонатан · srlex=PROPER-only/Np cf=0 f=146 · MATICA+ref
+баџа · srlex=PROPER-only/Np cf=0 f=145 · MATICA+ref
+будимка · srlex=PROPER-only/Np cf=0 f=145 · MATICA+ref
+обровац · srlex=PROPER-only/Np cf=0 f=145
+рибић · srlex=PROPER-only/Np cf=0 f=145 · MATICA+ref
+кијево · srlex=PROPER-only/Np cf=0 f=144
+церовац · srlex=PROPER-only/Np cf=0 f=142 · MATICA+ref
+либек · srlex=PROPER-only/Np cf=0 f=140
+дарувар · srlex=PROPER-only/Np cf=0 f=139
+нера · srlex=PROPER-only/Np cf=0 f=139 · ref
+самобор · srlex=PROPER-only/Np cf=0 f=139
+циле · srlex=PROPER-only/Np cf=0 f=139 · MATICA+ref
+орловац · srlex=PROPER-only/Np cf=0 f=138
+коњух · srlex=PROPER-only/Np cf=0 f=137
+јеловац · srlex=PROPER-only/Np cf=0 f=137
+чабрић · srlex=PROPER-only/Np cf=0 f=134 · MATICA+ref
+блаца · srlex=PROPER-only/Np cf=0 f=133
+трновац · srlex=PROPER-only/Np cf=0 f=133
+баша · srlex=PROPER-only/Np cf=0 f=132 · ref
+аџија · srlex=PROPER-only/Np cf=0 f=131 · MATICA+ref
+репац · srlex=PROPER-only/Np cf=0 f=130 · MATICA+ref
+вухан · srlex=PROPER-only/Np cf=0 f=126
+цазин · srlex=PROPER-only/Np cf=0 f=125
+еритреја · srlex=PROPER-only/Np cf=0 f=124
+лаћарак · srlex=PROPER-only/Np cf=0 f=124
+штаваљ · srlex=PROPER-only/Np cf=0 f=124 · MATICA+ref
+мушкиња · srlex=PROPER-only/Np cf=0 f=123
+шопић · srlex=PROPER-only/Np cf=0 f=123
+кусић · srlex=PROPER-only/Np cf=0 f=122
+скрадин · srlex=PROPER-only/Np cf=0 f=121
+хасић · srlex=PROPER-only/Np cf=0 f=121
+галоња · srlex=PROPER-only/Np cf=0 f=120 · MATICA+ref
+гаћеша · srlex=PROPER-only/Np cf=0 f=120 · MATICA+ref
+маузер · srlex=PROPER-only/Np cf=0 f=119 · MATICA+ref
+боровац · srlex=PROPER-only/Np cf=0 f=118
+татарин · srlex=PROPER-only/Np cf=0 f=118 · ref
+дринић · srlex=PROPER-only/Np cf=0 f=117
+берат · srlex=PROPER-only/Np cf=0 f=116 · MATICA+ref
+удбина · srlex=PROPER-only/Np cf=0 f=116
+крњача · srlex=PROPER-only/Np cf=0 f=115
+марковица · srlex=PROPER-only/Np cf=0 f=115
+толић · srlex=PROPER-only/Np cf=0 f=115
+маршић · srlex=PROPER-only/Np cf=0 f=113
+солин · srlex=PROPER-only/Np cf=0 f=113
+дњепар · srlex=PROPER-only/Np cf=0 f=112
+ораховица · srlex=PROPER-only/Np cf=0 f=111
+парма · srlex=PROPER-only/Np cf=0 f=111
+тркља · srlex=PROPER-only/Np cf=0 f=111 · MATICA+ref
+дворник · srlex=PROPER-only/Np cf=0 f=110 · MATICA+ref
+тараш · srlex=PROPER-only/Np cf=0 f=108
+лоара · srlex=PROPER-only/Np cf=0 f=107
+криваја · srlex=PROPER-only/Np cf=0 f=106 · MATICA+ref
+норац · srlex=PROPER-only/Np cf=0 f=106
+крњак · srlex=PROPER-only/Np cf=0 f=105
+новиград · srlex=PROPER-only/Np cf=0 f=104
+бујић · srlex=PROPER-only/Np cf=0 f=102
+ћебић · srlex=PROPER-only/Np cf=0 f=102
+сењ · srlex=PROPER-only/Np cf=0 f=101
+слуњ · srlex=PROPER-only/Np cf=0 f=101
+бећир · srlex=PROPER-only/Np cf=0 f=100
+горанка · srlex=PROPER-only/Np cf=0 f=100 · MATICA+ref
+бербер · srlex=PROPER-only/Np cf=0 f=98 · MATICA+ref
+ченај · srlex=PROPER-only/Np cf=0 f=98
+бенковац · srlex=PROPER-only/Np cf=0 f=97
+бланк · srlex=PROPER-only/Np cf=0 f=97 · ref
+горић · srlex=PROPER-only/Np cf=0 f=97
+комар · srlex=PROPER-only/Np cf=0 f=96 · MATICA+ref
+шкарић · srlex=PROPER-only/Np cf=0 f=96
+качер · srlex=PROPER-only/Np cf=0 f=95
+сигет · srlex=PROPER-only/Np cf=0 f=95
+белов · srlex=PROPER-only/Np cf=0 f=94 · MATICA+ref
+лолита · srlex=PROPER-only/Np cf=0 f=94
+инд · srlex=PROPER-only/Np cf=0 f=92
+мелина · srlex=PROPER-only/Np cf=0 f=91
+срнић · srlex=PROPER-only/Np cf=0 f=91
+адорјан · srlex=PROPER-only/Np cf=0 f=90
+пељешац · srlex=PROPER-only/Np cf=0 f=90
+богумил · srlex=PROPER-only/Np cf=0 f=89 · MATICA+ref
+каледонија · srlex=PROPER-only/Np cf=0 f=89
+коломбо · srlex=PROPER-only/Np cf=0 f=89
+ангелика · srlex=PROPER-only/Np cf=0 f=88 · MATICA+ref
+вранчић · srlex=PROPER-only/Np cf=0 f=87 · MATICA+ref
+камчатка · srlex=PROPER-only/Np cf=0 f=87
+колић · srlex=PROPER-only/Np cf=0 f=87
+лопар · srlex=PROPER-only/Np cf=0 f=87 · MATICA+ref
+санковић · srlex=PROPER-only/Np cf=0 f=87
+благај · srlex=PROPER-only/Np cf=0 f=86
+запрешић · srlex=PROPER-only/Np cf=0 f=85
+ћупић · srlex=PROPER-only/Np cf=0 f=85 · MATICA+ref
+ботош · srlex=PROPER-only/Np cf=0 f=84
+златарић · srlex=PROPER-only/Np cf=0 f=84
+зобеница · srlex=PROPER-only/Np cf=0 f=84 · MATICA+ref
+мушић · srlex=PROPER-only/Np cf=0 f=83
+комарица · srlex=PROPER-only/Np cf=0 f=82
+пазин · srlex=PROPER-only/Np cf=0 f=82
+сидон · srlex=PROPER-only/Np cf=0 f=82
+филић · srlex=PROPER-only/Np cf=0 f=82
+солунац · srlex=PROPER-only/Np cf=0 f=81 · MATICA+ref
+цриквеница · srlex=PROPER-only/Np cf=0 f=81
+качапор · srlex=PROPER-only/Np cf=0 f=80
+турјак · srlex=PROPER-only/Np cf=0 f=78
+шурјан · srlex=PROPER-only/Np cf=0 f=78
+вучак · srlex=PROPER-only/Np cf=0 f=77
+дубовац · srlex=PROPER-only/Np cf=0 f=77
+жупања · srlex=PROPER-only/Np cf=0 f=77
+дубница · srlex=PROPER-only/Np cf=0 f=75
+нурија · srlex=PROPER-only/Np cf=0 f=74
+котроман · srlex=PROPER-only/Np cf=0 f=73
+мишевић · srlex=PROPER-only/Np cf=0 f=73
+јечменица · srlex=PROPER-only/Np cf=0 f=73 · ref
+ороз · srlex=PROPER-only/Np cf=0 f=72 · MATICA+ref
+павлиш · srlex=PROPER-only/Np cf=0 f=72
+агитпроп · srlex=PROPER-only/Np cf=0 f=71 · MATICA+ref
+марковац · srlex=PROPER-only/Np cf=0 f=71
+стричевић · srlex=PROPER-only/Np cf=0 f=71 · MATICA+ref
+бренер · srlex=PROPER-only/Np cf=0 f=68 · MATICA+ref
+гроздан · srlex=PROPER-only/Np cf=0 f=68 · MATICA+ref
+жуја · srlex=PROPER-only/Np cf=0 f=68 · MATICA+ref
+коритник · srlex=PROPER-only/Np cf=0 f=68
+слепчевић · srlex=PROPER-only/Np cf=0 f=68
+љупче · srlex=PROPER-only/Np cf=0 f=68
+ћурчија · srlex=PROPER-only/Np cf=0 f=68 · MATICA+ref
+валета · srlex=PROPER-only/Np cf=0 f=67
+виница · srlex=PROPER-only/Np cf=0 f=67 · ref
+омаха · srlex=PROPER-only/Np cf=0 f=67
+петровчић · srlex=PROPER-only/Np cf=0 f=67
+ламија · srlex=PROPER-only/Np cf=0 f=66
+борнео · srlex=PROPER-only/Np cf=0 f=65
+волић · srlex=PROPER-only/Np cf=0 f=65 · MATICA+ref
+кулич · srlex=PROPER-only/Np cf=0 f=65
+радаљ · srlex=PROPER-only/Np cf=0 f=65
+домић · srlex=PROPER-only/Np cf=0 f=64 · MATICA+ref
+милкан · srlex=PROPER-only/Np cf=0 f=64
+јенисеј · srlex=PROPER-only/Np cf=0 f=64
+мешић · srlex=PROPER-only/Np cf=0 f=63
+оченаш · srlex=PROPER-only/Np cf=0 f=63 · ref
+сушак · srlex=PROPER-only/Np cf=0 f=63 · MATICA+ref
+јелкица · srlex=PROPER-only/Np cf=0 f=63
+атика · srlex=PROPER-only/Np cf=0 f=62 · MATICA+ref
+гербер · srlex=PROPER-only/Np cf=0 f=62
+гуцић · srlex=PROPER-only/Np cf=0 f=62
+перван · srlex=PROPER-only/Np cf=0 f=62
+клајић · srlex=PROPER-only/Np cf=0 f=61
+анђел · srlex=PROPER-only/Np cf=0 f=60 · ref
+винклер · srlex=PROPER-only/Np cf=0 f=60
+малешић · srlex=PROPER-only/Np cf=0 f=60
+ђурђевац · srlex=PROPER-only/Np cf=0 f=60 · MATICA+ref
+дупљак · srlex=PROPER-only/Np cf=0 f=59
+лепоглава · srlex=PROPER-only/Np cf=0 f=59
+медун · srlex=PROPER-only/Np cf=0 f=59 · MATICA+ref
+солдат · srlex=PROPER-only/Np cf=0 f=58 · MATICA+ref
+чешљар · srlex=PROPER-only/Np cf=0 f=58
+шалић · srlex=PROPER-only/Np cf=0 f=57 · MATICA+ref
+шупица · srlex=PROPER-only/Np cf=0 f=57
+газдић · srlex=PROPER-only/Np cf=0 f=56 · MATICA+ref
+шпер · srlex=PROPER-only/Np cf=0 f=56
+бабајић · srlex=PROPER-only/Np cf=0 f=55
+метикош · srlex=PROPER-only/Np cf=0 f=55
+крнић · srlex=PROPER-only/Np cf=0 f=54
+памир · srlex=PROPER-only/Np cf=0 f=54
+пјевац · srlex=PROPER-only/Np cf=0 f=54
+рожић · srlex=PROPER-only/Np cf=0 f=54 · MATICA+ref
+брусник · srlex=PROPER-only/Np cf=0 f=53 · MATICA+ref
+мрмак · srlex=PROPER-only/Np cf=0 f=52
+ситар · srlex=PROPER-only/Np cf=0 f=52 · MATICA+ref
+бобовац · srlex=PROPER-only/Np cf=0 f=51
+голеш · srlex=PROPER-only/Np cf=0 f=50
+кереш · srlex=PROPER-only/Np cf=0 f=50
+лемеш · srlex=PROPER-only/Np cf=0 f=50 · ref
+шопрон · srlex=PROPER-only/Np cf=0 f=50
+балта · srlex=PROPER-only/Np cf=0 f=49
+корк · srlex=PROPER-only/Np cf=0 f=49
+крапина · srlex=PROPER-only/Np cf=0 f=49
+росток · srlex=PROPER-only/Np cf=0 f=49
+сикирица · srlex=PROPER-only/Np cf=0 f=49
+тангер · srlex=PROPER-only/Np cf=0 f=49
+црноглавац · srlex=PROPER-only/Np cf=0 f=49
+долић · srlex=PROPER-only/Np cf=0 f=48 · MATICA+ref
+крагуљац · srlex=PROPER-only/Np cf=0 f=48 · MATICA+ref
+опарић · srlex=PROPER-only/Np cf=0 f=48
+гледић · srlex=PROPER-only/Np cf=0 f=47
+кесер · srlex=PROPER-only/Np cf=0 f=47 · MATICA+ref
+светлић · srlex=PROPER-only/Np cf=0 f=47
+бакал · srlex=PROPER-only/Np cf=0 f=46
+дубравица · srlex=PROPER-only/Np cf=0 f=46 · MATICA+ref
+врбић · srlex=PROPER-only/Np cf=0 f=45
+мркоња · srlex=PROPER-only/Np cf=0 f=45 · MATICA+ref
+панцер · srlex=PROPER-only/Np cf=0 f=45
+газивода · srlex=PROPER-only/Np cf=0 f=44 · MATICA+ref
+драчић · srlex=PROPER-only/Np cf=0 f=44
+јовановац · srlex=PROPER-only/Np cf=0 f=44
+саџак · srlex=PROPER-only/Np cf=0 f=43
+дунђер · srlex=PROPER-only/Np cf=0 f=42
+јаковац · srlex=PROPER-only/Np cf=0 f=42
+белушић · srlex=PROPER-only/Np cf=0 f=41
+боровњак · srlex=PROPER-only/Np cf=0 f=41 · MATICA+ref
+дружетић · srlex=PROPER-only/Np cf=0 f=41
+липовача · srlex=PROPER-only/Np cf=0 f=41
+тојага · srlex=PROPER-only/Np cf=0 f=41 · MATICA+ref
+гига · srlex=PROPER-only/Np cf=0 f=40 · ref
+двина · srlex=PROPER-only/Np cf=0 f=40
+кленак · srlex=PROPER-only/Np cf=0 f=40
+крстина · srlex=PROPER-only/Np cf=0 f=40 · MATICA+ref
+међед · srlex=PROPER-only/Np cf=0 f=40
+храдец · srlex=PROPER-only/Np cf=0 f=40
+кучић · srlex=PROPER-only/Np cf=0 f=39
+локрум · srlex=PROPER-only/Np cf=0 f=39
+мерџан · srlex=PROPER-only/Np cf=0 f=39
+раниловић · srlex=PROPER-only/Np cf=0 f=39
+брезовац · srlex=PROPER-only/Np cf=0 f=38 · MATICA+ref
+каваја · srlex=PROPER-only/Np cf=0 f=38
+наја · srlex=PROPER-only/Np cf=0 f=38 · ref
+самара · srlex=PROPER-only/Np cf=0 f=38 · ref
+шкрба · srlex=PROPER-only/Np cf=0 f=38 · MATICA+ref
+богосавац · srlex=PROPER-only/Np cf=0 f=37
+гајица · srlex=PROPER-only/Np cf=0 f=37 · MATICA+ref
+добрача · srlex=PROPER-only/Np cf=0 f=37
+пискавица · srlex=PROPER-only/Np cf=0 f=36
+батковић · srlex=PROPER-only/Np cf=0 f=35
+букор · srlex=PROPER-only/Np cf=0 f=35
+бујачић · srlex=PROPER-only/Np cf=0 f=35
+сакар · srlex=PROPER-only/Np cf=0 f=35
+тимбукту · srlex=PROPER-only/Np cf=0 f=35
+шврака · srlex=PROPER-only/Np cf=0 f=35
+богица · srlex=PROPER-only/Np cf=0 f=34 · MATICA+ref
+градиштанац · srlex=PROPER-only/Np cf=0 f=34
+дубац · srlex=PROPER-only/Np cf=0 f=34 · ref
+пејиновић · srlex=PROPER-only/Np cf=0 f=34
+течић · srlex=PROPER-only/Np cf=0 f=34
+турица · srlex=PROPER-only/Np cf=0 f=34 · MATICA+ref
+деша · srlex=PROPER-only/Np cf=0 f=33 · MATICA+ref
+кртолица · srlex=PROPER-only/Np cf=0 f=33 · MATICA+ref
+брезница · srlex=PROPER-only/Np cf=0 f=32
+вилус · srlex=PROPER-only/Np cf=0 f=32
+дојран · srlex=PROPER-only/Np cf=0 f=32
+жупањац · srlex=PROPER-only/Np cf=0 f=32
+курбалија · srlex=PROPER-only/Np cf=0 f=32
+мургаш · srlex=PROPER-only/Np cf=0 f=32
+шепак · srlex=PROPER-only/Np cf=0 f=32 · ref
+веселко · srlex=PROPER-only/Np cf=0 f=31
+вранеша · srlex=PROPER-only/Np cf=0 f=31
+врбовец · srlex=PROPER-only/Np cf=0 f=31
+дрљан · srlex=PROPER-only/Np cf=0 f=31
+кабаш · srlex=PROPER-only/Np cf=0 f=31
+чаковец · srlex=PROPER-only/Np cf=0 f=31
+брадарац · srlex=PROPER-only/Np cf=0 f=30
+жарковац · srlex=PROPER-only/Np cf=0 f=30
+кобаш · srlex=PROPER-only/Np cf=0 f=30
+косијер · srlex=PROPER-only/Np cf=0 f=30 · MATICA+ref
+опланић · srlex=PROPER-only/Np cf=0 f=30
+црквенац · srlex=PROPER-only/Np cf=0 f=30
+черек · srlex=PROPER-only/Np cf=0 f=30 · MATICA+ref
+чубра · srlex=PROPER-only/Np cf=0 f=30
+батар · srlex=PROPER-only/Np cf=0 f=29
+врбан · srlex=PROPER-only/Np cf=0 f=29
+десић · srlex=PROPER-only/Np cf=0 f=29
+кнежић · srlex=PROPER-only/Np cf=0 f=29 · MATICA+ref
+јасеновик · srlex=PROPER-only/Np cf=0 f=29
+јовац · srlex=PROPER-only/Np cf=0 f=29
+гавез · srlex=PROPER-only/Np cf=0 f=28
+лепир · srlex=PROPER-only/Np cf=0 f=28
+лесић · srlex=PROPER-only/Np cf=0 f=28 · MATICA+ref
+букарица · srlex=PROPER-only/Np cf=0 f=27 · MATICA+ref
+дикица · srlex=PROPER-only/Np cf=0 f=27
+керић · srlex=PROPER-only/Np cf=0 f=27 · MATICA+ref
+корана · srlex=PROPER-only/Np cf=0 f=27
+кукрика · srlex=PROPER-only/Np cf=0 f=27
+миљен · srlex=PROPER-only/Np cf=0 f=27 · ref
+леовић · srlex=PROPER-only/Np cf=0 f=26
+магаш · srlex=PROPER-only/Np cf=0 f=26
+мајковић · srlex=PROPER-only/Np cf=0 f=26 · MATICA+ref
+црљенац · srlex=PROPER-only/Np cf=0 f=26
+јага · srlex=PROPER-only/Np cf=0 f=26 · MATICA+ref
+балиновић · srlex=PROPER-only/Np cf=0 f=25
+вукошић · srlex=PROPER-only/Np cf=0 f=25
+гундељ · srlex=PROPER-only/Np cf=0 f=25 · MATICA+ref
+меделин · srlex=PROPER-only/Np cf=0 f=25
+мустапић · srlex=PROPER-only/Np cf=0 f=25
+осладић · srlex=PROPER-only/Np cf=0 f=25
+правица · srlex=PROPER-only/Np cf=0 f=25 · ref
+брусић · srlex=PROPER-only/Np cf=0 f=24 · MATICA+ref
+грабић · srlex=PROPER-only/Np cf=0 f=24 · MATICA+ref
+гребенар · srlex=PROPER-only/Np cf=0 f=24 · MATICA+ref
+клашнић · srlex=PROPER-only/Np cf=0 f=24
+паља · srlex=PROPER-only/Np cf=0 f=24
+тополовац · srlex=PROPER-only/Np cf=0 f=24
+вулгата · srlex=PROPER-only/Np cf=0 f=23 · ref
+кожељ · srlex=PROPER-only/Np cf=0 f=23
+мартинац · srlex=PROPER-only/Np cf=0 f=23
+собота · srlex=PROPER-only/Np cf=0 f=23
+тарана · srlex=PROPER-only/Np cf=0 f=23 · MATICA+ref
+трумбеташ · srlex=PROPER-only/Np cf=0 f=23
+бувач · srlex=PROPER-only/Np cf=0 f=22 · MATICA+ref
+бјелобрк · srlex=PROPER-only/Np cf=0 f=22 · MATICA+ref
+гребенац · srlex=PROPER-only/Np cf=0 f=22
+зечар · srlex=PROPER-only/Np cf=0 f=22 · MATICA+ref
+мрчић · srlex=PROPER-only/Np cf=0 f=22
+мутница · srlex=PROPER-only/Np cf=0 f=22 · MATICA+ref
+навара · srlex=PROPER-only/Np cf=0 f=22
+пањак · srlex=PROPER-only/Np cf=0 f=22
+сарач · srlex=PROPER-only/Np cf=0 f=22 · MATICA+ref
+сипић · srlex=PROPER-only/Np cf=0 f=22
+тутуш · srlex=PROPER-only/Np cf=0 f=22 · MATICA+ref
+јеловица · srlex=PROPER-only/Np cf=0 f=22
+бучић · srlex=PROPER-only/Np cf=0 f=21
+каштела · srlex=PROPER-only/Np cf=0 f=21
+мађер · srlex=PROPER-only/Np cf=0 f=21
+акшам · srlex=PROPER-only/Np cf=0 f=20 · MATICA+ref
+белобрк · srlex=PROPER-only/Np cf=0 f=20
+вевер · srlex=PROPER-only/Np cf=0 f=20
+вирић · srlex=PROPER-only/Np cf=0 f=20 · MATICA+ref
+влора · srlex=PROPER-only/Np cf=0 f=20
+кунст · srlex=PROPER-only/Np cf=0 f=20 · MATICA+ref
+лозица · srlex=PROPER-only/Np cf=0 f=20 · MATICA+ref
+лудбрег · srlex=PROPER-only/Np cf=0 f=20
+лукар · srlex=PROPER-only/Np cf=0 f=20
+негица · srlex=PROPER-only/Np cf=0 f=20
+штула · srlex=PROPER-only/Np cf=0 f=20
+каштелан · srlex=PROPER-only/Np cf=0 f=19
+кулаш · srlex=PROPER-only/Np cf=0 f=19 · MATICA+ref
+мисирача · srlex=PROPER-only/Np cf=0 f=19 · MATICA+ref
+мрша · srlex=PROPER-only/Np cf=0 f=19 · ref
+таранто · srlex=PROPER-only/Np cf=0 f=19
+брека · srlex=PROPER-only/Np cf=0 f=18 · MATICA+ref
+гуњић · srlex=PROPER-only/Np cf=0 f=18 · MATICA+ref
+крешталица · srlex=PROPER-only/Np cf=0 f=18 · ref
+метлић · srlex=PROPER-only/Np cf=0 f=18
+михољац · srlex=PROPER-only/Np cf=0 f=18
+оточац · srlex=PROPER-only/Np cf=0 f=18
+секирача · srlex=PROPER-only/Np cf=0 f=18
+ханија · srlex=PROPER-only/Np cf=0 f=18
+ђана · srlex=PROPER-only/Np cf=0 f=18
+бирош · srlex=PROPER-only/Np cf=0 f=17 · ref
+вава · srlex=PROPER-only/Np cf=0 f=17
+гривац · srlex=PROPER-only/Np cf=0 f=17
+кривошија · srlex=PROPER-only/Np cf=0 f=17
+мирдита · srlex=PROPER-only/Np cf=0 f=17
+прелог · srlex=PROPER-only/Np cf=0 f=17
+рашица · srlex=PROPER-only/Np cf=0 f=17 · MATICA+ref
+англоамериканац · srlex=PROPER-only/Np cf=0 f=16 · ref
+копчић · srlex=PROPER-only/Np cf=0 f=16 · MATICA+ref
+рељан · srlex=PROPER-only/Np cf=0 f=16
+селанац · srlex=PROPER-only/Np cf=0 f=16
+штиглић · srlex=PROPER-only/Np cf=0 f=16
+јесенице · srlex=PROPER-only/Np cf=0 f=16
+ћорац · srlex=PROPER-only/Np cf=0 f=16
+батовац · srlex=PROPER-only/Np cf=0 f=15
+будишић · srlex=PROPER-only/Np cf=0 f=15
+голубовац · srlex=PROPER-only/Np cf=0 f=15
+добромир · srlex=PROPER-only/Np cf=0 f=15
+драговац · srlex=PROPER-only/Np cf=0 f=15
+кољеновић · srlex=PROPER-only/Np cf=0 f=15 · MATICA+ref
+ластово · srlex=PROPER-only/Np cf=0 f=15
+лилипутанац · srlex=PROPER-only/Np cf=0 f=15 · MATICA+ref
+липник · srlex=PROPER-only/Np cf=0 f=15
+радуша · srlex=PROPER-only/Np cf=0 f=15
+росица · srlex=PROPER-only/Np cf=0 f=15 · MATICA+ref
+јежина · srlex=PROPER-only/Np cf=0 f=15 · MATICA+ref
+љуша · srlex=PROPER-only/Np cf=0 f=15 · ref
+грмаш · srlex=PROPER-only/Np cf=0 f=14
+корај · srlex=PROPER-only/Np cf=0 f=14
+маровац · srlex=PROPER-only/Np cf=0 f=14
+палежница · srlex=PROPER-only/Np cf=0 f=14
+сојка · srlex=PROPER-only/Np cf=0 f=14 · ref
+бингула · srlex=PROPER-only/Np cf=0 f=13
+галијаш · srlex=PROPER-only/Np cf=0 f=13
+пеар · srlex=PROPER-only/Np cf=0 f=13
+ушак · srlex=PROPER-only/Np cf=0 f=13 · ref
+јејина · srlex=PROPER-only/Np cf=0 f=13 · MATICA+ref
+брадаш · srlex=PROPER-only/Np cf=0 f=12
+бркљача · srlex=PROPER-only/Np cf=0 f=12
+гатић · srlex=PROPER-only/Np cf=0 f=12 · MATICA+ref
+дренић · srlex=PROPER-only/Np cf=0 f=12 · MATICA+ref
+мекиш · srlex=PROPER-only/Np cf=0 f=12
+новосад · srlex=PROPER-only/Np cf=0 f=12
+планинац · srlex=PROPER-only/Np cf=0 f=12
+басић · srlex=PROPER-only/Np cf=0 f=11
+батиница · srlex=PROPER-only/Np cf=0 f=11 · MATICA+ref
+богутовац · srlex=PROPER-only/Np cf=0 f=11
+вршић · srlex=PROPER-only/Np cf=0 f=11 · MATICA+ref
+дујак · srlex=PROPER-only/Np cf=0 f=11
+понорац · srlex=PROPER-only/Np cf=0 f=11
+пребреза · srlex=PROPER-only/Np cf=0 f=11
+рајинац · srlex=PROPER-only/Np cf=0 f=11
+смолар · srlex=PROPER-only/Np cf=0 f=11
+турић · srlex=PROPER-only/Np cf=0 f=11 · MATICA+ref
+чазма · srlex=PROPER-only/Np cf=0 f=11
+јаглика · srlex=PROPER-only/Np cf=0 f=11 · MATICA+ref
+влахиња · srlex=PROPER-only/Np cf=0 f=10 · ref
+врлика · srlex=PROPER-only/Np cf=0 f=10
+гргуре · srlex=PROPER-only/Np cf=0 f=10
+гужвица · srlex=PROPER-only/Np cf=0 f=10 · MATICA+ref
+иванковац · srlex=PROPER-only/Np cf=0 f=10
+карадак · srlex=PROPER-only/Np cf=0 f=10
+кудра · srlex=PROPER-only/Np cf=0 f=10 · MATICA+ref
+модесто · srlex=PROPER-only/Np cf=0 f=10
+штулац · srlex=PROPER-only/Np cf=0 f=10
+шувајић · srlex=PROPER-only/Np cf=0 f=10
+абаџија · srlex=PROPER-only/Np cf=0 f=9
+дебеља · srlex=PROPER-only/Np cf=0 f=9
+канижа · srlex=PROPER-only/Np cf=0 f=9
+козличић · srlex=PROPER-only/Np cf=0 f=9
+митрова · srlex=PROPER-only/Np cf=0 f=9
+мрмош · srlex=PROPER-only/Np cf=0 f=9 · ref
+раден · srlex=PROPER-only/Np cf=0 f=9
+камик · srlex=PROPER-only/Np cf=0 f=8
+мајиновић · srlex=PROPER-only/Np cf=0 f=8
+петруша · srlex=PROPER-only/Np cf=0 f=8
+татре · srlex=PROPER-only/Np cf=0 f=8
+хладник · srlex=PROPER-only/Np cf=0 f=8 · MATICA+ref
+цветовац · srlex=PROPER-only/Np cf=0 f=8
+бачина · srlex=PROPER-only/Np cf=0 f=7
+вировац · srlex=PROPER-only/Np cf=0 f=7
+иванец · srlex=PROPER-only/Np cf=0 f=7
+медна · srlex=PROPER-only/Np cf=0 f=7 · ref
+шурић · srlex=PROPER-only/Np cf=0 f=7
+бараћи · srlex=PROPER-only/Np cf=0 f=6
+драгушица · srlex=PROPER-only/Np cf=0 f=6 · MATICA+ref
+дуждевић · srlex=PROPER-only/Np cf=0 f=6 · MATICA+ref
+ракинац · srlex=PROPER-only/Np cf=0 f=6
+секица · srlex=PROPER-only/Np cf=0 f=6 · MATICA+ref
+фари · srlex=PROPER-only/Np cf=0 f=6
+цинцарка · srlex=PROPER-only/Np cf=0 f=6 · ref
+шупљеглав · srlex=PROPER-only/Np cf=0 f=6
+ђуринац · srlex=PROPER-only/Np cf=0 f=6
+бокани · srlex=PROPER-only/Np cf=0 f=5
+дубић · srlex=PROPER-only/Np cf=0 f=5 · MATICA+ref
+дулан · srlex=PROPER-only/Np cf=0 f=5
+козељ · srlex=PROPER-only/Np cf=0 f=5
+кутјево · srlex=PROPER-only/Np cf=0 f=5
+мрљак · srlex=PROPER-only/Np cf=0 f=5
+озаљ · srlex=PROPER-only/Np cf=0 f=5
+ружевић · srlex=PROPER-only/Np cf=0 f=5
+стубла · srlex=PROPER-only/Np cf=0 f=5
+јаворић · srlex=PROPER-only/Np cf=0 f=5 · MATICA+ref
+валпово · srlex=PROPER-only/Np cf=0 f=4
+говоруша · srlex=PROPER-only/Np cf=0 f=4 · MATICA+ref
+двизац · srlex=PROPER-only/Np cf=0 f=4 · MATICA+ref
+зекоња · srlex=PROPER-only/Np cf=0 f=4 · MATICA+ref
+клопан · srlex=PROPER-only/Np cf=0 f=4
+лисковац · srlex=PROPER-only/Np cf=0 f=4
+миронић · srlex=PROPER-only/Np cf=0 f=4
+мијалић · srlex=PROPER-only/Np cf=0 f=4
+поздер · srlex=PROPER-only/Np cf=0 f=4 · MATICA+ref
+пуховац · srlex=PROPER-only/Np cf=0 f=4
+рожац · srlex=PROPER-only/Np cf=0 f=4
+тројанка · srlex=PROPER-only/Np cf=0 f=4 · MATICA+ref
+угарчина · srlex=PROPER-only/Np cf=0 f=4 · MATICA+ref
+шерег · srlex=PROPER-only/Np cf=0 f=4
+батинац · srlex=PROPER-only/Np cf=0 f=3
+белеш · srlex=PROPER-only/Np cf=0 f=3 · ref
+брњац · srlex=PROPER-only/Np cf=0 f=3
+дрезга · srlex=PROPER-only/Np cf=0 f=3 · MATICA+ref
+катунар · srlex=PROPER-only/Np cf=0 f=3
+ковачина · srlex=PROPER-only/Np cf=0 f=3 · MATICA+ref
+лончина · srlex=PROPER-only/Np cf=0 f=3 · MATICA+ref
+матијевац · srlex=PROPER-only/Np cf=0 f=3
+мирница · srlex=PROPER-only/Np cf=0 f=3 · MATICA+ref
+пантина · srlex=PROPER-only/Np cf=0 f=3
+чатрња · srlex=PROPER-only/Np cf=0 f=3 · MATICA+ref
+јеленчић · srlex=PROPER-only/Np cf=0 f=3
+антофагаста · srlex=PROPER-only/Np cf=0 f=2
+баћица · srlex=PROPER-only/Np cf=0 f=2
+блажевац · srlex=PROPER-only/Np cf=0 f=2
+божјак · srlex=PROPER-only/Np cf=0 f=2 · MATICA+ref
+булетић · srlex=PROPER-only/Np cf=0 f=2
+мамуша · srlex=PROPER-only/Np cf=0 f=2
+међимурје · srlex=PROPER-only/Np cf=0 f=2
+омрчен · srlex=PROPER-only/Np cf=0 f=2
+перутина · srlex=PROPER-only/Np cf=0 f=2
+послон · srlex=PROPER-only/Np cf=0 f=2
+радосин · srlex=PROPER-only/Np cf=0 f=2
+растока · srlex=PROPER-only/Np cf=0 f=2 · MATICA+ref
+свјетлица · srlex=PROPER-only/Np cf=0 f=2 · MATICA+ref
+стовраг · srlex=PROPER-only/Np cf=0 f=2
+стоимен · srlex=PROPER-only/Np cf=0 f=2
+чивчија · srlex=PROPER-only/Np cf=0 f=2
+шогољ · srlex=PROPER-only/Np cf=0 f=2
+ђонај · srlex=PROPER-only/Np cf=0 f=2
+бачевина · srlex=PROPER-only/Np cf=0 f=1
+беља · srlex=PROPER-only/Np cf=0 f=1
+квасница · srlex=PROPER-only/Np cf=0 f=1
+кисјелица · srlex=PROPER-only/Np cf=0 f=1
+матковац · srlex=PROPER-only/Np cf=0 f=1
+мачина · srlex=PROPER-only/Np cf=0 f=1 · MATICA+ref
+мешчић · srlex=PROPER-only/Np cf=0 f=1
+орашје · srlex=PROPER-only/Np cf=0 f=1 · ref
+хајвази · srlex=PROPER-only/Np cf=0 f=1
+чимбур · srlex=PROPER-only/Np cf=0 f=1
+ђуле · srlex=PROPER-only/Np cf=0 f=1 · MATICA+ref
+ћутук · srlex=PROPER-only/Np cf=0 f=1 · MATICA+ref
+апенини · srlex=PROPER-only/Np cf=0 f=0
+берек · srlex=PROPER-only/Np cf=0 f=0
+видушић · srlex=PROPER-only/Np cf=0 f=0
+винковци · srlex=PROPER-only/Np cf=0 f=0
+врбета · srlex=PROPER-only/Np cf=0 f=0
+грегорац · srlex=PROPER-only/Np cf=0 f=0 · MATICA+ref
+делнице · srlex=PROPER-only/Np cf=0 f=0
+добротић · srlex=PROPER-only/Np cf=0 f=0
+дучина · srlex=PROPER-only/Np cf=0 f=0
+карловци · srlex=PROPER-only/Np cf=0 f=0
+крајчић · srlex=PROPER-only/Np cf=0 f=0 · MATICA+ref
+крижевци · srlex=PROPER-only/Np cf=0 f=0
+окучани · srlex=PROPER-only/Np cf=0 f=0
+павље · srlex=PROPER-only/Np cf=0 f=0
+петокњижје · srlex=PROPER-only/Np cf=0 f=0
+подоба · srlex=PROPER-only/Np cf=0 f=0 · MATICA+ref
+радиновац · srlex=PROPER-only/Np cf=0 f=0
+ракља · srlex=PROPER-only/Np cf=0 f=0 · ref
+слободарка · srlex=PROPER-only/Np cf=0 f=0
+сопина · srlex=PROPER-only/Np cf=0 f=0
+трбовље · srlex=PROPER-only/Np cf=0 f=0
+удић · srlex=PROPER-only/Np cf=0 f=0 · MATICA+ref
+утржен · srlex=PROPER-only/Np cf=0 f=0
+шикоку · srlex=PROPER-only/Np cf=0 f=0
+штрбе · srlex=PROPER-only/Np cf=0 f=0
+југовац · srlex=PROPER-only/Np cf=0 f=0

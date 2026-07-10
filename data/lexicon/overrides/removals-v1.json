@@ -11248,6 +11248,94 @@
       "source": "строга ревизија четворословних речи, length4-decisions-v1",
       "type": "remove_word_to_review",
       "author": "Codex, одобрио Aleksandar"
+    },
+    {
+      "lemma": "км",
+      "reason": "скраћеница (километар) — по правилима прихватања скраћенице не улазе; srLex таг Y потврђује",
+      "date": "2026-07-09",
+      "source": "AI адјудикација фазе 3, clean-excluded-review (srLex Y таг)",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Fable 5) — AI адјудикација по одлуци корисника"
+    },
+    {
+      "lemma": "цм",
+      "reason": "скраћеница (центиметар) — скраћенице не улазе; srLex таг Y",
+      "date": "2026-07-09",
+      "source": "AI адјудикација фазе 3, clean-excluded-review (srLex Y таг)",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Fable 5) — AI адјудикација по одлуци корисника"
+    },
+    {
+      "lemma": "кг",
+      "reason": "скраћеница (килограм) — скраћенице не улазе; srLex таг Y",
+      "date": "2026-07-09",
+      "source": "AI адјудикација фазе 3, clean-excluded-review (srLex Y таг)",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Fable 5) — AI адјудикација по одлуци корисника"
+    },
+    {
+      "lemma": "тј",
+      "reason": "скраћеница (то јест) — скраћенице не улазе; srLex таг Y",
+      "date": "2026-07-09",
+      "source": "AI адјудикација фазе 3, clean-excluded-review (srLex Y таг)",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Fable 5) — AI адјудикација по одлуци корисника"
+    },
+    {
+      "lemma": "бр",
+      "reason": "скраћеница (број) — скраћенице не улазе; srLex таг Y",
+      "date": "2026-07-09",
+      "source": "AI адјудикација фазе 3, clean-excluded-review (srLex Y таг)",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Fable 5) — AI адјудикација по одлуци корисника"
+    },
+    {
+      "lemma": "дипл",
+      "reason": "скраћеница (дипломирани) — скраћенице не улазе; srLex таг Y",
+      "date": "2026-07-09",
+      "source": "AI адјудикација фазе 3, clean-excluded-review (srLex Y таг)",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Fable 5) — AI адјудикација по одлуци корисника"
+    },
+    {
+      "lemma": "инж",
+      "reason": "скраћеница (инжењер) — скраћенице не улазе; srLex таг Y",
+      "date": "2026-07-09",
+      "source": "AI адјудикација фазе 3, clean-excluded-review (srLex Y таг)",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Fable 5) — AI адјудикација по одлуци корисника"
+    },
+    {
+      "lemma": "гдин",
+      "reason": "скраћеница (господин) — скраћенице не улазе; srLex таг Y",
+      "date": "2026-07-09",
+      "source": "AI адјудикација фазе 3, clean-excluded-review (srLex Y таг)",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Fable 5) — AI адјудикација по одлуци корисника"
+    },
+    {
+      "lemma": "доц",
+      "reason": "скраћеница (доцент) — скраћенице не улазе; srLex таг Y",
+      "date": "2026-07-09",
+      "source": "AI адјудикација фазе 3, clean-excluded-review (srLex Y таг)",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Fable 5) — AI адјудикација по одлуци корисника"
+    },
+    {
+      "lemma": "тзв",
+      "reason": "скраћеница (такозвани) — скраћенице не улазе; srLex таг Y",
+      "date": "2026-07-09",
+      "source": "AI адјудикација фазе 3, clean-excluded-review (srLex Y таг)",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Fable 5) — AI адјудикација по одлуци корисника"
+    },
+    {
+      "lemma": "инг",
+      "reason": "скраћеница (инжењер, ing.) — скраћенице не улазе; srLex таг Y",
+      "date": "2026-07-09",
+      "source": "AI адјудикација фазе 3, clean-excluded-review (srLex Y таг)",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Fable 5) — AI адјудикација по одлуци корисника"
     }
   ]
 }

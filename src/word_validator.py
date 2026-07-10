@@ -29,7 +29,7 @@ from serbian_text import (cyrillic_to_latin, detect_script, has_foreign_letters,
                           to_canonical, word_length)
 
 LEXICON_VERSION = "serbian-game-lexicon-v1"
-POLICY_VERSION = "competition-hardening-v1"
+POLICY_VERSION = "competition-hardening-v2"
 DEFAULT_DB = Path(__file__).resolve().parent.parent / "data" / "lexicon" / "processed" / "lexicon-v1.sqlite"
 PRAVI_RECNIK_DB = Path(os.environ.get(
     "SLOVOBOJ_PRAVI_RECNIK_DB",

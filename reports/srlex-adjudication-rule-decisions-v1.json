@@ -1,0 +1,2875 @@
+{
+  "description": "Rule-based одлуке (GENERAL_WORD_CONFIRMED) по правилима из docs/pravila-prihvatanja-reci-v1.md. Примењује се тек после spot-check прегледа насумичног узорка.",
+  "items": [
+    {
+      "lemma": "а",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 3185452, удео 1.00"
+    },
+    {
+      "lemma": "аврамовски",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — општа реч по Правопису"
+    },
+    {
+      "lemma": "ада",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 10516, удео 1.00"
+    },
+    {
+      "lemma": "адамски",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — општа реч по Правопису"
+    },
+    {
+      "lemma": "али",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 1640280, удео 1.00"
+    },
+    {
+      "lemma": "амазонка",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 335, удео 1.00"
+    },
+    {
+      "lemma": "амброзија",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 2606, удео 1.00"
+    },
+    {
+      "lemma": "амур",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 239, удео 1.00"
+    },
+    {
+      "lemma": "ангора",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 71, удео 0.35"
+    },
+    {
+      "lemma": "антанта",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 318, удео 1.00"
+    },
+    {
+      "lemma": "антимон",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 162, удео 1.00"
+    },
+    {
+      "lemma": "арађански",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — општа реч по Правопису"
+    },
+    {
+      "lemma": "арбанашка",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — општа реч по Правопису"
+    },
+    {
+      "lemma": "аријевац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 231, удео 1.00"
+    },
+    {
+      "lemma": "арсен",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 882, удео 1.00"
+    },
+    {
+      "lemma": "афроамериканац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 151, удео 1.00"
+    },
+    {
+      "lemma": "баварска",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — општа реч по Правопису"
+    },
+    {
+      "lemma": "бадањ",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 75, удео 1.00"
+    },
+    {
+      "lemma": "баденски",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — општа реч по Правопису"
+    },
+    {
+      "lemma": "бадрљица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 77, удео 1.00"
+    },
+    {
+      "lemma": "бакрач",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 473, удео 1.00"
+    },
+    {
+      "lemma": "балчак",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 123, удео 1.00"
+    },
+    {
+      "lemma": "бан",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 3490, удео 1.00"
+    },
+    {
+      "lemma": "банда",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 4529, удео 1.00"
+    },
+    {
+      "lemma": "барица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 383, удео 1.00"
+    },
+    {
+      "lemma": "батак",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 523, удео 1.00"
+    },
+    {
+      "lemma": "батина",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 5185, удео 1.00"
+    },
+    {
+      "lemma": "бачвански",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — општа реч по Правопису"
+    },
+    {
+      "lemma": "бачка",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — општа реч по Правопису"
+    },
+    {
+      "lemma": "бајц",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 120, удео 1.00"
+    },
+    {
+      "lemma": "бежанија",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 948, удео 1.00"
+    },
+    {
+      "lemma": "бекерел",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 86, удео 1.00"
+    },
+    {
+      "lemma": "белка",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 90, удео 1.00"
+    },
+    {
+      "lemma": "берберски",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — општа реч по Правопису"
+    },
+    {
+      "lemma": "библија",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 4315, удео 1.00"
+    },
+    {
+      "lemma": "било",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 176179, удео 1.00"
+    },
+    {
+      "lemma": "биоска",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — општа реч по Правопису"
+    },
+    {
+      "lemma": "бирач",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 15816, удео 1.00"
+    },
+    {
+      "lemma": "бисерка",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 350, удео 1.00"
+    },
+    {
+      "lemma": "благовијест",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 137, удео 1.00"
+    },
+    {
+      "lemma": "бленда",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 1121, удео 1.00"
+    },
+    {
+      "lemma": "близанац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 5929, удео 1.00"
+    },
+    {
+      "lemma": "блиски",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — општа реч по Правопису"
+    },
+    {
+      "lemma": "блитва",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 541, удео 1.00"
+    },
+    {
+      "lemma": "боб",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 1105, удео 0.24"
+    },
+    {
+      "lemma": "боба",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 773, удео 1.00"
+    },
+    {
+      "lemma": "богиња",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 4656, удео 1.00"
+    },
+    {
+      "lemma": "божур",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 621, удео 1.00"
+    },
+    {
+      "lemma": "боинг",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 1306, удео 1.00"
+    },
+    {
+      "lemma": "бококоторски",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — општа реч по Правопису"
+    },
+    {
+      "lemma": "борик",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 404, удео 1.00"
+    },
+    {
+      "lemma": "борица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 137, удео 1.00"
+    },
+    {
+      "lemma": "боровина",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 204, удео 1.00"
+    },
+    {
+      "lemma": "боровица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 378, удео 1.00"
+    },
+    {
+      "lemma": "босанчица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 140, удео 1.00"
+    },
+    {
+      "lemma": "боца",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 7918, удео 1.00"
+    },
+    {
+      "lemma": "боја",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 108462, удео 1.00"
+    },
+    {
+      "lemma": "бојанка",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 252, удео 0.99"
+    },
+    {
+      "lemma": "брана",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 7423, удео 1.00"
+    },
+    {
+      "lemma": "бранич",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 67, удео 1.00"
+    },
+    {
+      "lemma": "брановачки",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — општа реч по Правопису"
+    },
+    {
+      "lemma": "брач",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 273, удео 1.00"
+    },
+    {
+      "lemma": "брдо",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 18866, удео 1.00"
+    },
+    {
+      "lemma": "бреша",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 375, удео 1.00"
+    },
+    {
+      "lemma": "бродица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 124, удео 1.00"
+    },
+    {
+      "lemma": "брчић",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 168, удео 0.80"
+    },
+    {
+      "lemma": "брчко",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — општа реч по Правопису"
+    },
+    {
+      "lemma": "брђанин",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 559, удео 1.00"
+    },
+    {
+      "lemma": "брњица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 233, удео 1.00"
+    },
+    {
+      "lemma": "бугарска",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — општа реч по Правопису"
+    },
+    {
+      "lemma": "будак",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 294, удео 1.00"
+    },
+    {
+      "lemma": "буква",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 1322, удео 1.00"
+    },
+    {
+      "lemma": "бусење",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 111, удео 1.00"
+    },
+    {
+      "lemma": "бутан",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 267, удео 1.00"
+    },
+    {
+      "lemma": "буха",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 772, удео 1.00"
+    },
+    {
+      "lemma": "вакуф",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 565, удео 1.00"
+    },
+    {
+      "lemma": "валкира",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 63, удео 1.00"
+    },
+    {
+      "lemma": "вареника",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 117, удео 1.00"
+    },
+    {
+      "lemma": "васкрсење",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 5515, удео 1.00"
+    },
+    {
+      "lemma": "вата",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 1171, удео 1.00"
+    },
+    {
+      "lemma": "веган",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 330, удео 1.00"
+    },
+    {
+      "lemma": "вежа",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 611, удео 1.00"
+    },
+    {
+      "lemma": "везиља",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 120, удео 1.00"
+    },
+    {
+      "lemma": "венчић",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 320, удео 1.00"
+    },
+    {
+      "lemma": "версајски",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — општа реч по Правопису"
+    },
+    {
+      "lemma": "веселица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 101, удео 1.00"
+    },
+    {
+      "lemma": "веспа",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 505, удео 1.00"
+    },
+    {
+      "lemma": "вид",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 91809, удео 0.99"
+    },
+    {
+      "lemma": "видиковац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 1717, удео 1.00"
+    },
+    {
+      "lemma": "вила",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 15169, удео 1.00"
+    },
+    {
+      "lemma": "вис",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 4037, удео 0.90"
+    },
+    {
+      "lemma": "витез",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 5950, удео 1.00"
+    },
+    {
+      "lemma": "витко",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 152, удео 1.00"
+    },
+    {
+      "lemma": "вишњевац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 57, удео 1.00"
+    },
+    {
+      "lemma": "вијагра",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 457, удео 1.00"
+    },
+    {
+      "lemma": "влашка",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — општа реч по Правопису"
+    },
+    {
+      "lemma": "воденичар",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 245, удео 1.00"
+    },
+    {
+      "lemma": "водолија",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 2416, удео 1.00"
+    },
+    {
+      "lemma": "воскресенски",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — општа реч по Правопису"
+    },
+    {
+      "lemma": "војнограђевински",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — општа реч по Правопису"
+    },
+    {
+      "lemma": "воћњак",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 3623, удео 1.00"
+    },
+    {
+      "lemma": "враголија",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 144, удео 1.00"
+    },
+    {
+      "lemma": "вранац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 680, удео 1.00"
+    },
+    {
+      "lemma": "вратница",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 188, удео 1.00"
+    },
+    {
+      "lemma": "врећа",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 3883, удео 1.00"
+    },
+    {
+      "lemma": "вртача",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 248, удео 1.00"
+    },
+    {
+      "lemma": "врућица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 108, удео 1.00"
+    },
+    {
+      "lemma": "врховни",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 16618, удео 1.00"
+    },
+    {
+      "lemma": "вуча",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 2065, удео 1.00"
+    },
+    {
+      "lemma": "вучица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 426, удео 1.00"
+    },
+    {
+      "lemma": "вучје",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 79, удео 1.00"
+    },
+    {
+      "lemma": "гавански",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — општа реч по Правопису"
+    },
+    {
+      "lemma": "галица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 55, удео 1.00"
+    },
+    {
+      "lemma": "гајдаш",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 147, удео 1.00"
+    },
+    {
+      "lemma": "гајтан",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 427, удео 0.97"
+    },
+    {
+      "lemma": "гвардијан",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 65, удео 1.00"
+    },
+    {
+      "lemma": "гитаријада",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 508, удео 1.00"
+    },
+    {
+      "lemma": "главаш",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 254, удео 1.00"
+    },
+    {
+      "lemma": "главић",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 910, удео 1.00"
+    },
+    {
+      "lemma": "голгота",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 1678, удео 1.00"
+    },
+    {
+      "lemma": "голубић",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 81, удео 1.00"
+    },
+    {
+      "lemma": "гора",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 23755, удео 0.22"
+    },
+    {
+      "lemma": "горица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 1647, удео 1.00"
+    },
+    {
+      "lemma": "горски",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — општа реч по Правопису"
+    },
+    {
+      "lemma": "горњи",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 34744, удео 1.00"
+    },
+    {
+      "lemma": "госпа",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 944, удео 1.00"
+    },
+    {
+      "lemma": "грабеж",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 528, удео 1.00"
+    },
+    {
+      "lemma": "градац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 2263, удео 1.00"
+    },
+    {
+      "lemma": "градина",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 1296, удео 1.00"
+    },
+    {
+      "lemma": "градишка",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — општа реч по Правопису"
+    },
+    {
+      "lemma": "гранула",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 907, удео 1.00"
+    },
+    {
+      "lemma": "граф",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 1461, удео 1.00"
+    },
+    {
+      "lemma": "грација",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 297, удео 1.00"
+    },
+    {
+      "lemma": "грба",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 768, удео 1.00"
+    },
+    {
+      "lemma": "грејач",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 1766, удео 1.00"
+    },
+    {
+      "lemma": "грива",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 395, удео 1.00"
+    },
+    {
+      "lemma": "грифон",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 193, удео 1.00"
+    },
+    {
+      "lemma": "грмуша",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 61, удео 1.00"
+    },
+    {
+      "lemma": "грнчарски",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — општа реч по Правопису"
+    },
+    {
+      "lemma": "гулаг",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 398, удео 1.00"
+    },
+    {
+      "lemma": "далматинац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 467, удео 1.00"
+    },
+    {
+      "lemma": "даљ",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 7525, удео 1.00"
+    },
+    {
+      "lemma": "девица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 4817, удео 0.96"
+    },
+    {
+      "lemma": "делић",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 4331, удео 0.61"
+    },
+    {
+      "lemma": "деспот",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 5941, удео 1.00"
+    },
+    {
+      "lemma": "дина",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 1749, удео 1.00"
+    },
+    {
+      "lemma": "дићи",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 15270, удео 1.00"
+    },
+    {
+      "lemma": "добричина",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 101, удео 1.00"
+    },
+    {
+      "lemma": "дол",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 1343, удео 1.00"
+    },
+    {
+      "lemma": "долац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 186, удео 1.00"
+    },
+    {
+      "lemma": "доминиканац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 128, удео 1.00"
+    },
+    {
+      "lemma": "доста",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 117719, удео 1.00"
+    },
+    {
+      "lemma": "дошљак",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 1123, удео 1.00"
+    },
+    {
+      "lemma": "драга",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 3735, удео 1.00"
+    },
+    {
+      "lemma": "драгана",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 4058, удео 1.00"
+    },
+    {
+      "lemma": "драч",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 531, удео 1.00"
+    },
+    {
+      "lemma": "драча",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 304, удео 1.00"
+    },
+    {
+      "lemma": "дроњак",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 247, удео 1.00"
+    },
+    {
+      "lemma": "дрљача",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 224, удео 1.00"
+    },
+    {
+      "lemma": "дубрава",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 532, удео 1.00"
+    },
+    {
+      "lemma": "дугоушко",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — општа реч по Правопису"
+    },
+    {
+      "lemma": "дунђерски",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — општа реч по Правопису"
+    },
+    {
+      "lemma": "душица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 1889, удео 1.00"
+    },
+    {
+      "lemma": "ендехазија",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 55, удео 1.00"
+    },
+    {
+      "lemma": "ентер",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 776, удео 1.00"
+    },
+    {
+      "lemma": "ера",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 12533, удео 1.00"
+    },
+    {
+      "lemma": "ерос",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 492, удео 1.00"
+    },
+    {
+      "lemma": "ерски",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — општа реч по Правопису"
+    },
+    {
+      "lemma": "ечка",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — општа реч по Правопису"
+    },
+    {
+      "lemma": "жалац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 117, удео 1.00"
+    },
+    {
+      "lemma": "ждрал",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 392, удео 1.00"
+    },
+    {
+      "lemma": "ждрело",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 1200, удео 1.00"
+    },
+    {
+      "lemma": "жеравица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 440, удео 1.00"
+    },
+    {
+      "lemma": "жива",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 5227, удео 1.00"
+    },
+    {
+      "lemma": "живица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 522, удео 1.00"
+    },
+    {
+      "lemma": "жица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 10685, удео 1.00"
+    },
+    {
+      "lemma": "жупа",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 3203, удео 1.00"
+    },
+    {
+      "lemma": "жупан",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 2143, удео 1.00"
+    },
+    {
+      "lemma": "жупљанин",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 249, удео 1.00"
+    },
+    {
+      "lemma": "забавник",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 1550, удео 1.00"
+    },
+    {
+      "lemma": "забрежје",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 177, удео 1.00"
+    },
+    {
+      "lemma": "забрђе",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 100, удео 1.00"
+    },
+    {
+      "lemma": "заглавак",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 52, удео 1.00"
+    },
+    {
+      "lemma": "загора",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 337, удео 1.00"
+    },
+    {
+      "lemma": "законик",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 6560, удео 1.00"
+    },
+    {
+      "lemma": "запад",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 52103, удео 1.00"
+    },
+    {
+      "lemma": "западни",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 63846, удео 1.00"
+    },
+    {
+      "lemma": "западнобачки",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — општа реч по Правопису"
+    },
+    {
+      "lemma": "засад",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 8718, удео 1.00"
+    },
+    {
+      "lemma": "збориште",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 149, удео 1.00"
+    },
+    {
+      "lemma": "звечка",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — општа реч по Правопису"
+    },
+    {
+      "lemma": "зеленика",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 226, удео 1.00"
+    },
+    {
+      "lemma": "зеленортски",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — општа реч по Правопису"
+    },
+    {
+      "lemma": "зечић",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 113, удео 1.00"
+    },
+    {
+      "lemma": "злот",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 512, удео 1.00"
+    },
+    {
+      "lemma": "зограф",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 327, удео 1.00"
+    },
+    {
+      "lemma": "зона",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 50238, удео 1.00"
+    },
+    {
+      "lemma": "зора",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 6946, удео 1.00"
+    },
+    {
+      "lemma": "зубац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 604, удео 1.00"
+    },
+    {
+      "lemma": "и",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 18998139, удео 1.00"
+    },
+    {
+      "lemma": "ивање",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 626, удео 1.00"
+    },
+    {
+      "lemma": "ивица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 17522, удео 0.53"
+    },
+    {
+      "lemma": "илирац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 88, удео 1.00"
+    },
+    {
+      "lemma": "интифада",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 95, удео 1.00"
+    },
+    {
+      "lemma": "исток",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 29631, удео 1.00"
+    },
+    {
+      "lemma": "источни",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 32515, удео 1.00"
+    },
+    {
+      "lemma": "кабаница",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 402, удео 1.00"
+    },
+    {
+      "lemma": "кавала",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 229, удео 1.00"
+    },
+    {
+      "lemma": "калашњиков",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 731, удео 1.00"
+    },
+    {
+      "lemma": "калварија",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 182, удео 1.00"
+    },
+    {
+      "lemma": "калем",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 748, удео 1.00"
+    },
+    {
+      "lemma": "калуђерски",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — општа реч по Правопису"
+    },
+    {
+      "lemma": "каменица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 4720, удео 1.00"
+    },
+    {
+      "lemma": "каменчић",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 1330, удео 1.00"
+    },
+    {
+      "lemma": "кампања",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 59851, удео 1.00"
+    },
+    {
+      "lemma": "канал",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 37531, удео 1.00"
+    },
+    {
+      "lemma": "кантар",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 330, удео 1.00"
+    },
+    {
+      "lemma": "капа",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 8444, удео 1.00"
+    },
+    {
+      "lemma": "капелица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 255, удео 1.00"
+    },
+    {
+      "lemma": "капија",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 10799, удео 1.00"
+    },
+    {
+      "lemma": "капларски",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — општа реч по Правопису"
+    },
+    {
+      "lemma": "караула",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 563, удео 1.00"
+    },
+    {
+      "lemma": "каре",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 108, удео 1.00"
+    },
+    {
+      "lemma": "карлица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 1716, удео 1.00"
+    },
+    {
+      "lemma": "кастрат",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 114, удео 0.83"
+    },
+    {
+      "lemma": "ката",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 1112, удео 1.00"
+    },
+    {
+      "lemma": "катана",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 228, удео 1.00"
+    },
+    {
+      "lemma": "катар",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 1047, удео 1.00"
+    },
+    {
+      "lemma": "катун",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 550, удео 1.00"
+    },
+    {
+      "lemma": "каурин",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 167, удео 0.62"
+    },
+    {
+      "lemma": "качарски",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — општа реч по Правопису"
+    },
+    {
+      "lemma": "келт",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 752, удео 1.00"
+    },
+    {
+      "lemma": "кеш",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 5189, удео 1.00"
+    },
+    {
+      "lemma": "киклоп",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 164, удео 1.00"
+    },
+    {
+      "lemma": "кино",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 1862, удео 1.00"
+    },
+    {
+      "lemma": "кисељак",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 245, удео 1.00"
+    },
+    {
+      "lemma": "клас",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 2736, удео 1.00"
+    },
+    {
+      "lemma": "клисура",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 3467, удео 1.00"
+    },
+    {
+      "lemma": "клокот",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 152, удео 1.00"
+    },
+    {
+      "lemma": "кнежина",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 172, удео 1.00"
+    },
+    {
+      "lemma": "кобасица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 2861, удео 1.00"
+    },
+    {
+      "lemma": "ковачки",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — општа реч по Правопису"
+    },
+    {
+      "lemma": "ковина",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 2057, удео 1.00"
+    },
+    {
+      "lemma": "ковиље",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 510, удео 1.00"
+    },
+    {
+      "lemma": "козарски",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — општа реч по Правопису"
+    },
+    {
+      "lemma": "козјак",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 126, удео 1.00"
+    },
+    {
+      "lemma": "кокот",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 120, удео 1.00"
+    },
+    {
+      "lemma": "кола",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 2974, удео 1.00"
+    },
+    {
+      "lemma": "коларски",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — општа реч по Правопису"
+    },
+    {
+      "lemma": "комина",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 248, удео 1.00"
+    },
+    {
+      "lemma": "конак",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 4591, удео 1.00"
+    },
+    {
+      "lemma": "кончић",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 235, удео 1.00"
+    },
+    {
+      "lemma": "копрена",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 277, удео 1.00"
+    },
+    {
+      "lemma": "корона",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 336, удео 1.00"
+    },
+    {
+      "lemma": "корушка",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — општа реч по Правопису"
+    },
+    {
+      "lemma": "кос",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 2231, удео 1.00"
+    },
+    {
+      "lemma": "косовскомитровачки",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — општа реч по Правопису"
+    },
+    {
+      "lemma": "котар",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 400, удео 1.00"
+    },
+    {
+      "lemma": "котарица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 258, удео 1.00"
+    },
+    {
+      "lemma": "котур",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 274, удео 1.00"
+    },
+    {
+      "lemma": "кошчица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 226, удео 1.00"
+    },
+    {
+      "lemma": "краварски",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — општа реч по Правопису"
+    },
+    {
+      "lemma": "краков",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 113, удео 1.00"
+    },
+    {
+      "lemma": "крајина",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 9726, удео 1.00"
+    },
+    {
+      "lemma": "краљевић",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 353, удео 0.14"
+    },
+    {
+      "lemma": "крвавица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 68, удео 1.00"
+    },
+    {
+      "lemma": "кремењак",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 95, удео 1.00"
+    },
+    {
+      "lemma": "крива",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 2446, удео 1.00"
+    },
+    {
+      "lemma": "кринка",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 165, удео 1.00"
+    },
+    {
+      "lemma": "крст",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 29049, удео 1.00"
+    },
+    {
+      "lemma": "крститељ",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 487, удео 1.00"
+    },
+    {
+      "lemma": "круна",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 10177, удео 1.00"
+    },
+    {
+      "lemma": "круница",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 816, удео 1.00"
+    },
+    {
+      "lemma": "кук",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 5482, удео 1.00"
+    },
+    {
+      "lemma": "кукољ",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 849, удео 1.00"
+    },
+    {
+      "lemma": "кулачки",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — општа реч по Правопису"
+    },
+    {
+      "lemma": "кунић",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 915, удео 0.74"
+    },
+    {
+      "lemma": "купа",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 3512, удео 1.00"
+    },
+    {
+      "lemma": "курјачки",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — општа реч по Правопису"
+    },
+    {
+      "lemma": "кутлача",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 276, удео 1.00"
+    },
+    {
+      "lemma": "лавов",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 151, удео 1.00"
+    },
+    {
+      "lemma": "ланиште",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 78, удео 1.00"
+    },
+    {
+      "lemma": "лахор",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 157, удео 1.00"
+    },
+    {
+      "lemma": "левант",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 154, удео 1.00"
+    },
+    {
+      "lemma": "лепојка",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 96, удео 1.00"
+    },
+    {
+      "lemma": "лив",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 553, удео 1.00"
+    },
+    {
+      "lemma": "лизин",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 184, удео 1.00"
+    },
+    {
+      "lemma": "липа",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 2562, удео 1.00"
+    },
+    {
+      "lemma": "липљан",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 459, удео 1.00"
+    },
+    {
+      "lemma": "лончарски",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — општа реч по Правопису"
+    },
+    {
+      "lemma": "лојаница",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 190, удео 1.00"
+    },
+    {
+      "lemma": "луг",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 929, удео 1.00"
+    },
+    {
+      "lemma": "лужички",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — општа реч по Правопису"
+    },
+    {
+      "lemma": "лукавац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 105, удео 1.00"
+    },
+    {
+      "lemma": "луковица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 575, удео 1.00"
+    },
+    {
+      "lemma": "лучица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 176, удео 1.00"
+    },
+    {
+      "lemma": "мазалица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 143, удео 1.00"
+    },
+    {
+      "lemma": "мазда",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 2681, удео 1.00"
+    },
+    {
+      "lemma": "макарска",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — општа реч по Правопису"
+    },
+    {
+      "lemma": "мана",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 15047, удео 1.00"
+    },
+    {
+      "lemma": "манча",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 56, удео 1.00"
+    },
+    {
+      "lemma": "марина",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 5200, удео 1.00"
+    },
+    {
+      "lemma": "марка",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 23465, удео 1.00"
+    },
+    {
+      "lemma": "мастерс",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 1576, удео 1.00"
+    },
+    {
+      "lemma": "маца",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 3476, удео 1.00"
+    },
+    {
+      "lemma": "мачак",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 4018, удео 1.00"
+    },
+    {
+      "lemma": "мачић",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 897, удео 1.00"
+    },
+    {
+      "lemma": "машинка",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 106, удео 0.96"
+    },
+    {
+      "lemma": "мањинац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 84, удео 1.00"
+    },
+    {
+      "lemma": "медан",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 536, удео 1.00"
+    },
+    {
+      "lemma": "мерцедес",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 5407, удео 1.00"
+    },
+    {
+      "lemma": "месина",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 239, удео 1.00"
+    },
+    {
+      "lemma": "метрополис",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 165, удео 1.00"
+    },
+    {
+      "lemma": "међуречје",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 131, удео 1.00"
+    },
+    {
+      "lemma": "милина",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 1879, удео 1.00"
+    },
+    {
+      "lemma": "мина",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 13653, удео 1.00"
+    },
+    {
+      "lemma": "минт",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 355, удео 1.00"
+    },
+    {
+      "lemma": "мито",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 3869, удео 1.00"
+    },
+    {
+      "lemma": "митра",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 582, удео 1.00"
+    },
+    {
+      "lemma": "миља",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 3746, удео 1.00"
+    },
+    {
+      "lemma": "младенка",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 91, удео 1.00"
+    },
+    {
+      "lemma": "мобил",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 1036, удео 1.00"
+    },
+    {
+      "lemma": "модрица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 1168, удео 1.00"
+    },
+    {
+      "lemma": "мока",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 273, удео 1.00"
+    },
+    {
+      "lemma": "молер",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 667, удео 0.84"
+    },
+    {
+      "lemma": "моравички",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — општа реч по Правопису"
+    },
+    {
+      "lemma": "мрамор",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 339, удео 1.00"
+    },
+    {
+      "lemma": "муслин",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 146, удео 1.00"
+    },
+    {
+      "lemma": "нада",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 38884, удео 0.84"
+    },
+    {
+      "lemma": "накарада",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 102, удео 1.00"
+    },
+    {
+      "lemma": "наполитанка",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 249, удео 1.00"
+    },
+    {
+      "lemma": "наум",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 1431, удео 1.00"
+    },
+    {
+      "lemma": "невен",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 1611, удео 1.00"
+    },
+    {
+      "lemma": "немачка",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — општа реч по Правопису"
+    },
+    {
+      "lemma": "нес",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 597, удео 1.00"
+    },
+    {
+      "lemma": "нећак",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 500, удео 1.00"
+    },
+    {
+      "lemma": "новска",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — општа реч по Правопису"
+    },
+    {
+      "lemma": "новчић",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 2362, удео 1.00"
+    },
+    {
+      "lemma": "ногавица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 683, удео 1.00"
+    },
+    {
+      "lemma": "ножица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 1019, удео 1.00"
+    },
+    {
+      "lemma": "о",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 1888766, удео 1.00"
+    },
+    {
+      "lemma": "окука",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 292, удео 0.93"
+    },
+    {
+      "lemma": "омер",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 644, удео 0.61"
+    },
+    {
+      "lemma": "опатија",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 738, удео 1.00"
+    },
+    {
+      "lemma": "опачина",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 84, удео 1.00"
+    },
+    {
+      "lemma": "ораховац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 642, удео 1.00"
+    },
+    {
+      "lemma": "орбитер",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 713, удео 1.00"
+    },
+    {
+      "lemma": "орлић",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 431, удео 0.33"
+    },
+    {
+      "lemma": "осијек",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 1361, удео 1.00"
+    },
+    {
+      "lemma": "отава",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 362, удео 1.00"
+    },
+    {
+      "lemma": "оток",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 5651, удео 1.00"
+    },
+    {
+      "lemma": "падеж",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 963, удео 1.00"
+    },
+    {
+      "lemma": "падина",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 4147, удео 1.00"
+    },
+    {
+      "lemma": "пазар",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 9518, удео 1.00"
+    },
+    {
+      "lemma": "паланка",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 9465, удео 1.00"
+    },
+    {
+      "lemma": "паланчанин",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 142, удео 1.00"
+    },
+    {
+      "lemma": "пандурски",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — општа реч по Правопису"
+    },
+    {
+      "lemma": "пантеон",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 471, удео 1.00"
+    },
+    {
+      "lemma": "папа",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 10516, удео 1.00"
+    },
+    {
+      "lemma": "парошки",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — општа реч по Правопису"
+    },
+    {
+      "lemma": "пасти",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 72200, удео 1.00"
+    },
+    {
+      "lemma": "пелин",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 276, удео 1.00"
+    },
+    {
+      "lemma": "пена",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 3624, удео 1.00"
+    },
+    {
+      "lemma": "пераст",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 398, удео 1.00"
+    },
+    {
+      "lemma": "перо",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 9232, удео 1.00"
+    },
+    {
+      "lemma": "перуника",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 142, удео 1.00"
+    },
+    {
+      "lemma": "петина",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 3130, удео 1.00"
+    },
+    {
+      "lemma": "пецарски",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — општа реч по Правопису"
+    },
+    {
+      "lemma": "печеница",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 389, удео 1.00"
+    },
+    {
+      "lemma": "пешкир",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 3278, удео 1.00"
+    },
+    {
+      "lemma": "пећина",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 11047, удео 1.00"
+    },
+    {
+      "lemma": "пиварски",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — општа реч по Правопису"
+    },
+    {
+      "lemma": "пилица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 189, удео 1.00"
+    },
+    {
+      "lemma": "пламенац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 230, удео 1.00"
+    },
+    {
+      "lemma": "плоча",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 33521, удео 1.00"
+    },
+    {
+      "lemma": "побрђе",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 192, удео 1.00"
+    },
+    {
+      "lemma": "подгорје",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 101, удео 1.00"
+    },
+    {
+      "lemma": "подунавље",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 2064, удео 1.00"
+    },
+    {
+      "lemma": "позлата",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 375, удео 1.00"
+    },
+    {
+      "lemma": "покрајина",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 29067, удео 1.00"
+    },
+    {
+      "lemma": "поледица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 689, удео 1.00"
+    },
+    {
+      "lemma": "политика",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 218644, удео 1.00"
+    },
+    {
+      "lemma": "полка",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 196, удео 1.00"
+    },
+    {
+      "lemma": "половина",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 55575, удео 1.00"
+    },
+    {
+      "lemma": "поп",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 11824, удео 1.00"
+    },
+    {
+      "lemma": "попара",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 197, удео 1.00"
+    },
+    {
+      "lemma": "попац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 51, удео 1.00"
+    },
+    {
+      "lemma": "попучке",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — општа реч по Правопису"
+    },
+    {
+      "lemma": "пот",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 1228, удео 1.00"
+    },
+    {
+      "lemma": "поточић",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 372, удео 1.00"
+    },
+    {
+      "lemma": "почек",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 681, удео 1.00"
+    },
+    {
+      "lemma": "пољана",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 1587, удео 1.00"
+    },
+    {
+      "lemma": "праг",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 9480, удео 0.60"
+    },
+    {
+      "lemma": "првачки",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — општа реч по Правопису"
+    },
+    {
+      "lemma": "предраг",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 1071, удео 1.00"
+    },
+    {
+      "lemma": "преображење",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 1854, удео 1.00"
+    },
+    {
+      "lemma": "присочка",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — општа реч по Правопису"
+    },
+    {
+      "lemma": "прокоп",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 432, удео 1.00"
+    },
+    {
+      "lemma": "пролом",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 299, удео 1.00"
+    },
+    {
+      "lemma": "пртина",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 81, удео 1.00"
+    },
+    {
+      "lemma": "пупавац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 114, удео 1.00"
+    },
+    {
+      "lemma": "путић",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 268, удео 1.00"
+    },
+    {
+      "lemma": "путник",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 33237, удео 1.00"
+    },
+    {
+      "lemma": "пухарска",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — општа реч по Правопису"
+    },
+    {
+      "lemma": "пјаца",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 121, удео 1.00"
+    },
+    {
+      "lemma": "рабат",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 796, удео 1.00"
+    },
+    {
+      "lemma": "радин",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 266, удео 1.00"
+    },
+    {
+      "lemma": "радич",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 165, удео 1.00"
+    },
+    {
+      "lemma": "радовање",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 870, удео 1.00"
+    },
+    {
+      "lemma": "радосавска",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — општа реч по Правопису"
+    },
+    {
+      "lemma": "ражањ",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 1156, удео 1.00"
+    },
+    {
+      "lemma": "разбој",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 792, удео 1.00"
+    },
+    {
+      "lemma": "рака",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 1239, удео 1.00"
+    },
+    {
+      "lemma": "ракита",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 140, удео 1.00"
+    },
+    {
+      "lemma": "раковица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 2673, удео 1.00"
+    },
+    {
+      "lemma": "рамазан",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 830, удео 1.00"
+    },
+    {
+      "lemma": "рамазански",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — општа реч по Правопису"
+    },
+    {
+      "lemma": "раница",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 628, удео 1.00"
+    },
+    {
+      "lemma": "раст",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 81855, удео 1.00"
+    },
+    {
+      "lemma": "ратајска",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — општа реч по Правопису"
+    },
+    {
+      "lemma": "рачуница",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 6921, удео 1.00"
+    },
+    {
+      "lemma": "рашка",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — општа реч по Правопису"
+    },
+    {
+      "lemma": "рашки",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — општа реч по Правопису"
+    },
+    {
+      "lemma": "репић",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 207, удео 1.00"
+    },
+    {
+      "lemma": "речица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 1436, удео 1.00"
+    },
+    {
+      "lemma": "рзав",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 628, удео 1.00"
+    },
+    {
+      "lemma": "рига",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 720, удео 1.00"
+    },
+    {
+      "lemma": "рогач",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 233, удео 1.00"
+    },
+    {
+      "lemma": "родољуб",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 2302, удео 1.00"
+    },
+    {
+      "lemma": "рожина",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 54, удео 1.00"
+    },
+    {
+      "lemma": "роман",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 44960, удео 0.92"
+    },
+    {
+      "lemma": "роса",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 2675, удео 1.00"
+    },
+    {
+      "lemma": "рубник",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 73, удео 1.00"
+    },
+    {
+      "lemma": "рудиште",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 156, удео 1.00"
+    },
+    {
+      "lemma": "рудник",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 12834, удео 1.00"
+    },
+    {
+      "lemma": "руднички",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — општа реч по Правопису"
+    },
+    {
+      "lemma": "рудо",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 885, удео 1.00"
+    },
+    {
+      "lemma": "ружа",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 6970, удео 1.00"
+    },
+    {
+      "lemma": "ружица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 1529, удео 1.00"
+    },
+    {
+      "lemma": "свахили",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 59, удео 1.00"
+    },
+    {
+      "lemma": "северни",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 32318, удео 1.00"
+    },
+    {
+      "lemma": "севернобачки",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — општа реч по Правопису"
+    },
+    {
+      "lemma": "северњача",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 185, удео 1.00"
+    },
+    {
+      "lemma": "седмак",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 173, удео 0.81"
+    },
+    {
+      "lemma": "селиште",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 279, удео 1.00"
+    },
+    {
+      "lemma": "сенка",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 16809, удео 0.99"
+    },
+    {
+      "lemma": "сида",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 3416, удео 1.00"
+    },
+    {
+      "lemma": "синод",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 3656, удео 1.00"
+    },
+    {
+      "lemma": "ситроен",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 364, удео 1.00"
+    },
+    {
+      "lemma": "скајп",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 681, удео 1.00"
+    },
+    {
+      "lemma": "скела",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 2477, удео 1.00"
+    },
+    {
+      "lemma": "скелеџија",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 91, удео 0.97"
+    },
+    {
+      "lemma": "скоруп",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 60, удео 1.00"
+    },
+    {
+      "lemma": "слава",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 36748, удео 1.00"
+    },
+    {
+      "lemma": "слатина",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 976, удео 1.00"
+    },
+    {
+      "lemma": "словачка",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — општа реч по Правопису"
+    },
+    {
+      "lemma": "смедеревка",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 280, удео 0.93"
+    },
+    {
+      "lemma": "сокић",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 439, удео 1.00"
+    },
+    {
+      "lemma": "сребрен",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 286, удео 1.00"
+    },
+    {
+      "lemma": "сремачки",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — општа реч по Правопису"
+    },
+    {
+      "lemma": "стаза",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 47694, удео 1.00"
+    },
+    {
+      "lemma": "станчић",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 239, удео 1.00"
+    },
+    {
+      "lemma": "старац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 12818, удео 1.00"
+    },
+    {
+      "lemma": "стаја",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 983, удео 1.00"
+    },
+    {
+      "lemma": "степа",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 1532, удео 1.00"
+    },
+    {
+      "lemma": "степање",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 64, удео 1.00"
+    },
+    {
+      "lemma": "стерлинг",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 350, удео 1.00"
+    },
+    {
+      "lemma": "столић",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 108, удео 0.23"
+    },
+    {
+      "lemma": "столни",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 188, удео 1.00"
+    },
+    {
+      "lemma": "стојадин",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 403, удео 1.00"
+    },
+    {
+      "lemma": "стража",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 3780, удео 1.00"
+    },
+    {
+      "lemma": "стрелац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 14077, удео 1.00"
+    },
+    {
+      "lemma": "стублина",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 278, удео 1.00"
+    },
+    {
+      "lemma": "студенац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 259, удео 1.00"
+    },
+    {
+      "lemma": "ступица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 343, удео 1.00"
+    },
+    {
+      "lemma": "ступић",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 59, удео 1.00"
+    },
+    {
+      "lemma": "судар",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 6999, удео 1.00"
+    },
+    {
+      "lemma": "сударски",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — општа реч по Правопису"
+    },
+    {
+      "lemma": "супермен",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 793, удео 1.00"
+    },
+    {
+      "lemma": "сурла",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 188, удео 1.00"
+    },
+    {
+      "lemma": "сурутка",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 878, удео 1.00"
+    },
+    {
+      "lemma": "сутјеска",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — општа реч по Правопису"
+    },
+    {
+      "lemma": "суша",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 7036, удео 1.00"
+    },
+    {
+      "lemma": "сушица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 373, удео 1.00"
+    },
+    {
+      "lemma": "сјеница",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 3254, удео 1.00"
+    },
+    {
+      "lemma": "таково",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 1038, удео 1.00"
+    },
+    {
+      "lemma": "тамбур",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 159, удео 1.00"
+    },
+    {
+      "lemma": "тане",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 156, удео 1.00"
+    },
+    {
+      "lemma": "тара",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 3902, удео 1.00"
+    },
+    {
+      "lemma": "тартар",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 180, удео 1.00"
+    },
+    {
+      "lemma": "текија",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 740, удео 1.00"
+    },
+    {
+      "lemma": "телемарк",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 71, удео 1.00"
+    },
+    {
+      "lemma": "терзија",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 184, удео 0.89"
+    },
+    {
+      "lemma": "тимор",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 273, удео 1.00"
+    },
+    {
+      "lemma": "тоболац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 75, удео 1.00"
+    },
+    {
+      "lemma": "топић",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 502, удео 0.31"
+    },
+    {
+      "lemma": "топлице",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 375, удео 1.00"
+    },
+    {
+      "lemma": "топлички",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — општа реч по Правопису"
+    },
+    {
+      "lemma": "топуско",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — општа реч по Правопису"
+    },
+    {
+      "lemma": "торбица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 2271, удео 1.00"
+    },
+    {
+      "lemma": "тојота",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 1575, удео 1.00"
+    },
+    {
+      "lemma": "травар",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 350, удео 1.00"
+    },
+    {
+      "lemma": "трговиште",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 1515, удео 1.00"
+    },
+    {
+      "lemma": "треска",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — општа реч по Правопису"
+    },
+    {
+      "lemma": "трпеза",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 5936, удео 1.00"
+    },
+    {
+      "lemma": "тртица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 100, удео 1.00"
+    },
+    {
+      "lemma": "тумба",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 249, удео 1.00"
+    },
+    {
+      "lemma": "у",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 13977223, удео 1.00"
+    },
+    {
+      "lemma": "угар",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 145, удео 1.00"
+    },
+    {
+      "lemma": "угарак",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 142, удео 1.00"
+    },
+    {
+      "lemma": "удовички",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — општа реч по Правопису"
+    },
+    {
+      "lemma": "ужарски",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — општа реч по Правопису"
+    },
+    {
+      "lemma": "универзијада",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 2298, удео 1.00"
+    },
+    {
+      "lemma": "уран",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 823, удео 1.00"
+    },
+    {
+      "lemma": "ушка",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — општа реч по Правопису"
+    },
+    {
+      "lemma": "ушће",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 7887, удео 1.00"
+    },
+    {
+      "lemma": "финска",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — општа реч по Правопису"
+    },
+    {
+      "lemma": "фијат",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 6931, удео 0.82"
+    },
+    {
+      "lemma": "флоренски",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — општа реч по Правопису"
+    },
+    {
+      "lemma": "фолксваген",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 672, удео 1.00"
+    },
+    {
+      "lemma": "француска",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — општа реч по Правопису"
+    },
+    {
+      "lemma": "хабсбуршки",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — општа реч по Правопису"
+    },
+    {
+      "lemma": "хрватство",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 487, удео 1.00"
+    },
+    {
+      "lemma": "цар",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 45973, удео 1.00"
+    },
+    {
+      "lemma": "царић",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 76, удео 1.00"
+    },
+    {
+      "lemma": "цветић",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 794, удео 0.55"
+    },
+    {
+      "lemma": "цветница",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 125, удео 1.00"
+    },
+    {
+      "lemma": "цезар",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 261, удео 0.14"
+    },
+    {
+      "lemma": "цицвара",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 102, удео 1.00"
+    },
+    {
+      "lemma": "црепуља",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 187, удео 0.89"
+    },
+    {
+      "lemma": "црквица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 1041, удео 1.00"
+    },
+    {
+      "lemma": "чворак",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 205, удео 1.00"
+    },
+    {
+      "lemma": "чворић",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 444, удео 0.96"
+    },
+    {
+      "lemma": "чекић",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 1791, удео 0.80"
+    },
+    {
+      "lemma": "чепић",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 359, удео 1.00"
+    },
+    {
+      "lemma": "четник",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 7531, удео 1.00"
+    },
+    {
+      "lemma": "чешка",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — општа реч по Правопису"
+    },
+    {
+      "lemma": "чичак",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 433, удео 1.00"
+    },
+    {
+      "lemma": "чобанин",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 456, удео 1.00"
+    },
+    {
+      "lemma": "чобански",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — општа реч по Правопису"
+    },
+    {
+      "lemma": "чокот",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 910, удео 1.00"
+    },
+    {
+      "lemma": "чука",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 639, удео 1.00"
+    },
+    {
+      "lemma": "чутура",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 419, удео 1.00"
+    },
+    {
+      "lemma": "шатра",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 744, удео 1.00"
+    },
+    {
+      "lemma": "шајкаш",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 360, удео 1.00"
+    },
+    {
+      "lemma": "шери",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 132, удео 0.50"
+    },
+    {
+      "lemma": "шишарица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 52, удео 0.96"
+    },
+    {
+      "lemma": "шлески",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — општа реч по Правопису"
+    },
+    {
+      "lemma": "шоп",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 676, удео 1.00"
+    },
+    {
+      "lemma": "шпица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 1767, удео 1.00"
+    },
+    {
+      "lemma": "штајерска",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — општа реч по Правопису"
+    },
+    {
+      "lemma": "штиклица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 162, удео 1.00"
+    },
+    {
+      "lemma": "шубара",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 461, удео 1.00"
+    },
+    {
+      "lemma": "шумарак",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 618, удео 1.00"
+    },
+    {
+      "lemma": "шуша",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 310, удео 1.00"
+    },
+    {
+      "lemma": "шљивар",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 119, удео 1.00"
+    },
+    {
+      "lemma": "шљивовица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 1162, удео 1.00"
+    },
+    {
+      "lemma": "ђачић",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 85, удео 1.00"
+    },
+    {
+      "lemma": "јабланички",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — општа реч по Правопису"
+    },
+    {
+      "lemma": "јасен",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 735, удео 1.00"
+    },
+    {
+      "lemma": "јасика",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 177, удео 1.00"
+    },
+    {
+      "lemma": "јањац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 67, удео 1.00"
+    },
+    {
+      "lemma": "једнак",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 21022, удео 1.00"
+    },
+    {
+      "lemma": "јела",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 2964, удео 1.00"
+    },
+    {
+      "lemma": "јелен",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 6263, удео 1.00"
+    },
+    {
+      "lemma": "јидиш",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 116, удео 1.00"
+    },
+    {
+      "lemma": "јонски",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — општа реч по Правопису"
+    },
+    {
+      "lemma": "јужнобачки",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — општа реч по Правопису"
+    },
+    {
+      "lemma": "јуноша",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 394, удео 1.00"
+    },
+    {
+      "lemma": "љешњак",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 59, удео 1.00"
+    },
+    {
+      "lemma": "љутић",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 91, удео 0.50"
+    },
+    {
+      "lemma": "ћук",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 322, удео 1.00"
+    },
+    {
+      "lemma": "ћушка",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — општа реч по Правопису"
+    },
+    {
+      "lemma": "џул",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "srLex потврђује заједничко (не-властито) читање: фреквенција 150, удео 1.00"
+    }
+  ]
+}

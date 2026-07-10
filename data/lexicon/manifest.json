@@ -1,6 +1,13 @@
 {
   "lexicon_version": "serbian-game-lexicon-v1",
-  "policy_version": "competition-hardening-v1",
+  "policy_version": "competition-hardening-v2",
+  "public_edition": {
+    "name": "takmicarski-v1.0",
+    "date": "2026-07-10",
+    "profile": "strict",
+    "label": "Отворени такмичарски речник речи (Slovoboj)",
+    "note": "Јавно име/веха за competition (strict) профил на овом снапшоту, после масовне AI адјудикације хомографа (фаза 3). Није нови технички профил у апликацији — strict/competition остаје исти API назив. Историја издања: docs/takmicarski-recnik-changelog.md"
+  },
   "built_with": "scripts/build_lexicon.py",
   "sources": [
     {
@@ -34,21 +41,21 @@
   "artifacts": {
     "competition": {
       "path": "data/lexicon/processed/accepted-competition-v1.txt.gz",
-      "entries": 2324042,
-      "sha256_uncompressed": "7dd551f0848d94b0f0da493c3cd1fe5d7708c91921a06f2cc54cdc4797a3b60c",
-      "sha256_gzip": "3b46d3af5ea50431981935dab677affed873ab937619c610398e2ce3f0ed4d38"
+      "entries": 2333283,
+      "sha256_uncompressed": "a2f96e4ad2b2995df3575587df664d8af77c99fdd3bf7745e66089c1f3cb168c",
+      "sha256_gzip": "20bda6f6d1be9321225ef647b32cd9446d56f76bc600e5d2856e7244a52da978"
     },
     "home_beta": {
       "path": "data/lexicon/processed/accepted-home-beta-v1.txt.gz",
-      "entries": 2352871,
-      "sha256_uncompressed": "215a1cab0d609df0c95431b4b63200326ab4f64ce0e51463d6f1f2038b6c8f68",
-      "sha256_gzip": "6a9f62b59d7960113f5bb79b4bde032c63f7ebbab2616faf11a3ce06e1afae75"
+      "entries": 2336341,
+      "sha256_uncompressed": "f33697127ada098f6870b8934f0c0439db131eee78bca6569c98772456c23c9a",
+      "sha256_gzip": "141c890ca3805407fc9be8c5f1c3ecd6e8cf1a7563c2c08f5cdc4517857673b9"
     },
     "home_beta_only": {
       "path": "data/lexicon/processed/home-beta-only-forms-v1.txt.gz",
-      "entries": 28829,
-      "sha256_uncompressed": "e700abde8472a55ae9ebc7d646826a24190c79bd4d8b276998b9f4e8919dceb0",
-      "sha256_gzip": "cd5ddb14aeb80fc13b46dd5ba190831fbd293f7faced475dcb351026502dfdf1"
+      "entries": 3058,
+      "sha256_uncompressed": "6f66af2effb7246fddf8112833d227bc092a46561743be5615af4f6d7f085f18",
+      "sha256_gzip": "f4f86117c646231c0025e8deb22e937b5c7278e241e7811e3bd50d808c6edb5c"
     },
     "vulgar_flagged": {
       "path": "data/lexicon/processed/vulgar-flagged-v1.txt.gz",
@@ -58,14 +65,14 @@
     },
     "review_required_forms": {
       "path": "data/lexicon/processed/review-required-forms-v1.txt.gz",
-      "entries": 2146,
-      "sha256_uncompressed": "7f8e34cef21705ca4df30713307044c1eed0a5af3e027b58174465ee109f3018",
-      "sha256_gzip": "de7011e6cc3cf39ee09b79d27802631eaa0138dcdba69ca875430dfe8490ae32"
+      "entries": 18676,
+      "sha256_uncompressed": "bf0aed40601af9173e7d1d71ae0277eb1ee12ddeb6027d668d53d74984fc1b14",
+      "sha256_gzip": "86ae28baf39e1f91d91eb7f858af5c3c8dc7fa48914407ba6fa3768199ac5e59"
     }
   },
   "stats": {
     "lexicon_version": "serbian-game-lexicon-v1",
-    "policy_version": "competition-hardening-v1",
+    "policy_version": "competition-hardening-v2",
     "raw_lemmas": 251549,
     "rejected_lemmas_by_reason": {
       "nije_cirilica": 102,
@@ -75,31 +82,42 @@
     },
     "accepted_lemmas": 185347,
     "hunspell_generated_forms_total": 2355086,
-    "accepted_competition": 2324042,
-    "accepted_home_beta": 2352871,
-    "home_beta_only": 28829,
+    "accepted_competition": 2333283,
+    "accepted_home_beta": 2336341,
+    "home_beta_only": 3058,
     "vulgar_flagged": 69,
-    "review_required_forms": 2146,
+    "review_required_forms": 18676,
     "review_frequent_missing": 231,
-    "ambiguous_lemmas_pending": 6577,
+    "ambiguous_lemmas_pending": 425,
     "homograph_decisions": {
-      "GENERAL_WORD_CONFIRMED": 678,
-      "PROPER_NOUN_CONFIRMED": 186,
-      "AMBIGUOUS_NEEDS_REVIEW_default": 6577
+      "GENERAL_WORD_CONFIRMED": 1681,
+      "PROPER_NOUN_CONFIRMED": 5340,
+      "AMBIGUOUS_NEEDS_REVIEW_default": 425
     },
     "overrides": {
       "additions": 37,
-      "removals": 1406,
+      "removals": 1417,
       "removal_lemmas": [
         "америка",
         "београд",
         "берлин",
         "босна",
+        "бр",
+        "гдин",
+        "дипл",
+        "доц",
+        "инг",
+        "инж",
+        "кг",
+        "км",
         "лондон",
         "москва",
         "париз",
         "рим",
         "србија",
+        "тзв",
+        "тј",
+        "цм",
         "њујорк"
       ],
       "vulgar_lemmas": [

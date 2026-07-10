@@ -37,7 +37,22 @@
   **ниједна реч из ове листе не улази у лексикон**. Share-alike обавезе се
   односе на копију листе у `data/lexicon/raw/` и на извештаје о покривености.
 
-## 3. Serbian hyphenation patterns — НЕ КОРИСТИ СЕ
+## 3. srLex 1.3 — Inflectional lexicon (CLARIN.SI)
+
+- **Аутор:** Nikola Ljubešić · издавач Jožef Stefan Institute (ЈСИ/ReLDI)
+- **Извор:** CLARIN.SI репозиторијум, handle `11356/1233`
+  <https://www.clarin.si/repository/xmlui/handle/11356/1233>
+- **Лиценца:** CC-BY-SA 4.0
+- **SHA-256:** `1177ab49a60965fca0ab12d2c901d54e843bff82e805b33fd4c2d0c49a6ecdf9`
+- **Употреба:** искључиво POS/фреквенцијски сигнал за адјудикацију хомографа
+  (`scripts/cross_validate_srlex.py`, фаза 3 такмичарског речника — в.
+  `docs/takmicarski-recnik-changelog.md`); **ниједна реч из ове листе не
+  улази у лексикон** — сваку одлуку доноси AI по правилима из
+  `docs/pravila-prihvatanja-reci-v1.md`, применљивo само на леме које
+  Hunspell извор већ садржи. Share-alike обавезе се односе на копију фајла у
+  `data/lexicon/raw/` и на извештаје о унакрсној провери (`reports/srlex-*`).
+
+## 4. Serbian hyphenation patterns — НЕ КОРИСТИ СЕ
 
 Пакет извора садржи и хифенационе обрасце (Dejan Muhamedagić, LGPL 2.1+);
 овај пројекат их **не преузима нити користи**.

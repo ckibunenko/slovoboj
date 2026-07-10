@@ -15,6 +15,7 @@ PROPER_NOUN_CONFIRMED). Леме са AMBIGUOUS_NEEDS_REVIEW се прескач
     python3 scripts/validate_lexicon_integrity.py
     python3 scripts/run_manual_quality_gate.py
 """
+import argparse
 import json
 from datetime import date
 from pathlib import Path
@@ -28,10 +29,23 @@ DEFAULT_REASON = {
     "GENERAL_WORD_CONFIRMED": "потврђена као општа реч у ревизији хомографа",
     "PROPER_NOUN_CONFIRMED": "потврђено властито име у ревизији хомографа",
 }
+DEFAULT_SOURCE = "ревизија хомографа, homograph-review-decisions-v1"
+DEFAULT_AUTHOR = "Claude (Fable 5), одобрио Aleksandar"
 
 
 def main():
-    decisions = json.loads(DECISIONS.read_text(encoding="utf-8"))["items"]
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--input", type=Path, default=DECISIONS,
+                        help="фајл одлука (default: reports/homograph-review-decisions-v1.json)")
+    parser.add_argument("--source", default=None,
+                        help="source поље за override записе (default по улазном фајлу)")
+    parser.add_argument("--author", default=DEFAULT_AUTHOR,
+                        help="author поље за override записе")
+    args = parser.parse_args()
+    source = args.source or (DEFAULT_SOURCE if args.input == DECISIONS
+                             else f"AI адјудикација фазе 3, {args.input.name}")
+
+    decisions = json.loads(args.input.read_text(encoding="utf-8"))["items"]
     overrides = json.loads(OVERRIDES.read_text(encoding="utf-8"))
     existing = {e["lemma"] for e in overrides["entries"] if e.get("lemma")}
 
@@ -52,8 +66,8 @@ def main():
             "classification": classification,
             "reason": note or DEFAULT_REASON[classification],
             "date": today,
-            "source": "ревизија хомографа, homograph-review-decisions-v1",
-            "author": "Claude (Fable 5), одобрио Aleksandar",
+            "source": source,
+            "author": args.author,
         })
         existing.add(lemma)
         added += 1

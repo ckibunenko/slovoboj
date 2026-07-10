@@ -46,6 +46,12 @@ reference-filtered индекс када је доступан.
 [phase-3-5-competition-lexicon-hardening.md](phase-3-5-competition-lexicon-hardening.md).
 Home скуп је означен као **beta** и није ауторитативан речник.
 
+**Ажурирано (`competition-hardening-v2`, 2026-07-10):** исто правило важи;
+величина беta-само скупа драстично је смањена масовном AI адјудикацијом
+хомографа уз srLex као други независан извор. Детаљи:
+[docs/takmicarski-recnik-changelog.md](takmicarski-recnik-changelog.md) и
+`reports/phase3-adjudication-report-v1.md`.
+
 ## Одлуке по категоријама
 
 | Категорија | Одлука | Образложење |

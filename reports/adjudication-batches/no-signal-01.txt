@@ -1,0 +1,500 @@
+александринац · srlex=common/Nc cf=31 f=31 · MATICA+ref
+батић · srlex=common/Nc,Np cf=27 f=2225 · MATICA+ref
+бичић · srlex=common/Nc cf=2 f=2 · ref
+брезовача · srlex=common/Nc cf=3 f=3 · MATICA+ref
+брекиња · srlex=common/Nc cf=10 f=10 · MATICA+ref
+брзица · srlex=common/Nc cf=14 f=14 · MATICA+ref
+бркља · srlex=common/Nc cf=11 f=11 · MATICA+ref
+брчкало · srlex=common/Nc cf=7 f=7 · MATICA+ref
+букара · srlex=common/Nc cf=46 f=46 · MATICA+ref
+валенција · srlex=common/Nc cf=48 f=48 · MATICA+ref
+велтер · srlex=common/Nc cf=38 f=38 · MATICA+ref
+весница · srlex=common/Nc,Np cf=19 f=23 · ref
+вечерњача · srlex=common/Nc cf=44 f=44 · ref
+виленица · srlex=common/Nc cf=13 f=13 · MATICA+ref
+властелица · srlex=common/Nc cf=19 f=19 · ref
+војводина · srlex=common/Nc,Np cf=6243 f=131218 · MATICA+ref
+гагрица · srlex=common/Nc,Np cf=15 f=26 · MATICA+ref
+голубињак · srlex=common/Nc cf=10 f=10 · MATICA+ref
+горанин · srlex=common/Nc cf=6 f=6 · MATICA+ref
+горница · srlex=common/Nc cf=10 f=10 · MATICA+ref
+грабик · srlex=common/Nc cf=4 f=4 · MATICA+ref
+гроздић · srlex=common/Nc cf=25 f=25 · MATICA+ref
+гушавац · srlex=common/Nc cf=4 f=4 · MATICA+ref
+дријен · srlex=common/Nc cf=27 f=27 · MATICA+ref
+дугоња · srlex=common/Nc cf=23 f=23 · MATICA+ref
+заскок · srlex=common/Nc cf=5 f=5 · MATICA+ref
+иванчица · srlex=common/Nc cf=43 f=43 · MATICA+ref
+калопер · srlex=common/Nc cf=43 f=43 · MATICA+ref
+клепац · srlex=common/Nc,Np cf=26 f=40 · MATICA+ref
+клипић · srlex=common/Nc cf=15 f=15 · MATICA+ref
+кобиље · srlex=common/Rg cf=19 f=19 · ref
+комадина · srlex=common/Nc cf=47 f=47 · MATICA+ref
+коризма · srlex=common/Nc cf=48 f=48 · MATICA+ref
+краљић · srlex=common/Nc cf=21 f=21 · MATICA+ref
+крстић · srlex=common/Nc,Np cf=350 f=8143 · MATICA+ref
+латинац · srlex=common/Nc cf=13 f=13 · MATICA+ref
+липовина · srlex=common/Nc cf=9 f=9 · MATICA+ref
+лисичић · srlex=common/Nc cf=24 f=24 · MATICA+ref
+лицитар · srlex=common/Nc cf=11 f=11 · MATICA+ref
+лоћика · srlex=common/Nc cf=10 f=10 · MATICA+ref
+марон · srlex=common/Nc cf=48 f=48 · MATICA+ref
+морф · srlex=common/Nc cf=33 f=33 · ref
+мразовац · srlex=common/Nc cf=38 f=38 · MATICA+ref
+мрча · srlex=common/Nc cf=30 f=30 · ref
+облачина · srlex=common/Nc cf=38 f=38 · MATICA+ref
+оточанин · srlex=common/Nc cf=15 f=15 · MATICA+ref
+пампа · srlex=common/Nc cf=32 f=32 · MATICA+ref
+пиљак · srlex=common/Nc cf=45 f=45 · MATICA+ref
+плашће · srlex=common/Nc cf=4 f=4 · ref
+подгорац · srlex=common/Nc cf=47 f=47 · MATICA+ref
+потпорањ · srlex=common/Nc cf=46 f=46 · MATICA+ref
+пршић · srlex=common/Nc cf=33 f=33 · ref
+пузавац · srlex=common/Nc,Np cf=43 f=45 · MATICA+ref
+рупчић · srlex=common/Nc,Np cf=10 f=33 · MATICA+ref
+свилокос · srlex=common/Ag cf=2 f=2 · MATICA+ref
+сенокос · srlex=common/Nc cf=22 f=22 · MATICA+ref
+соколић · srlex=common/Nc,Np cf=18 f=44 · MATICA+ref
+србија · srlex=common/Nc,Np cf=18385 f=1351069 · ref
+стрмац · srlex=common/Nc cf=17 f=17 · MATICA+ref
+тантал · srlex=common/Nc,Np cf=20 f=72 · MATICA+ref
+текућица · srlex=common/Nc cf=34 f=34 · MATICA+ref
+трговчић · srlex=common/Nc cf=31 f=31 · MATICA+ref
+трескавица · srlex=common/Nc cf=46 f=46 · MATICA+ref
+хипокрит · srlex=common/Nc cf=32 f=32 · ref
+церовина · srlex=common/Nc,Np cf=30 f=60 · MATICA+ref
+јужни · srlex=common/Ag cf=0 f=0 · MATICA+ref
+љиљак · srlex=common/Nc cf=39 f=39 · MATICA+ref
+ћурлик · srlex=common/Nc cf=24 f=24 · MATICA+ref
+бивоље · srlex=common/Rg cf=7 f=7
+ватин · srlex=common/As cf=5 f=5
+вратарница · srlex=common/Nc cf=30 f=30
+голубиње · srlex=common/Rg cf=14 f=14
+добротин · srlex=common/As cf=0 f=0
+жељин · srlex=common/As cf=20 f=20
+зигурат · srlex=common/Nc cf=29 f=29
+керубин · srlex=common/Nc cf=10 f=10
+килин · srlex=common/As cf=2 f=2
+коцељ · srlex=common/Nc cf=40 f=40
+крачун · srlex=common/Nc cf=20 f=20
+крушчић · srlex=common/Nc cf=22 f=22
+мажуран · srlex=common/Nc cf=12 f=12
+милодар · srlex=common/Nc,Np cf=29 f=32
+навалин · srlex=common/As cf=0 f=0
+оборина · srlex=common/Nc cf=28 f=28
+округлица · srlex=common/Nc cf=39 f=39
+панџа · srlex=common/Nc cf=40 f=40
+пеан · srlex=common/Nc cf=41 f=41
+пигмејац · srlex=common/Nc cf=8 f=8
+превешт · srlex=common/Ag cf=11 f=11
+ракијаш · srlex=common/Nc cf=17 f=17
+трпко · srlex=common/Rg cf=38 f=38
+уздин · srlex=common/As cf=8 f=8
+авала · srlex=нема · ref
+авр · srlex=нема · ref
+азијаткиња · srlex=нема · ref
+амајлије · srlex=нема · ref
+англосаксонац · srlex=нема · ref
+ариље · srlex=нема · ref
+арнаутлук · srlex=нема · ref
+астрахан · srlex=нема · MATICA+ref
+ашања · srlex=нема · ref
+бабак · srlex=нема · MATICA+ref
+бабине · srlex=нема · MATICA+ref
+баку · srlex=нема · ref
+банат · srlex=нема · ref
+бата · srlex=нема · MATICA+ref
+бачија · srlex=нема · MATICA+ref
+башин · srlex=нема · ref
+бајша · srlex=нема · ref
+беласица · srlex=нема · ref
+белица · srlex=нема · ref
+белоног · srlex=нема · ref
+бенин · srlex=нема · ref
+бил · srlex=нема · ref
+бим · srlex=нема · ref
+бисерић · srlex=нема · MATICA+ref
+благота · srlex=нема · MATICA+ref
+блатина · srlex=нема · MATICA+ref
+бобова · srlex=нема · ref
+брадан · srlex=нема · MATICA+ref
+браница · srlex=нема · MATICA+ref
+браниште · srlex=нема · MATICA+ref
+брашов · srlex=нема · MATICA+ref
+брдарица · srlex=нема · MATICA+ref
+брегови · srlex=нема · ref
+брезова · srlex=нема · ref
+брезовица · srlex=нема · MATICA+ref
+бремен · srlex=нема · ref
+брза · srlex=нема · MATICA+ref
+бријешће · srlex=нема · ref
+брчак · srlex=нема · MATICA+ref
+брђани · srlex=нема · ref
+буба · srlex=нема · MATICA+ref
+бубало · srlex=нема · MATICA+ref
+бурса · srlex=нема · MATICA+ref
+бухара · srlex=нема · MATICA+ref
+буци · srlex=нема · ref
+буђен · srlex=нема · MATICA+ref
+бјелов · srlex=нема · MATICA+ref
+бјелоглав · srlex=нема · MATICA+ref
+ваведење · srlex=нема · ref
+вардарац · srlex=нема · MATICA+ref
+вармеђа · srlex=нема · MATICA+ref
+варош · srlex=нема · MATICA+ref
+вашица · srlex=нема · MATICA+ref
+ваљар · srlex=нема · MATICA+ref
+ваљево · srlex=нема · ref
+величан · srlex=нема · ref
+вета · srlex=нема · MATICA+ref
+ветрина · srlex=нема · ref
+вења · srlex=нема · MATICA+ref
+вигањ · srlex=нема · MATICA+ref
+вилен · srlex=нема · MATICA+ref
+виногради · srlex=нема · ref
+вича · srlex=нема · ref
+водан · srlex=нема · MATICA+ref
+водице · srlex=нема · ref
+воки · srlex=нема · ref
+воларка · srlex=нема · MATICA+ref
+војна · srlex=нема · MATICA+ref
+врапци · srlex=нема · MATICA+ref
+вратна · srlex=нема · ref
+врбица · srlex=нема · MATICA+ref
+врбово · srlex=нема · ref
+вучен · srlex=нема · ref
+вучина · srlex=нема · MATICA+ref
+вучитрн · srlex=нема · MATICA+ref
+вјештица · srlex=нема · MATICA+ref
+гаван · srlex=нема · MATICA+ref
+галион · srlex=нема · MATICA+ref
+галовран · srlex=нема · MATICA+ref
+гана · srlex=нема · ref
+гаревина · srlex=нема · MATICA+ref
+гароња · srlex=нема · MATICA+ref
+гатало · srlex=нема · MATICA+ref
+гајеви · srlex=нема · ref
+гаћаш · srlex=нема · MATICA+ref
+гент · srlex=нема · ref
+германијум · srlex=нема · MATICA+ref
+главосек · srlex=нема · MATICA+ref
+главосјек · srlex=нема · MATICA+ref
+главњача · srlex=нема · MATICA+ref
+глогиња · srlex=нема · MATICA+ref
+голеша · srlex=нема · ref
+голија · srlex=нема · MATICA+ref
+горина · srlex=нема · MATICA+ref
+гочобија · srlex=нема · MATICA+ref
+градиште · srlex=нема · ref
+гренланд · srlex=нема · ref
+гркиња · srlex=нема · ref
+грнчара · srlex=нема · MATICA+ref
+гроце · srlex=нема · MATICA+ref
+гучево · srlex=нема · ref
+дансинг · srlex=нема · MATICA+ref
+дача · srlex=нема · MATICA+ref
+дворови · srlex=нема · ref
+дебељак · srlex=нема · MATICA+ref
+дебељача · srlex=нема · MATICA+ref
+дедина · srlex=нема · ref
+дера · srlex=нема · ref
+деч · srlex=нема · MATICA+ref
+дили · srlex=нема · ref
+долине · srlex=нема · MATICA+ref
+доца · srlex=нема · MATICA+ref
+драгоман · srlex=нема · MATICA+ref
+дракон · srlex=нема · MATICA+ref
+дрвеница · srlex=нема · MATICA+ref
+дроца · srlex=нема · MATICA+ref
+дубак · srlex=нема · ref
+дубовина · srlex=нема · MATICA+ref
+дубље · srlex=нема · MATICA+ref
+дума · srlex=нема · MATICA+ref
+душаново · srlex=нема · ref
+есен · srlex=нема · ref
+жабаре · srlex=нема · ref
+жалица · srlex=нема · MATICA+ref
+жам · srlex=нема · MATICA+ref
+жедник · srlex=нема · MATICA+ref
+жиропађа · srlex=нема · MATICA+ref
+жича · srlex=нема · ref
+журав · srlex=нема · MATICA+ref
+жуње · srlex=нема · ref
+забрдица · srlex=нема · MATICA+ref
+загоркиња · srlex=нема · MATICA+ref
+заграђе · srlex=нема · ref
+засеље · srlex=нема · ref
+звездара · srlex=нема · MATICA+ref
+звечан · srlex=нема · ref
+зеленгора · srlex=нема · MATICA+ref
+зеленик · srlex=нема · MATICA+ref
+зорњача · srlex=нема · ref
+зубовац · srlex=нема · MATICA+ref
+ивов · srlex=нема · ref
+игало · srlex=нема · MATICA+ref
+иж · srlex=нема · ref
+измир · srlex=нема · MATICA+ref
+индоевропљанин · srlex=нема · ref
+ири · srlex=нема · MATICA+ref
+калиновац · srlex=нема · MATICA+ref
+кална · srlex=нема · MATICA+ref
+камењача · srlex=нема · MATICA+ref
+карађорђево · srlex=нема · ref
+касаба · srlex=нема · MATICA+ref
+каћуша · srlex=нема · MATICA+ref
+келн · srlex=нема · ref
+кик · srlex=нема · MATICA+ref
+клек · srlex=нема · ref
+клење · srlex=нема · MATICA+ref
+клина · srlex=нема · MATICA+ref
+клинци · srlex=нема · ref
+клиса · srlex=нема · ref
+клисурица · srlex=нема · MATICA+ref
+кованлук · srlex=нема · MATICA+ref
+кожухе · srlex=нема · ref
+козаре · srlex=нема · ref
+козарица · srlex=нема · MATICA+ref
+козја · srlex=нема · ref
+коларе · srlex=нема · ref
+колари · srlex=нема · ref
+коленовић · srlex=нема · MATICA+ref
+копаоник · srlex=нема · ref
+кориша · srlex=нема · ref
+косаница · srlex=нема · MATICA+ref
+косовица · srlex=нема · MATICA+ref
+кот · srlex=нема · MATICA+ref
+кочићево · srlex=нема · ref
+кошаре · srlex=нема · ref
+кошеви · srlex=нема · ref
+кошутњак · srlex=нема · MATICA+ref
+коњарник · srlex=нема · MATICA+ref
+крављача · srlex=нема · MATICA+ref
+крагуј · srlex=нема · MATICA+ref
+кри · srlex=нема · MATICA+ref
+кривача · srlex=нема · MATICA+ref
+крижан · srlex=нема · ref
+крит · srlex=нема · ref
+крк · srlex=нема · MATICA+ref
+кромањонац · srlex=нема · MATICA+ref
+кроја · srlex=нема · MATICA+ref
+крсна · srlex=нема · ref
+крстац · srlex=нема · MATICA+ref
+круп · srlex=нема · MATICA+ref
+крушевац · srlex=нема · ref
+крушчица · srlex=нема · ref
+кубура · srlex=нема · MATICA+ref
+кулина · srlex=нема · MATICA+ref
+кулон · srlex=нема · MATICA+ref
+кундачина · srlex=нема · MATICA+ref
+купусина · srlex=нема · MATICA+ref
+курјаче · srlex=нема · MATICA+ref
+кусало · srlex=нема · ref
+кућане · srlex=нема · ref
+кућић · srlex=нема · MATICA+ref
+лазарет · srlex=нема · MATICA+ref
+лазарица · srlex=нема · MATICA+ref
+лапонац · srlex=нема · MATICA+ref
+лауша · srlex=нема · ref
+левијатан · srlex=нема · MATICA+ref
+лемез · srlex=нема · MATICA+ref
+лец · srlex=нема · ref
+леце · srlex=нема · ref
+лешак · srlex=нема · ref
+ливадица · srlex=нема · MATICA+ref
+лика · srlex=нема · MATICA+ref
+ликовац · srlex=нема · MATICA+ref
+лила · srlex=нема · MATICA+ref
+лисице · srlex=нема · MATICA+ref
+лихт · srlex=нема · MATICA+ref
+личје · srlex=нема · ref
+лијеж · srlex=нема · ref
+ловци · srlex=нема · ref
+лозница · srlex=нема · MATICA+ref
+локве · srlex=нема · ref
+лугови · srlex=нема · ref
+лужине · srlex=нема · ref
+луке · srlex=нема · ref
+мадера · srlex=нема · MATICA+ref
+макленов · srlex=нема · MATICA+ref
+малага · srlex=нема · MATICA+ref
+манастирац · srlex=нема · MATICA+ref
+мандарин · srlex=нема · MATICA+ref
+манила · srlex=нема · MATICA+ref
+маскар · srlex=нема · ref
+маскаре · srlex=нема · ref
+мачва · srlex=нема · ref
+маја · srlex=нема · MATICA+ref
+мајдан · srlex=нема · MATICA+ref
+маљица · srlex=нема · MATICA+ref
+маџарка · srlex=нема · MATICA+ref
+медвеђа · srlex=нема · ref
+медијана · srlex=нема · MATICA+ref
+менгеле · srlex=нема · MATICA+ref
+меса · srlex=нема · MATICA+ref
+метохија · srlex=нема · ref
+метузалем · srlex=нема · ref
+механе · srlex=нема · ref
+међувође · srlex=нема · MATICA+ref
+међувршје · srlex=нема · MATICA+ref
+милота · srlex=нема · MATICA+ref
+мирен · srlex=нема · ref
+миљено · srlex=нема · ref
+млава · srlex=нема · ref
+могила · srlex=нема · MATICA+ref
+мома · srlex=нема · ref
+морани · srlex=нема · ref
+мосна · srlex=нема · ref
+мотике · srlex=нема · ref
+мочила · srlex=нема · ref
+мртвица · srlex=нема · MATICA+ref
+муре · srlex=нема · ref
+мјесец · srlex=нема · MATICA+ref
+набоје · srlex=нема · ref
+надаљ · srlex=нема · ref
+наход · srlex=нема · MATICA+ref
+невољица · srlex=нема · MATICA+ref
+невља · srlex=нема · ref
+нин · srlex=нема · MATICA+ref
+ниш · srlex=нема · MATICA+ref
+об · srlex=нема · MATICA+ref
+овсиште · srlex=нема · ref
+овча · srlex=нема · ref
+одра · srlex=нема · MATICA+ref
+оман · srlex=нема · ref
+омиш · srlex=нема · ref
+орахова · srlex=нема · ref
+орахово · srlex=нема · ref
+ораше · srlex=нема · ref
+оро · srlex=нема · ref
+ором · srlex=нема · MATICA+ref
+оци · srlex=нема · ref
+ошава · srlex=нема · ref
+паламар · srlex=нема · MATICA+ref
+паланчанка · srlex=нема · MATICA+ref
+пале · srlex=нема · ref
+палија · srlex=нема · MATICA+ref
+пантократор · srlex=нема · MATICA+ref
+панчево · srlex=нема · ref
+пепито · srlex=нема · ref
+перваз · srlex=нема · MATICA+ref
+пива · srlex=нема · ref
+плеш · srlex=нема · ref
+плива · srlex=нема · ref
+плоче · srlex=нема · ref
+подгора · srlex=нема · ref
+подруг · srlex=нема · ref
+поклад · srlex=нема · ref
+попови · srlex=нема · ref
+пореч · srlex=нема · ref
+пољане · srlex=нема · ref
+превија · srlex=нема · MATICA+ref
+прибој · srlex=нема · MATICA+ref
+пригревица · srlex=нема · MATICA+ref
+прилеп · srlex=нема · ref
+прилике · srlex=нема · MATICA+ref
+прово · srlex=нема · ref
+просјек · srlex=нема · MATICA+ref
+прњавор · srlex=нема · MATICA+ref
+пухача · srlex=нема · MATICA+ref
+пјетлић · srlex=нема · MATICA+ref
+рабе · srlex=нема · ref
+равни · srlex=нема · MATICA+ref
+равње · srlex=нема · ref
+развигор · srlex=нема · MATICA+ref
+рали · srlex=нема · ref
+рам · srlex=нема · MATICA+ref
+расна · srlex=нема · ref
+раца · srlex=нема · ref
+рача · srlex=нема · ref
+рађевина · srlex=нема · MATICA+ref
+раја · srlex=нема · MATICA+ref
+раља · srlex=нема · MATICA+ref
+рвати · srlex=нема · ref
+ресава · srlex=нема · ref
+ресавац · srlex=нема · ref
+речице · srlex=нема · ref
+ржана · srlex=нема · ref
+рлица · srlex=нема · MATICA+ref
+роваши · srlex=нема · ref
+рогљић · srlex=нема · MATICA+ref
+роза · srlex=нема · ref
+розо · srlex=нема · ref
+ртањ · srlex=нема · MATICA+ref
+рударе · srlex=нема · ref
+рудице · srlex=нема · MATICA+ref
+рудњак · srlex=нема · ref
+рјечица · srlex=нема · MATICA+ref
+салаш · srlex=нема · MATICA+ref
+самари · srlex=нема · ref
+самарићанка · srlex=нема · MATICA+ref
+самовила · srlex=нема · MATICA+ref
+санџак · srlex=нема · MATICA+ref
+свође · srlex=нема · ref
+сврхе · srlex=нема · MATICA+ref
+сефард · srlex=нема · ref
+сиге · srlex=нема · ref
+синђел · srlex=нема · MATICA+ref
+сип · srlex=нема · ref
+сињ · srlex=нема · MATICA+ref
+сињево · srlex=нема · ref
+скит · srlex=нема · ref
+слијепац · srlex=нема · MATICA+ref
+соколово · srlex=нема · ref
+сот · srlex=нема · ref
+србуља · srlex=нема · MATICA+ref
+средокраћа · srlex=нема · MATICA+ref
+срем · srlex=нема · ref
+сретење · srlex=нема · ref
+ставе · srlex=нема · ref
+станци · srlex=нема · ref
+стеријино · srlex=нема · ref
+стењак · srlex=нема · MATICA+ref
+стрижа · srlex=нема · MATICA+ref
+струга · srlex=нема · MATICA+ref
+стубица · srlex=нема · MATICA+ref
+студена · srlex=нема · ref
+суваја · srlex=нема · MATICA+ref
+сурдук · srlex=нема · MATICA+ref
+сурлица · srlex=нема · MATICA+ref
+сухача · srlex=нема · MATICA+ref
+суџук · srlex=нема · MATICA+ref
+сјеверњача · srlex=нема · ref
+сљеме · srlex=нема · MATICA+ref
+талија · srlex=нема · ref
+танац · srlex=нема · MATICA+ref
+теразије · srlex=нема · MATICA+ref
+тетовац · srlex=нема · MATICA+ref
+тиранка · srlex=нема · MATICA+ref
+тирол · srlex=нема · ref
+топика · srlex=нема · MATICA+ref
+топла · srlex=нема · ref
+топлик · srlex=нема · MATICA+ref
+топлица · srlex=нема · MATICA+ref
+торник · srlex=нема · MATICA+ref
+трешњевак · srlex=нема · MATICA+ref
+трешњевац · srlex=нема · MATICA+ref
+триполи · srlex=нема · MATICA+ref
+тритон · srlex=нема · MATICA+ref
+трнавци · srlex=нема · MATICA+ref
+трнић · srlex=нема · MATICA+ref
+тројанац · srlex=нема · MATICA+ref
+трунић · srlex=нема · MATICA+ref
+тук · srlex=нема · ref
+уб · srlex=нема · ref
+увор · srlex=нема · MATICA+ref
+ужарка · srlex=нема · MATICA+ref
+ужице · srlex=нема · ref
+украден · srlex=нема · ref
+усековање · srlex=нема · ref
+усије · srlex=нема · ref
+успење · srlex=нема · MATICA+ref
+фил · srlex=нема · MATICA+ref
+фића · srlex=нема · MATICA+ref
+хетман · srlex=нема · MATICA+ref
+хрта · srlex=нема · ref
+царевац · srlex=нема · MATICA+ref
+цветина · srlex=нема · MATICA+ref
+цветуља · srlex=нема · MATICA+ref
+цвјетић · srlex=нема · MATICA+ref
+цвјетница · srlex=нема · MATICA+ref
+церова · srlex=нема · ref

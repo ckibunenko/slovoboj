@@ -55,7 +55,9 @@ class TestLexiconPolicy(unittest.TestCase):
         self.assertGreater(n, 0)
 
     def test_unresolved_homographs_are_beta_only(self):
-        for w in ("ВАШИНГТОН", "БИРМИНГЕМ"):
+        # фаза 3 их свесно оставља AMBIGUOUS (вашингтон/бирмингем су решени
+        # као властита имена и прешли у review)
+        for w in ("ЦИНЦАР", "ТОРНИК"):
             self.assertEqual(self.status(w), "home_only", w)
 
     def test_confirmed_general_homographs_in_competition(self):

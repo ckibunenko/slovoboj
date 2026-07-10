@@ -246,9 +246,11 @@ class TestWebServer(unittest.TestCase):
         call("/api/new-game",
              {"preset": "klasik", "playerNames": ["Ана", "Бојан"],
               "seed": 42, "lexiconMode": "beta"})
+        # ЦИНЦАР: хомограф свесно остављен без одлуке у фази 3 адјудикације
+        # → играбилан само у beta режиму (ЧИКАГО је решен као властито име)
         placements = [
             {"row": 7, "col": 4 + i, "letter": ch}
-            for i, ch in enumerate("ЧИКАГО")
+            for i, ch in enumerate("ЦИНЦАР")
         ]
         res, status = call("/api/preview", {"placements": placements})
         self.assertEqual(status, 200)
