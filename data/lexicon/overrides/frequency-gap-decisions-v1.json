@@ -1,0 +1,2324 @@
+{
+  "description": "Ручне одлуке за frequency-gap кандидате; фреквенцијска листа је само сигнал, не извор речи.",
+  "snapshot": {
+    "count": 231,
+    "sha256": "c335b6f4ab59c93bbd1356208410efc116e238b46b473248a37e4dd74161168a"
+  },
+  "counts": {
+    "ADD_WORD": 7,
+    "REJECT_CANDIDATE": 224,
+    "NEEDS_REVIEW": 0
+  },
+  "entries": [
+    {
+      "word": "ЈАМЕС",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "james",
+      "frequency_rank": 3083
+    },
+    {
+      "word": "ЈАНЕ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "jane",
+      "frequency_rank": 2825
+    },
+    {
+      "word": "ЈАЦК",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "нестандардни говорни запис или непреведен страни токен",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "jack",
+      "frequency_rank": 1317
+    },
+    {
+      "word": "ЈЕБО",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "нестандардни говорни запис или непреведен страни токен",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "jebo",
+      "frequency_rank": 4384
+    },
+    {
+      "word": "ЈЕЛ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "нестандардни говорни запис или непреведен страни токен",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "jel",
+      "frequency_rank": 399
+    },
+    {
+      "word": "ЈИМ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "jim",
+      "frequency_rank": 3773
+    },
+    {
+      "word": "ЈОЕ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "joe",
+      "frequency_rank": 2067
+    },
+    {
+      "word": "ЈОС",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "погрешна аутоматска транслитерација или изостављен дијакритик",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "jos",
+      "frequency_rank": 1132
+    },
+    {
+      "word": "ЈОХН",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "john",
+      "frequency_rank": 1751
+    },
+    {
+      "word": "ЊУЈОРКУ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "njujorku",
+      "frequency_rank": 3795
+    },
+    {
+      "word": "ЏЕЈ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "džej",
+      "frequency_rank": 2584
+    },
+    {
+      "word": "ЏЕЈК",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "džejk",
+      "frequency_rank": 2847
+    },
+    {
+      "word": "ЏЕЈМС",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "džejms",
+      "frequency_rank": 2581
+    },
+    {
+      "word": "ЏЕЈН",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "džejn",
+      "frequency_rank": 2485
+    },
+    {
+      "word": "ЏЕК",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "džek",
+      "frequency_rank": 1130
+    },
+    {
+      "word": "ЏЕНИ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "dženi",
+      "frequency_rank": 3961
+    },
+    {
+      "word": "ЏЕРИ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "džeri",
+      "frequency_rank": 3915
+    },
+    {
+      "word": "ЏЕСИ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "džesi",
+      "frequency_rank": 4363
+    },
+    {
+      "word": "ЏИМ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "džim",
+      "frequency_rank": 3813
+    },
+    {
+      "word": "ЏИМЕ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "džime",
+      "frequency_rank": 4524
+    },
+    {
+      "word": "ЏИМИ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "džimi",
+      "frequency_rank": 2647
+    },
+    {
+      "word": "ЏО",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "džo",
+      "frequency_rank": 1466
+    },
+    {
+      "word": "ЏОН",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "džon",
+      "frequency_rank": 1514
+    },
+    {
+      "word": "ЏОНА",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "džona",
+      "frequency_rank": 4920
+    },
+    {
+      "word": "ЏОНЕ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "džone",
+      "frequency_rank": 1950
+    },
+    {
+      "word": "ЏОНИ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "džoni",
+      "frequency_rank": 2305
+    },
+    {
+      "word": "ЏОРЏ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "džordž",
+      "frequency_rank": 2495
+    },
+    {
+      "word": "ЏОРЏЕ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "džordže",
+      "frequency_rank": 4302
+    },
+    {
+      "word": "ЏУЛИ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "džuli",
+      "frequency_rank": 4827
+    },
+    {
+      "word": "АДАМ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "adam",
+      "frequency_rank": 3389
+    },
+    {
+      "word": "АДАМЕ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "adame",
+      "frequency_rank": 4531
+    },
+    {
+      "word": "АЛ",
+      "decision": "ADD_WORD",
+      "reason": "стандардни скраћени везник ал(и), потврђен као речничка одредница",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "al",
+      "frequency_rank": 1535
+    },
+    {
+      "word": "АЛАН",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "alan",
+      "frequency_rank": 4986
+    },
+    {
+      "word": "АЛАНЕ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "alane",
+      "frequency_rank": 4595
+    },
+    {
+      "word": "АЛЕКС",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "aleks",
+      "frequency_rank": 2674
+    },
+    {
+      "word": "АЛИС",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "alis",
+      "frequency_rank": 4882
+    },
+    {
+      "word": "АЛИСОН",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "alison",
+      "frequency_rank": 3972
+    },
+    {
+      "word": "АМАНДА",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "amanda",
+      "frequency_rank": 4027
+    },
+    {
+      "word": "АМЕРИКЕ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "amerike",
+      "frequency_rank": 3956
+    },
+    {
+      "word": "АМЕРИКУ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "ameriku",
+      "frequency_rank": 3401
+    },
+    {
+      "word": "АМЕРИЦИ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "americi",
+      "frequency_rank": 2420
+    },
+    {
+      "word": "АНА",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "ana",
+      "frequency_rank": 2175
+    },
+    {
+      "word": "АНД",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "нестандардни говорни запис или непреведен страни токен",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "and",
+      "frequency_rank": 2355
+    },
+    {
+      "word": "АННИЕ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "annie",
+      "frequency_rank": 4111
+    },
+    {
+      "word": "БЕН",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "ben",
+      "frequency_rank": 1742
+    },
+    {
+      "word": "БЕТ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "дијалекатски или страни покерашки облик без потврде у стандардном српском",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "bet",
+      "frequency_rank": 4983
+    },
+    {
+      "word": "БИЛЛ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "bill",
+      "frequency_rank": 4389
+    },
+    {
+      "word": "БИЦЕ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "погрешна аутоматска транслитерација или изостављен дијакритик",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "bice",
+      "frequency_rank": 3661
+    },
+    {
+      "word": "ВЕЦ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "погрешна аутоматска транслитерација или изостављен дијакритик",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "vec",
+      "frequency_rank": 1480
+    },
+    {
+      "word": "ВЕЦЕРАС",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "погрешна аутоматска транслитерација или изостављен дијакритик",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "veceras",
+      "frequency_rank": 3564
+    },
+    {
+      "word": "ВИЂЕТ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "хрватски или нестандардни инфинитивни/говорни облик",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "vidjet",
+      "frequency_rank": 3368
+    },
+    {
+      "word": "ВИДИС",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "погрешна аутоматска транслитерација или изостављен дијакритик",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "vidis",
+      "frequency_rank": 4552
+    },
+    {
+      "word": "ВРАТИТ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "хрватски или нестандардни инфинитивни/говорни облик",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "vratit",
+      "frequency_rank": 3950
+    },
+    {
+      "word": "ГЂО",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "скраћеница или словна ознака; скраћенице не улазе у речник",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "gđo",
+      "frequency_rank": 860
+    },
+    {
+      "word": "ГДИНЕ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "скраћеница или словна ознака; скраћенице не улазе у речник",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "gdine",
+      "frequency_rank": 844
+    },
+    {
+      "word": "ГЕОРГЕ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "george",
+      "frequency_rank": 2094
+    },
+    {
+      "word": "ГОСП",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "скраћеница или словна ознака; скраћенице не улазе у речник",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "gosp",
+      "frequency_rank": 1774
+    },
+    {
+      "word": "ГРЕЈС",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "grejs",
+      "frequency_rank": 4072
+    },
+    {
+      "word": "ГРЕГ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "greg",
+      "frequency_rank": 3436
+    },
+    {
+      "word": "ДАВИД",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "david",
+      "frequency_rank": 2488
+    },
+    {
+      "word": "ДАВИДЕ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "davide",
+      "frequency_rank": 3863
+    },
+    {
+      "word": "ДЕЈВИД",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "dejvid",
+      "frequency_rank": 3635
+    },
+    {
+      "word": "ДЕЈВИДЕ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "dejvide",
+      "frequency_rank": 3898
+    },
+    {
+      "word": "ДЕРЕК",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "derek",
+      "frequency_rank": 4425
+    },
+    {
+      "word": "ДНК",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "скраћеница или словна ознака; скраћенице не улазе у речник",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "dnk",
+      "frequency_rank": 1998
+    },
+    {
+      "word": "ЕЈМИ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "ejmi",
+      "frequency_rank": 3489
+    },
+    {
+      "word": "ЕВА",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "eva",
+      "frequency_rank": 3981
+    },
+    {
+      "word": "ЕД",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "ed",
+      "frequency_rank": 3410
+    },
+    {
+      "word": "ЕДДИЕ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "eddie",
+      "frequency_rank": 3476
+    },
+    {
+      "word": "ЕДИ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "edi",
+      "frequency_rank": 2710
+    },
+    {
+      "word": "ЕЛЕНА",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "elena",
+      "frequency_rank": 4662
+    },
+    {
+      "word": "ЕЛИ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "eli",
+      "frequency_rank": 4209
+    },
+    {
+      "word": "ЕМА",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "ema",
+      "frequency_rank": 4393
+    },
+    {
+      "word": "ЕМИЛИ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "emili",
+      "frequency_rank": 2938
+    },
+    {
+      "word": "ЕН",
+      "decision": "ADD_WORD",
+      "reason": "назив слова n; заједничка именица, потврђена као речничка одредница",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "en",
+      "frequency_rank": 4065
+    },
+    {
+      "word": "ЕНДИ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "нестандардни говорни запис или непреведен страни токен",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "endi",
+      "frequency_rank": 4127
+    },
+    {
+      "word": "ЕНИ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "eni",
+      "frequency_rank": 4758
+    },
+    {
+      "word": "ЕРИК",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "erik",
+      "frequency_rank": 3742
+    },
+    {
+      "word": "ЕРИЦ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "eric",
+      "frequency_rank": 4101
+    },
+    {
+      "word": "ЗАСТО",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "погрешна аутоматска транслитерација или изостављен дијакритик",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "zasto",
+      "frequency_rank": 1145
+    },
+    {
+      "word": "ЗЕЛИМ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "погрешна аутоматска транслитерација или изостављен дијакритик",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "zelim",
+      "frequency_rank": 2168
+    },
+    {
+      "word": "ЗЕЛИС",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "погрешна аутоматска транслитерација или изостављен дијакритик",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "zelis",
+      "frequency_rank": 3550
+    },
+    {
+      "word": "ЗИВОТ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "погрешна аутоматска транслитерација или изостављен дијакритик",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "zivot",
+      "frequency_rank": 3475
+    },
+    {
+      "word": "ЗНАС",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "погрешна аутоматска транслитерација или изостављен дијакритик",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "znas",
+      "frequency_rank": 1298
+    },
+    {
+      "word": "ИЈУДИ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "погрешна аутоматска транслитерација или изостављен дијакритик",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "ijudi",
+      "frequency_rank": 1840
+    },
+    {
+      "word": "ИИ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "скраћеница или словна ознака; скраћенице не улазе у речник",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "ii",
+      "frequency_rank": 2866
+    },
+    {
+      "word": "ИМАС",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "погрешна аутоматска транслитерација или изостављен дијакритик",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "imas",
+      "frequency_rank": 2704
+    },
+    {
+      "word": "ИН",
+      "decision": "ADD_WORD",
+      "reason": "одомаћени непроменљиви англицизам у значењу модеран, популаран",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "in",
+      "frequency_rank": 3419
+    },
+    {
+      "word": "ИСУС",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "isus",
+      "frequency_rank": 3033
+    },
+    {
+      "word": "ИСУСЕ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "isuse",
+      "frequency_rank": 821
+    },
+    {
+      "word": "ИТ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "скраћеница или словна ознака; скраћенице не улазе у речник",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "it",
+      "frequency_rank": 3242
+    },
+    {
+      "word": "ИЦИ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "погрешна аутоматска транслитерација или изостављен дијакритик",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "ici",
+      "frequency_rank": 4281
+    },
+    {
+      "word": "КАЗЕ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "погрешна аутоматска транслитерација или изостављен дијакритик",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "kaze",
+      "frequency_rank": 4367
+    },
+    {
+      "word": "КАЗЕМ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "погрешна аутоматска транслитерација или изостављен дијакритик",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "kazem",
+      "frequency_rank": 3218
+    },
+    {
+      "word": "КАРЕН",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "karen",
+      "frequency_rank": 2655
+    },
+    {
+      "word": "КАРЛ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "karl",
+      "frequency_rank": 3660
+    },
+    {
+      "word": "КВРАГУ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "нестандардно спојено писање више речи",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "kvragu",
+      "frequency_rank": 3518
+    },
+    {
+      "word": "КЕЈТ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "kejt",
+      "frequency_rank": 2952
+    },
+    {
+      "word": "КЕЛИ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "keli",
+      "frequency_rank": 3396
+    },
+    {
+      "word": "КЕТРИН",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "ketrin",
+      "frequency_rank": 4249
+    },
+    {
+      "word": "КИНГ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "king",
+      "frequency_rank": 4624
+    },
+    {
+      "word": "КЛАРК",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "klark",
+      "frequency_rank": 4615
+    },
+    {
+      "word": "КРИС",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "kris",
+      "frequency_rank": 3222
+    },
+    {
+      "word": "ЛАУРА",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "laura",
+      "frequency_rank": 4673
+    },
+    {
+      "word": "ЛЕЕ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "нестандардни говорни запис или непреведен страни токен",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "lee",
+      "frequency_rank": 4730
+    },
+    {
+      "word": "ЛЕО",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "leo",
+      "frequency_rank": 2664
+    },
+    {
+      "word": "ЛИНДА",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "linda",
+      "frequency_rank": 3992
+    },
+    {
+      "word": "ЛОИС",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "lois",
+      "frequency_rank": 4134
+    },
+    {
+      "word": "ЛОНДОНУ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "londonu",
+      "frequency_rank": 3106
+    },
+    {
+      "word": "ЛУ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "lu",
+      "frequency_rank": 4684
+    },
+    {
+      "word": "ЛУИС",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "luis",
+      "frequency_rank": 3620
+    },
+    {
+      "word": "ЛУСИ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "lusi",
+      "frequency_rank": 3575
+    },
+    {
+      "word": "МАЈК",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "majk",
+      "frequency_rank": 1636
+    },
+    {
+      "word": "МАЈКЛ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "majkl",
+      "frequency_rank": 2164
+    },
+    {
+      "word": "МАКС",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "maks",
+      "frequency_rank": 2598
+    },
+    {
+      "word": "МАРГАРЕТ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "margaret",
+      "frequency_rank": 3944
+    },
+    {
+      "word": "МАРИЈА",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "marija",
+      "frequency_rank": 2757
+    },
+    {
+      "word": "МАРК",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "mark",
+      "frequency_rank": 1757
+    },
+    {
+      "word": "МЕГАН",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "megan",
+      "frequency_rank": 4293
+    },
+    {
+      "word": "МЕГИ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "megi",
+      "frequency_rank": 4299
+    },
+    {
+      "word": "МИКЕ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "нестандардни говорни запис или непреведен страни токен",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "mike",
+      "frequency_rank": 2195
+    },
+    {
+      "word": "МИН",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "скраћеница или словна ознака; скраћенице не улазе у речник",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "min",
+      "frequency_rank": 4733
+    },
+    {
+      "word": "МИСЛИС",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "погрешна аутоматска транслитерација или изостављен дијакритик",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "mislis",
+      "frequency_rank": 2338
+    },
+    {
+      "word": "МИСС",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "нестандардни говорни запис или непреведен страни токен",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "miss",
+      "frequency_rank": 4122
+    },
+    {
+      "word": "МИЦХАЕЛ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "погрешна аутоматска транслитерација или изостављен дијакритик",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "michael",
+      "frequency_rank": 1820
+    },
+    {
+      "word": "ММ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "скраћеница или словна ознака; скраћенице не улазе у речник",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "mm",
+      "frequency_rank": 4103
+    },
+    {
+      "word": "МММ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "mmm",
+      "frequency_rank": 4015
+    },
+    {
+      "word": "МО",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "скраћеница или словна ознака; скраћенице не улазе у речник",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "mo",
+      "frequency_rank": 3589
+    },
+    {
+      "word": "МОБИТЕЛ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "хрватски или нестандардни инфинитивни/говорни облик",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "mobitel",
+      "frequency_rank": 4826
+    },
+    {
+      "word": "МОЗДА",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "погрешна аутоматска транслитерација или изостављен дијакритик",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "mozda",
+      "frequency_rank": 1553
+    },
+    {
+      "word": "МОЗЕ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "погрешна аутоматска транслитерација или изостављен дијакритик",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "moze",
+      "frequency_rank": 1926
+    },
+    {
+      "word": "МОЗЕМО",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "погрешна аутоматска транслитерација или изостављен дијакритик",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "mozemo",
+      "frequency_rank": 2928
+    },
+    {
+      "word": "МОЗЕС",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "погрешна аутоматска транслитерација или изостављен дијакритик",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "mozes",
+      "frequency_rank": 1884
+    },
+    {
+      "word": "МОЗЕТЕ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "погрешна аутоматска транслитерација или изостављен дијакритик",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "mozete",
+      "frequency_rank": 4919
+    },
+    {
+      "word": "МОРАС",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "погрешна аутоматска транслитерација или изостављен дијакритик",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "moras",
+      "frequency_rank": 3478
+    },
+    {
+      "word": "МОРАТ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "хрватски или нестандардни инфинитивни/говорни облик",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "morat",
+      "frequency_rank": 2439
+    },
+    {
+      "word": "МОРГАН",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "властито име; назив расе није потврђен као лексикализована српска заједничка реч",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "morgan",
+      "frequency_rank": 3797
+    },
+    {
+      "word": "НАЦИ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "погрешна аутоматска транслитерација или изостављен дијакритик",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "naci",
+      "frequency_rank": 4502
+    },
+    {
+      "word": "НАЦИН",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "погрешна аутоматска транслитерација или изостављен дијакритик",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "nacin",
+      "frequency_rank": 3035
+    },
+    {
+      "word": "НЕБИ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "нестандардно спојено писање више речи",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "nebi",
+      "frequency_rank": 4890
+    },
+    {
+      "word": "НЕЗНАМ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "нестандардно спојено писање више речи",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "neznam",
+      "frequency_rank": 3941
+    },
+    {
+      "word": "НЕМЦИ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "nemci",
+      "frequency_rank": 4880
+    },
+    {
+      "word": "НЕСТО",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "погрешна аутоматска транслитерација или изостављен дијакритик",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "nesto",
+      "frequency_rank": 1142
+    },
+    {
+      "word": "НЕТКО",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "хрватски или нестандардни инфинитивни/говорни облик",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "netko",
+      "frequency_rank": 653
+    },
+    {
+      "word": "НЕЦЕ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "погрешна аутоматска транслитерација или изостављен дијакритик",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "nece",
+      "frequency_rank": 1477
+    },
+    {
+      "word": "НИК",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "nik",
+      "frequency_rank": 2120
+    },
+    {
+      "word": "НИКИ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "niki",
+      "frequency_rank": 3943
+    },
+    {
+      "word": "НИСТА",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "погрешна аутоматска транслитерација или изостављен дијакритик",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "nista",
+      "frequency_rank": 1702
+    },
+    {
+      "word": "НИТКО",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "хрватски или нестандардни инфинитивни/говорни облик",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "nitko",
+      "frequency_rank": 848
+    },
+    {
+      "word": "НИЦК",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "погрешна аутоматска транслитерација или изостављен дијакритик",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "nick",
+      "frequency_rank": 3269
+    },
+    {
+      "word": "НОЦ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "погрешна аутоматска транслитерација или изостављен дијакритик",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "noc",
+      "frequency_rank": 3631
+    },
+    {
+      "word": "ОК",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "скраћеница или словна ознака; скраћенице не улазе у речник",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "ok",
+      "frequency_rank": 184
+    },
+    {
+      "word": "ООХ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "нестандардни говорни запис или непреведен страни токен",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "ooh",
+      "frequency_rank": 4066
+    },
+    {
+      "word": "ОФ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "нестандардни говорни запис или непреведен страни токен",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "of",
+      "frequency_rank": 3331
+    },
+    {
+      "word": "ПАРИЗУ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "parizu",
+      "frequency_rank": 3265
+    },
+    {
+      "word": "ПАРКЕР",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "parker",
+      "frequency_rank": 4181
+    },
+    {
+      "word": "ПАУЛ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "paul",
+      "frequency_rank": 2889
+    },
+    {
+      "word": "ПЕТЕР",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "peter",
+      "frequency_rank": 2973
+    },
+    {
+      "word": "ПИТ",
+      "decision": "ADD_WORD",
+      "reason": "трпни придев глагола пити; независно потврђен srLex ADJ/participle анализом",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "pit",
+      "frequency_rank": 4575
+    },
+    {
+      "word": "ПИТЕР",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "piter",
+      "frequency_rank": 2215
+    },
+    {
+      "word": "ПОМОЦ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "погрешна аутоматска транслитерација или изостављен дијакритик",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "pomoc",
+      "frequency_rank": 4105
+    },
+    {
+      "word": "ПОМОЦИ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "погрешна аутоматска транслитерација или изостављен дијакритик",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "pomoci",
+      "frequency_rank": 3515
+    },
+    {
+      "word": "ПРИЦА",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "погрешна аутоматска транслитерација или изостављен дијакритик",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "prica",
+      "frequency_rank": 4927
+    },
+    {
+      "word": "РАДИС",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "погрешна аутоматска транслитерација или изостављен дијакритик",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "radis",
+      "frequency_rank": 3087
+    },
+    {
+      "word": "РАЦХЕЛ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "погрешна аутоматска транслитерација или изостављен дијакритик",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "rachel",
+      "frequency_rank": 3794
+    },
+    {
+      "word": "РЕЈ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име без потврђеног стандардног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "rej",
+      "frequency_rank": 2381
+    },
+    {
+      "word": "РЕЈЧЕЛ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "rejčel",
+      "frequency_rank": 4084
+    },
+    {
+      "word": "РИЦХАРД",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "погрешна аутоматска транслитерација или изостављен дијакритик",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "richard",
+      "frequency_rank": 4982
+    },
+    {
+      "word": "РОБЕРТ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "robert",
+      "frequency_rank": 2781
+    },
+    {
+      "word": "РОБИН",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име; srLex бележи само присвојни придев од властите основе",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "robin",
+      "frequency_rank": 3841
+    },
+    {
+      "word": "РОУЗ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "rouz",
+      "frequency_rank": 4777
+    },
+    {
+      "word": "САМНОМ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "нестандардно спојено писање више речи",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "samnom",
+      "frequency_rank": 1810
+    },
+    {
+      "word": "САРАХ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "sarah",
+      "frequency_rank": 3047
+    },
+    {
+      "word": "СВАТКО",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "хрватски или нестандардни инфинитивни/говорни облик",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "svatko",
+      "frequency_rank": 4823
+    },
+    {
+      "word": "СИМОН",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "simon",
+      "frequency_rank": 4590
+    },
+    {
+      "word": "СЛУСАЈ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "погрешна аутоматска транслитерација или изостављен дијакритик",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "slusaj",
+      "frequency_rank": 4976
+    },
+    {
+      "word": "СПАСАО",
+      "decision": "ADD_WORD",
+      "reason": "стандардни радни глаголски придев мушког рода од спасти/спасити",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "spasao",
+      "frequency_rank": 3451
+    },
+    {
+      "word": "СТА",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "погрешна аутоматска транслитерација или изостављен дијакритик",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "sta",
+      "frequency_rank": 372
+    },
+    {
+      "word": "СТЕВЕ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "steve",
+      "frequency_rank": 3043
+    },
+    {
+      "word": "СТИВ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "stiv",
+      "frequency_rank": 3522
+    },
+    {
+      "word": "СУСАН",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "susan",
+      "frequency_rank": 4374
+    },
+    {
+      "word": "СХВАЋАМ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "хрватски или нестандардни инфинитивни/говорни облик",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "shvaćam",
+      "frequency_rank": 2808
+    },
+    {
+      "word": "СЦОТТ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "погрешна аутоматска транслитерација или изостављен дијакритик",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "scott",
+      "frequency_rank": 4959
+    },
+    {
+      "word": "ТЈЕДНА",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "хрватски или нестандардни инфинитивни/говорни облик",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "tjedna",
+      "frequency_rank": 2989
+    },
+    {
+      "word": "ТВ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "скраћеница или словна ознака; скраћенице не улазе у речник",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "tv",
+      "frequency_rank": 1346
+    },
+    {
+      "word": "ТЕД",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "ted",
+      "frequency_rank": 3379
+    },
+    {
+      "word": "ТЕРИ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "teri",
+      "frequency_rank": 4382
+    },
+    {
+      "word": "ТИНА",
+      "decision": "ADD_WORD",
+      "reason": "заједничка именица: муљ, талог, речно блато",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "tina",
+      "frequency_rank": 4955
+    },
+    {
+      "word": "ТКО",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "хрватски или нестандардни инфинитивни/говорни облик",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "tko",
+      "frequency_rank": 310
+    },
+    {
+      "word": "ТОМАС",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "tomas",
+      "frequency_rank": 4478
+    },
+    {
+      "word": "ТОЧНО",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "хрватски или нестандардни инфинитивни/говорни облик",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "točno",
+      "frequency_rank": 1121
+    },
+    {
+      "word": "ТРЕБАТ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "хрватски или нестандардни инфинитивни/говорни облик",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "trebat",
+      "frequency_rank": 4633
+    },
+    {
+      "word": "УБИТ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "хрватски или нестандардни инфинитивни/говорни облик",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "ubit",
+      "frequency_rank": 4360
+    },
+    {
+      "word": "УСТВАРИ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "нестандардно спојено писање више речи",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "ustvari",
+      "frequency_rank": 1303
+    },
+    {
+      "word": "ФБИ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "скраћеница или словна ознака; скраћенице не улазе у речник",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "fbi",
+      "frequency_rank": 1517
+    },
+    {
+      "word": "ФРАНК",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "frank",
+      "frequency_rank": 1863
+    },
+    {
+      "word": "ФРЕД",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "fred",
+      "frequency_rank": 4029
+    },
+    {
+      "word": "ФРЕНК",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "frenk",
+      "frequency_rank": 1507
+    },
+    {
+      "word": "ХАРИ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "hari",
+      "frequency_rank": 2272
+    },
+    {
+      "word": "ХЕЛЕН",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "helen",
+      "frequency_rank": 2990
+    },
+    {
+      "word": "ХЕНРИ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "henri",
+      "frequency_rank": 1929
+    },
+    {
+      "word": "ХИТЛЕР",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "hitler",
+      "frequency_rank": 4550
+    },
+    {
+      "word": "ХММ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "нестандардни говорни запис или непреведен страни токен",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "hmm",
+      "frequency_rank": 2298
+    },
+    {
+      "word": "ХО",
+      "decision": "ADD_WORD",
+      "reason": "стандардни узвик, између осталог за заустављање коња",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "ho",
+      "frequency_rank": 4559
+    },
+    {
+      "word": "ХОЦЕС",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "погрешна аутоматска транслитерација или изостављен дијакритик",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "hoces",
+      "frequency_rank": 2776
+    },
+    {
+      "word": "ХОЦЕШ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "погрешна аутоматска транслитерација или изостављен дијакритик",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "hoceš",
+      "frequency_rank": 3502
+    },
+    {
+      "word": "ХРИСТЕ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "hriste",
+      "frequency_rank": 3885
+    },
+    {
+      "word": "ХУХ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "нестандардни говорни запис или непреведен страни токен",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "huh",
+      "frequency_rank": 2986
+    },
+    {
+      "word": "ЦАО",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "погрешна аутоматска транслитерација или изостављен дијакритик",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "cao",
+      "frequency_rank": 3664
+    },
+    {
+      "word": "ЦЕКАЈ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "погрешна аутоматска транслитерација или изостављен дијакритик",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "cekaj",
+      "frequency_rank": 2799
+    },
+    {
+      "word": "ЦЕМО",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "погрешна аутоматска транслитерација или изостављен дијакритик",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "cemo",
+      "frequency_rank": 1469
+    },
+    {
+      "word": "ЦЕМУ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "погрешна аутоматска транслитерација или изостављен дијакритик",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "cemu",
+      "frequency_rank": 2726
+    },
+    {
+      "word": "ЦЕС",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "погрешна аутоматска транслитерација или изостављен дијакритик",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "ces",
+      "frequency_rank": 2627
+    },
+    {
+      "word": "ЦЕТЕ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "погрешна аутоматска транслитерација или изостављен дијакритик",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "cete",
+      "frequency_rank": 4390
+    },
+    {
+      "word": "ЦЕШ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "погрешна аутоматска транслитерација или изостављен дијакритик",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "ceš",
+      "frequency_rank": 2966
+    },
+    {
+      "word": "ЦИА",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "скраћеница или словна ознака; скраћенице не улазе у речник",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "cia",
+      "frequency_rank": 3921
+    },
+    {
+      "word": "ЦИНИ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "погрешна аутоматска транслитерација или изостављен дијакритик",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "cini",
+      "frequency_rank": 4438
+    },
+    {
+      "word": "ЦЛАИРЕ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "погрешна аутоматска транслитерација или изостављен дијакритик",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "claire",
+      "frequency_rank": 3836
+    },
+    {
+      "word": "ЦЛАРК",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "погрешна аутоматска транслитерација или изостављен дијакритик",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "clark",
+      "frequency_rank": 4444
+    },
+    {
+      "word": "ЦОВЕК",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "погрешна аутоматска транслитерација или изостављен дијакритик",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "covek",
+      "frequency_rank": 2624
+    },
+    {
+      "word": "ЦОВЕЦЕ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "погрешна аутоматска транслитерација или изостављен дијакритик",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "covece",
+      "frequency_rank": 3109
+    },
+    {
+      "word": "ЦООЛ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "погрешна аутоматска транслитерација или изостављен дијакритик",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "cool",
+      "frequency_rank": 2980
+    },
+    {
+      "word": "ЦУ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "погрешна аутоматска транслитерација или изостављен дијакритик",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "cu",
+      "frequency_rank": 801
+    },
+    {
+      "word": "ЦУО",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "погрешна аутоматска транслитерација или изостављен дијакритик",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "cuo",
+      "frequency_rank": 3868
+    },
+    {
+      "word": "ЦХАРЛЕС",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "погрешна аутоматска транслитерација или изостављен дијакритик",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "charles",
+      "frequency_rank": 4676
+    },
+    {
+      "word": "ЦХАРЛИЕ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "погрешна аутоматска транслитерација или изостављен дијакритик",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "charlie",
+      "frequency_rank": 1831
+    },
+    {
+      "word": "ЦХРИС",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "погрешна аутоматска транслитерација или изостављен дијакритик",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "chris",
+      "frequency_rank": 4171
+    },
+    {
+      "word": "ЦХУЦК",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "погрешна аутоматска транслитерација или изостављен дијакритик",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "chuck",
+      "frequency_rank": 4482
+    },
+    {
+      "word": "ЧАРЛИ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "čarli",
+      "frequency_rank": 1400
+    },
+    {
+      "word": "ЧАРЛС",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "лично име, топоним или непреведен страни токен без потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "čarls",
+      "frequency_rank": 4705
+    },
+    {
+      "word": "ЧЕ",
+      "decision": "REJECT_CANDIDATE",
+      "reason": "погрешна аутоматска транслитерација или изостављен дијакритик",
+      "date": "2026-07-10",
+      "source": "независна лекторска ревизија frequency-gap v1.2; РСЈ/стандардна граматика као критеријум",
+      "author": "Codex (GPT-5)",
+      "latin_token": "če",
+      "frequency_rank": 3264
+    }
+  ]
+}

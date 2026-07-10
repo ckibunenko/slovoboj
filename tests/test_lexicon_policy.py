@@ -61,6 +61,15 @@ class TestLexiconPolicy(unittest.TestCase):
         for w in ("ИЛИ", "ЏЕП", "ЊИВА", "ГРАД", "ЗЕМЉА", "ЛУКА", "ВУК"):
             self.assertEqual(self.status(w), "ok", w)
 
+    def test_confirmed_frequency_gap_words_in_competition(self):
+        for w in ("АЛ", "ЕН", "ИН", "ПИТ", "СПАСАО", "ТИНА", "ХО"):
+            self.assertEqual(self.status(w), "ok", w)
+
+    def test_rejected_frequency_noise_is_absent(self):
+        for w in ("ЏОН", "НЕТКО", "НЕЗНАМ", "ДНК", "ЦОВЕК", "УСТВАРИ",
+                  "БЕТ", "МОРГАН", "РЕЈ", "РОБИН"):
+            self.assertIsNone(self.status(w), w)
+
     def test_ktetic_adjectives_in_competition(self):
         # придеви од топонима су мала слова по Правопису → општа реч
         for w in ("СРПСКИ", "АМЕРИЧКИ", "БЕОГРАДСКИ", "ДУНАВСКИ"):
@@ -84,6 +93,16 @@ class TestLexiconPolicy(unittest.TestCase):
 
 
 class TestSnapshotPolicy(unittest.TestCase):
+    def test_frequency_gap_decision_snapshot(self):
+        doc = json.loads((ROOT / "data" / "lexicon" / "overrides" /
+                          "frequency-gap-decisions-v1.json").read_text(encoding="utf-8"))
+        self.assertEqual(doc["snapshot"]["count"], 231)
+        self.assertEqual(doc["counts"], {
+            "ADD_WORD": 7,
+            "REJECT_CANDIDATE": 224,
+            "NEEDS_REVIEW": 0,
+        })
+
     def test_snapshot_metadata(self):
         for name, set_name in (("accepted-competition-v1", "accepted_competition"),
                                ("accepted-home-beta-v1", "accepted_home_beta")):

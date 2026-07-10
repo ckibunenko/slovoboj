@@ -2,7 +2,7 @@
   "lexicon_version": "serbian-game-lexicon-v1",
   "policy_version": "competition-hardening-v2",
   "public_edition": {
-    "name": "takmicarski-v1.2",
+    "name": "takmicarski-v1.3",
     "date": "2026-07-10",
     "profile": "strict",
     "label": "Отворени такмичарски речник речи (Slovoboj)",
@@ -41,15 +41,15 @@
   "artifacts": {
     "competition": {
       "path": "data/lexicon/processed/accepted-competition-v1.txt.gz",
-      "entries": 2336301,
-      "sha256_uncompressed": "3ac48b3401bfcd329df6e58b49fcc70739989fd6c7e4e6f330edb972e968da35",
-      "sha256_gzip": "7a73d499eac6c3a022009bfc810cedbfd0ce97ea700b5764821154b515cb1ce8"
+      "entries": 2336308,
+      "sha256_uncompressed": "3de8957b2cdcfff4c2cb51128ca3f5ecb07c29d699ff31c4019adec4a553da18",
+      "sha256_gzip": "72e4c2ef1712696d2bbced8eb2b8414f0d0562ad610d0f3b83131e3d11b5e677"
     },
     "home_beta": {
       "path": "data/lexicon/processed/accepted-home-beta-v1.txt.gz",
-      "entries": 2336301,
-      "sha256_uncompressed": "3ac48b3401bfcd329df6e58b49fcc70739989fd6c7e4e6f330edb972e968da35",
-      "sha256_gzip": "7a73d499eac6c3a022009bfc810cedbfd0ce97ea700b5764821154b515cb1ce8"
+      "entries": 2336308,
+      "sha256_uncompressed": "3de8957b2cdcfff4c2cb51128ca3f5ecb07c29d699ff31c4019adec4a553da18",
+      "sha256_gzip": "72e4c2ef1712696d2bbced8eb2b8414f0d0562ad610d0f3b83131e3d11b5e677"
     },
     "home_beta_only": {
       "path": "data/lexicon/processed/home-beta-only-forms-v1.txt.gz",
@@ -65,9 +65,9 @@
     },
     "review_required_forms": {
       "path": "data/lexicon/processed/review-required-forms-v1.txt.gz",
-      "entries": 18716,
-      "sha256_uncompressed": "22e4c74bb88f441db8be343a312f32aa82ef5121212db3adcc333a778c1fc920",
-      "sha256_gzip": "10d66d6a152b3f0e455c05b23aa6c29f2fbdcac41c303ca85770580e2dc686bc"
+      "entries": 18485,
+      "sha256_uncompressed": "d8aa1ade04a021f76543e95e329483150859b3f2577c6c58019da721dd9cb93e",
+      "sha256_gzip": "de57599e6ffb9b8b743438b07ac81e6ea6ac238ab9f147b0886eb61fd119e671"
     }
   },
   "stats": {
@@ -81,13 +81,13 @@
       "crtica_ili_simbol": 16
     },
     "accepted_lemmas": 185347,
-    "hunspell_generated_forms_total": 2355086,
-    "accepted_competition": 2336301,
-    "accepted_home_beta": 2336301,
+    "hunspell_generated_forms_total": 2354862,
+    "accepted_competition": 2336308,
+    "accepted_home_beta": 2336308,
     "home_beta_only": 0,
     "vulgar_flagged": 69,
-    "review_required_forms": 18716,
-    "review_frequent_missing": 231,
+    "review_required_forms": 18485,
+    "review_frequent_missing": 0,
     "ambiguous_lemmas_pending": 0,
     "homograph_decisions": {
       "GENERAL_WORD_CONFIRMED": 2092,
@@ -97,6 +97,9 @@
     "overrides": {
       "additions": 37,
       "removals": 1360,
+      "frequency_gap_decisions": 231,
+      "frequency_gap_additions": 7,
+      "frequency_gap_rejections": 224,
       "removal_lemmas": [
         "америка",
         "београд",

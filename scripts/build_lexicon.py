@@ -43,7 +43,7 @@ from serbian_text import (CYR_LOWER, latin_to_cyrillic_candidates, nfc,  # noqa:
 
 LEXICON_VERSION = "serbian-game-lexicon-v1"
 POLICY_VERSION = "competition-hardening-v2"
-PUBLIC_EDITION = "takmicarski-v1.2"
+PUBLIC_EDITION = "takmicarski-v1.3"
 PUBLIC_EDITION_DATE = "2026-07-10"
 RAW = ROOT / "data" / "lexicon" / "raw"
 PROCESSED = ROOT / "data" / "lexicon" / "processed"
@@ -100,7 +100,16 @@ def load_overrides():
     removals = load("removals-v1.json", ("word", "lemma"), ("type",))
     vulgar = load("flag-vulgar-v1.json", ("lemma",), ("type",))
     homograph = load("homograph-decisions-v1.json", ("lemma",), ("classification",))
-    return additions, removals, vulgar, homograph
+    frequency_gap = load(
+        "frequency-gap-decisions-v1.json", ("word",), ("decision",))
+    allowed_frequency_decisions = {
+        "ADD_WORD", "REJECT_CANDIDATE", "NEEDS_REVIEW"}
+    invalid = [e for e in frequency_gap
+               if e["decision"] not in allowed_frequency_decisions]
+    if invalid:
+        raise SystemExit(
+            f"frequency-gap-decisions-v1.json: непозната одлука {invalid[0]!r}")
+    return additions, removals, vulgar, homograph, frequency_gap
 
 
 def load_short_word_decisions():
@@ -172,7 +181,7 @@ def write_gz_sorted(words, path: Path) -> dict:
 def main():
     PROCESSED.mkdir(parents=True, exist_ok=True)
     sfx, pfx = parse_aff(RAW / "sr.aff")
-    additions, removals, vulgar_entries, homograph = load_overrides()
+    additions, removals, vulgar_entries, homograph, frequency_gap = load_overrides()
     short_keep, short_remove = load_short_word_decisions()
     vulgar_lemmas = {nfc(e["lemma"]) for e in vulgar_entries}
     removal_lemmas = {nfc(e["lemma"]) for e in removals if e.get("lemma")}
@@ -181,6 +190,7 @@ def main():
                       if e["classification"] == "GENERAL_WORD_CONFIRMED"}
     proper_lemmas = {nfc(e["lemma"]) for e in homograph
                      if e["classification"] == "PROPER_NOUN_CONFIRMED"}
+    frequency_decisions = {to_canonical(e["word"]): e for e in frequency_gap}
     ambiguous_lemmas = titlecase_twins(RAW / "sr.dic") - general_lemmas
 
     rejects = Counter()
@@ -267,6 +277,9 @@ def main():
     # override-и над канонским скупом
     for e in additions:
         forms_clean.add(to_canonical(e["word"]))
+    for e in frequency_gap:
+        if e["decision"] == "ADD_WORD":
+            forms_clean.add(to_canonical(e["word"]))
     forms_clean -= removal_words   # уклањање појединачног облика је апсолутно
     forms_amb -= removal_words
     review_forms |= removal_words
@@ -302,6 +315,9 @@ def main():
             canonical_cands = [to_canonical(c) for c in cands]
             if any(c in home_beta or c in vulgar_forms or c in review_forms
                    for c in canonical_cands):
+                continue
+            prior_decision = frequency_decisions.get(canonical_cands[0])
+            if prior_decision and prior_decision["decision"] == "REJECT_CANDIDATE":
                 continue
             freq_missing[canonical_cands[0]] = {
                 "word": canonical_cands[0],
@@ -346,6 +362,11 @@ def main():
             "AMBIGUOUS_NEEDS_REVIEW_default": len(amb_lemma_list),
         },
         "overrides": {"additions": len(additions), "removals": len(removals),
+                      "frequency_gap_decisions": len(frequency_gap),
+                      "frequency_gap_additions": sum(
+                          e["decision"] == "ADD_WORD" for e in frequency_gap),
+                      "frequency_gap_rejections": sum(
+                          e["decision"] == "REJECT_CANDIDATE" for e in frequency_gap),
                       "removal_lemmas": sorted(removal_lemmas),
                       "vulgar_lemmas": sorted(vulgar_lemmas),
                       "short_word_keep": len(short_keep),

@@ -148,7 +148,7 @@ def write_sqlite(words: list[str], manifest: dict, path: Path) -> None:
 def build_profile(match_mode: str) -> dict:
     reference_tokens = load_or_build_reference_tokens()
     sfx, pfx = parse_aff(RAW / "sr.aff")
-    additions, removals, vulgar_entries, homograph = load_overrides()
+    additions, removals, vulgar_entries, homograph, frequency_gap = load_overrides()
 
     vulgar_lemmas = {nfc(e["lemma"]) for e in vulgar_entries}
     removal_lemmas = {nfc(e["lemma"]) for e in removals if e.get("lemma")}
@@ -159,6 +159,10 @@ def build_profile(match_mode: str) -> dict:
                      if e["classification"] == "PROPER_NOUN_CONFIRMED"}
     ambiguous_lemmas = titlecase_twins(RAW / "sr.dic") - general_lemmas
     addition_words = {to_canonical(e["word"]) for e in additions}
+    addition_words |= {
+        to_canonical(e["word"]) for e in frequency_gap
+        if e["decision"] == "ADD_WORD"
+    }
     vulgar_forms = read_gz_words(
         ROOT / "data" / "lexicon" / "processed" / "vulgar-flagged-v1.txt.gz")
 
