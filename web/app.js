@@ -33,6 +33,9 @@ let turnAlertTimer = null;
 let turnAlertSessionKey = null;
 const DESKTOP_FULLSCREEN_QUERY = "(min-width: 901px) and (hover: hover) and (pointer: fine)";
 let profileTab = "active";
+let APP_VIEW = "boot";
+let SETUP_MODE = "ai";
+let SETUP_TRIGGER = null;
 
 const ACTION_INFO = {
   submit: {
@@ -74,6 +77,25 @@ const ACTION_ICON_SVG = {
   recall: '<svg viewBox="0 0 24 24"><path d="M9 7l-5 5 5 5"/><path d="M4 12h10a5 5 0 1 1 0 10h-2"/></svg>',
   exchange: '<svg viewBox="0 0 24 24"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg>',
   pass: '<svg viewBox="0 0 24 24"><path d="M5 6v4a4 4 0 0 0 4 4h10"/><path d="M15 10l4 4-4 4"/></svg>',
+};
+
+const LEXICON_GUIDE = {
+  pravi: {
+    use: "Најшири локални фонд",
+    choice: "Речнички фонд из РМС на овом уређају; за широку кућну игру.",
+  },
+  standard: {
+    use: "За свакодневну игру",
+    choice: "Уравнотежен и конзервативан избор без имена и топонима.",
+  },
+  strict: {
+    use: "Препоручено за такмичење",
+    choice: "Само очишћене и потврђене речи; без beta и review облика.",
+  },
+  beta: {
+    use: "За тестирање речника",
+    choice: "Шири тестни фонд са нерешеним облицима; није за озбиљан меч.",
+  },
 };
 
 /* ---------------------------------------------------------------- util */
@@ -337,8 +359,11 @@ function showActionInfo(kind) {
 }
 
 function openRules() {
-  $("dlg-rules").hidden = false;
-  $("rules-ok").focus();
+  const dialog = $("dlg-rules");
+  const card = dialog.querySelector(".rules-card");
+  dialog.hidden = false;
+  if (card) card.scrollTop = 0;
+  $("rules-close").focus({preventScroll: true});
 }
 
 function closeRules() {
@@ -416,6 +441,45 @@ function lexiconDescriptionText(info) {
   return count ? `${base} · ${count}` : base;
 }
 
+function lexiconChoiceText(mode, info) {
+  const guide = LEXICON_GUIDE[mode];
+  const base = guide ? guide.choice : (info.short || info.description || "");
+  const count = info.wordCountLabel || formatWordCount(info.wordCount);
+  return count ? `${base} · ${count}` : base;
+}
+
+function renderLexiconOverview() {
+  const list = $("lexicon-overview-list");
+  if (!list || !CONFIG.lexicons) return;
+  list.innerHTML = "";
+  Object.entries(CONFIG.lexicons).forEach(([mode, info]) => {
+    const article = document.createElement("article");
+    const head = document.createElement("div");
+    const name = document.createElement("b");
+    const use = document.createElement("span");
+    const description = document.createElement("p");
+    const meta = document.createElement("small");
+    const unavailable = info.available === false;
+    article.className = `lexicon-overview-item lexicon-${mode}` + (unavailable ? " unavailable" : "");
+    article.dataset.lexiconMode = mode;
+    name.textContent = info.label || mode;
+    use.textContent = unavailable ? "Није доступан на овом уређају" : (LEXICON_GUIDE[mode]?.use || info.short || "");
+    description.textContent = info.description || LEXICON_GUIDE[mode]?.choice || "";
+    meta.textContent = info.wordCountLabel || formatWordCount(info.wordCount) || "Број речи није доступан";
+    head.append(name, use);
+    article.append(head, description, meta);
+    list.appendChild(article);
+  });
+}
+
+function setLexiconPopover(open) {
+  const popover = $("lexicon-popover");
+  const trigger = $("lexicon-badge");
+  popover.hidden = !open;
+  trigger.setAttribute("aria-expanded", open ? "true" : "false");
+  if (open) requestAnimationFrame(() => $("lexicon-popover-close").focus({preventScroll: true}));
+}
+
 function renderLexiconChoices() {
   const fieldset = $("lexicon-choice");
   if (!fieldset || !CONFIG.lexicons) return;
@@ -432,7 +496,7 @@ function renderLexiconChoices() {
     input.name = "lexicon-mode";
     input.value = mode;
     title.textContent = info.label || mode;
-    description.textContent = lexiconDescriptionText(info);
+    description.textContent = lexiconChoiceText(mode, info);
     text.append(title, description);
     label.append(input, text);
     fieldset.appendChild(label);
@@ -453,7 +517,7 @@ function syncLexiconChoices() {
       label.title = unavailable ? "Локални речник није генерисан на овом уређају." : "";
       const small = label.querySelector("small");
       if (small) {
-        small.textContent = lexiconDescriptionText(info);
+        small.textContent = lexiconChoiceText(input.value, info);
       }
     }
     if (input.value === defaultMode && !unavailable) defaultInput = input;
@@ -530,7 +594,7 @@ function canUseDesktopFullscreen() {
 function syncFullscreenButton() {
   const btn = $("btn-fullscreen");
   if (!btn) return;
-  const available = canUseDesktopFullscreen();
+  const available = APP_VIEW === "game" && canUseDesktopFullscreen();
   document.body.classList.toggle("fullscreen-capable", available);
   btn.hidden = !available;
   const active = document.fullscreenElement === document.documentElement;
@@ -554,6 +618,8 @@ async function toggleFullscreen() {
 
 function syncLexiconBadge() {
   const badge = $("lexicon-badge");
+  const badgeText = $("lexicon-badge-text");
+  const inGame = APP_VIEW === "game" && STATE && STATE.active;
   const lexicon = STATE && STATE.active
     ? {
         badge: STATE.lexiconBadge || `речник: ${STATE.lexicon || STATE.lexiconMode}`,
@@ -561,9 +627,13 @@ function syncLexiconBadge() {
         beta: STATE.lexiconBeta,
       }
     : (CONFIG.lexicons[CONFIG.defaultLexiconMode || "strict"] || CONFIG.lexicons.strict);
-  badge.textContent = lexicon.badge || `речник: ${lexicon.label}`;
+  badgeText.textContent = inGame ? (lexicon.badge || `речник: ${lexicon.label}`) : "Речници";
   badge.title = lexicon.description || "";
-  badge.className = "badge" + (lexicon.beta ? " beta" : " strict");
+  badge.className = "badge lexicon-trigger" + (inGame ? (lexicon.beta ? " beta" : " strict") : " overview");
+  const activeMode = inGame ? STATE.lexiconMode : null;
+  document.querySelectorAll("[data-lexicon-mode]").forEach((item) => {
+    item.classList.toggle("active", item.dataset.lexiconMode === activeMode);
+  });
 }
 
 function canCloseNewDialog() {
@@ -577,26 +647,147 @@ function syncNewDialogCloseControls() {
   if (backBtn) backBtn.hidden = false;
 }
 
+function syncViewChrome() {
+  const inGame = APP_VIEW === "game";
+  $("lexicon-badge").hidden = false;
+  $("btn-new").hidden = !inGame || IS_ONLINE;
+  $("btn-delete-game").hidden = !(inGame && IS_ONLINE);
+  syncLexiconBadge();
+  syncFullscreenButton();
+}
+
+function renderHubContinue() {
+  const panel = $("hub-continue");
+  if (!panel) return;
+  const canContinue = Boolean(STATE && STATE.active && !STATE.over);
+  panel.hidden = !canContinue;
+  if (!canContinue) return;
+  const names = (STATE.players || []).map((player) => player.name).filter(Boolean);
+  $("hub-continue-title").textContent = IS_ONLINE
+    ? "Настави online партију"
+    : (STATE.mode === "ai" ? "Настави партију против AI" : "Настави локалну партију");
+  $("hub-continue-detail").textContent = names.length ? names.join(" · ") : "Партија је сачувана";
+}
+
 function showStartScreen() {
+  APP_VIEW = "hub";
+  document.body.dataset.view = "hub";
+  $("dlg-new").hidden = true;
   $("main").hidden = true;
   $("start-screen").hidden = false;
+  renderHubContinue();
+  syncViewChrome();
 }
 
 function hideStartScreen() {
   $("start-screen").hidden = true;
 }
 
-function openNewDialog() {
+function showGameView() {
+  APP_VIEW = "game";
+  document.body.dataset.view = "game";
   hideStartScreen();
+  $("dlg-new").hidden = true;
+  $("main").hidden = false;
+  syncViewChrome();
+}
+
+const SETUP_COPY = {
+  ai: {
+    symbol: "AI",
+    kicker: "ИГРА ЗА ЈЕДНОГ ИГРАЧА",
+    title: "Партија против AI",
+    subtitle: "Подеси противника и започни партију одмах.",
+    profileLabel: "Мој надимак",
+    hint: "AI игра легалне потезе према изабраној тежини. Нелегалан потез се одбија без казне.",
+    benefits: ["Почни без чекања", "Четири нивоа тежине", "Без налога и пријаве"],
+  },
+  online: {
+    symbol: "↗",
+    kicker: "ONLINE ПАРТИЈА",
+    title: "Позови пријатеља",
+    subtitle: "Направи приватну партију и пошаљи линк супарнику.",
+    profileLabel: "Мој надимак",
+    player2Label: "Име пријатеља",
+    hint: "После креирања добићеш два приватна линка — по један за сваког играча.",
+    benefits: ["Два приватна линка", "Партија се аутоматски чува", "Наставите када вам одговара"],
+  },
+  local: {
+    symbol: "2",
+    kicker: "HOT-SEAT ПАРТИЈА",
+    title: "Двоје на истом уређају",
+    subtitle: "Унесите имена и предајте уређај после сваког потеза.",
+    profileLabel: "Име првог играча",
+    player2Label: "Име другог играча",
+    hint: "Екран за предају уређаја сакрива плочице између потеза. За меч играјте паран број партија.",
+    benefits: ["Скривен сталак између потеза", "Нема налога ни интернета", "Игра за истим столом"],
+  },
+};
+
+function configureSetupMode(mode) {
+  SETUP_MODE = SETUP_COPY[mode] ? mode : "ai";
+  const copy = SETUP_COPY[SETUP_MODE];
+  $("setup-identity").className = `setup-identity setup-mode-${SETUP_MODE}`;
+  $("setup-mode-symbol").textContent = copy.symbol;
+  $("setup-kicker").textContent = copy.kicker;
+  $("setup-title").textContent = copy.title;
+  $("setup-subtitle").textContent = copy.subtitle;
+  $("profile-name-label").textContent = copy.profileLabel;
+  $("setup-player2-wrap").hidden = SETUP_MODE === "ai";
+  $("player2-label").textContent = copy.player2Label || "Име другог играча";
+  $("ai-difficulty-wrap").hidden = SETUP_MODE !== "ai";
+  $("online-key-wrap").hidden = !(SETUP_MODE === "online" && CONFIG.onlineCreateProtected);
+  $("btn-online-admin").hidden = !(SETUP_MODE === "online" && CONFIG.onlineCreateProtected);
+  $("btn-start").hidden = SETUP_MODE !== "local";
+  $("btn-ai-start").hidden = SETUP_MODE !== "ai";
+  $("btn-online-start").hidden = SETUP_MODE !== "online";
+  $("setup-hint").textContent = copy.hint;
+  copy.benefits.forEach((benefit, index) => {
+    $(`setup-benefit-${index + 1}`).textContent = benefit;
+  });
+  $("online-links").hidden = true;
+}
+
+function openNewDialog(mode = null) {
+  if (!mode) {
+    showStartScreen();
+    return;
+  }
+  SETUP_TRIGGER = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+  APP_VIEW = "setup";
+  document.body.dataset.view = "setup";
+  configureSetupMode(mode);
+  hideStartScreen();
+  $("main").hidden = true;
   syncNewDialogCloseControls();
   $("dlg-new").hidden = false;
+  syncViewChrome();
+  requestAnimationFrame(() => $("profile-name").focus());
 }
 
 function closeNewDialog(force = false) {
   if (!force && !canCloseNewDialog()) return false;
   $("dlg-new").hidden = true;
-  if (!STATE || !STATE.active) showStartScreen();
+  if (!force) {
+    const returnFocus = SETUP_TRIGGER;
+    showStartScreen();
+    if (returnFocus && returnFocus.isConnected) {
+      requestAnimationFrame(() => returnFocus.focus());
+    }
+  } else {
+    SETUP_TRIGGER = null;
+  }
   return true;
+}
+
+function continueCurrentGame() {
+  if (!STATE || !STATE.active) {
+    showStartScreen();
+    return;
+  }
+  showGameView();
+  renderAll();
+  if (STATE.over) showEnd();
 }
 
 function toggleSound() {
@@ -1203,6 +1394,7 @@ function openBlankPicker() {
     grid.appendChild(b);
   });
   $("dlg-blank").hidden = false;
+  requestAnimationFrame(() => grid.querySelector("button")?.focus());
 }
 
 let previewTimer = null;
@@ -1346,8 +1538,12 @@ async function deleteOnlineGame() {
   stopTurnAlertLoop();
   if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
   document.querySelectorAll(".overlay").forEach((el) => { el.hidden = true; });
+  STATE = null;
+  APP_VIEW = "system";
+  document.body.dataset.view = "system";
   $("main").hidden = true;
   $("dlg-deleted").hidden = false;
+  requestAnimationFrame(() => $("btn-deleted-home").focus());
 }
 
 /* ------------------------------------------------------ stanje/handover */
@@ -1357,14 +1553,9 @@ async function refreshState() {
   STATE = await api("/api/state");
   if (!STATE.active) {
     stopTurnAlertLoop();
-    openNewDialog();
+    showStartScreen();
     return;
   }
-  hideStartScreen();
-  $("main").hidden = false;
-  if (!sameTileMultiset(rackOrder, STATE.rack)) rackOrder = [...STATE.rack];
-  temp = []; selectedRack = null; previewValid = false;
-  $("preview").hidden = true;
   if (IS_ONLINE) {
     if (oldRevision !== null && STATE.revision !== oldRevision &&
         STATE.canAct && oldCanAct === false) {
@@ -1376,6 +1567,17 @@ async function refreshState() {
     lastRevision = STATE.revision;
     lastCanAct = STATE.canAct;
   }
+  if (APP_VIEW === "boot") APP_VIEW = "game";
+  if (APP_VIEW !== "game") {
+    $("main").hidden = true;
+    renderHubContinue();
+    syncViewChrome();
+    return;
+  }
+  showGameView();
+  if (!sameTileMultiset(rackOrder, STATE.rack)) rackOrder = [...STATE.rack];
+  temp = []; selectedRack = null; previewValid = false;
+  $("preview").hidden = true;
   if (STATE.over) {
     stopTurnAlertLoop();
     renderAll(); showEnd();
@@ -1404,6 +1606,7 @@ function showHandover() {
     "Плочице су сакривене док следећи играч не потврди да је спреман.";
   $("main").style.visibility = "hidden";
   $("dlg-handover").hidden = false;
+  requestAnimationFrame(() => $("btn-ready").focus());
 }
 
 function showEnd() {
@@ -1422,6 +1625,7 @@ function showEnd() {
       `<span class="score">${sc}</span></div>`).join("") + `</div>` +
     `<p class="hint">${reason}</p>`;
   $("dlg-end").hidden = false;
+  requestAnimationFrame(() => $("btn-again").focus());
 }
 
 /* --------------------------------------------------------------- start */
@@ -1433,6 +1637,7 @@ async function newGame() {
     const names = [setPlayerName($("profile-name").value || $("name1").value), $("name2").value];
     const res = await api("/api/new-game", {preset, playerNames: names, lexiconMode});
     if (!res.ok) { toast(res.message); return; }
+    APP_VIEW = "game";
     closeNewDialog(true);
     hideStartScreen();
     $("dlg-end").hidden = true;
@@ -1455,6 +1660,7 @@ async function newAiGame() {
       preset, playerNames: names, vsAi: true, lexiconMode, aiDifficulty,
     });
     if (!res.ok) { toast(res.message); return; }
+    APP_VIEW = "game";
     closeNewDialog(true);
     hideStartScreen();
     $("dlg-end").hidden = true;
@@ -1499,7 +1705,7 @@ async function newOnlineGame() {
     }
     box.hidden = false;
     box.classList.remove("admin-games-panel");
-    box.innerHTML = `<b>Пошаљи линкове играчима:</b>` +
+    box.innerHTML = `<div class="share-success"><span aria-hidden="true">✓</span><div><b>Партија је спремна</b><small>Пошаљи сваком играчу његов приватни линк.</small></div></div>` +
       res.playerLinks.map((item, i) =>
         `<div class="share-row"><span>Играч ${i + 1}</span>` +
         `<a href="${escapeHtml(item.url)}">${escapeHtml(item.url)}</a>` +
@@ -1676,6 +1882,7 @@ async function loadProfileTab(tab = profileTab) {
   profileTab = tab;
   document.querySelectorAll("[data-profile-tab]").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.profileTab === profileTab);
+    btn.setAttribute("aria-selected", btn.dataset.profileTab === profileTab ? "true" : "false");
   });
   const content = $("profile-content");
   content.innerHTML = "<p class=\"profile-loading\">Учитавање...</p>";
@@ -1700,6 +1907,9 @@ function openProfileDialog(tab = "active") {
   $("profile-name-main").value = getPlayerName();
   $("profile-id-note").textContent = "Локални профил без налога";
   $("dlg-profile").hidden = false;
+  const card = $("dlg-profile").querySelector(".profile-card");
+  if (card) card.scrollTop = 0;
+  $("profile-close").focus({preventScroll: true});
   loadProfileTab(tab).catch(() => {
     $("profile-content").innerHTML = profileEmpty("Није успело учитавање", "Пробај поново за који тренутак.");
   });
@@ -1714,11 +1924,12 @@ async function init() {
   const initialName = getPlayerName();
   setPlayerName(initialName);
   syncLexiconChoices();
+  renderLexiconOverview();
   syncAiDifficultyChoices();
   buildBoard();
   syncLexiconBadge();
-  $("online-key-wrap").hidden = !CONFIG.onlineCreateProtected;
-  $("btn-online-admin").hidden = !CONFIG.onlineCreateProtected;
+  $("online-key-wrap").hidden = true;
+  $("btn-online-admin").hidden = true;
   syncSoundButton();
   ["pointerdown", "keydown"].forEach((eventName) => {
     window.addEventListener(eventName, unlockAudio, {once: true, passive: true});
@@ -1733,8 +1944,31 @@ async function init() {
   document.addEventListener("visibilitychange", syncTurnAlertLoop);
   window.addEventListener("focus", syncTurnAlertLoop);
   window.addEventListener("blur", syncTurnAlertLoop);
+  $("btn-brand-home").addEventListener("click", showStartScreen);
+  $("btn-deleted-home").addEventListener("click", () => {
+    $("dlg-deleted").hidden = true;
+    showStartScreen();
+  });
+  $("lexicon-badge").addEventListener("click", () => {
+    setLexiconPopover($("lexicon-popover").hidden);
+  });
+  $("lexicon-popover-close").addEventListener("click", () => {
+    setLexiconPopover(false);
+    $("lexicon-badge").focus();
+  });
+  document.addEventListener("click", (event) => {
+    if (!$("lexicon-popover").hidden && !event.target.closest(".lexicon-menu")) {
+      setLexiconPopover(false);
+    }
+  });
   $("btn-rules").addEventListener("click", openRules);
   $("btn-profile").addEventListener("click", () => openProfileDialog("active"));
+  $("btn-hub-rules").addEventListener("click", openRules);
+  $("btn-hub-profile").addEventListener("click", () => openProfileDialog("active"));
+  $("btn-hub-continue").addEventListener("click", continueCurrentGame);
+  document.querySelectorAll("[data-game-mode]").forEach((button) => {
+    button.addEventListener("click", () => openNewDialog(button.dataset.gameMode));
+  });
   $("profile-close").addEventListener("click", closeProfileDialog);
   $("dlg-profile").addEventListener("click", (e) => {
     if (e.target === $("dlg-profile")) closeProfileDialog();
@@ -1765,16 +1999,19 @@ async function init() {
     if (e.target === $("dlg-new")) closeNewDialog();
   });
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && !$("dlg-new").hidden) closeNewDialog();
+    if (e.key !== "Escape") return;
+    if (!$("lexicon-popover").hidden) {
+      setLexiconPopover(false);
+      $("lexicon-badge").focus();
+    } else if (!$("dlg-new").hidden) {
+      closeNewDialog();
+    }
   });
   $("btn-again").addEventListener("click", () => {
-    $("dlg-end").hidden = true; openNewDialog();
+    $("dlg-end").hidden = true; showStartScreen();
   });
-  $("btn-new").addEventListener("click", openNewDialog);
-  $("btn-open-new-empty").addEventListener("click", openNewDialog);
+  $("btn-new").addEventListener("click", showStartScreen);
   if (IS_ONLINE) {
-    $("btn-new").hidden = true;
-    $("btn-delete-game").hidden = false;
     $("btn-delete-game").addEventListener("click", deleteOnlineGame);
   }
   document.querySelectorAll("[data-action-info]").forEach((btn) => {
@@ -1828,17 +2065,21 @@ async function init() {
       }).catch(() => {});
     }
     knownPlayerIndex = STATE.currentIndex;
-    hideStartScreen();
-    $("main").hidden = false;
-    closeNewDialog(true);
     rackOrder = [...STATE.rack];
-    renderAll();
-    if (STATE.over) showEnd();
-    startOnlinePolling();
-    if (IS_ONLINE && STATE.canAct) startTurnAlertLoop();
+    if (IS_ONLINE) {
+      showGameView();
+      closeNewDialog(true);
+      renderAll();
+      if (STATE.over) showEnd();
+      startOnlinePolling();
+      if (STATE.canAct) startTurnAlertLoop();
+    } else {
+      stopTurnAlertLoop();
+      showStartScreen();
+    }
   } else {
     stopTurnAlertLoop();
-    openNewDialog();
+    showStartScreen();
   }
 }
 init();
