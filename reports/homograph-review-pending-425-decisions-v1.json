@@ -1,0 +1,2130 @@
+{
+  "description": "Уредиви фајл одлука за хомографе. AMBIGUOUS_NEEDS_REVIEW = још без одлуке (не примењује се).",
+  "items": [
+    {
+      "lemma": "боба",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "ел",
+      "classification": "PROPER_NOUN_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "ката",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "стол",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "токен постоји у референтном тексту Матице (слабији сигнал)"
+    },
+    {
+      "lemma": "лика",
+      "classification": "PROPER_NOUN_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "личје",
+      "classification": "PROPER_NOUN_CONFIRMED",
+      "note": "токен постоји у референтном тексту Матице (слабији сигнал)"
+    },
+    {
+      "lemma": "доца",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "дубље",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "дон",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "токен постоји у референтном тексту Матице (слабији сигнал)"
+    },
+    {
+      "lemma": "белеш",
+      "classification": "PROPER_NOUN_CONFIRMED",
+      "note": "токен постоји у референтном тексту Матице (слабији сигнал)"
+    },
+    {
+      "lemma": "анђел",
+      "classification": "PROPER_NOUN_CONFIRMED",
+      "note": "токен постоји у референтном тексту Матице (слабији сигнал)"
+    },
+    {
+      "lemma": "мартин",
+      "classification": "PROPER_NOUN_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "лена",
+      "classification": "PROPER_NOUN_CONFIRMED",
+      "note": "токен постоји у референтном тексту Матице (слабији сигнал)"
+    },
+    {
+      "lemma": "мастерс",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "ганг",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "бах",
+      "classification": "PROPER_NOUN_CONFIRMED",
+      "note": "токен постоји у референтном тексту Матице (слабији сигнал)"
+    },
+    {
+      "lemma": "јањац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "буковац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "латинац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "ликовац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "липовац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "оточанин",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "царевац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "церовац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "јежевац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "брезовац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "вишњевац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "глоговац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "дреновац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "тројанац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "брестовац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "манастирац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "јасик",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "грабик",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "заскок",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "крстац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "стењак",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "топлик",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "штаваљ",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "шушњар",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "брусник",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "главосек",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "коњарник",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "главосјек",
+      "classification": "PROPER_NOUN_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "трешњевак",
+      "classification": "PROPER_NOUN_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "шиља",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "белов",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "бурса",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "дроца",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "тимор",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "цикот",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "бјелов",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "голија",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "дракон",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "прибој",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "топика",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "ћурчић",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "грнчара",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "загорка",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "криваја",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "цветуља",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "звездара",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "камењача",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "пантократор",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "вашица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "мутница",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "стубица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "бистрица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "забрдица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "косовица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "јежевица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "брезовица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "пригревица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "јасење",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "међувође",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "међувршје",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "раља",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "рзав",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "рига",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "јања",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "вилен",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "водан",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "журав",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "ивање",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "рлица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "турић",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "штава",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "горина",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "добрић",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "кулина",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "манила",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "рашица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "слађан",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "стрмац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "сухача",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "торник",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "турица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "гроздан",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "зеленик",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "костреш",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "кривача",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "лозница",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "мирница",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "превија",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "брдарица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "бјелобрк",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "дебељача",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "косаница",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "петровац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "подгорац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "ђурђевац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "драгушица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "трешњевац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "кунст",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "репац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "сушак",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "крагуљац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "брчак",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "ваљар",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "каблар",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "лицитар",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "хладник",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "боровњак",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "кошутњак",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "увор",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "удић",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "ћаба",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "богић",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "брека",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "бркља",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "бувач",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "гатић",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "димић",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "жежељ",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "кућић",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "лесић",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "марон",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "медун",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "рибић",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "тркља",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "тутуш",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "халас",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "шалић",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "брадан",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "бренер",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "буквић",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "димчић",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "дрезга",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "копчић",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "палија",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "пухача",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "пушара",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "рогљић",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "јелика",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "џентри",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "животић",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "крајчић",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "ребрача",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "галовран",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "гочобија",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "рађевина",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "тројанка",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "богица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "браница",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "горница",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "букарица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "кртолица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "свјетлица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "успење",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "ћутило",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "кик",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "нес",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "хаџи",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "буковик",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "госпођинка",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "сење",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "тепен",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "OCR сигнал одреднице у Матици — проверити ручно; листа има шум"
+    },
+    {
+      "lemma": "цинцар",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "токен постоји у референтном тексту Матице (слабији сигнал)"
+    },
+    {
+      "lemma": "властелица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "токен постоји у референтном тексту Матице (слабији сигнал)"
+    },
+    {
+      "lemma": "мирен",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "токен постоји у референтном тексту Матице (слабији сигнал)"
+    },
+    {
+      "lemma": "величан",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "токен постоји у референтном тексту Матице (слабији сигнал)"
+    },
+    {
+      "lemma": "дубац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "токен постоји у референтном тексту Матице (слабији сигнал)"
+    },
+    {
+      "lemma": "ресавац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "токен постоји у референтном тексту Матице (слабији сигнал)"
+    },
+    {
+      "lemma": "наја",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "токен постоји у референтном тексту Матице (слабији сигнал)"
+    },
+    {
+      "lemma": "раца",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "токен постоји у референтном тексту Матице (слабији сигнал)"
+    },
+    {
+      "lemma": "цинцарка",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "токен постоји у референтном тексту Матице (слабији сигнал)"
+    },
+    {
+      "lemma": "весница",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "токен постоји у референтном тексту Матице (слабији сигнал)"
+    },
+    {
+      "lemma": "орашје",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "токен постоји у референтном тексту Матице (слабији сигнал)"
+    },
+    {
+      "lemma": "заграђе",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "токен постоји у референтном тексту Матице (слабији сигнал)"
+    },
+    {
+      "lemma": "овсиште",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "токен постоји у референтном тексту Матице (слабији сигнал)"
+    },
+    {
+      "lemma": "јаворје",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "токен постоји у референтном тексту Матице (слабији сигнал)"
+    },
+    {
+      "lemma": "сип",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "токен постоји у референтном тексту Матице (слабији сигнал)"
+    },
+    {
+      "lemma": "мрча",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "токен постоји у референтном тексту Матице (слабији сигнал)"
+    },
+    {
+      "lemma": "розо",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "токен постоји у референтном тексту Матице (слабији сигнал)"
+    },
+    {
+      "lemma": "ушак",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "токен постоји у референтном тексту Матице (слабији сигнал)"
+    },
+    {
+      "lemma": "љуша",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "токен постоји у референтном тексту Матице (слабији сигнал)"
+    },
+    {
+      "lemma": "бенин",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "токен постоји у референтном тексту Матице (слабији сигнал)"
+    },
+    {
+      "lemma": "клиса",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "токен постоји у референтном тексту Матице (слабији сигнал)"
+    },
+    {
+      "lemma": "крсна",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "токен постоји у референтном тексту Матице (слабији сигнал)"
+    },
+    {
+      "lemma": "медан",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "токен постоји у референтном тексту Матице (слабији сигнал)"
+    },
+    {
+      "lemma": "медна",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "токен постоји у референтном тексту Матице (слабији сигнал)"
+    },
+    {
+      "lemma": "миљен",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "токен постоји у референтном тексту Матице (слабији сигнал)"
+    },
+    {
+      "lemma": "мобил",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "токен постоји у референтном тексту Матице (слабији сигнал)"
+    },
+    {
+      "lemma": "ошава",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "токен постоји у референтном тексту Матице (слабији сигнал)"
+    },
+    {
+      "lemma": "шепак",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "токен постоји у референтном тексту Матице (слабији сигнал)"
+    },
+    {
+      "lemma": "јошик",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "токен постоји у референтном тексту Матице (слабији сигнал)"
+    },
+    {
+      "lemma": "засеље",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "токен постоји у референтном тексту Матице (слабији сигнал)"
+    },
+    {
+      "lemma": "кобиље",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "токен постоји у референтном тексту Матице (слабији сигнал)"
+    },
+    {
+      "lemma": "плашће",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "токен постоји у референтном тексту Матице (слабији сигнал)"
+    },
+    {
+      "lemma": "маскаре",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "токен постоји у референтном тексту Матице (слабији сигнал)"
+    },
+    {
+      "lemma": "подгора",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "токен постоји у референтном тексту Матице (слабији сигнал)"
+    },
+    {
+      "lemma": "беласица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "токен постоји у референтном тексту Матице (слабији сигнал)"
+    },
+    {
+      "lemma": "подруг",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "токен постоји у референтном тексту Матице (слабији сигнал)"
+    },
+    {
+      "lemma": "арнаутлук",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "токен постоји у референтном тексту Матице (слабији сигнал)"
+    },
+    {
+      "lemma": "омер",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "токен постоји у референтном тексту Матице (слабији сигнал)"
+    },
+    {
+      "lemma": "личина",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "токен постоји у референтном тексту Матице (слабији сигнал)"
+    },
+    {
+      "lemma": "поклад",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "токен постоји у референтном тексту Матице (слабији сигнал)"
+    },
+    {
+      "lemma": "талија",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "токен постоји у референтном тексту Матице (слабији сигнал)"
+    },
+    {
+      "lemma": "вулгата",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "токен постоји у референтном тексту Матице (слабији сигнал)"
+    },
+    {
+      "lemma": "шарица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "токен постоји у референтном тексту Матице (слабији сигнал)"
+    },
+    {
+      "lemma": "сретење",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "токен постоји у референтном тексту Матице (слабији сигнал)"
+    },
+    {
+      "lemma": "ваведење",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "токен постоји у референтном тексту Матице (слабији сигнал)"
+    },
+    {
+      "lemma": "усековање",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "токен постоји у референтном тексту Матице (слабији сигнал)"
+    },
+    {
+      "lemma": "бланк",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "токен постоји у референтном тексту Матице (слабији сигнал)"
+    },
+    {
+      "lemma": "покорни",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "раден",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "близнак",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "катунар",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "ливадар",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "баћица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "клепан",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "омрчен",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "сијамац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "пигмејац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "спартанац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "светогорац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "хиландарац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "црноглавац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "шареник",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "шепа",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "међед",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "јарић",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "лолита",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "рафтер",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "богољуб",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "козодер",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "крушчић",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "мушкиња",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "шлихтер",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "штиглић",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "липовача",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "мекинтош",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "јеленчић",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "експлорер",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "веселко",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "љеб",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "беља",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "вапа",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "паља",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "шорт",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "берек",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "боран",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "бочар",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "брага",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "брчко",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — по политици општа реч"
+    },
+    {
+      "lemma": "вакуп",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "варда",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "врбић",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "вртоп",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "вучак",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "габар",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "гегља",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "глама",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "голеш",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "грапа",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "дрљан",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "камик",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "лукар",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "магаш",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "манча",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "парта",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "пањак",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "сефер",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "течић",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "хакан",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "чубра",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "шавац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "бивоље",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "брадаш",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "гривац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "грудаш",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "дебеља",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "кавала",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "катрга",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "кленак",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "козило",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "козјак",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "корман",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "краков",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "крушар",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "маћија",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "мерћез",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "метлић",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "мургаш",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "осијек",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "подина",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "прелог",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "радуша",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "себрат",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "сипуља",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "таково",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "утржен",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "чубура",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "штрбац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "штулац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "шупљак",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "шушара",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "јапага",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "белобрк",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "волујак",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "волујац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "грамада",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "дрводељ",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "звиздар",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "кашевар",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "мравица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "осладић",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "осредак",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "попучке",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — по политици општа реч"
+    },
+    {
+      "lemma": "превешт",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "пресека",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "сврдлан",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "степање",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "топуско",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — по политици општа реч"
+    },
+    {
+      "lemma": "ђинђуша",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "џепница",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "бачевина",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "водоплав",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "вртиглав",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "голубиње",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "жлијебац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "козличић",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "комарица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "лончаник",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "ораховац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "перутина",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "превалац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "свињиште",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "секирача",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "сикирица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "стрижило",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "црквенац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "краљевица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "медвеђица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "округлица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "поскурице",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "ечка",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — по политици општа реч"
+    },
+    {
+      "lemma": "биоска",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — по политици општа реч"
+    },
+    {
+      "lemma": "новска",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — по политици општа реч"
+    },
+    {
+      "lemma": "присочка",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — по политици општа реч"
+    },
+    {
+      "lemma": "пухарска",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — по политици општа реч"
+    },
+    {
+      "lemma": "сударски",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — по политици општа реч"
+    },
+    {
+      "lemma": "аврамовски",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — по политици општа реч"
+    },
+    {
+      "lemma": "радосавска",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — по политици општа реч"
+    },
+    {
+      "lemma": "воскресенски",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "ктетик (придев од имена места) — по политици општа реч"
+    },
+    {
+      "lemma": "гиб",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "гугл",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "минт",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "хост",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "мрмак",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "ћорац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "шаренац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "осек",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "шпер",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "солар",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "дупљак",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "ареопаг",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "самсунг",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "уторник",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "пежо",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "бакал",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "грмаш",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "лепир",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "лугер",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "помет",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "рапид",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "цесна",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "ћулум",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "панцер",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "ролекс",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "тошиба",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "хипарх",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "чимбур",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "балабан",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "бркљача",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "керубин",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "кукрика",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "оборина",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "органон",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "памперс",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "танатос",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "лопушина",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "мерхамет",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "минимакс",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "шевролет",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "акрополис",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "месершмит",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "спитфајер",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "теофанија",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "јагодњача",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "вијетнамка",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "сарторијус",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "квасница",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "кисјелица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "нокиа",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "трокњижје",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "петокњижје",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "усјековање",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "богојављење",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "васкрсеније",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "законоправило",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "дуче",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "свесветост",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "алеф",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    },
+    {
+      "lemma": "флип",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "note": "нема локалног сигнала — одлучити ручно"
+    }
+  ]
+}

@@ -10,21 +10,21 @@
   },
   "accepted_lemmas": 185347,
   "hunspell_generated_forms_total": 2355086,
-  "accepted_competition": 2333283,
-  "accepted_home_beta": 2336341,
-  "home_beta_only": 3058,
+  "accepted_competition": 2336301,
+  "accepted_home_beta": 2336301,
+  "home_beta_only": 0,
   "vulgar_flagged": 69,
-  "review_required_forms": 18676,
+  "review_required_forms": 18716,
   "review_frequent_missing": 231,
-  "ambiguous_lemmas_pending": 425,
+  "ambiguous_lemmas_pending": 0,
   "homograph_decisions": {
-    "GENERAL_WORD_CONFIRMED": 1681,
-    "PROPER_NOUN_CONFIRMED": 5340,
-    "AMBIGUOUS_NEEDS_REVIEW_default": 425
+    "GENERAL_WORD_CONFIRMED": 2092,
+    "PROPER_NOUN_CONFIRMED": 5354,
+    "AMBIGUOUS_NEEDS_REVIEW_default": 0
   },
   "overrides": {
     "additions": 37,
-    "removals": 1417,
+    "removals": 1360,
     "removal_lemmas": [
       "америка",
       "београд",
@@ -53,7 +53,7 @@
       "пичка",
       "јебати"
     ],
-    "short_word_keep": 891,
-    "short_word_remove": 359
+    "short_word_keep": 897,
+    "short_word_remove": 353
   }
 }

@@ -98,8 +98,8 @@ def suggestion_for(lemma, signals):
         return ("GENERAL_WORD_CONFIRMED", 0.9,
                 "ктетик (придев од имена места) — по политици општа реч")
     if signals.get("matica_headword"):
-        return ("GENERAL_WORD_CONFIRMED", 0.85,
-                "одредница у Матици (прави речник нема властита имена)")
+        return ("GENERAL_WORD_CONFIRMED", 0.55,
+                "OCR сигнал одреднице у Матици — проверити ручно; листа има шум")
     if signals.get("reference_token"):
         return ("GENERAL_WORD_CONFIRMED", 0.6,
                 "токен постоји у референтном тексту Матице (слабији сигнал)")
@@ -111,12 +111,33 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--limit", type=int, default=1000,
                         help="колико најприоритетнијих лема извести (default 1000)")
+    parser.add_argument("--input-out", type=Path, default=OUT,
+                        help="излазни JSON са сигналима")
+    parser.add_argument("--decisions-out", type=Path, default=DECISIONS_OUT,
+                        help="излазни JSON за ручне одлуке")
+    parser.add_argument(
+        "--include-explicit-ambiguous", action="store_true",
+        help=("укључи и постојеће AMBIGUOUS_NEEDS_REVIEW override леме; "
+              "ово одговара стварном home_beta-only скупу из build-а"))
     args = parser.parse_args()
+    if not args.input_out.is_absolute():
+        args.input_out = ROOT / args.input_out
+    if not args.decisions_out.is_absolute():
+        args.decisions_out = ROOT / args.decisions_out
 
     REPORTS.mkdir(parents=True, exist_ok=True)
     decided = load_decided_lemmas()
     twins = titlecase_twins(RAW / "sr.dic")
-    pending = sorted(twins - decided)
+    if args.include_explicit_ambiguous:
+        override_doc = json.loads(OVERRIDES.read_text(encoding="utf-8"))
+        resolved = {
+            e["lemma"] for e in override_doc.get("entries", [])
+            if e.get("classification") in (
+                "GENERAL_WORD_CONFIRMED", "PROPER_NOUN_CONFIRMED")
+        }
+        pending = sorted(twins - resolved)
+    else:
+        pending = sorted(twins - decided)
     print(f"хомографи: {len(twins)} укупно, {len(decided)} одлучено, "
           f"{len(pending)} чека одлуку")
 
@@ -174,7 +195,9 @@ def main():
         item["priority_rank"] = pos
         item["tier"] = 1 if item["max_form_freq"] > 0 else 2
 
-    OUT.write_text(json.dumps({
+    args.input_out.parent.mkdir(parents=True, exist_ok=True)
+    args.decisions_out.parent.mkdir(parents=True, exist_ok=True)
+    args.input_out.write_text(json.dumps({
         "description": "Улазни сигнали за ручну ревизију ambiguous хомографа. "
                        "Ово НИЈЕ коначна одлука; одлуке иду у "
                        "homograph-review-decisions-v1.json па кроз "
@@ -185,7 +208,7 @@ def main():
         "items": ranked,
     }, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    DECISIONS_OUT.write_text(json.dumps({
+    args.decisions_out.write_text(json.dumps({
         "description": "Уредиви фајл одлука за хомографе. classification мора "
                        "бити једна од: " + ", ".join(CLASSIFICATIONS) + ". "
                        "AMBIGUOUS_NEEDS_REVIEW = још без одлуке (не примењује се).",
@@ -194,9 +217,9 @@ def main():
                    "note": ""} for it in ranked],
     }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-    print(f"wrote {OUT.relative_to(ROOT)} ({len(ranked)} лема, "
+    print(f"wrote {args.input_out.relative_to(ROOT)} ({len(ranked)} лема, "
           f"tier1={sum(1 for it in ranked if it['tier'] == 1)})")
-    print(f"wrote {DECISIONS_OUT.relative_to(ROOT)}")
+    print(f"wrote {args.decisions_out.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

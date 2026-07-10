@@ -1,8 +1,8 @@
 {
   "name": "manual-lexicon-quality-gate-v1",
   "description": "Ручно дефинисан quality gate: очекивања су лингвистичке одлуке ревизора, НЕ извод из индекса који се тестира. Неуспех значи или рупу у лексикону (решава се override-ом) или грешку у очекивању (решава се изменом уз евиденцију).",
-  "policy_version": "competition-hardening-v1",
-  "entry_count": 1602,
+  "policy_version": "competition-hardening-v2",
+  "entry_count": 2028,
   "entries": [
     {
       "word": "кућа",
@@ -5640,12 +5640,12 @@
     },
     {
       "word": "европејац",
-      "category": "must_accept",
-      "expectedHome": true,
-      "expectedCompetition": true,
-      "expectedReasonCode": "VALID",
-      "rationale": "GENERAL_WORD_CONFIRMED — фаза 3 AI адјудикације: AI адјудикација (Fable 5): потврђена као општа реч [decisions-proper-candidates.json]",
-      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника, фаза 3, 2026-07-09"
+      "category": "must_reject",
+      "expectedHome": false,
+      "expectedCompetition": false,
+      "expectedReasonCode": "REVIEW_REQUIRED",
+      "rationale": "РСЈ 2011 бележи Европејац великим словом, а srLex само као PROPN/Np; нема заједничког читања",
+      "reviewedBy": "Codex (GPT-5), независна ревизија, 2026-07-10"
     },
     {
       "word": "чворак",
@@ -14421,6 +14421,3840 @@
       "expectedReasonCode": "REVIEW_REQUIRED",
       "rationale": "PROPER_NOUN_CONFIRMED — фаза 3 AI адјудикације: AI адјудикација (Fable 5): топоним/презиме/лично име без заједничког читања (srLex Np-only, преглед целе партиције) [decisions-zz-no-signal-rest.json]",
       "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника, фаза 3, 2026-07-09"
+    },
+    {
+      "word": "европа",
+      "category": "must_reject",
+      "expectedHome": false,
+      "expectedCompetition": false,
+      "expectedReasonCode": "REVIEW_REQUIRED",
+      "rationale": "РСЈ 2011 бележи Европа искључиво великим словом као име континента",
+      "reviewedBy": "Codex (GPT-5), независна ревизија, 2026-07-10"
+    },
+    {
+      "word": "хјустон",
+      "category": "must_reject",
+      "expectedHome": false,
+      "expectedCompetition": false,
+      "expectedReasonCode": "REVIEW_REQUIRED",
+      "rationale": "топоним/властито име без потврђеног заједничког читања",
+      "reviewedBy": "Codex (GPT-5), независна ревизија, 2026-07-10"
+    },
+    {
+      "word": "марсовац",
+      "category": "must_reject",
+      "expectedHome": false,
+      "expectedCompetition": false,
+      "expectedReasonCode": "REVIEW_REQUIRED",
+      "rationale": "РСЈ 2011 бележи Марсовац великим словом као замишљеног становника Марса",
+      "reviewedBy": "Codex (GPT-5), независна ревизија, 2026-07-10"
+    },
+    {
+      "word": "медун",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "рогљић",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "бистрица",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "биоска",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: ктетик (придев од имена места) — по политици општа реч",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "округлица",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "међед",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "осијек",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "латинац",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "штаваљ",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "танатос",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "штава",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "квасница",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "попучке",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: ктетик (придев од имена места) — по политици општа реч",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "грамада",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "спартанац",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "забрдица",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "штиглић",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "чубра",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "цветуља",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "црноглавац",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "мургаш",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "гривац",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "подруг",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "букарица",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "брадаш",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "звиздар",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "заскок",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "ливадар",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "јарић",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "магаш",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "усјековање",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "бачевина",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "мастерс",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "лесић",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "рађевина",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "липовац",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "заграђе",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "стењак",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "вилен",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "трокњижје",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "бочар",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "хакан",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "мрмак",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "кошутњак",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "дрводељ",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "солар",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "оточанин",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "шарица",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "стубица",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "комарица",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "криваја",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "ћурчић",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "палија",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "свјетлица",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "мирен",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "присочка",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: ктетик (придев од имена места) — по политици општа реч",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "васкрсеније",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "ресавац",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "тркља",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "сухача",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "рашица",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "ребрача",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "шепак",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "дрљан",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "маскаре",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "богојављење",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "ћорац",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "близнак",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "браница",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "драгушица",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "хиландарац",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "мерхамет",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "јањац",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "памперс",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "јелика",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "крсна",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "жлијебац",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "манила",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "медан",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "доца",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "топика",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "ликовац",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "дрезга",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "прелог",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "голија",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "свињиште",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "марон",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "хладник",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "чимбур",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "рига",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "пигмејац",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "катунар",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "новска",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: ктетик (придев од имена места) — по политици општа реч",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "козодер",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "самсунг",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "бркља",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "поклад",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "крушчић",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "турица",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "јеленчић",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "тутуш",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "балабан",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "ивање",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "органон",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "белобрк",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "журав",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "лопушина",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "аврамовски",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: ктетик (придев од имена места) — по политици општа реч",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "јасик",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "галовран",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "грабик",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "дреновац",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "брезовица",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "кашевар",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "лицитар",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "осредак",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "таково",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "секирача",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "хипарх",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "мерћез",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "стрижило",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "плашће",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "успење",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "богић",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "косаница",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "петокњижје",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "топуско",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: ктетик (придев од имена места) — по политици општа реч",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "ђурђевац",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "ареопаг",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "кавала",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "крагуљац",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "омрчен",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "копчић",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "спитфајер",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "димић",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "вртиглав",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "властелица",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "свесветост",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "козило",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "радосавска",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: ктетик (придев од имена места) — по политици општа реч",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "сретење",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "радуша",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "вашица",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "пресека",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "јошик",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "боровњак",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "богица",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "димчић",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "шавац",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "корман",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "брезовац",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "покорни",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "раден",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "кленак",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "осладић",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "водоплав",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "цинцар",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "мушкиња",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "шупљак",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "слађан",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "турић",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "мирница",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "уторник",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "глоговац",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "бивоље",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "мекинтош",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "вучак",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "цесна",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "ката",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "клепан",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "засеље",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "животић",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "превија",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "коњарник",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "медвеђица",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "тепен",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "пушара",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "брдарица",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "дебеља",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "превалац",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "гочобија",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "арнаутлук",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "помет",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "крајчић",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "дебељача",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "превешт",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "џентри",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "торник",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "рапид",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "грмаш",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "волујац",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "месершмит",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "главосек",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "лончаник",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "овсиште",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "цинцарка",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "маћија",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "богољуб",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "козјак",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "шевролет",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "талија",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "белов",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "величан",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "беља",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "лолита",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "утржен",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "ваведење",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "боран",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "краљевица",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "манча",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "брчак",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "каблар",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "вакуп",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "бувач",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "горница",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "воскресенски",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: ктетик (придев од имена места) — по политици општа реч",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "буковац",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "кукрика",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "вишњевац",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "клиса",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "шушњар",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "шареник",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "грнчара",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "манастирац",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "краков",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "буквић",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "дракон",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "бјелов",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "камењача",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "добрић",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "жежељ",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "брека",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "оборина",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "парта",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "јежевац",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "пухарска",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: ктетик (придев од имена места) — по политици општа реч",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "експлорер",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "лукар",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "бурса",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "гроздан",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "теофанија",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "бјелобрк",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "звездара",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "сикирица",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "перутина",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "репац",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "рибић",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "трешњевац",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "грапа",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "халас",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "медна",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "глама",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "панцер",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "међувршје",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "вијетнамка",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "подгора",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "лугер",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "брестовац",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "рлица",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "тимор",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "ораховац",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "јежевица",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "мобил",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "стрмац",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "минимакс",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "пухача",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "камик",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "кулина",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "ваљар",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "светогорац",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "царевац",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "брчко",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: ктетик (придев од имена места) — по политици општа реч",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "ролекс",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "џепница",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "беласица",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "међувође",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "ганг",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "крушар",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "подина",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "бенин",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "загорка",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "мутница",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "зеленик",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "јапага",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "црквенац",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "шалић",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "габар",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "пригревица",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "законоправило",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "тројанка",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "госпођинка",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "косовица",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "буковик",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "ђинђуша",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "сарторијус",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "кисјелица",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "брадан",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "дубље",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "брага",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "ошава",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "весница",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "липовача",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "крстац",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "сударски",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: ктетик (придев од имена места) — по политици општа реч",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "бакал",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "штрбац",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "рафтер",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "голубиње",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "водан",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "цикот",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "пантократор",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "раља",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "усековање",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "брусник",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "бланк",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "јасење",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "тошиба",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "шлихтер",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "сипуља",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "сефер",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "јаворје",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "костреш",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "кућић",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "волујак",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "кртолица",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "сушак",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "дубац",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "личина",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "нокиа",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "гатић",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "кобиље",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "орашје",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "вртоп",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "гегља",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "бркљача",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "баћица",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "дроца",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "подгорац",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "бренер",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "врбић",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "кунст",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "течић",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "стол",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "голеш",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "ћутило",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "кривача",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "себрат",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "сврдлан",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "степање",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "козличић",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "акрополис",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "поскурице",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "тројанац",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "шушара",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "дупљак",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "прибој",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "јагодњача",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "штулац",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "мравица",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "шаренац",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "вулгата",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "сијамац",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "катрга",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "церовац",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "петровац",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "варда",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "горина",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "лозница",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "берек",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "грудаш",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "веселко",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "керубин",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "метлић",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "боба",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "миљен",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "топлик",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "чубура",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "ћулум",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "лепир",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "пањак",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "ел",
+      "category": "must_reject",
+      "expectedHome": false,
+      "expectedCompetition": false,
+      "expectedReasonCode": "REVIEW_REQUIRED",
+      "rationale": "PROPER_NOUN_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "белеш",
+      "category": "must_reject",
+      "expectedHome": false,
+      "expectedCompetition": false,
+      "expectedReasonCode": "REVIEW_REQUIRED",
+      "rationale": "PROPER_NOUN_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "бах",
+      "category": "must_reject",
+      "expectedHome": false,
+      "expectedCompetition": false,
+      "expectedReasonCode": "REVIEW_REQUIRED",
+      "rationale": "PROPER_NOUN_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "главосјек",
+      "category": "must_reject",
+      "expectedHome": false,
+      "expectedCompetition": false,
+      "expectedReasonCode": "REVIEW_REQUIRED",
+      "rationale": "PROPER_NOUN_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "анђел",
+      "category": "must_reject",
+      "expectedHome": false,
+      "expectedCompetition": false,
+      "expectedReasonCode": "REVIEW_REQUIRED",
+      "rationale": "PROPER_NOUN_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "трешњевак",
+      "category": "must_reject",
+      "expectedHome": false,
+      "expectedCompetition": false,
+      "expectedReasonCode": "REVIEW_REQUIRED",
+      "rationale": "PROPER_NOUN_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "мартин",
+      "category": "must_reject",
+      "expectedHome": false,
+      "expectedCompetition": false,
+      "expectedReasonCode": "REVIEW_REQUIRED",
+      "rationale": "PROPER_NOUN_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "личје",
+      "category": "must_reject",
+      "expectedHome": false,
+      "expectedCompetition": false,
+      "expectedReasonCode": "REVIEW_REQUIRED",
+      "rationale": "PROPER_NOUN_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "розо",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "увор",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "ечка",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: ктетик (придев од имена места) — по политици општа реч",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "паља",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "пежо",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "љеб",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "дуче",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "флип",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "нес",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "гугл",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "шепа",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "наја",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "шпер",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "шиља",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "вапа",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "минт",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "хост",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "алеф",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "сење",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "љуша",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "хаџи",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "дон",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "кик",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "шорт",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "рзав",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "осек",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "ушак",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "омер",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "јања",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "раца",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "сип",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "мрча",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "ћаба",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "гиб",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "удић",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
     }
   ]
 }

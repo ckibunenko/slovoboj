@@ -12,27 +12,27 @@
   "sets": {
     "accepted_competition": {
       "path": "data/lexicon/processed/accepted-competition-v1.txt.gz",
-      "entries": 2333283,
-      "sha256_uncompressed": "a2f96e4ad2b2995df3575587df664d8af77c99fdd3bf7745e66089c1f3cb168c",
-      "sha256_gzip": "20bda6f6d1be9321225ef647b32cd9446d56f76bc600e5d2856e7244a52da978"
+      "entries": 2336301,
+      "sha256_uncompressed": "3ac48b3401bfcd329df6e58b49fcc70739989fd6c7e4e6f330edb972e968da35",
+      "sha256_gzip": "7a73d499eac6c3a022009bfc810cedbfd0ce97ea700b5764821154b515cb1ce8"
     },
     "accepted_home_beta": {
       "path": "data/lexicon/processed/accepted-home-beta-v1.txt.gz",
-      "entries": 2336341,
-      "sha256_uncompressed": "f33697127ada098f6870b8934f0c0439db131eee78bca6569c98772456c23c9a",
-      "sha256_gzip": "141c890ca3805407fc9be8c5f1c3ecd6e8cf1a7563c2c08f5cdc4517857673b9"
+      "entries": 2336301,
+      "sha256_uncompressed": "3ac48b3401bfcd329df6e58b49fcc70739989fd6c7e4e6f330edb972e968da35",
+      "sha256_gzip": "7a73d499eac6c3a022009bfc810cedbfd0ce97ea700b5764821154b515cb1ce8"
     },
     "home_beta_only_delta": {
       "path": "data/lexicon/processed/home-beta-only-forms-v1.txt.gz",
-      "entries": 3058,
-      "sha256_uncompressed": "6f66af2effb7246fddf8112833d227bc092a46561743be5615af4f6d7f085f18",
-      "sha256_gzip": "f4f86117c646231c0025e8deb22e937b5c7278e241e7811e3bd50d808c6edb5c"
+      "entries": 0,
+      "sha256_uncompressed": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "sha256_gzip": "74420f89d2d2a4256b5b578f1c2a01dd2b605f9aca4905db839d008cfd29cac0"
     },
     "review_required_forms": {
       "path": "data/lexicon/processed/review-required-forms-v1.txt.gz",
-      "entries": 18676,
-      "sha256_uncompressed": "bf0aed40601af9173e7d1d71ae0277eb1ee12ddeb6027d668d53d74984fc1b14",
-      "sha256_gzip": "86ae28baf39e1f91d91eb7f858af5c3c8dc7fa48914407ba6fa3768199ac5e59"
+      "entries": 18716,
+      "sha256_uncompressed": "22e4c74bb88f441db8be343a312f32aa82ef5121212db3adcc333a778c1fc920",
+      "sha256_gzip": "10d66d6a152b3f0e455c05b23aa6c29f2fbdcac41c303ca85770580e2dc686bc"
     },
     "vulgar_flagged": {
       "path": "data/lexicon/processed/vulgar-flagged-v1.txt.gz",
@@ -43,18 +43,18 @@
   },
   "counts": {
     "hunspell_generated_forms_total": 2355086,
-    "accepted_competition": 2333283,
-    "accepted_home_beta": 2336341,
-    "excluded_only_from_competition": 3058,
-    "review_required_forms": 18676,
+    "accepted_competition": 2336301,
+    "accepted_home_beta": 2336301,
+    "excluded_only_from_competition": 0,
+    "review_required_forms": 18716,
     "rejected_lemmas": 66202,
     "vulgar_flagged": 69,
-    "ambiguous_lemmas_pending": 425
+    "ambiguous_lemmas_pending": 0
   },
   "homograph_decisions": {
-    "GENERAL_WORD_CONFIRMED": 1681,
-    "PROPER_NOUN_CONFIRMED": 5340,
-    "AMBIGUOUS_NEEDS_REVIEW_default": 425
+    "GENERAL_WORD_CONFIRMED": 2092,
+    "PROPER_NOUN_CONFIRMED": 5354,
+    "AMBIGUOUS_NEEDS_REVIEW_default": 0
   },
   "provenance": "свака одлука је следљива: overrides/*.json (разлог, датум, извор, аутор) + detectedBy поља у review-required-v1.json"
 }

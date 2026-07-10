@@ -9,6 +9,7 @@ reports/homograph-review-v1.html — отвори у browseru, одлучуј д
 reports/homograph-review-decisions-v1.json.
 """
 import html
+import argparse
 import json
 from pathlib import Path
 
@@ -56,6 +57,7 @@ header {{
   backdrop-filter: blur(10px);
 }}
 h1 {{ margin: 0 0 10px; font-size: clamp(1.4rem, 3vw, 2rem); }}
+.lede {{ margin: 0 0 12px; color: var(--muted); max-width: 1050px; line-height: 1.45; }}
 .toolbar {{
   display: grid;
   grid-template-columns: minmax(220px, 1fr) repeat(3, minmax(150px, 210px));
@@ -164,6 +166,11 @@ td.lemma {{ font-size: 1.15rem; font-weight: 900; }}
 <body>
 <header>
   <h1>Ревизија хомографа (општа реч или властито име?)</h1>
+  <p class="lede">За сваку лему изабери <b>реч</b> ако има бар једно
+  стандардно заједничко значење, <b>име</b> ако има само властито читање,
+  или <b>остави</b> ако ниси сигуран. Сигнали су само помоћ, не аутоматска
+  пресуда. Напредак се чува у овом прегледачу. На крају кликни
+  <b>Преузми JSON</b> и пошаљи ми тај фајл.</p>
   <div class="toolbar">
     <label>Претрага
       <input id="search" placeholder="нпр. боја, кипар">
@@ -201,10 +208,10 @@ td.lemma {{ font-size: 1.15rem; font-weight: 900; }}
     <div class="stat"><b id="stat-all">0</b><span>укупно у сету</span></div>
   </section>
   <section class="actions">
-    <button id="accept-suggested">Прихвати све поуздане предлоге (Матица)</button>
     <button id="reset-filters">Очисти филтере</button>
     <button id="reset-decisions">Врати све на „без одлуке”</button>
     <button id="export-json" class="primary">Прикажи JSON за примену</button>
+    <button id="download-json" class="primary">Преузми JSON</button>
   </section>
   <section class="table-wrap">
     <table>
@@ -228,7 +235,8 @@ td.lemma {{ font-size: 1.15rem; font-weight: 900; }}
 </main>
 <script id="review-data" type="application/json">{data}</script>
 <script>
-const STORAGE_KEY = "slovoboj-homograph-decisions-v1";
+const STORAGE_KEY = {storage_key};
+const DOWNLOAD_NAME = {download_name};
 const SKIP = "AMBIGUOUS_NEEDS_REVIEW";
 const LABELS = {{
   GENERAL_WORD_CONFIRMED: "општа реч",
@@ -366,15 +374,6 @@ searchEl.addEventListener("input", render);
 decisionFilter.addEventListener("change", render);
 suggestionFilter.addEventListener("change", render);
 tierFilter.addEventListener("change", render);
-document.getElementById("accept-suggested").addEventListener("click", () => {{
-  data.items.forEach((item) => {{
-    if (item.confidence >= 0.85 && decisions.get(item.lemma) === SKIP) {{
-      decisions.set(item.lemma, item.suggestion);
-    }}
-  }});
-  persist();
-  render();
-}});
 document.getElementById("reset-filters").addEventListener("click", () => {{
   searchEl.value = "";
   decisionFilter.value = "undecided";
@@ -388,6 +387,18 @@ document.getElementById("reset-decisions").addEventListener("click", () => {{
   render();
 }});
 document.getElementById("export-json").addEventListener("click", showExport);
+document.getElementById("download-json").addEventListener("click", () => {{
+  const payload = JSON.stringify(exportDoc(), null, 2) + "\\n";
+  const blob = new Blob([payload], {{type: "application/json;charset=utf-8"}});
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = DOWNLOAD_NAME;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+}});
 document.getElementById("copy-json").addEventListener("click", async () => {{
   const text = document.getElementById("export-text").value || JSON.stringify(exportDoc(), null, 2);
   await navigator.clipboard.writeText(text);
@@ -401,17 +412,34 @@ render();
 
 
 def main():
-    data = json.loads(INPUT.read_text(encoding="utf-8"))
-    if DECISIONS.exists():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--input", type=Path, default=INPUT)
+    parser.add_argument("--decisions", type=Path, default=DECISIONS)
+    parser.add_argument("--output", type=Path, default=OUT)
+    parser.add_argument("--storage-key", default="slovoboj-homograph-decisions-v1")
+    parser.add_argument("--download-name", default="homograph-review-decisions-v1.json")
+    args = parser.parse_args()
+    for attr in ("input", "decisions", "output"):
+        value = getattr(args, attr)
+        if not value.is_absolute():
+            setattr(args, attr, ROOT / value)
+
+    data = json.loads(args.input.read_text(encoding="utf-8"))
+    if args.decisions.exists():
         decided = {
             item["lemma"]: item.get("classification", "AMBIGUOUS_NEEDS_REVIEW")
-            for item in json.loads(DECISIONS.read_text(encoding="utf-8"))["items"]
+            for item in json.loads(args.decisions.read_text(encoding="utf-8"))["items"]
         }
         for item in data["items"]:
             item["decision"] = decided.get(item["lemma"], "AMBIGUOUS_NEEDS_REVIEW")
     payload = html.escape(json.dumps(data, ensure_ascii=False), quote=False)
-    OUT.write_text(HTML_TEMPLATE.format(data=payload), encoding="utf-8")
-    print(f"wrote {OUT.relative_to(ROOT)}")
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(HTML_TEMPLATE.format(
+        data=payload,
+        storage_key=json.dumps(args.storage_key),
+        download_name=json.dumps(args.download_name),
+    ), encoding="utf-8")
+    print(f"wrote {args.output.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

@@ -47,38 +47,51 @@ def main():
 
     decisions = json.loads(args.input.read_text(encoding="utf-8"))["items"]
     overrides = json.loads(OVERRIDES.read_text(encoding="utf-8"))
-    existing = {e["lemma"] for e in overrides["entries"] if e.get("lemma")}
+    existing = {
+        e["lemma"]: e for e in overrides["entries"] if e.get("lemma")
+    }
 
     today = date.today().isoformat()
     added = 0
+    resolved_ambiguous = 0
     skipped_existing = 0
     for d in decisions:
         lemma = d.get("lemma", "")
         classification = d.get("classification", "")
         if classification not in APPLY:
             continue
-        if lemma in existing:
-            skipped_existing += 1
-            continue
         note = str(d.get("note", "")).strip()
-        overrides["entries"].append({
+        reason = DEFAULT_REASON[classification]
+        if note:
+            reason += f"; помоћни сигнал из review стране: {note}"
+        entry = {
             "lemma": lemma,
             "classification": classification,
-            "reason": note or DEFAULT_REASON[classification],
+            "reason": reason,
             "date": today,
             "source": source,
             "author": args.author,
-        })
-        existing.add(lemma)
-        added += 1
+        }
+        previous = existing.get(lemma)
+        if previous:
+            if previous.get("classification") != "AMBIGUOUS_NEEDS_REVIEW":
+                skipped_existing += 1
+                continue
+            previous.update(entry)
+            resolved_ambiguous += 1
+        else:
+            overrides["entries"].append(entry)
+            existing[lemma] = entry
+            added += 1
 
     OVERRIDES.write_text(
         json.dumps(overrides, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8")
-    print(f"додато {added} одлука у {OVERRIDES.relative_to(ROOT)}"
+    print(f"додато {added} одлука, разрешено {resolved_ambiguous} ранијих "
+          f"AMBIGUOUS у {OVERRIDES.relative_to(ROOT)}"
           + (f" (прескочено {skipped_existing} већ одлучених)"
              if skipped_existing else ""))
-    if added:
+    if added or resolved_ambiguous:
         print("следеће: python3 scripts/build_lexicon.py && "
               "python3 scripts/build_lookup_index.py && "
               "python3 scripts/classify_lexicon_status.py")

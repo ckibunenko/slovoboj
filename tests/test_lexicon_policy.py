@@ -48,17 +48,14 @@ class TestLexiconPolicy(unittest.TestCase):
         for w in ("ЈЕБАТИ", "КУРАЦ", "ПИЧКА"):
             self.assertEqual(self.status(w), "vulgar", w)
 
-    def test_home_beta_wider_than_competition(self):
-        # хомографи без одлуке су само у home_beta (competition hardening)
+    def test_home_beta_delta_is_empty_after_full_review(self):
         n = self.con.execute(
             "SELECT COUNT(*) FROM words WHERE status='home_only'").fetchone()[0]
-        self.assertGreater(n, 0)
+        self.assertEqual(n, 0)
 
-    def test_unresolved_homographs_are_beta_only(self):
-        # фаза 3 их свесно оставља AMBIGUOUS (вашингтон/бирмингем су решени
-        # као властита имена и прешли у review)
+    def test_former_unresolved_homographs_are_confirmed(self):
         for w in ("ЦИНЦАР", "ТОРНИК"):
-            self.assertEqual(self.status(w), "home_only", w)
+            self.assertEqual(self.status(w), "ok", w)
 
     def test_confirmed_general_homographs_in_competition(self):
         for w in ("ИЛИ", "ЏЕП", "ЊИВА", "ГРАД", "ЗЕМЉА", "ЛУКА", "ВУК"):

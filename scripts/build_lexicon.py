@@ -43,7 +43,7 @@ from serbian_text import (CYR_LOWER, latin_to_cyrillic_candidates, nfc,  # noqa:
 
 LEXICON_VERSION = "serbian-game-lexicon-v1"
 POLICY_VERSION = "competition-hardening-v2"
-PUBLIC_EDITION = "takmicarski-v1.0"
+PUBLIC_EDITION = "takmicarski-v1.2"
 PUBLIC_EDITION_DATE = "2026-07-10"
 RAW = ROOT / "data" / "lexicon" / "raw"
 PROCESSED = ROOT / "data" / "lexicon" / "processed"
@@ -389,8 +389,8 @@ def main():
             "profile": "strict",
             "label": "Отворени такмичарски речник речи (Slovoboj)",
             "note": ("Јавно име/веха за competition (strict) профил на овом "
-                     "снапшоту, после масовне AI адјудикације хомографа "
-                     "(фаза 3). Није нови технички профил у апликацији — "
+                     "снапшоту, после независне ревизије раније прихваћених "
+                     "хомографа. Није нови технички профил у апликацији — "
                      "strict/competition остаје исти API назив. Историја "
                      "издања: docs/takmicarski-recnik-changelog.md"),
         },

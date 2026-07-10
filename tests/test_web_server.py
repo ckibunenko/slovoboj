@@ -242,12 +242,11 @@ class TestWebServer(unittest.TestCase):
         finally:
             con.close()
 
-    def test_beta_lexicon_accepts_beta_only_word(self):
+    def test_beta_lexicon_accepts_reviewed_former_beta_word(self):
         call("/api/new-game",
              {"preset": "klasik", "playerNames": ["Ана", "Бојан"],
               "seed": 42, "lexiconMode": "beta"})
-        # ЦИНЦАР: хомограф свесно остављен без одлуке у фази 3 адјудикације
-        # → играбилан само у beta режиму (ЧИКАГО је решен као властито име)
+        # ЦИНЦАР је у ручној ревизији преосталих 425 лема потврђен као реч.
         placements = [
             {"row": 7, "col": 4 + i, "letter": ch}
             for i, ch in enumerate("ЦИНЦАР")

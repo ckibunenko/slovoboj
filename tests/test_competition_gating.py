@@ -34,14 +34,10 @@ class TestCompetitionNeverAcceptsUnresolved(unittest.TestCase):
             r = validate_word(w, mode="competition")
             self.assertFalse(r.isValid, w)
 
-    def test_no_beta_only_word_valid_in_competition(self):
+    def test_no_unresolved_beta_only_word_remains(self):
         rows = self.con.execute(
             "SELECT word FROM words WHERE status='home_only' LIMIT 500").fetchall()
-        self.assertGreater(len(rows), 0)
-        for (w,) in rows:
-            r = validate_word(w, mode="competition")
-            self.assertFalse(r.isValid, w)
-            self.assertEqual(r.reasonCode, "REVIEW_REQUIRED", w)
+        self.assertEqual([], rows)
 
     def test_no_vulgar_word_valid_in_competition_even_with_flag(self):
         rows = self.con.execute(
@@ -59,11 +55,11 @@ class TestCompetitionNeverAcceptsUnresolved(unittest.TestCase):
 class TestHomeBetaSemantics(unittest.TestCase):
     """Правило 3: home_beta је шири, али експлицитно означен као beta."""
 
-    def test_beta_only_word_valid_in_home_with_beta_code(self):
-        # цинцар: хомограф свесно остављен без одлуке у фази 3
-        r = validate_word("цинцар", mode="home")
-        self.assertTrue(r.isValid)
-        self.assertEqual(r.reasonCode, "VALID_HOME_BETA_ONLY")
+    def test_former_beta_word_is_plain_valid_after_review(self):
+        for mode in ("home", "competition"):
+            r = validate_word("цинцар", mode=mode)
+            self.assertTrue(r.isValid)
+            self.assertEqual(r.reasonCode, "VALID")
 
     def test_competition_word_valid_in_both_with_plain_code(self):
         for mode in ("home", "competition"):
@@ -102,10 +98,9 @@ class TestHomographPolicy(unittest.TestCase):
             self.assertFalse(validate_word(w, mode="competition").isValid, w)
             self.assertFalse(validate_word(w, mode="home").isValid, w)
 
-    def test_ambiguous_pending(self):
-        # хомографи свесно остављени без одлуке (фаза 3: AMBIGUOUS)
+    def test_former_ambiguous_words_are_confirmed(self):
         for w in ("стол", "цинцар", "торник"):
-            self.assertFalse(validate_word(w, mode="competition").isValid, w)
+            self.assertTrue(validate_word(w, mode="competition").isValid, w)
             self.assertTrue(validate_word(w, mode="home").isValid, w)
 
     def test_general_word_not_blocked_by_toponym_twin(self):

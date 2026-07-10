@@ -17,6 +17,7 @@ GENERAL (must_accept у competition) и PROPER (must_reject свуда) одлу
 Употреба:
     python3 scripts/expand_quality_gate_phase3.py
 """
+import argparse
 import json
 import random
 import sqlite3
@@ -43,9 +44,18 @@ def status_of(con, word):
 
 
 def main():
-    decisions = json.loads(DECISIONS.read_text(encoding="utf-8"))["items"]
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--decisions", type=Path, default=DECISIONS)
+    parser.add_argument("--all", action="store_true",
+                        help="додај све одлуке уместо детерминистичког узорка")
+    parser.add_argument("--reviewed-by", default=REVIEWED_BY)
+    parser.add_argument("--rationale-label", default="фаза 3 AI адјудикације")
+    args = parser.parse_args()
+    decisions_path = args.decisions if args.decisions.is_absolute() \
+        else ROOT / args.decisions
+    decisions = json.loads(decisions_path.read_text(encoding="utf-8"))["items"]
     gate = json.loads(GATE.read_text(encoding="utf-8"))
-    existing_words = {e["word"] for e in gate["entries"]}
+    existing_words = {to_canonical(e["word"]) for e in gate["entries"]}
     con = sqlite3.connect(f"file:{DB}?mode=ro", uri=True)
     rng = random.Random(SEED)
 
@@ -61,8 +71,11 @@ def main():
     skipped_mismatch = 0
     new_entries = []
 
+    general_limit = len(general) if args.all else SAMPLE_GENERAL
+    proper_limit = len(proper) if args.all else SAMPLE_PROPER
+
     for lemma in general:
-        if added_general >= SAMPLE_GENERAL:
+        if added_general >= general_limit:
             break
         word = to_canonical(lemma)
         if word in existing_words:
@@ -76,15 +89,15 @@ def main():
             "expectedHome": True,
             "expectedCompetition": True,
             "expectedReasonCode": "VALID",
-            "rationale": "GENERAL_WORD_CONFIRMED — фаза 3 AI адјудикације: "
+            "rationale": f"GENERAL_WORD_CONFIRMED — {args.rationale_label}: "
                          + notes[lemma][:160],
-            "reviewedBy": REVIEWED_BY,
+            "reviewedBy": args.reviewed_by,
         })
         existing_words.add(word)
         added_general += 1
 
     for lemma in proper:
-        if added_proper >= SAMPLE_PROPER:
+        if added_proper >= proper_limit:
             break
         word = to_canonical(lemma)
         if word in existing_words:
@@ -98,9 +111,9 @@ def main():
             "expectedHome": False,
             "expectedCompetition": False,
             "expectedReasonCode": "REVIEW_REQUIRED",
-            "rationale": "PROPER_NOUN_CONFIRMED — фаза 3 AI адјудикације: "
+            "rationale": f"PROPER_NOUN_CONFIRMED — {args.rationale_label}: "
                          + notes[lemma][:160],
-            "reviewedBy": REVIEWED_BY,
+            "reviewedBy": args.reviewed_by,
         })
         existing_words.add(word)
         added_proper += 1

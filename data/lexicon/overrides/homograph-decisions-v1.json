@@ -652,27 +652,27 @@
     },
     {
       "lemma": "стол",
-      "classification": "AMBIGUOUS_NEEDS_REVIEW",
-      "reason": "архаизам/кроатизам за 'сто/престо' — потребна лексикографска одлука о регистру",
-      "date": "2026-07-04",
-      "source": "ручна ревизија — одлука одложена",
-      "author": "Claude (Fable 5), одобрио Aleksandar"
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
     },
     {
       "lemma": "дон",
-      "classification": "AMBIGUOUS_NEEDS_REVIEW",
-      "reason": "страна титула/речца — нејасан статус самосталне речи",
-      "date": "2026-07-04",
-      "source": "ручна ревизија — одлука одложена",
-      "author": "Claude (Fable 5), одобрио Aleksandar"
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
     },
     {
       "lemma": "мартин",
-      "classification": "AMBIGUOUS_NEEDS_REVIEW",
-      "reason": "претежно лично име; наводна општа употреба (птица) није потврђена у стандардним изворима",
-      "date": "2026-07-04",
-      "source": "ручна ревизија — одлука одложена",
-      "author": "Claude (Fable 5), одобрио Aleksandar"
+      "classification": "PROPER_NOUN_CONFIRMED",
+      "reason": "потврђено властито име у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
     },
     {
       "lemma": "добра",
@@ -1588,11 +1588,11 @@
     },
     {
       "lemma": "европа",
-      "classification": "GENERAL_WORD_CONFIRMED",
-      "reason": "ручна ревизија (спољни LLM пролаз, скуп 221-1000): обична реч",
-      "date": "2026-07-09",
-      "source": "ревизија хомографа, homograph-review-decisions-v1",
-      "author": "Claude (Fable 5), одобрио Aleksandar"
+      "classification": "PROPER_NOUN_CONFIRMED",
+      "reason": "РСЈ 2011 бележи Европа искључиво великим словом као име континента; мала Hunspell лема нема заједничко читање",
+      "date": "2026-07-10",
+      "source": "независна ревизија strict речника; РСЈ 2011, одредница Европа; Hunspell sr.dic",
+      "author": "Codex (GPT-5), независна ревизија по налогу Aleksandra"
     },
     {
       "lemma": "економија",
@@ -2180,11 +2180,11 @@
     },
     {
       "lemma": "хјустон",
-      "classification": "GENERAL_WORD_CONFIRMED",
-      "reason": "ручна ревизија (спољни LLM пролаз, скуп 221-1000): обична реч",
-      "date": "2026-07-09",
-      "source": "ревизија хомографа, homograph-review-decisions-v1",
-      "author": "Claude (Fable 5), одобрио Aleksandar"
+      "classification": "PROPER_NOUN_CONFIRMED",
+      "reason": "Хјустон је топоним/властито име; у РСЈ нема заједничке одреднице, а Hunspell поред погрешне мале леме има Titlecase записе",
+      "date": "2026-07-10",
+      "source": "независна ревизија strict речника; РСЈ 2011; Hunspell sr.dic",
+      "author": "Codex (GPT-5), независна ревизија по налогу Aleksandra"
     },
     {
       "lemma": "удовице",
@@ -4420,11 +4420,11 @@
     },
     {
       "lemma": "марсовац",
-      "classification": "GENERAL_WORD_CONFIRMED",
-      "reason": "ручна ревизија (спољни LLM пролаз, скуп 221-1000): обична реч",
-      "date": "2026-07-09",
-      "source": "ревизија хомографа, homograph-review-decisions-v1",
-      "author": "Claude (Fable 5), одобрио Aleksandar"
+      "classification": "PROPER_NOUN_CONFIRMED",
+      "reason": "РСЈ 2011 даје искључиво Марсовац великим словом: замишљени становник Марса; нема потврђеног заједничког читања",
+      "date": "2026-07-10",
+      "source": "независна ревизија strict речника; РСЈ 2011, одредница Марсовац; Hunspell sr.dic",
+      "author": "Codex (GPT-5), независна ревизија по налогу Aleksandra"
     },
     {
       "lemma": "вали",
@@ -14916,11 +14916,11 @@
     },
     {
       "lemma": "европејац",
-      "classification": "GENERAL_WORD_CONFIRMED",
-      "reason": "AI адјудикација (Fable 5): потврђена као општа реч [decisions-proper-candidates.json]",
+      "classification": "PROPER_NOUN_CONFIRMED",
+      "reason": "РСЈ 2011 даје Европејац великим словом (Европљанин; онај који се понаша као Европљанин), а srLex има само PROPN/Np читање",
       "date": "2026-07-10",
-      "source": "AI адјудикација фазе 3, phase3-adjudication-decisions-v1.json",
-      "author": "Claude (Fable 5) — AI адјудикација по одлуци корисника (фаза 3)"
+      "source": "независна ревизија strict речника; РСЈ 2011, одредница Европејац; srLex Np-only; Hunspell sr.dic",
+      "author": "Codex (GPT-5), независна ревизија по налогу Aleksandra"
     },
     {
       "lemma": "лилипутанац",
@@ -56193,6 +56193,3382 @@
       "date": "2026-07-10",
       "source": "AI адјудикација фазе 3, phase3-adjudication-decisions-v1.json",
       "author": "Claude (Fable 5) — AI адјудикација по одлуци корисника (фаза 3)"
+    },
+    {
+      "lemma": "боба",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "ел",
+      "classification": "PROPER_NOUN_CONFIRMED",
+      "reason": "потврђено властито име у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "ката",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "лика",
+      "classification": "PROPER_NOUN_CONFIRMED",
+      "reason": "потврђено властито име у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "личје",
+      "classification": "PROPER_NOUN_CONFIRMED",
+      "reason": "потврђено властито име у ревизији хомографа; помоћни сигнал из review стране: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "доца",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "дубље",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "белеш",
+      "classification": "PROPER_NOUN_CONFIRMED",
+      "reason": "потврђено властито име у ревизији хомографа; помоћни сигнал из review стране: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "анђел",
+      "classification": "PROPER_NOUN_CONFIRMED",
+      "reason": "потврђено властито име у ревизији хомографа; помоћни сигнал из review стране: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "лена",
+      "classification": "PROPER_NOUN_CONFIRMED",
+      "reason": "потврђено властито име у ревизији хомографа; помоћни сигнал из review стране: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "мастерс",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "ганг",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "бах",
+      "classification": "PROPER_NOUN_CONFIRMED",
+      "reason": "потврђено властито име у ревизији хомографа; помоћни сигнал из review стране: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "јањац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "буковац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "латинац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "ликовац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "липовац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "оточанин",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "царевац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "церовац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "јежевац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "брезовац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "вишњевац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "глоговац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "дреновац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "тројанац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "брестовац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "манастирац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "јасик",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "грабик",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "заскок",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "крстац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "стењак",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "топлик",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "штаваљ",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "шушњар",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "брусник",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "главосек",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "коњарник",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "главосјек",
+      "classification": "PROPER_NOUN_CONFIRMED",
+      "reason": "потврђено властито име у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "трешњевак",
+      "classification": "PROPER_NOUN_CONFIRMED",
+      "reason": "потврђено властито име у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "шиља",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "белов",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "бурса",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "дроца",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "тимор",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "цикот",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "бјелов",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "голија",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "дракон",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "прибој",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "топика",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "ћурчић",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "грнчара",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "загорка",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "криваја",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "цветуља",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "звездара",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "камењача",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "пантократор",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "вашица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "мутница",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "стубица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "бистрица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "забрдица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "косовица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "јежевица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "брезовица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "пригревица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "јасење",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "међувође",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "међувршје",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "раља",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "рзав",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "рига",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "јања",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "вилен",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "водан",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "журав",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "ивање",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "рлица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "турић",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "штава",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "горина",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "добрић",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "кулина",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "манила",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "рашица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "слађан",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "стрмац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "сухача",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "торник",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "турица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "гроздан",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "зеленик",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "костреш",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "кривача",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "лозница",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "мирница",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "превија",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "брдарица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "бјелобрк",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "дебељача",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "косаница",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "петровац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "подгорац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "ђурђевац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "драгушица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "трешњевац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "кунст",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "репац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "сушак",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "крагуљац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "брчак",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "ваљар",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "каблар",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "лицитар",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "хладник",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "боровњак",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "кошутњак",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "увор",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "удић",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "ћаба",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "богић",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "брека",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "бркља",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "бувач",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "гатић",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "димић",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "жежељ",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "кућић",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "лесић",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "марон",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "медун",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "рибић",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "тркља",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "тутуш",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "халас",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "шалић",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "брадан",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "бренер",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "буквић",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "димчић",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "дрезга",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "копчић",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "палија",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "пухача",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "пушара",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "рогљић",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "јелика",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "џентри",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "животић",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "крајчић",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "ребрача",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "галовран",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "гочобија",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "рађевина",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "тројанка",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "богица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "браница",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "горница",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "букарица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "кртолица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "свјетлица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "успење",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "ћутило",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "кик",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "нес",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "хаџи",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "буковик",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "госпођинка",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "сење",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "тепен",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "цинцар",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "властелица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "мирен",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "величан",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "дубац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "ресавац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "наја",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "раца",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "цинцарка",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "весница",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "орашје",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "заграђе",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "овсиште",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "јаворје",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "сип",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "мрча",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "розо",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "ушак",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "љуша",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "бенин",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "клиса",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "крсна",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "медан",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "медна",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "миљен",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "мобил",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "ошава",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "шепак",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "јошик",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "засеље",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "кобиље",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "плашће",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "маскаре",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "подгора",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "беласица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "подруг",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "арнаутлук",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "омер",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "личина",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "поклад",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "талија",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "вулгата",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "шарица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "сретење",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "ваведење",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "усековање",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "бланк",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "покорни",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "раден",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "близнак",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "катунар",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "ливадар",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "баћица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "клепан",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "омрчен",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "сијамац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "пигмејац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "спартанац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "светогорац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "хиландарац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "црноглавац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "шареник",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "шепа",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "међед",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "јарић",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "лолита",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "рафтер",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "богољуб",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "козодер",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "крушчић",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "мушкиња",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "шлихтер",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "штиглић",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "липовача",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "мекинтош",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "јеленчић",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "експлорер",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "веселко",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "љеб",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "беља",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "вапа",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "паља",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "шорт",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "берек",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "боран",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "бочар",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "брага",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "брчко",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: ктетик (придев од имена места) — по политици општа реч",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "вакуп",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "варда",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "врбић",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "вртоп",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "вучак",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "габар",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "гегља",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "глама",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "голеш",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "грапа",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "дрљан",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "камик",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "лукар",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "магаш",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "манча",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "парта",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "пањак",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "сефер",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "течић",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "хакан",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "чубра",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "шавац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "бивоље",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "брадаш",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "гривац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "грудаш",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "дебеља",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "кавала",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "катрга",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "кленак",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "козило",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "козјак",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "корман",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "краков",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "крушар",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "маћија",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "мерћез",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "метлић",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "мургаш",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "осијек",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "подина",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "прелог",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "радуша",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "себрат",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "сипуља",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "таково",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "утржен",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "чубура",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "штрбац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "штулац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "шупљак",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "шушара",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "јапага",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "белобрк",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "волујак",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "волујац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "грамада",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "дрводељ",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "звиздар",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "кашевар",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "мравица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "осладић",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "осредак",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "попучке",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: ктетик (придев од имена места) — по политици општа реч",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "превешт",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "пресека",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "сврдлан",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "степање",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "топуско",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: ктетик (придев од имена места) — по политици општа реч",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "ђинђуша",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "џепница",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "бачевина",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "водоплав",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "вртиглав",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "голубиње",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "жлијебац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "козличић",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "комарица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "лончаник",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "ораховац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "перутина",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "превалац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "свињиште",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "секирача",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "сикирица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "стрижило",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "црквенац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "краљевица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "медвеђица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "округлица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "поскурице",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "ечка",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: ктетик (придев од имена места) — по политици општа реч",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "биоска",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: ктетик (придев од имена места) — по политици општа реч",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "новска",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: ктетик (придев од имена места) — по политици општа реч",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "присочка",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: ктетик (придев од имена места) — по политици општа реч",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "пухарска",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: ктетик (придев од имена места) — по политици општа реч",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "сударски",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: ктетик (придев од имена места) — по политици општа реч",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "аврамовски",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: ктетик (придев од имена места) — по политици општа реч",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "радосавска",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: ктетик (придев од имена места) — по политици општа реч",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "воскресенски",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: ктетик (придев од имена места) — по политици општа реч",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "гиб",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "гугл",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "минт",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "хост",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "мрмак",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "ћорац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "шаренац",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "осек",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "шпер",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "солар",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "дупљак",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "ареопаг",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "самсунг",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "уторник",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "пежо",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "бакал",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "грмаш",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "лепир",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "лугер",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "помет",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "рапид",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "цесна",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "ћулум",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "панцер",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "ролекс",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "тошиба",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "хипарх",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "чимбур",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "балабан",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "бркљача",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "керубин",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "кукрика",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "оборина",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "органон",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "памперс",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "танатос",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "лопушина",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "мерхамет",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "минимакс",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "шевролет",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "акрополис",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "месершмит",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "спитфајер",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "теофанија",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "јагодњача",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "вијетнамка",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "сарторијус",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "квасница",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "кисјелица",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "нокиа",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "трокњижје",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "петокњижје",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "усјековање",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "богојављење",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "васкрсеније",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "законоправило",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "дуче",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "свесветост",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "алеф",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
+    },
+    {
+      "lemma": "флип",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "date": "2026-07-10",
+      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
+      "author": "Aleksandar — ručna leksikografska odluka"
     }
   ]
 }
