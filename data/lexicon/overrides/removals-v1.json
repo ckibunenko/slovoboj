@@ -2762,14 +2762,6 @@
       "author": "Claude (Sonnet 5), одобрио Aleksandar"
     },
     {
-      "word": "ЧЕТ",
-      "reason": "ручна ревизија кратких речи (2-3 слова): изведени фрагментарни облик без самосталне вредности",
-      "date": "2026-07-06",
-      "source": "ручна ревизија кратких речи (2-3 слова), short-word-decisions-v1",
-      "type": "remove_word_to_review",
-      "author": "Claude (Sonnet 5), одобрио Aleksandar"
-    },
-    {
       "word": "ЧИЖ",
       "reason": "ручна ревизија кратких речи (2-3 слова): изведени фрагментарни облик без самосталне вредности",
       "date": "2026-07-06",
@@ -7874,14 +7866,6 @@
       "author": "Codex, одобрио Aleksandar"
     },
     {
-      "word": "БАЋА",
-      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
-      "date": "2026-07-06",
-      "source": "строга ревизија четворословних речи, length4-decisions-v1",
-      "type": "remove_word_to_review",
-      "author": "Codex, одобрио Aleksandar"
-    },
-    {
       "word": "БАЋЕ",
       "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
       "date": "2026-07-06",
@@ -8722,14 +8706,6 @@
       "author": "Codex, одобрио Aleksandar"
     },
     {
-      "word": "КЛИР",
-      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
-      "date": "2026-07-06",
-      "source": "строга ревизија четворословних речи, length4-decisions-v1",
-      "type": "remove_word_to_review",
-      "author": "Codex, одобрио Aleksandar"
-    },
-    {
       "word": "КЛОР",
       "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
       "date": "2026-07-06",
@@ -9339,14 +9315,6 @@
     },
     {
       "word": "РЕЈВ",
-      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
-      "date": "2026-07-06",
-      "source": "строга ревизија четворословних речи, length4-decisions-v1",
-      "type": "remove_word_to_review",
-      "author": "Codex, одобрио Aleksandar"
-    },
-    {
-      "word": "РЕГЕ",
       "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
       "date": "2026-07-06",
       "source": "строга ревизија четворословних речи, length4-decisions-v1",
@@ -10090,14 +10058,6 @@
       "author": "Codex, одобрио Aleksandar"
     },
     {
-      "word": "ФЛИС",
-      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
-      "date": "2026-07-06",
-      "source": "строга ревизија четворословних речи, length4-decisions-v1",
-      "type": "remove_word_to_review",
-      "author": "Codex, одобрио Aleksandar"
-    },
-    {
       "word": "ФЛОП",
       "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
       "date": "2026-07-06",
@@ -10450,14 +10410,6 @@
       "author": "Codex, одобрио Aleksandar"
     },
     {
-      "word": "ЧАУШ",
-      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
-      "date": "2026-07-06",
-      "source": "строга ревизија четворословних речи, length4-decisions-v1",
-      "type": "remove_word_to_review",
-      "author": "Codex, одобрио Aleksandar"
-    },
-    {
       "word": "ЧИБЕ",
       "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
       "date": "2026-07-06",
@@ -10642,14 +10594,6 @@
       "author": "Codex, одобрио Aleksandar"
     },
     {
-      "word": "ШОТА",
-      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
-      "date": "2026-07-06",
-      "source": "строга ревизија четворословних речи, length4-decisions-v1",
-      "type": "remove_word_to_review",
-      "author": "Codex, одобрио Aleksandar"
-    },
-    {
       "word": "ШОТЕ",
       "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
       "date": "2026-07-06",
@@ -10715,22 +10659,6 @@
     },
     {
       "word": "ШТЕП",
-      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
-      "date": "2026-07-06",
-      "source": "строга ревизија четворословних речи, length4-decisions-v1",
-      "type": "remove_word_to_review",
-      "author": "Codex, одобрио Aleksandar"
-    },
-    {
-      "word": "ШТИР",
-      "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
-      "date": "2026-07-06",
-      "source": "строга ревизија четворословних речи, length4-decisions-v1",
-      "type": "remove_word_to_review",
-      "author": "Codex, одобрио Aleksandar"
-    },
-    {
-      "word": "ШУБА",
       "reason": "строга ревизија четворословних речи: unreviewed_ok_no_frequency; Matica RSJ 2011 OCR: нема погодак за облик ни изворне леме; нема фреквенцијски сигнал; блокира се до ручне потврде",
       "date": "2026-07-06",
       "source": "строга ревизија четворословних речи, length4-decisions-v1",
@@ -10880,6 +10808,230 @@
       "source": "AI адјудикација фазе 3, clean-excluded-review (srLex Y таг)",
       "type": "remove_lemma_to_review",
       "author": "Claude (Fable 5) — AI адјудикација по одлуци корисника"
+    },
+    {
+      "lemma": "балинт",
+      "reason": "лично име (мађарско), нема заједничког читања; srLex Np-only таг, без Матица одреднице",
+      "date": "2026-07-10",
+      "source": "clean-excluded ревизија (srLex Np-only чисте леме), clean-excluded-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "lemma": "миранда",
+      "reason": "лично име, нема заједничког читања у стандардном српском; srLex Np-only таг, без Матица одреднице",
+      "date": "2026-07-10",
+      "source": "clean-excluded ревизија (srLex Np-only чисте леме), clean-excluded-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "lemma": "јунаковић",
+      "reason": "презиме, нема заједничког читања; srLex Np-only таг, без Матица одреднице",
+      "date": "2026-07-10",
+      "source": "clean-excluded ревизија (srLex Np-only чисте леме), clean-excluded-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "lemma": "хер",
+      "reason": "нем. Herr — није српска реч; srLex Np-only таг, без Матица одреднице",
+      "date": "2026-07-10",
+      "source": "clean-excluded ревизија (srLex Np-only чисте леме), clean-excluded-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "lemma": "спрингер",
+      "reason": "презиме/издавач; раса шпрингер постоји само уз 'шпанијел'; srLex Np-only таг, без Матица одреднице",
+      "date": "2026-07-10",
+      "source": "clean-excluded ревизија (srLex Np-only чисте леме), clean-excluded-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "lemma": "шпрингер",
+      "reason": "исто као спрингер; srLex Np-only таг, без Матица одреднице",
+      "date": "2026-07-10",
+      "source": "clean-excluded ревизија (srLex Np-only чисте леме), clean-excluded-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "lemma": "требевић",
+      "reason": "планина, недвосмислен ороним; srLex Np-only таг, без Матица одреднице",
+      "date": "2026-07-10",
+      "source": "clean-excluded ревизија (srLex Np-only чисте леме), clean-excluded-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "lemma": "фак",
+      "reason": "вулгарни англицизам ван стандарда; srLex Np-only таг, без Матица одреднице",
+      "date": "2026-07-10",
+      "source": "clean-excluded ревизија (srLex Np-only чисте леме), clean-excluded-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "lemma": "цуки",
+      "reason": "надимак/не-реч; srLex Np-only таг, без Матица одреднице",
+      "date": "2026-07-10",
+      "source": "clean-excluded ревизија (srLex Np-only чисте леме), clean-excluded-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "lemma": "камински",
+      "reason": "презиме (пољско); srLex Np-only таг, без Матица одреднице",
+      "date": "2026-07-10",
+      "source": "clean-excluded ревизија (srLex Np-only чисте леме), clean-excluded-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "lemma": "каменски",
+      "reason": "презиме; стандардни придев је камени; srLex Np-only таг, без Матица одреднице",
+      "date": "2026-07-10",
+      "source": "clean-excluded ревизија (srLex Np-only чисте леме), clean-excluded-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "lemma": "семен",
+      "reason": "руско лично име; није српска реч (семе/семен- је основа, не реч); srLex Np-only таг, без Матица одреднице",
+      "date": "2026-07-10",
+      "source": "clean-excluded ревизија (srLex Np-only чисте леме), clean-excluded-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "lemma": "карон",
+      "reason": "властито име (Харон је Х-); srLex Np-only таг, без Матица одреднице",
+      "date": "2026-07-10",
+      "source": "clean-excluded ревизија (srLex Np-only чисте леме), clean-excluded-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "lemma": "амаро",
+      "reason": "италијанско пиће/име — није одомаћено; srLex Np-only таг, без Матица одреднице",
+      "date": "2026-07-10",
+      "source": "clean-excluded ревизија (srLex Np-only чисте леме), clean-excluded-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "lemma": "леван",
+      "reason": "грузијско лично име; srLex Np-only таг, без Матица одреднице",
+      "date": "2026-07-10",
+      "source": "clean-excluded ревизија (srLex Np-only чисте леме), clean-excluded-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "lemma": "сутла",
+      "reason": "река, недвосмислен хидроним; srLex Np-only таг, без Матица одреднице",
+      "date": "2026-07-10",
+      "source": "clean-excluded ревизија (srLex Np-only чисте леме), clean-excluded-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "lemma": "лоц",
+      "reason": "не-реч/презиме; srLex Np-only таг, без Матица одреднице",
+      "date": "2026-07-10",
+      "source": "clean-excluded ревизија (srLex Np-only чисте леме), clean-excluded-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "lemma": "угљан",
+      "reason": "острво, недвосмислен топоним; srLex Np-only таг, без Матица одреднице",
+      "date": "2026-07-10",
+      "source": "clean-excluded ревизија (srLex Np-only чисте леме), clean-excluded-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "lemma": "шолта",
+      "reason": "острво, недвосмислен топоним; srLex Np-only таг, без Матица одреднице",
+      "date": "2026-07-10",
+      "source": "clean-excluded ревизија (srLex Np-only чисте леме), clean-excluded-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "lemma": "лиз",
+      "reason": "енгл. име/не-реч; srLex Np-only таг, без Матица одреднице",
+      "date": "2026-07-10",
+      "source": "clean-excluded ревизија (srLex Np-only чисте леме), clean-excluded-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "lemma": "сајонара",
+      "reason": "јапански поздрав, није одомаћен; srLex Np-only таг, без Матица одреднице",
+      "date": "2026-07-10",
+      "source": "clean-excluded ревизија (srLex Np-only чисте леме), clean-excluded-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "lemma": "мартинела",
+      "reason": "лично име; srLex Np-only таг, без Матица одреднице",
+      "date": "2026-07-10",
+      "source": "clean-excluded ревизија (srLex Np-only чисте леме), clean-excluded-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "lemma": "небахат",
+      "reason": "турско лично име; srLex Np-only таг, без Матица одреднице",
+      "date": "2026-07-10",
+      "source": "clean-excluded ревизија (srLex Np-only чисте леме), clean-excluded-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "lemma": "канђи",
+      "reason": "јап. писмо канџи у другој транслитерацији — није одомаћено; srLex Np-only таг, без Матица одреднице",
+      "date": "2026-07-10",
+      "source": "clean-excluded ревизија (srLex Np-only чисте леме), clean-excluded-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "lemma": "чиово",
+      "reason": "острво, недвосмислен топоним; srLex Np-only таг, без Матица одреднице",
+      "date": "2026-07-10",
+      "source": "clean-excluded ревизија (srLex Np-only чисте леме), clean-excluded-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "lemma": "маковски",
+      "reason": "презиме; srLex Np-only таг, без Матица одреднице",
+      "date": "2026-07-10",
+      "source": "clean-excluded ревизија (srLex Np-only чисте леме), clean-excluded-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "lemma": "тинеа",
+      "reason": "лат. tinea — није српска реч; srLex Np-only таг, без Матица одреднице",
+      "date": "2026-07-10",
+      "source": "clean-excluded ревизија (srLex Np-only чисте леме), clean-excluded-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "lemma": "флак",
+      "reason": "нем. Flak/презиме — није српска реч; srLex Np-only таг, без Матица одреднице",
+      "date": "2026-07-10",
+      "source": "clean-excluded ревизија (srLex Np-only чисте леме), clean-excluded-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
     }
   ]
 }

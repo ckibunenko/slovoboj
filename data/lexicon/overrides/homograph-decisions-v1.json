@@ -56276,11 +56276,11 @@
     },
     {
       "lemma": "мастерс",
-      "classification": "GENERAL_WORD_CONFIRMED",
-      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "classification": "PROPER_NOUN_CONFIRMED",
+      "reason": "назив турнира (Masters); није одомаћена заједничка реч",
       "date": "2026-07-10",
-      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
-      "author": "Aleksandar — ručna leksikografska odluka"
+      "source": "циљана ре-ревизија v1.2 пресуда (spot-check налаз), издање v1.4",
+      "author": "Claude (Fable 5) — циљана ре-ревизија v1.2 пресуда, одобрио Aleksandar (v1.4)"
     },
     {
       "lemma": "ганг",
@@ -56564,11 +56564,11 @@
     },
     {
       "lemma": "тимор",
-      "classification": "GENERAL_WORD_CONFIRMED",
-      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "classification": "PROPER_NOUN_CONFIRMED",
+      "reason": "острво/држава Тимор; нема потврдивог заједничког читања у РМС",
       "date": "2026-07-10",
-      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
-      "author": "Aleksandar — ručna leksikografska odluka"
+      "source": "циљана ре-ревизија v1.2 пресуда (spot-check налаз), издање v1.4",
+      "author": "Claude (Fable 5) — циљана ре-ревизија v1.2 пресуда, одобрио Aleksandar (v1.4)"
     },
     {
       "lemma": "цикот",
@@ -56788,19 +56788,19 @@
     },
     {
       "lemma": "рзав",
-      "classification": "GENERAL_WORD_CONFIRMED",
-      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "classification": "PROPER_NOUN_CONFIRMED",
+      "reason": "река Рзав; придев 'рзав' није стандардан",
       "date": "2026-07-10",
-      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
-      "author": "Aleksandar — ručna leksikografska odluka"
+      "source": "циљана ре-ревизија v1.2 пресуда (spot-check налаз), издање v1.4",
+      "author": "Claude (Fable 5) — циљана ре-ревизија v1.2 пресуда, одобрио Aleksandar (v1.4)"
     },
     {
       "lemma": "рига",
-      "classification": "GENERAL_WORD_CONFIRMED",
-      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "classification": "PROPER_NOUN_CONFIRMED",
+      "reason": "град Рига; облик РИГА свакако преживљава као 3.л. глагола ригати",
       "date": "2026-07-10",
-      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
-      "author": "Aleksandar — ručna leksikografska odluka"
+      "source": "циљана ре-ревизија v1.2 пресуда (spot-check налаз), издање v1.4",
+      "author": "Claude (Fable 5) — циљана ре-ревизија v1.2 пресуда, одобрио Aleksandar (v1.4)"
     },
     {
       "lemma": "јања",
@@ -57540,11 +57540,11 @@
     },
     {
       "lemma": "нес",
-      "classification": "GENERAL_WORD_CONFIRMED",
-      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
+      "classification": "PROPER_NOUN_CONFIRMED",
+      "reason": "фрагмент (нес-кафа); није самостална реч",
       "date": "2026-07-10",
-      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
-      "author": "Aleksandar — ručna leksikografska odluka"
+      "source": "циљана ре-ревизија v1.2 пресуда (spot-check налаз), издање v1.4",
+      "author": "Claude (Fable 5) — циљана ре-ревизија v1.2 пресуда, одобрио Aleksandar (v1.4)"
     },
     {
       "lemma": "хаџи",
@@ -57764,11 +57764,11 @@
     },
     {
       "lemma": "медан",
-      "classification": "GENERAL_WORD_CONFIRMED",
-      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "classification": "PROPER_NOUN_CONFIRMED",
+      "reason": "град Медан/име; придев 'медан' није стандардан (меден јесте)",
       "date": "2026-07-10",
-      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
-      "author": "Aleksandar — ručna leksikografska odluka"
+      "source": "циљана ре-ревизија v1.2 пресуда (spot-check налаз), издање v1.4",
+      "author": "Claude (Fable 5) — циљана ре-ревизија v1.2 пресуда, одобрио Aleksandar (v1.4)"
     },
     {
       "lemma": "медна",
@@ -57884,11 +57884,11 @@
     },
     {
       "lemma": "омер",
-      "classification": "GENERAL_WORD_CONFIRMED",
-      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: токен постоји у референтном тексту Матице (слабији сигнал)",
+      "classification": "PROPER_NOUN_CONFIRMED",
+      "reason": "лично име; библијска мера 'омер' није одомаћена у стандарду",
       "date": "2026-07-10",
-      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
-      "author": "Aleksandar — ručna leksikografska odluka"
+      "source": "циљана ре-ревизија v1.2 пресуда (spot-check налаз), издање v1.4",
+      "author": "Claude (Fable 5) — циљана ре-ревизија v1.2 пресуда, одобрио Aleksandar (v1.4)"
     },
     {
       "lemma": "личина",
@@ -58404,11 +58404,11 @@
     },
     {
       "lemma": "манча",
-      "classification": "GENERAL_WORD_CONFIRMED",
-      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "classification": "PROPER_NOUN_CONFIRMED",
+      "reason": "властито име (Манча/La Mancha); нема потврдивог заједничког читања",
       "date": "2026-07-10",
-      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
-      "author": "Aleksandar — ručna leksikografska odluka"
+      "source": "циљана ре-ревизија v1.2 пресуда (spot-check налаз), издање v1.4",
+      "author": "Claude (Fable 5) — циљана ре-ревизија v1.2 пресуда, одобрио Aleksandar (v1.4)"
     },
     {
       "lemma": "парта",
@@ -58508,11 +58508,11 @@
     },
     {
       "lemma": "кавала",
-      "classification": "GENERAL_WORD_CONFIRMED",
-      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "classification": "PROPER_NOUN_CONFIRMED",
+      "reason": "град Кавала; инструмент је кавал (м.), облик КАВАЛА преживљава као генитив",
       "date": "2026-07-10",
-      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
-      "author": "Aleksandar — ručna leksikografska odluka"
+      "source": "циљана ре-ревизија v1.2 пресуда (spot-check налаз), издање v1.4",
+      "author": "Claude (Fable 5) — циљана ре-ревизија v1.2 пресуда, одобрио Aleksandar (v1.4)"
     },
     {
       "lemma": "катрга",
@@ -58556,11 +58556,11 @@
     },
     {
       "lemma": "краков",
-      "classification": "GENERAL_WORD_CONFIRMED",
-      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "classification": "PROPER_NOUN_CONFIRMED",
+      "reason": "град Краков; нема заједничког читања",
       "date": "2026-07-10",
-      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
-      "author": "Aleksandar — ručna leksikografska odluka"
+      "source": "циљана ре-ревизија v1.2 пресуда (spot-check налаз), издање v1.4",
+      "author": "Claude (Fable 5) — циљана ре-ревизија v1.2 пресуда, одобрио Aleksandar (v1.4)"
     },
     {
       "lemma": "крушар",
@@ -58652,11 +58652,11 @@
     },
     {
       "lemma": "таково",
-      "classification": "GENERAL_WORD_CONFIRMED",
-      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "classification": "PROPER_NOUN_CONFIRMED",
+      "reason": "место Таково (и бренд); нема заједничког читања",
       "date": "2026-07-10",
-      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
-      "author": "Aleksandar — ručna leksikografska odluka"
+      "source": "циљана ре-ревизија v1.2 пресуда (spot-check налаз), издање v1.4",
+      "author": "Claude (Fable 5) — циљана ре-ревизија v1.2 пресуда, одобрио Aleksandar (v1.4)"
     },
     {
       "lemma": "утржен",
@@ -58756,11 +58756,11 @@
     },
     {
       "lemma": "звиздар",
-      "classification": "GENERAL_WORD_CONFIRMED",
-      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "classification": "PROPER_NOUN_CONFIRMED",
+      "reason": "место Звиздар; 'звиздар' није потврдива заједничка реч",
       "date": "2026-07-10",
-      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
-      "author": "Aleksandar — ručna leksikografska odluka"
+      "source": "циљана ре-ревизија v1.2 пресуда (spot-check налаз), издање v1.4",
+      "author": "Claude (Fable 5) — циљана ре-ревизија v1.2 пресуда, одобрио Aleksandar (v1.4)"
     },
     {
       "lemma": "кашевар",
@@ -59036,11 +59036,11 @@
     },
     {
       "lemma": "новска",
-      "classification": "GENERAL_WORD_CONFIRMED",
-      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: ктетик (придев од имена места) — по политици општа реч",
+      "classification": "PROPER_NOUN_CONFIRMED",
+      "reason": "град Новска; стандардни ктетик би био 'новски' који није потврђен",
       "date": "2026-07-10",
-      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
-      "author": "Aleksandar — ručna leksikografska odluka"
+      "source": "циљана ре-ревизија v1.2 пресуда (spot-check налаз), издање v1.4",
+      "author": "Claude (Fable 5) — циљана ре-ревизија v1.2 пресуда, одобрио Aleksandar (v1.4)"
     },
     {
       "lemma": "присочка",
@@ -59108,11 +59108,11 @@
     },
     {
       "lemma": "минт",
-      "classification": "GENERAL_WORD_CONFIRMED",
-      "reason": "потврђена као општа реч у ревизији хомографа; помоћни сигнал из review стране: нема локалног сигнала — одлучити ручно",
+      "classification": "PROPER_NOUN_CONFIRMED",
+      "reason": "енгл. mint; српски стандард је нана/метвица",
       "date": "2026-07-10",
-      "source": "Aleksandrova ručna revizija 425 preostale homograf-leme, 2026-07-10",
-      "author": "Aleksandar — ručna leksikografska odluka"
+      "source": "циљана ре-ревизија v1.2 пресуда (spot-check налаз), издање v1.4",
+      "author": "Claude (Fable 5) — циљана ре-ревизија v1.2 пресуда, одобрио Aleksandar (v1.4)"
     },
     {
       "lemma": "хост",

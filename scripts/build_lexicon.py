@@ -43,7 +43,7 @@ from serbian_text import (CYR_LOWER, latin_to_cyrillic_candidates, nfc,  # noqa:
 
 LEXICON_VERSION = "serbian-game-lexicon-v1"
 POLICY_VERSION = "competition-hardening-v2"
-PUBLIC_EDITION = "takmicarski-v1.3"
+PUBLIC_EDITION = "takmicarski-v1.4"
 PUBLIC_EDITION_DATE = "2026-07-10"
 RAW = ROOT / "data" / "lexicon" / "raw"
 PROCESSED = ROOT / "data" / "lexicon" / "processed"
@@ -284,6 +284,9 @@ def main():
     forms_amb -= removal_words
     review_forms |= removal_words
     review_forms -= forms_clean
+    review_forms -= vulgar_forms   # облик вулгарне леме остаје у vulgar скупу,
+    # чак и ако је раније био form-level уклоњен (нпр. УСРА: аорист од усрати
+    # + стара length-4 блокада) — скупови морају остати дисјунктни
 
     # Aleksandrova ручна ревизија свих 2-3 словних речи је ауторитативна.
     # Ово намерно има јачи приоритет од titlecase/homograph heuristike.

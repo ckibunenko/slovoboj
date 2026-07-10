@@ -681,6 +681,16 @@
       "homeAllowed": false
     },
     {
+      "word": "АМАРО",
+      "scope": "lemma_paradigm",
+      "reason": "POSSIBLE_PROPER_NOUN",
+      "source": "hunspell",
+      "detectedBy": "manual-removals-override",
+      "reviewPriority": "high",
+      "competitionAllowed": false,
+      "homeAllowed": false
+    },
+    {
       "word": "АМАЈИЋ",
       "scope": "lemma_paradigm",
       "reason": "PROPER_NOUN_CONFIRMED",
@@ -1816,6 +1826,16 @@
       "reason": "PROPER_NOUN_CONFIRMED",
       "source": "hunspell",
       "detectedBy": "homograph-decisions",
+      "reviewPriority": "high",
+      "competitionAllowed": false,
+      "homeAllowed": false
+    },
+    {
+      "word": "БАЛИНТ",
+      "scope": "lemma_paradigm",
+      "reason": "POSSIBLE_PROPER_NOUN",
+      "source": "hunspell",
+      "detectedBy": "manual-removals-override",
       "reviewPriority": "high",
       "competitionAllowed": false,
       "homeAllowed": false
@@ -17031,6 +17051,16 @@
       "homeAllowed": false
     },
     {
+      "word": "ЗВИЗДАР",
+      "scope": "lemma_paradigm",
+      "reason": "PROPER_NOUN_CONFIRMED",
+      "source": "hunspell",
+      "detectedBy": "homograph-decisions",
+      "reviewPriority": "high",
+      "competitionAllowed": false,
+      "homeAllowed": false
+    },
+    {
       "word": "ЗВИЈЕЗД",
       "scope": "lemma_paradigm",
       "reason": "PROPER_NOUN_CONFIRMED",
@@ -18311,6 +18341,16 @@
       "homeAllowed": false
     },
     {
+      "word": "КАВАЛА",
+      "scope": "lemma_paradigm",
+      "reason": "PROPER_NOUN_CONFIRMED",
+      "source": "hunspell",
+      "detectedBy": "homograph-decisions",
+      "reviewPriority": "high",
+      "competitionAllowed": false,
+      "homeAllowed": false
+    },
+    {
       "word": "КАВАСАКИ",
       "scope": "lemma_paradigm",
       "reason": "PROPER_NOUN_CONFIRMED",
@@ -18771,6 +18811,16 @@
       "homeAllowed": false
     },
     {
+      "word": "КАМЕНСКИ",
+      "scope": "lemma_paradigm",
+      "reason": "POSSIBLE_PROPER_NOUN",
+      "source": "hunspell",
+      "detectedBy": "manual-removals-override",
+      "reviewPriority": "high",
+      "competitionAllowed": false,
+      "homeAllowed": false
+    },
+    {
       "word": "КАМЕРУН",
       "scope": "lemma_paradigm",
       "reason": "PROPER_NOUN_CONFIRMED",
@@ -18796,6 +18846,16 @@
       "reason": "PROPER_NOUN_CONFIRMED",
       "source": "hunspell",
       "detectedBy": "homograph-decisions",
+      "reviewPriority": "high",
+      "competitionAllowed": false,
+      "homeAllowed": false
+    },
+    {
+      "word": "КАМИНСКИ",
+      "scope": "lemma_paradigm",
+      "reason": "POSSIBLE_PROPER_NOUN",
+      "source": "hunspell",
+      "detectedBy": "manual-removals-override",
       "reviewPriority": "high",
       "competitionAllowed": false,
       "homeAllowed": false
@@ -18976,6 +19036,16 @@
       "reason": "PROPER_NOUN_CONFIRMED",
       "source": "hunspell",
       "detectedBy": "homograph-decisions",
+      "reviewPriority": "high",
+      "competitionAllowed": false,
+      "homeAllowed": false
+    },
+    {
+      "word": "КАНЂИ",
+      "scope": "lemma_paradigm",
+      "reason": "POSSIBLE_PROPER_NOUN",
+      "source": "hunspell",
+      "detectedBy": "manual-removals-override",
       "reviewPriority": "high",
       "competitionAllowed": false,
       "homeAllowed": false
@@ -19286,6 +19356,16 @@
       "reason": "PROPER_NOUN_CONFIRMED",
       "source": "hunspell",
       "detectedBy": "homograph-decisions",
+      "reviewPriority": "high",
+      "competitionAllowed": false,
+      "homeAllowed": false
+    },
+    {
+      "word": "КАРОН",
+      "scope": "lemma_paradigm",
+      "reason": "POSSIBLE_PROPER_NOUN",
+      "source": "hunspell",
+      "detectedBy": "manual-removals-override",
       "reviewPriority": "high",
       "competitionAllowed": false,
       "homeAllowed": false
@@ -22231,6 +22311,16 @@
       "homeAllowed": false
     },
     {
+      "word": "КРАКОВ",
+      "scope": "lemma_paradigm",
+      "reason": "PROPER_NOUN_CONFIRMED",
+      "source": "hunspell",
+      "detectedBy": "homograph-decisions",
+      "reviewPriority": "high",
+      "competitionAllowed": false,
+      "homeAllowed": false
+    },
+    {
       "word": "КРАПИНА",
       "scope": "lemma_paradigm",
       "reason": "PROPER_NOUN_CONFIRMED",
@@ -24301,6 +24391,16 @@
       "homeAllowed": false
     },
     {
+      "word": "ЛЕВАН",
+      "scope": "lemma_paradigm",
+      "reason": "POSSIBLE_PROPER_NOUN",
+      "source": "hunspell",
+      "detectedBy": "manual-removals-override",
+      "reviewPriority": "high",
+      "competitionAllowed": false,
+      "homeAllowed": false
+    },
+    {
       "word": "ЛЕВАЧ",
       "scope": "lemma_paradigm",
       "reason": "PROPER_NOUN_CONFIRMED",
@@ -24916,6 +25016,16 @@
       "reason": "PROPER_NOUN_CONFIRMED",
       "source": "hunspell",
       "detectedBy": "homograph-decisions",
+      "reviewPriority": "high",
+      "competitionAllowed": false,
+      "homeAllowed": false
+    },
+    {
+      "word": "ЛИЗ",
+      "scope": "lemma_paradigm",
+      "reason": "POSSIBLE_PROPER_NOUN",
+      "source": "hunspell",
+      "detectedBy": "manual-removals-override",
       "reviewPriority": "high",
       "competitionAllowed": false,
       "homeAllowed": false
@@ -25601,6 +25711,16 @@
       "homeAllowed": false
     },
     {
+      "word": "ЛОЦ",
+      "scope": "lemma_paradigm",
+      "reason": "POSSIBLE_PROPER_NOUN",
+      "source": "hunspell",
+      "detectedBy": "manual-removals-override",
+      "reviewPriority": "high",
+      "competitionAllowed": false,
+      "homeAllowed": false
+    },
+    {
       "word": "ЛОЧЕВЦИ",
       "scope": "lemma_paradigm",
       "reason": "PROPER_NOUN_CONFIRMED",
@@ -26221,6 +26341,16 @@
       "homeAllowed": false
     },
     {
+      "word": "МАКОВСКИ",
+      "scope": "lemma_paradigm",
+      "reason": "POSSIBLE_PROPER_NOUN",
+      "source": "hunspell",
+      "detectedBy": "manual-removals-override",
+      "reviewPriority": "high",
+      "competitionAllowed": false,
+      "homeAllowed": false
+    },
+    {
       "word": "МАКРЕШАНЕ",
       "scope": "lemma_paradigm",
       "reason": "PROPER_NOUN_CONFIRMED",
@@ -26571,6 +26701,16 @@
       "homeAllowed": false
     },
     {
+      "word": "МАНЧА",
+      "scope": "lemma_paradigm",
+      "reason": "PROPER_NOUN_CONFIRMED",
+      "source": "hunspell",
+      "detectedBy": "homograph-decisions",
+      "reviewPriority": "high",
+      "competitionAllowed": false,
+      "homeAllowed": false
+    },
+    {
       "word": "МАНЧЕСТЕР",
       "scope": "lemma_paradigm",
       "reason": "PROPER_NOUN_CONFIRMED",
@@ -26841,6 +26981,16 @@
       "homeAllowed": false
     },
     {
+      "word": "МАРТИНЕЛА",
+      "scope": "lemma_paradigm",
+      "reason": "POSSIBLE_PROPER_NOUN",
+      "source": "hunspell",
+      "detectedBy": "manual-removals-override",
+      "reviewPriority": "high",
+      "competitionAllowed": false,
+      "homeAllowed": false
+    },
+    {
       "word": "МАРТИНИК",
       "scope": "lemma_paradigm",
       "reason": "PROPER_NOUN_CONFIRMED",
@@ -26942,6 +27092,16 @@
     },
     {
       "word": "МАСЛОШЕВО",
+      "scope": "lemma_paradigm",
+      "reason": "PROPER_NOUN_CONFIRMED",
+      "source": "hunspell",
+      "detectedBy": "homograph-decisions",
+      "reviewPriority": "high",
+      "competitionAllowed": false,
+      "homeAllowed": false
+    },
+    {
+      "word": "МАСТЕРС",
       "scope": "lemma_paradigm",
       "reason": "PROPER_NOUN_CONFIRMED",
       "source": "hunspell",
@@ -27382,6 +27542,16 @@
     },
     {
       "word": "МБАБАНЕ",
+      "scope": "lemma_paradigm",
+      "reason": "PROPER_NOUN_CONFIRMED",
+      "source": "hunspell",
+      "detectedBy": "homograph-decisions",
+      "reviewPriority": "high",
+      "competitionAllowed": false,
+      "homeAllowed": false
+    },
+    {
+      "word": "МЕДАН",
       "scope": "lemma_paradigm",
       "reason": "PROPER_NOUN_CONFIRMED",
       "source": "hunspell",
@@ -28431,6 +28601,16 @@
       "homeAllowed": false
     },
     {
+      "word": "МИНТ",
+      "scope": "lemma_paradigm",
+      "reason": "PROPER_NOUN_CONFIRMED",
+      "source": "hunspell",
+      "detectedBy": "homograph-decisions",
+      "reviewPriority": "high",
+      "competitionAllowed": false,
+      "homeAllowed": false
+    },
+    {
       "word": "МИНХЕН",
       "scope": "lemma_paradigm",
       "reason": "PROPER_NOUN_CONFIRMED",
@@ -28496,6 +28676,16 @@
       "reason": "PROPER_NOUN_CONFIRMED",
       "source": "hunspell",
       "detectedBy": "homograph-decisions",
+      "reviewPriority": "high",
+      "competitionAllowed": false,
+      "homeAllowed": false
+    },
+    {
+      "word": "МИРАНДА",
+      "scope": "lemma_paradigm",
+      "reason": "POSSIBLE_PROPER_NOUN",
+      "source": "hunspell",
+      "detectedBy": "manual-removals-override",
       "reviewPriority": "high",
       "competitionAllowed": false,
       "homeAllowed": false
@@ -30451,6 +30641,16 @@
       "homeAllowed": false
     },
     {
+      "word": "НЕБАХАТ",
+      "scope": "lemma_paradigm",
+      "reason": "POSSIBLE_PROPER_NOUN",
+      "source": "hunspell",
+      "detectedBy": "manual-removals-override",
+      "reviewPriority": "high",
+      "competitionAllowed": false,
+      "homeAllowed": false
+    },
+    {
       "word": "НЕБРЕГОШТЕ",
       "scope": "lemma_paradigm",
       "reason": "PROPER_NOUN_CONFIRMED",
@@ -30752,6 +30952,16 @@
     },
     {
       "word": "НЕРОДИМЉЕ",
+      "scope": "lemma_paradigm",
+      "reason": "PROPER_NOUN_CONFIRMED",
+      "source": "hunspell",
+      "detectedBy": "homograph-decisions",
+      "reviewPriority": "high",
+      "competitionAllowed": false,
+      "homeAllowed": false
+    },
+    {
+      "word": "НЕС",
       "scope": "lemma_paradigm",
       "reason": "PROPER_NOUN_CONFIRMED",
       "source": "hunspell",
@@ -31132,6 +31342,16 @@
     },
     {
       "word": "НОВОСИБИРСК",
+      "scope": "lemma_paradigm",
+      "reason": "PROPER_NOUN_CONFIRMED",
+      "source": "hunspell",
+      "detectedBy": "homograph-decisions",
+      "reviewPriority": "high",
+      "competitionAllowed": false,
+      "homeAllowed": false
+    },
+    {
+      "word": "НОВСКА",
       "scope": "lemma_paradigm",
       "reason": "PROPER_NOUN_CONFIRMED",
       "source": "hunspell",
@@ -31802,6 +32022,16 @@
     },
     {
       "word": "ОМАШНИЦА",
+      "scope": "lemma_paradigm",
+      "reason": "PROPER_NOUN_CONFIRMED",
+      "source": "hunspell",
+      "detectedBy": "homograph-decisions",
+      "reviewPriority": "high",
+      "competitionAllowed": false,
+      "homeAllowed": false
+    },
+    {
+      "word": "ОМЕР",
       "scope": "lemma_paradigm",
       "reason": "PROPER_NOUN_CONFIRMED",
       "source": "hunspell",
@@ -38621,6 +38851,16 @@
       "homeAllowed": false
     },
     {
+      "word": "РЗАВ",
+      "scope": "lemma_paradigm",
+      "reason": "PROPER_NOUN_CONFIRMED",
+      "source": "hunspell",
+      "detectedBy": "homograph-decisions",
+      "reviewPriority": "high",
+      "competitionAllowed": false,
+      "homeAllowed": false
+    },
+    {
       "word": "РЗНИЋ",
       "scope": "lemma_paradigm",
       "reason": "PROPER_NOUN_CONFIRMED",
@@ -38712,6 +38952,16 @@
     },
     {
       "word": "РИВИЦА",
+      "scope": "lemma_paradigm",
+      "reason": "PROPER_NOUN_CONFIRMED",
+      "source": "hunspell",
+      "detectedBy": "homograph-decisions",
+      "reviewPriority": "high",
+      "competitionAllowed": false,
+      "homeAllowed": false
+    },
+    {
+      "word": "РИГА",
       "scope": "lemma_paradigm",
       "reason": "PROPER_NOUN_CONFIRMED",
       "source": "hunspell",
@@ -40441,6 +40691,16 @@
       "homeAllowed": false
     },
     {
+      "word": "САЈОНАРА",
+      "scope": "lemma_paradigm",
+      "reason": "POSSIBLE_PROPER_NOUN",
+      "source": "hunspell",
+      "detectedBy": "manual-removals-override",
+      "reviewPriority": "high",
+      "competitionAllowed": false,
+      "homeAllowed": false
+    },
+    {
       "word": "САЈПАН",
       "scope": "lemma_paradigm",
       "reason": "PROPER_NOUN_CONFIRMED",
@@ -40946,6 +41206,16 @@
       "reason": "PROPER_NOUN_CONFIRMED",
       "source": "hunspell",
       "detectedBy": "homograph-decisions",
+      "reviewPriority": "high",
+      "competitionAllowed": false,
+      "homeAllowed": false
+    },
+    {
+      "word": "СЕМЕН",
+      "scope": "lemma_paradigm",
+      "reason": "POSSIBLE_PROPER_NOUN",
+      "source": "hunspell",
+      "detectedBy": "manual-removals-override",
       "reviewPriority": "high",
       "competitionAllowed": false,
       "homeAllowed": false
@@ -42611,6 +42881,16 @@
       "homeAllowed": false
     },
     {
+      "word": "СПРИНГЕР",
+      "scope": "lemma_paradigm",
+      "reason": "POSSIBLE_PROPER_NOUN",
+      "source": "hunspell",
+      "detectedBy": "manual-removals-override",
+      "reviewPriority": "high",
+      "competitionAllowed": false,
+      "homeAllowed": false
+    },
+    {
       "word": "СПРИНГФИЛД",
       "scope": "lemma_paradigm",
       "reason": "PROPER_NOUN_CONFIRMED",
@@ -43961,6 +44241,16 @@
       "homeAllowed": false
     },
     {
+      "word": "СУТЛА",
+      "scope": "lemma_paradigm",
+      "reason": "POSSIBLE_PROPER_NOUN",
+      "source": "hunspell",
+      "detectedBy": "manual-removals-override",
+      "reviewPriority": "high",
+      "competitionAllowed": false,
+      "homeAllowed": false
+    },
+    {
       "word": "СУХАРНО",
       "scope": "lemma_paradigm",
       "reason": "PROPER_NOUN_CONFIRMED",
@@ -44122,6 +44412,16 @@
     },
     {
       "word": "ТАДЕЊЕ",
+      "scope": "lemma_paradigm",
+      "reason": "PROPER_NOUN_CONFIRMED",
+      "source": "hunspell",
+      "detectedBy": "homograph-decisions",
+      "reviewPriority": "high",
+      "competitionAllowed": false,
+      "homeAllowed": false
+    },
+    {
+      "word": "ТАКОВО",
       "scope": "lemma_paradigm",
       "reason": "PROPER_NOUN_CONFIRMED",
       "source": "hunspell",
@@ -44851,11 +45151,31 @@
       "homeAllowed": false
     },
     {
+      "word": "ТИМОР",
+      "scope": "lemma_paradigm",
+      "reason": "PROPER_NOUN_CONFIRMED",
+      "source": "hunspell",
+      "detectedBy": "homograph-decisions",
+      "reviewPriority": "high",
+      "competitionAllowed": false,
+      "homeAllowed": false
+    },
+    {
       "word": "ТИМЧИЋ",
       "scope": "lemma_paradigm",
       "reason": "PROPER_NOUN_CONFIRMED",
       "source": "hunspell",
       "detectedBy": "homograph-decisions",
+      "reviewPriority": "high",
+      "competitionAllowed": false,
+      "homeAllowed": false
+    },
+    {
+      "word": "ТИНЕА",
+      "scope": "lemma_paradigm",
+      "reason": "POSSIBLE_PROPER_NOUN",
+      "source": "hunspell",
+      "detectedBy": "manual-removals-override",
       "reviewPriority": "high",
       "competitionAllowed": false,
       "homeAllowed": false
@@ -45566,6 +45886,16 @@
       "reason": "PROPER_NOUN_CONFIRMED",
       "source": "hunspell",
       "detectedBy": "homograph-decisions",
+      "reviewPriority": "high",
+      "competitionAllowed": false,
+      "homeAllowed": false
+    },
+    {
+      "word": "ТРЕБЕВИЋ",
+      "scope": "lemma_paradigm",
+      "reason": "POSSIBLE_PROPER_NOUN",
+      "source": "hunspell",
+      "detectedBy": "manual-removals-override",
       "reviewPriority": "high",
       "competitionAllowed": false,
       "homeAllowed": false
@@ -46601,6 +46931,16 @@
       "homeAllowed": false
     },
     {
+      "word": "УГЉАН",
+      "scope": "lemma_paradigm",
+      "reason": "POSSIBLE_PROPER_NOUN",
+      "source": "hunspell",
+      "detectedBy": "manual-removals-override",
+      "reviewPriority": "high",
+      "competitionAllowed": false,
+      "homeAllowed": false
+    },
+    {
       "word": "УГЉАРЕ",
       "scope": "lemma_paradigm",
       "reason": "PROPER_NOUN_CONFIRMED",
@@ -47031,6 +47371,16 @@
       "homeAllowed": false
     },
     {
+      "word": "ФАК",
+      "scope": "lemma_paradigm",
+      "reason": "POSSIBLE_PROPER_NOUN",
+      "source": "hunspell",
+      "detectedBy": "manual-removals-override",
+      "reviewPriority": "high",
+      "competitionAllowed": false,
+      "homeAllowed": false
+    },
+    {
       "word": "ФАЛУЏА",
       "scope": "lemma_paradigm",
       "reason": "PROPER_NOUN_CONFIRMED",
@@ -47216,6 +47566,16 @@
       "reason": "PROPER_NOUN_CONFIRMED",
       "source": "hunspell",
       "detectedBy": "homograph-decisions",
+      "reviewPriority": "high",
+      "competitionAllowed": false,
+      "homeAllowed": false
+    },
+    {
+      "word": "ФЛАК",
+      "scope": "lemma_paradigm",
+      "reason": "POSSIBLE_PROPER_NOUN",
+      "source": "hunspell",
+      "detectedBy": "manual-removals-override",
       "reviewPriority": "high",
       "competitionAllowed": false,
       "homeAllowed": false
@@ -47876,6 +48236,16 @@
       "reason": "PROPER_NOUN_CONFIRMED",
       "source": "hunspell",
       "detectedBy": "homograph-decisions",
+      "reviewPriority": "high",
+      "competitionAllowed": false,
+      "homeAllowed": false
+    },
+    {
+      "word": "ХЕР",
+      "scope": "lemma_paradigm",
+      "reason": "POSSIBLE_PROPER_NOUN",
+      "source": "hunspell",
+      "detectedBy": "manual-removals-override",
       "reviewPriority": "high",
       "competitionAllowed": false,
       "homeAllowed": false
@@ -48931,6 +49301,16 @@
       "homeAllowed": false
     },
     {
+      "word": "ЦУКИ",
+      "scope": "lemma_paradigm",
+      "reason": "POSSIBLE_PROPER_NOUN",
+      "source": "hunspell",
+      "detectedBy": "manual-removals-override",
+      "reviewPriority": "high",
+      "competitionAllowed": false,
+      "homeAllowed": false
+    },
+    {
       "word": "ЦУЛИНЕ",
       "scope": "lemma_paradigm",
       "reason": "PROPER_NOUN_CONFIRMED",
@@ -49516,6 +49896,16 @@
       "reason": "PROPER_NOUN_CONFIRMED",
       "source": "hunspell",
       "detectedBy": "homograph-decisions",
+      "reviewPriority": "high",
+      "competitionAllowed": false,
+      "homeAllowed": false
+    },
+    {
+      "word": "ЧИОВО",
+      "scope": "lemma_paradigm",
+      "reason": "POSSIBLE_PROPER_NOUN",
+      "source": "hunspell",
+      "detectedBy": "manual-removals-override",
       "reviewPriority": "high",
       "competitionAllowed": false,
       "homeAllowed": false
@@ -50631,6 +51021,16 @@
       "homeAllowed": false
     },
     {
+      "word": "ШОЛТА",
+      "scope": "lemma_paradigm",
+      "reason": "POSSIBLE_PROPER_NOUN",
+      "source": "hunspell",
+      "detectedBy": "manual-removals-override",
+      "reviewPriority": "high",
+      "competitionAllowed": false,
+      "homeAllowed": false
+    },
+    {
       "word": "ШОП",
       "scope": "lemma_paradigm",
       "reason": "PROPER_NOUN_CONFIRMED",
@@ -50706,6 +51106,16 @@
       "reason": "PROPER_NOUN_CONFIRMED",
       "source": "hunspell",
       "detectedBy": "homograph-decisions",
+      "reviewPriority": "high",
+      "competitionAllowed": false,
+      "homeAllowed": false
+    },
+    {
+      "word": "ШПРИНГЕР",
+      "scope": "lemma_paradigm",
+      "reason": "POSSIBLE_PROPER_NOUN",
+      "source": "hunspell",
+      "detectedBy": "manual-removals-override",
       "reviewPriority": "high",
       "competitionAllowed": false,
       "homeAllowed": false
@@ -52746,6 +53156,16 @@
       "reason": "PROPER_NOUN_CONFIRMED",
       "source": "hunspell",
       "detectedBy": "homograph-decisions",
+      "reviewPriority": "high",
+      "competitionAllowed": false,
+      "homeAllowed": false
+    },
+    {
+      "word": "ЈУНАКОВИЋ",
+      "scope": "lemma_paradigm",
+      "reason": "POSSIBLE_PROPER_NOUN",
+      "source": "hunspell",
+      "detectedBy": "manual-removals-override",
       "reviewPriority": "high",
       "competitionAllowed": false,
       "homeAllowed": false

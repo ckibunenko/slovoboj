@@ -2,7 +2,7 @@
   "name": "manual-lexicon-quality-gate-v1",
   "description": "Ручно дефинисан quality gate: очекивања су лингвистичке одлуке ревизора, НЕ извод из индекса који се тестира. Неуспех значи или рупу у лексикону (решава се override-ом) или грешку у очекивању (решава се изменом уз евиденцију).",
   "policy_version": "competition-hardening-v2",
-  "entry_count": 2028,
+  "entry_count": 2186,
   "entries": [
     {
       "word": "кућа",
@@ -14676,12 +14676,12 @@
     },
     {
       "word": "звиздар",
-      "category": "must_accept",
-      "expectedHome": true,
-      "expectedCompetition": true,
-      "expectedReasonCode": "VALID",
-      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
-      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+      "category": "must_reject",
+      "expectedHome": false,
+      "expectedCompetition": false,
+      "expectedReasonCode": "REVIEW_REQUIRED",
+      "rationale": "PROPER_NOUN_CONFIRMED — место Звиздар; 'звиздар' није потврдива заједничка реч",
+      "reviewedBy": "Claude (Fable 5) — циљана ре-ревизија v1.2 пресуда, одобрио Aleksandar (v1.4)"
     },
     {
       "word": "заскок",
@@ -14739,12 +14739,12 @@
     },
     {
       "word": "мастерс",
-      "category": "must_accept",
-      "expectedHome": true,
-      "expectedCompetition": true,
-      "expectedReasonCode": "VALID",
-      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
-      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+      "category": "must_reject",
+      "expectedHome": false,
+      "expectedCompetition": false,
+      "expectedReasonCode": "REVIEW_REQUIRED",
+      "rationale": "PROPER_NOUN_CONFIRMED — назив турнира (Masters); није одомаћена заједничка реч",
+      "reviewedBy": "Claude (Fable 5) — циљана ре-ревизија v1.2 пресуда, одобрио Aleksandar (v1.4)"
     },
     {
       "word": "лесић",
@@ -15157,8 +15157,8 @@
       "expectedHome": true,
       "expectedCompetition": true,
       "expectedReasonCode": "VALID",
-      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: токен постоји у референтном тексту Матице (слабији сигнал)",
-      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+      "rationale": "лема је PROPER (ре-ревизија v1.4), али облик преживљава кроз другу чисту лему",
+      "reviewedBy": "Claude (Fable 5) — циљана ре-ревизија v1.2 пресуда, одобрио Aleksandar (v1.4)"
     },
     {
       "word": "доца",
@@ -15256,8 +15256,8 @@
       "expectedHome": true,
       "expectedCompetition": true,
       "expectedReasonCode": "VALID",
-      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
-      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+      "rationale": "лема је PROPER (ре-ревизија v1.4), али облик важи као 3. лице једнине глагола ригати",
+      "reviewedBy": "Claude (Fable 5) — циљана ре-ревизија v1.2 пресуда, одобрио Aleksandar (v1.4)"
     },
     {
       "word": "пигмејац",
@@ -15283,8 +15283,8 @@
       "expectedHome": true,
       "expectedCompetition": true,
       "expectedReasonCode": "VALID",
-      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: ктетик (придев од имена места) — по политици општа реч",
-      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+      "rationale": "лема је PROPER (ре-ревизија v1.4), али облик важи кроз ктетичко form-правило (-ска придевски облик)",
+      "reviewedBy": "Claude (Fable 5) — циљана ре-ревизија v1.2 пресуда, одобрио Aleksandar (v1.4)"
     },
     {
       "word": "козодер",
@@ -15495,12 +15495,12 @@
     },
     {
       "word": "таково",
-      "category": "must_accept",
-      "expectedHome": true,
-      "expectedCompetition": true,
-      "expectedReasonCode": "VALID",
-      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
-      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+      "category": "must_reject",
+      "expectedHome": false,
+      "expectedCompetition": false,
+      "expectedReasonCode": "REVIEW_REQUIRED",
+      "rationale": "PROPER_NOUN_CONFIRMED — место Таково (и бренд); нема заједничког читања",
+      "reviewedBy": "Claude (Fable 5) — циљана ре-ревизија v1.2 пресуда, одобрио Aleksandar (v1.4)"
     },
     {
       "word": "секирача",
@@ -15616,8 +15616,8 @@
       "expectedHome": true,
       "expectedCompetition": true,
       "expectedReasonCode": "VALID",
-      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
-      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+      "rationale": "лема је PROPER (ре-ревизија v1.4), али облик важи као генитив од кавал (инструмент)",
+      "reviewedBy": "Claude (Fable 5) — циљана ре-ревизија v1.2 пресуда, одобрио Aleksandar (v1.4)"
     },
     {
       "word": "крагуљац",
@@ -16332,12 +16332,12 @@
     },
     {
       "word": "манча",
-      "category": "must_accept",
-      "expectedHome": true,
-      "expectedCompetition": true,
-      "expectedReasonCode": "VALID",
-      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
-      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+      "category": "must_reject",
+      "expectedHome": false,
+      "expectedCompetition": false,
+      "expectedReasonCode": "REVIEW_REQUIRED",
+      "rationale": "PROPER_NOUN_CONFIRMED — властито име (Манча/La Mancha); нема потврдивог заједничког читања",
+      "reviewedBy": "Claude (Fable 5) — циљана ре-ревизија v1.2 пресуда, одобрио Aleksandar (v1.4)"
     },
     {
       "word": "брчак",
@@ -16467,12 +16467,12 @@
     },
     {
       "word": "краков",
-      "category": "must_accept",
-      "expectedHome": true,
-      "expectedCompetition": true,
-      "expectedReasonCode": "VALID",
-      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
-      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+      "category": "must_reject",
+      "expectedHome": false,
+      "expectedCompetition": false,
+      "expectedReasonCode": "REVIEW_REQUIRED",
+      "rationale": "PROPER_NOUN_CONFIRMED — град Краков; нема заједничког читања",
+      "reviewedBy": "Claude (Fable 5) — циљана ре-ревизија v1.2 пресуда, одобрио Aleksandar (v1.4)"
     },
     {
       "word": "буквић",
@@ -16782,12 +16782,12 @@
     },
     {
       "word": "тимор",
-      "category": "must_accept",
-      "expectedHome": true,
-      "expectedCompetition": true,
-      "expectedReasonCode": "VALID",
-      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
-      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+      "category": "must_reject",
+      "expectedHome": false,
+      "expectedCompetition": false,
+      "expectedReasonCode": "REVIEW_REQUIRED",
+      "rationale": "PROPER_NOUN_CONFIRMED — острво/држава Тимор; нема потврдивог заједничког читања у РМС",
+      "reviewedBy": "Claude (Fable 5) — циљана ре-ревизија v1.2 пресуда, одобрио Aleksandar (v1.4)"
     },
     {
       "word": "ораховац",
@@ -18019,8 +18019,8 @@
       "expectedHome": true,
       "expectedCompetition": true,
       "expectedReasonCode": "VALID",
-      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
-      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+      "rationale": "лема је PROPER (ре-ревизија v1.4), али облик преживљава кроз другу чисту лему",
+      "reviewedBy": "Claude (Fable 5) — циљана ре-ревизија v1.2 пресуда, одобрио Aleksandar (v1.4)"
     },
     {
       "word": "гугл",
@@ -18078,12 +18078,12 @@
     },
     {
       "word": "минт",
-      "category": "must_accept",
-      "expectedHome": true,
-      "expectedCompetition": true,
-      "expectedReasonCode": "VALID",
-      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: нема локалног сигнала — одлучити ручно",
-      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+      "category": "must_reject",
+      "expectedHome": false,
+      "expectedCompetition": false,
+      "expectedReasonCode": "REVIEW_REQUIRED",
+      "rationale": "PROPER_NOUN_CONFIRMED — енгл. mint; српски стандард је нана/метвица",
+      "reviewedBy": "Claude (Fable 5) — циљана ре-ревизија v1.2 пресуда, одобрио Aleksandar (v1.4)"
     },
     {
       "word": "хост",
@@ -18159,12 +18159,12 @@
     },
     {
       "word": "рзав",
-      "category": "must_accept",
-      "expectedHome": true,
-      "expectedCompetition": true,
-      "expectedReasonCode": "VALID",
-      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
-      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+      "category": "must_reject",
+      "expectedHome": false,
+      "expectedCompetition": false,
+      "expectedReasonCode": "REVIEW_REQUIRED",
+      "rationale": "PROPER_NOUN_CONFIRMED — река Рзав; придев 'рзав' није стандардан",
+      "reviewedBy": "Claude (Fable 5) — циљана ре-ревизија v1.2 пресуда, одобрио Aleksandar (v1.4)"
     },
     {
       "word": "осек",
@@ -18186,12 +18186,12 @@
     },
     {
       "word": "омер",
-      "category": "must_accept",
-      "expectedHome": true,
-      "expectedCompetition": true,
-      "expectedReasonCode": "VALID",
-      "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: токен постоји у референтном тексту Матице (слабији сигнал)",
-      "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+      "category": "must_reject",
+      "expectedHome": false,
+      "expectedCompetition": false,
+      "expectedReasonCode": "REVIEW_REQUIRED",
+      "rationale": "PROPER_NOUN_CONFIRMED — лично име; библијска мера 'омер' није одомаћена у стандарду",
+      "reviewedBy": "Claude (Fable 5) — циљана ре-ревизија v1.2 пресуда, одобрио Aleksandar (v1.4)"
     },
     {
       "word": "јања",
@@ -18255,6 +18255,1428 @@
       "expectedReasonCode": "VALID",
       "rationale": "GENERAL_WORD_CONFIRMED — Aleksandrova ručna revizija 425 preostale homograf-leme: OCR сигнал одреднице у Матици — проверити ручно; листа има шум",
       "reviewedBy": "Aleksandar — ručna revizija 425 preostale homograf-leme, 2026-07-10"
+    },
+    {
+      "word": "пентагон",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "нана",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "јин",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "бањан",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "хат",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — хат = ат, коњ (турцизам, РМС)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "добош",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — добош = бубањ (РМС); Np од презимена Doboš",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "машала",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "заман",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "шток",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "хабер",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "пирошка",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "бенка",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "даскал",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "тулум",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "дунда",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "гуњ",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "паган",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "шлосер",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "арамбаша",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "брунета",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "кукавичић",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "безух",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "бодри",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "гоља",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "мустаћ",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "бардак",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "хабан",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "облић",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "погачар",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "шпан",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "кеч",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "кастелан",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "кастел",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "отрок",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — отрок = роб, слуга (арх., РМС)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "чавчић",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "габро",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — габро = магматска стена (геол.)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "храбрен",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "сантица",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "ћуфта",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "шкрбина",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "верен",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "зупчић",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "бајрак",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "халтер",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "јагњић",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "седлан",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "шчепан",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "црепић",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "деверић",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "кракер",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "куцан",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "пацовски",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "сочивица",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "генус",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "клема",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "мравић",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "сечка",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "троха",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "чапкун",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "шнур",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "довечер",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "фурда",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "галиот",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "вијук",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "шубер",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "бабајко",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "братанић",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "детић",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "грошић",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "јендек",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "лумбарда",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "сечен",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "тимин",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — тимин = азотна база ДНК",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "шкарпа",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "бојев",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "брешчић",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "дуванџија",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "грејан",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "класер",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "кушен",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "обрван",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "рајбер",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "сањан",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "сисан",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "чорда",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — чорда = крдо (хунгаризам, РМС, ист.)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "булдожерски",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "цвичек",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "кириџија",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "клобучић",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "крпач",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "платнар",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "приман",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "ракиџија",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "тишљер",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "врбанац",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — врбанац = црвени ветар, болест (РМС)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "ченгија",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "чилаш",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "баглама",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "дилберка",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "госпочић",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "капиџик",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "курјачић",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "морнарка",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "муштран",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "обрст",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — обрст = пуковник (историзам, РМС)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "окрајчић",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "опшивач",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "пасторчић",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "племениташ",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "побран",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "погорелац",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "покорен",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "прегибан",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "преснац",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "приганица",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "сенчица",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "смишљан",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "спеван",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "трбушић",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "везирка",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "вјерен",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "воштен",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "замучен",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "звијездица",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "шупљика",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "ес",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — ес = снижени тон Е (муз.)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "карина",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — карина = кобилица брода (РМС)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "дервиш",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "лешњак",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "спачек",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "паладин",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "тау",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "леандер",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "кански",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "видински",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "чемерски",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "хаински",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "худика",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "јогуница",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "кармински",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "крхан",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "шкрабан",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "шпацир",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "столак",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "тоциљ",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "совка",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "раденица",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "пожарник",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "немарник",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "буклијаш",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "чикан",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "пуцан",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "туђен",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "квасина",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "пипун",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "пирија",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "шврљуга",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "крештелица",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
+      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
     }
   ]
 }
