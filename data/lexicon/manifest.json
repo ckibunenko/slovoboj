@@ -41,15 +41,15 @@
   "artifacts": {
     "competition": {
       "path": "data/lexicon/processed/accepted-competition-v1.txt.gz",
-      "entries": 2335763,
-      "sha256_uncompressed": "76fd86c9099d68122b2dc42df1c3776e796b4271719d1a141feebad8838be410",
-      "sha256_gzip": "c88c8b969d103188019fb01de5ca300139acac718d7d2b68da36cbb548fa9cdf"
+      "entries": 2335768,
+      "sha256_uncompressed": "2d953fe75535565057771c0b36a4bd3e5bdbdf64d180f35c639ee747c4fb577d",
+      "sha256_gzip": "76e2f73473c64cb6448a59c3f221d3a882a2c43018ab1f9c46438872c110419d"
     },
     "home_beta": {
       "path": "data/lexicon/processed/accepted-home-beta-v1.txt.gz",
-      "entries": 2335763,
-      "sha256_uncompressed": "76fd86c9099d68122b2dc42df1c3776e796b4271719d1a141feebad8838be410",
-      "sha256_gzip": "c88c8b969d103188019fb01de5ca300139acac718d7d2b68da36cbb548fa9cdf"
+      "entries": 2335768,
+      "sha256_uncompressed": "2d953fe75535565057771c0b36a4bd3e5bdbdf64d180f35c639ee747c4fb577d",
+      "sha256_gzip": "76e2f73473c64cb6448a59c3f221d3a882a2c43018ab1f9c46438872c110419d"
     },
     "home_beta_only": {
       "path": "data/lexicon/processed/home-beta-only-forms-v1.txt.gz",
@@ -65,9 +65,9 @@
     },
     "review_required_forms": {
       "path": "data/lexicon/processed/review-required-forms-v1.txt.gz",
-      "entries": 18339,
-      "sha256_uncompressed": "92f76e3a2f2cccb3cef052f6dc72ec25169a8aaf69f998fadf760f7ea694a465",
-      "sha256_gzip": "2594962bea79cf244fe22bc159854446d46e3a3e56306d9bb8e647301aee38e3"
+      "entries": 18335,
+      "sha256_uncompressed": "d097f75d9c2ca545b35b8179d4b6bb34db1076792e44713f4de7e1c020c9d3e8",
+      "sha256_gzip": "186654058c318a30b3e285d28dff663f9eb6958f59c97434414315472b847c20"
     }
   },
   "stats": {
@@ -81,12 +81,12 @@
       "crtica_ili_simbol": 16
     },
     "accepted_lemmas": 185347,
-    "hunspell_generated_forms_total": 2354961,
-    "accepted_competition": 2335763,
-    "accepted_home_beta": 2335763,
+    "hunspell_generated_forms_total": 2354962,
+    "accepted_competition": 2335768,
+    "accepted_home_beta": 2335768,
     "home_beta_only": 0,
     "vulgar_flagged": 859,
-    "review_required_forms": 18339,
+    "review_required_forms": 18335,
     "review_frequent_missing": 0,
     "ambiguous_lemmas_pending": 0,
     "homograph_decisions": {
@@ -95,8 +95,8 @@
       "AMBIGUOUS_NEEDS_REVIEW_default": 0
     },
     "overrides": {
-      "additions": 135,
-      "removals": 1008,
+      "additions": 140,
+      "removals": 1007,
       "frequency_gap_decisions": 231,
       "frequency_gap_additions": 7,
       "frequency_gap_rejections": 224,
