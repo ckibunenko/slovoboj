@@ -12,15 +12,15 @@
   "sets": {
     "accepted_competition": {
       "path": "data/lexicon/processed/accepted-competition-v1.txt.gz",
-      "entries": 2335283,
-      "sha256_uncompressed": "a34db3a5b3ab2cc2a0ab763563839b86589b1d5e397e78e8fcdbcc24fe4263a6",
-      "sha256_gzip": "899440f63a124f0751aa3359756e9fde4c80dd9c4b1c0fad9e2fa47c8580bab9"
+      "entries": 2335381,
+      "sha256_uncompressed": "1f7c950cd868ee1974b912c8a0e7919bddf2d05110192db867b589ef7e13b1cc",
+      "sha256_gzip": "4a08453ebdf86a3cc09ba19e09bad8e45a674f93f0d20e0e027056e2cc8693f0"
     },
     "accepted_home_beta": {
       "path": "data/lexicon/processed/accepted-home-beta-v1.txt.gz",
-      "entries": 2335283,
-      "sha256_uncompressed": "a34db3a5b3ab2cc2a0ab763563839b86589b1d5e397e78e8fcdbcc24fe4263a6",
-      "sha256_gzip": "899440f63a124f0751aa3359756e9fde4c80dd9c4b1c0fad9e2fa47c8580bab9"
+      "entries": 2335381,
+      "sha256_uncompressed": "1f7c950cd868ee1974b912c8a0e7919bddf2d05110192db867b589ef7e13b1cc",
+      "sha256_gzip": "4a08453ebdf86a3cc09ba19e09bad8e45a674f93f0d20e0e027056e2cc8693f0"
     },
     "home_beta_only_delta": {
       "path": "data/lexicon/processed/home-beta-only-forms-v1.txt.gz",
@@ -42,9 +42,9 @@
     }
   },
   "counts": {
-    "hunspell_generated_forms_total": 2354862,
-    "accepted_competition": 2335283,
-    "accepted_home_beta": 2335283,
+    "hunspell_generated_forms_total": 2354960,
+    "accepted_competition": 2335381,
+    "accepted_home_beta": 2335381,
     "excluded_only_from_competition": 0,
     "review_required_forms": 18720,
     "rejected_lemmas": 66202,

@@ -1,0 +1,789 @@
+{
+  "count": 98,
+  "entries": [
+    {
+      "word": "ЈЕЛЕЈЕМ",
+      "reason": "инструментал јд. од јелеј (ј → -ем); srWaC freq 105 (srLex сигнал, MSD Ncms)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "ЈЕРЕЈЕМ",
+      "reason": "инструментал јд. од јереј (ј → -ем); srWaC freq 60 (srLex сигнал, MSD Ncms)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "АРХИЈЕРЕЈЕМ",
+      "reason": "инструментал јд. од архијереј (ј → -ем); srWaC freq 61 (srLex сигнал, MSD Ncms)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "БЛИЦЕМ",
+      "reason": "инструментал јд. од блиц (ц → -ем); srWaC freq 259 (srLex сигнал, MSD Ncms)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "ВЕНЦЕМ",
+      "reason": "инструментал јд. од венац (ц → -ем); srWaC freq 678 (srLex сигнал, MSD Ncms)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "ВЕШЕМ",
+      "reason": "инструментал јд. од веш (ш → -ем); srWaC freq 8 (srLex сигнал, MSD Ncms)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "ВОЛЕЈЕМ",
+      "reason": "инструментал јд. од волеј (ј → -ем); srWaC freq 19 (srLex сигнал, MSD Ncms)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "ГЕЈЕВА",
+      "reason": "генитив мн. од геј; srWaC freq 285 (srLex сигнал, MSD Ncmp)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "ГЕЈЕВЕ",
+      "reason": "акузатив мн. од геј; srWaC freq 162 (srLex сигнал, MSD Ncmp)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "ГЕЈЕВИ",
+      "reason": "номинатив мн. од геј; srWaC freq 411 (srLex сигнал, MSD Ncmp)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "ГЕЈЕВИМА",
+      "reason": "дат/инстр/лок мн. од геј; srWaC freq 137 (srLex сигнал, MSD Ncmp)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "ГЕЈЕМ",
+      "reason": "инструментал јд. од геј (ј → -ем); srWaC freq 4 (srLex сигнал, MSD Ncms)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "ГОВОРАХ",
+      "reason": "имперфекат 1.л.јд. од говорити; srWaC freq 5 (srLex сигнал, MSD Vme1)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "ГОРЕГ",
+      "reason": "компаратив (ген/ак јд м/с) од зао; srWaC freq 646 (srLex сигнал, MSD Agcm,Agcn)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "ГОРЕГА",
+      "reason": "компаратив (ген/ак јд м/с, дужи облик) од зао; srWaC freq 20 (srLex сигнал, MSD Agcm,Agcn)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "ГОРЕМ",
+      "reason": "компаратив (дат/лок јд м/с) од зао; srWaC freq 600 (srLex сигнал, MSD Agcm,Agcn)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "ГОРИМА",
+      "reason": "компаратив (дат/инстр/лок мн) од зао; srWaC freq 39 (srLex сигнал, MSD Agcf,Agcm,Agcn)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "ГОРИХ",
+      "reason": "компаратив (ген/лок мн) од зао — суплетивно 'гори'; srWaC freq 702 (srLex сигнал, MSD Agcf,Agcm,Agcn)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "ГОРОЈ",
+      "reason": "компаратив (дат/лок јд ж) од зао; srWaC freq 283 (srLex сигнал, MSD Agcf)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "ДАДЕМ",
+      "reason": "презент 1.л.јд. од дати (варијанта дадем); srWaC freq 37 (srLex сигнал, MSD Vmr1)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "ДАДЕМО",
+      "reason": "презент 1.л.мн. од дати (варијанта дадемо); srWaC freq 11 (srLex сигнал, MSD Vmr1)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "ДАДЕТЕ",
+      "reason": "презент 2.л.мн. од дати (варијанта дадете); srWaC freq 5 (srLex сигнал, MSD Vmr2)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "ДАДЕШ",
+      "reason": "презент 2.л.јд. од дати (варијанта дадеш); srWaC freq 28 (srLex сигнал, MSD Vmr2)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "ДАДНЕ",
+      "reason": "презент 3.л.јд. од дати (варијанта дадне); srWaC freq 154 (srLex сигнал, MSD Vmr3)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "ДАДНЕМ",
+      "reason": "презент 1.л.јд. од дати (варијанта даднем); srWaC freq 19 (srLex сигнал, MSD Vmr1)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "ДАДНЕМО",
+      "reason": "презент 1.л.мн. од дати (варијанта даднемо); srWaC freq 5 (srLex сигнал, MSD Vmr1)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "ДАДНЕТЕ",
+      "reason": "презент 2.л.мн. од дати (варијанта даднете); srWaC freq 8 (srLex сигнал, MSD Vmr2)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "ДАДНЕШ",
+      "reason": "презент 2.л.јд. од дати (варијанта даднеш); srWaC freq 5 (srLex сигнал, MSD Vmr2)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "ДАДНУ",
+      "reason": "презент 3.л.мн. од дати (варијанта дадну); srWaC freq 54 (srLex сигнал, MSD Vmr3)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "ДИСПЛЕЈЕМ",
+      "reason": "инструментал јд. од дисплеј (ј → -ем); srWaC freq 157 (srLex сигнал, MSD Ncms)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "ЕСЕЈЕМ",
+      "reason": "инструментал јд. од есеј (ј → -ем); srWaC freq 32 (srLex сигнал, MSD Ncms)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "ЗАДАДОШЕ",
+      "reason": "аорист 3.л.мн. од задати; srWaC freq 3 (srLex сигнал, MSD Vma3)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "ЗАПЛЕТОХ",
+      "reason": "аорист 1.л.јд. од заплести; srWaC freq 3 (srLex сигнал, MSD Vma1)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "ЗНАДЕМ",
+      "reason": "презент 1.л.јд. од знати (варијанта знадем); srWaC freq 105 (srLex сигнал, MSD Vmr1)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "ЗНАДЕМО",
+      "reason": "презент 1.л.мн. од знати (варијанта знадемо); srWaC freq 29 (srLex сигнал, MSD Vmr1)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "ЗНАДЕТЕ",
+      "reason": "презент 2.л.мн. од знати (варијанта знадете); srWaC freq 27 (srLex сигнал, MSD Vmr2)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "ЗНАДЕШ",
+      "reason": "презент 2.л.јд. од знати (варијанта знадеш); srWaC freq 98 (srLex сигнал, MSD Vmr2)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "ЗНАДУ",
+      "reason": "презент 3.л.мн. од знати (варијанта знаду); srWaC freq 256 (srLex сигнал, MSD Vmr3)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "ИМАДОХ",
+      "reason": "аорист 1.л.јд. од имати (варијанта имадох); srWaC freq 111 (srLex сигнал, MSD Vma1)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "ИМАДОШЕ",
+      "reason": "аорист 3.л.мн. од имати (варијанта имадоше); srWaC freq 9 (srLex сигнал, MSD Vma3)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "КРЕЧЕМ",
+      "reason": "инструментал јд. од креч (ч → -ем); srWaC freq 7 (srLex сигнал, MSD Ncms)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "МАУЗОЛЕЈЕМ",
+      "reason": "инструментал јд. од маузолеј (ј → -ем); srWaC freq 10 (srLex сигнал, MSD Ncms)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "МИШЕМ",
+      "reason": "инструментал јд. од миш (меко ш → -ем); srWaC freq 1335 (srLex сигнал, MSD Ncms)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "МЛАДЕНЦЕМ",
+      "reason": "инструментал јд. од младенац (ц → -ем); srWaC freq 46 (srLex сигнал, MSD Ncms)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "МОГАХ",
+      "reason": "имперфекат 1.л.јд. од моћи; srWaC freq 4 (srLex сигнал, MSD Vme1)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "МУЗЕЈЕМ",
+      "reason": "инструментал јд. од музеј (ј → -ем); srWaC freq 212 (srLex сигнал, MSD Ncms)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "НАЈГОРОЈ",
+      "reason": "суперлатив (дат/лок јд ж) од зао; srWaC freq 9 (srLex сигнал, MSD Agsf)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "НАЈЧИШЋА",
+      "reason": "суперлатив (ном јд ж) од чист; srWaC freq 4 (srLex сигнал, MSD Agsf,Agsn)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "НАЈЧИШЋЕ",
+      "reason": "суперлатив (ном јд с) од чист; srWaC freq 4 (srLex сигнал, MSD Agsf,Agsm,Agsn)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "НАЈЧИШЋЕГ",
+      "reason": "суперлатив (ген/ак јд м/с) од чист; srWaC freq 4 (srLex сигнал, MSD Agsm,Agsn)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "НАЈЧИШЋЕМ",
+      "reason": "суперлатив (дат/лок јд м/с) од чист; srWaC freq 6 (srLex сигнал, MSD Agsm,Agsn)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "НАЈЧИШЋИ",
+      "reason": "суперлатив (ном јд м) од чист; srWaC freq 14 (srLex сигнал, MSD Agsm)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "НАЈЧИШЋИХ",
+      "reason": "суперлатив (ген/лок мн) од чист; srWaC freq 6 (srLex сигнал, MSD Agsf,Agsm,Agsn)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "НАЈЧИШЋУ",
+      "reason": "суперлатив (ак јд ж) од чист; srWaC freq 3 (srLex сигнал, MSD Agsf)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "НАНЕСОШЕ",
+      "reason": "аорист 3.л.мн. од нанети; srWaC freq 3 (srLex сигнал, MSD Vma3)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "ПЕЈЗАЖЕМ",
+      "reason": "инструментал јд. од пејзаж (ж → -ем); srWaC freq 30 (srLex сигнал, MSD Ncms)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "ПЕТРОЛЕЈЕМ",
+      "reason": "инструментал јд. од петролеј (ј → -ем); srWaC freq 7 (srLex сигнал, MSD Ncms)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "ПЛИШЕМ",
+      "reason": "инструментал јд. од плиш (ш → -ем); srWaC freq 12 (srLex сигнал, MSD Ncms)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "ПРВЕНЦЕМ",
+      "reason": "инструментал јд. од првенац (ц → -ем); srWaC freq 85 (srLex сигнал, MSD Ncms)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "ПРИДАДЕ",
+      "reason": "аорист 3.л.јд. од придати; srWaC freq 6 (srLex сигнал, MSD Vma2,Vma3)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "ПРИНЦЕМ",
+      "reason": "инструментал јд. од принц (ц → -ем); srWaC freq 85 (srLex сигнал, MSD Ncms)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "ПУТОВЕ",
+      "reason": "акузатив мн. од пут (варијанта путове); srWaC freq 122 (srLex сигнал, MSD Ncmp)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "ПУТОВИ",
+      "reason": "номинатив мн. од пут (варијанта путови); srWaC freq 99 (srLex сигнал, MSD Ncmp)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "ПУТОВИМА",
+      "reason": "дат/инстр/лок мн. од пут (варијанта путовима); srWaC freq 99 (srLex сигнал, MSD Ncmp)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "РЕЛЕЈЕМ",
+      "reason": "инструментал јд. од релеј (ј → -ем); srWaC freq 9 (srLex сигнал, MSD Ncms)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "САПЛЕТОХ",
+      "reason": "аорист 1.л.јд. од саплести; srWaC freq 5 (srLex сигнал, MSD Vma1)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "СМУЂЕМ",
+      "reason": "инструментал јд. од смуђ (ђ → -ем); srWaC freq 13 (srLex сигнал, MSD Ncms)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "СПАСЕМ",
+      "reason": "презент 1.л.јд. од спасти; srWaC freq 233 (srLex сигнал, MSD Vmr1)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "СПАСЕМО",
+      "reason": "презент 1.л.мн. од спасти; srWaC freq 360 (srLex сигнал, MSD Vmr1)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "СПАСЕТЕ",
+      "reason": "презент 2.л.мн. од спасти; srWaC freq 128 (srLex сигнал, MSD Vmr2)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "СПАСЕШ",
+      "reason": "презент 2.л.јд. од спасти; srWaC freq 128 (srLex сигнал, MSD Vmr2)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "СПАСОХ",
+      "reason": "аорист 1.л.јд. од спасти; srWaC freq 24 (srLex сигнал, MSD Vma1)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "СПАСОШЕ",
+      "reason": "аорист 3.л.мн. од спасти; srWaC freq 13 (srLex сигнал, MSD Vma3)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "СПРЕЈЕВА",
+      "reason": "генитив мн. од спреј; srWaC freq 155 (srLex сигнал, MSD Ncmp)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "СПРЕЈЕВЕ",
+      "reason": "акузатив мн. од спреј; srWaC freq 108 (srLex сигнал, MSD Ncmp)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "СПРЕЈЕВИ",
+      "reason": "номинатив мн. од спреј; srWaC freq 199 (srLex сигнал, MSD Ncmp)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "СПРЕЈЕВИМА",
+      "reason": "дат/инстр/лок мн. од спреј; srWaC freq 94 (srLex сигнал, MSD Ncmp)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "СПРЕЈЕМ",
+      "reason": "инструментал јд. од спреј (ј → -ем); srWaC freq 184 (srLex сигнал, MSD Ncms)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "СТАЖЕМ",
+      "reason": "инструментал јд. од стаж (ж → -ем); srWaC freq 29 (srLex сигнал, MSD Ncms)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "СТРЕЛЦЕМ",
+      "reason": "инструментал јд. од стрелац (ц → -ем); srWaC freq 134 (srLex сигнал, MSD Ncms)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "ТВИТОВЕ",
+      "reason": "акузатив мн. од твит; srWaC freq 225 (srLex сигнал, MSD Ncmp)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "ТВИТОВИ",
+      "reason": "номинатив мн. од твит; srWaC freq 157 (srLex сигнал, MSD Ncmp)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "ТВИТОВИМА",
+      "reason": "дат/инстр/лок мн. од твит; srWaC freq 91 (srLex сигнал, MSD Ncmp)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "ТИРАЖЕМ",
+      "reason": "инструментал јд. од тираж (ж → -ем); srWaC freq 36 (srLex сигнал, MSD Ncms)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "ТРОФЕЈЕМ",
+      "reason": "инструментал јд. од трофеј (ј → -ем); srWaC freq 38 (srLex сигнал, MSD Ncms)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "УДАДОХ",
+      "reason": "аорист 1.л.јд. од удати; srWaC freq 11 (srLex сигнал, MSD Vma1)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "УДАДОШЕ",
+      "reason": "аорист 3.л.мн. од удати; srWaC freq 9 (srLex сигнал, MSD Vma3)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "УПЛЕТОХ",
+      "reason": "аорист 1.л.јд. од уплести; srWaC freq 4 (srLex сигнал, MSD Vma1)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "ФАРИСЕЈЕМ",
+      "reason": "инструментал јд. од фарисеј (ј → -ем); srWaC freq 5 (srLex сигнал, MSD Ncms)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "ЧЕТИРИЈУ",
+      "reason": "генитив основног броја четири; srWaC freq 54 (srLex сигнал, MSD Mlc-)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "ЧИШЋА",
+      "reason": "компаратив (ном јд ж, ном/ак мн с) од чист; srWaC freq 16 (srLex сигнал, MSD Agcf,Agcn)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "ЧИШЋЕ",
+      "reason": "компаратив (ном јд с, разни) од чист; srWaC freq 4 (srLex сигнал, MSD Agcf,Agcm,Agcn)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "ЧИШЋИ",
+      "reason": "компаратив (ном јд м) од чист; srWaC freq 21 (srLex сигнал, MSD Agcm)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "ЧИШЋУ",
+      "reason": "компаратив (ак јд ж) од чист; srWaC freq 4 (srLex сигнал, MSD Agcf)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "ШЛИЦЕМ",
+      "reason": "инструментал јд. од шлиц (ц → -ем); srWaC freq 22 (srLex сигнал, MSD Ncms)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "ШОРЦЕМ",
+      "reason": "инструментал јд. од шорц (ц → -ем); srWaC freq 6 (srLex сигнал, MSD Ncms)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "ШПИЦЕМ",
+      "reason": "инструментал јд. од шпиц (ц → -ем); srWaC freq 80 (srLex сигнал, MSD Ncms)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    },
+    {
+      "word": "ШПРИЦЕМ",
+      "reason": "инструментал јд. од шприц (ц → -ем); srWaC freq 95 (srLex сигнал, MSD Ncms)",
+      "date": "2026-07-11",
+      "source": "парадигматска рупа v1.5 (Hunspell не изводи, srLex потврђује)",
+      "type": "add_word",
+      "author": "Claude (Fable 5) — v1.5 парадигматске рупе, граматичка верификација"
+    }
+  ]
+}

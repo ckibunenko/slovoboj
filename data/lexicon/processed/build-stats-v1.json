@@ -9,9 +9,9 @@
     "crtica_ili_simbol": 16
   },
   "accepted_lemmas": 185347,
-  "hunspell_generated_forms_total": 2354862,
-  "accepted_competition": 2335283,
-  "accepted_home_beta": 2335283,
+  "hunspell_generated_forms_total": 2354960,
+  "accepted_competition": 2335381,
+  "accepted_home_beta": 2335381,
   "home_beta_only": 0,
   "vulgar_flagged": 859,
   "review_required_forms": 18720,
@@ -23,7 +23,7 @@
     "AMBIGUOUS_NEEDS_REVIEW_default": 0
   },
   "overrides": {
-    "additions": 37,
+    "additions": 135,
     "removals": 1379,
     "frequency_gap_decisions": 231,
     "frequency_gap_additions": 7,

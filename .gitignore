@@ -5,3 +5,6 @@ __pycache__/
 .coverage
 .local/
 data/lexicon/exports/
+# Matica-изведени артефакти (РСЈ лиценца) — НИКАД се не комитују
+data/lexicon/pravi-recnik.sqlite
+data/lexicon/pravi-recnik/
