@@ -3,12 +3,12 @@
   "policy_version": "competition-hardening-v2",
   "set": "review_required",
   "description": "Уноси који чекају лексикографску одлуку. НИКАД нису валидни у competition режиму; 'homeAllowed': true значи да су облици леме привремено играбилни САМО у home_beta režimu. Одлука се доноси искључиво кроз overrides/homograph-decisions или removals.",
-  "form_index_count": 18720,
+  "form_index_count": 18675,
   "full_forms": {
     "path": "data/lexicon/processed/review-required-forms-v1.txt.gz",
-    "entries": 18720,
-    "sha256_uncompressed": "4aea6c9a2ac63d048797408a402ffe2adcfc5c654f706622babc6ae808929f93",
-    "sha256_gzip": "6c0afcd6e9c7ed6784c499b3bbb5090b9f462024c642bb1981949a5adbe4f2db"
+    "entries": 18675,
+    "sha256_uncompressed": "f5c46fde1ae817fa7574e224050ca03eba519d09bb20e027cd48becb039249c9",
+    "sha256_gzip": "54c1ba60d5fd2285c55e8089c687d8c45585c009ed1b0f2da911042f347a3b70"
   },
   "sections": {
     "removed_or_confirmed_proper": {

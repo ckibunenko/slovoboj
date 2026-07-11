@@ -6,17 +6,14 @@ AI simulacija je korisna kao signal šta će igra često izbaciti, ali validnost
 ## Parametri
 
 - seed: 20260707
-- simulacije: 1 partija po profilu
-- max poteza: 18
+- simulacije: 2 partija po profilu
+- max poteza: 20
 - režimi: standard,home
-- težine: normal,expert
+- težine: all
 
 ## Brojevi
 
-- already_review: 16
-- manual_review: 1291
-- manual_review_high: 616
-- remove_or_keep_blocked: 577
+- already_review: 2500
 
 ## Preporučeni tok rada
 
@@ -25,393 +22,126 @@ AI simulacija je korisna kao signal šta će igra često izbaciti, ali validnost
 3. Posle izmene pokrenuti build leksikona i manual quality gate.
 4. AI simulaciju povećavati tek kada je statički pregled stabilan.
 
-## already_review (16)
+## already_review (2500)
 
+- СИЊ · status=ok · score=215 · tags=ai_played_word,already_removed_or_proper,home_beta_review · ai=2x avg=14.0 max=20
 - САШ · status=review · score=200 · tags=already_marked_review,already_removed_or_proper
-- ИНЕ · status=review · score=100 · tags=already_marked_review
-- КАМ · status=review · score=100 · tags=already_marked_review
-- РИМ · status=review · score=100 · tags=already_removed_or_proper
-- БОЖИЋ · status=review · score=100 · tags=already_removed_or_proper
-- БОСНА · status=review · score=100 · tags=already_removed_or_proper
-- ДУНАВ · status=review · score=100 · tags=already_removed_or_proper
-- ПАРИЗ · status=review · score=100 · tags=already_removed_or_proper
-- ЊУЈОРК · status=review · score=100 · tags=already_removed_or_proper
-- БЕРЛИН · status=review · score=100 · tags=already_removed_or_proper
-- ЛОНДОН · status=review · score=100 · tags=already_removed_or_proper
-- МОСКВА · status=review · score=100 · tags=already_removed_or_proper
-- СРБИЈА · status=review · score=100 · tags=already_removed_or_proper
-- АМЕРИКА · status=review · score=100 · tags=already_removed_or_proper
-- БЕОГРАД · status=review · score=100 · tags=already_removed_or_proper
-- АМЕРИКАНАЦ · status=review · score=100 · tags=already_removed_or_proper
-
-## remove_or_keep_blocked (577)
-
-- АДЕН · status=review · score=160 · tags=ambiguous_homograph_pending,length4_remove_candidate
-- АКРА · status=review · score=160 · tags=ambiguous_homograph_pending,length4_remove_candidate
-- АЛЕФ · status=review · score=160 · tags=ambiguous_homograph_pending,length4_remove_candidate
-- АЛПИ · status=review · score=160 · tags=ambiguous_homograph_pending,length4_remove_candidate
-- АМУР · status=review · score=160 · tags=ambiguous_homograph_pending,length4_remove_candidate
-- АРАД · status=review · score=160 · tags=ambiguous_homograph_pending,length4_remove_candidate
-- АРАП · status=review · score=160 · tags=ambiguous_homograph_pending,length4_remove_candidate
-- АТОС · status=review · score=160 · tags=ambiguous_homograph_pending,length4_remove_candidate
-- АХЕН · status=review · score=160 · tags=ambiguous_homograph_pending,length4_remove_candidate
-- БАЈЦ · status=review · score=160 · tags=ambiguous_homograph_pending,length4_remove_candidate
-- БАЏА · status=review · score=160 · tags=ambiguous_homograph_pending,length4_remove_candidate
-- БАУК · status=review · score=160 · tags=ambiguous_homograph_pending,length4_remove_candidate
-- БАША · status=review · score=160 · tags=ambiguous_homograph_pending,length4_remove_candidate
-- БЕРН · status=review · score=160 · tags=ambiguous_homograph_pending,length4_remove_candidate
-- ЂАЛА · status=review · score=90 · tags=length4_remove_candidate
-- ЂАНА · status=review · score=90 · tags=length4_remove_candidate
-- ЂАНЕ · status=review · score=90 · tags=length4_remove_candidate
-- ЂАНИ · status=review · score=90 · tags=length4_remove_candidate
-- ЂАНО · status=review · score=90 · tags=length4_remove_candidate
-- ЂАНУ · status=review · score=90 · tags=length4_remove_candidate
-- ЂОКЕ · status=review · score=90 · tags=length4_remove_candidate
-- ЂОКИ · status=review · score=90 · tags=length4_remove_candidate
-- ЂОКО · status=review · score=90 · tags=length4_remove_candidate
-- ЂУЛЕ · status=review · score=90 · tags=length4_remove_candidate
-- ЈАЊА · status=review · score=90 · tags=length4_remove_candidate
-- ЈАВО · status=review · score=90 · tags=length4_remove_candidate
-- ЈАГА · status=review · score=90 · tags=length4_remove_candidate
-- ЈАГЕ · status=review · score=90 · tags=length4_remove_candidate
-- ЈАГИ · status=review · score=90 · tags=length4_remove_candidate
-- ЈАГО · status=review · score=90 · tags=length4_remove_candidate
-- ЈАГУ · status=review · score=90 · tags=length4_remove_candidate
-- ЈАФА · status=review · score=90 · tags=length4_remove_candidate
-- ЈАФЕ · status=review · score=90 · tags=length4_remove_candidate
-- ЈАФИ · status=review · score=90 · tags=length4_remove_candidate
-- ЈАФО · status=review · score=90 · tags=length4_remove_candidate
-- ЈАФУ · status=review · score=90 · tags=length4_remove_candidate
-- ЈЕЖА · status=review · score=90 · tags=length4_remove_candidate
-- ЈЕЖУ · status=review · score=90 · tags=length4_remove_candidate
-- ЈЕКЕ · status=review · score=90 · tags=length4_remove_candidate
-- ЈЕКО · status=review · score=90 · tags=length4_remove_candidate
-- ЈЕЦИ · status=review · score=90 · tags=length4_remove_candidate
-- ЈЕША · status=review · score=90 · tags=length4_remove_candidate
-- ЈЕШЕ · status=review · score=90 · tags=length4_remove_candidate
-- ЈЕШИ · status=review · score=90 · tags=length4_remove_candidate
-- ЈЕШО · status=review · score=90 · tags=length4_remove_candidate
-- ЈЕШУ · status=review · score=90 · tags=length4_remove_candidate
-- ЈОВА · status=review · score=90 · tags=length4_remove_candidate
-- ЈОВЕ · status=review · score=90 · tags=length4_remove_candidate
-- ЈОВИ · status=review · score=90 · tags=length4_remove_candidate
-- ЈОВО · status=review · score=90 · tags=length4_remove_candidate
-- ЈОВУ · status=review · score=90 · tags=length4_remove_candidate
-- ЈОКА · status=review · score=90 · tags=length4_remove_candidate
-- ЈОКЕ · status=review · score=90 · tags=length4_remove_candidate
-- ЈОКИ · status=review · score=90 · tags=length4_remove_candidate
-- ЈОКУ · status=review · score=90 · tags=length4_remove_candidate
-- ЈОНЕ · status=review · score=90 · tags=length4_remove_candidate
-- ЈОНУ · status=review · score=90 · tags=length4_remove_candidate
-- ЈУРО · status=review · score=90 · tags=length4_remove_candidate
-- ЈУРУ · status=review · score=90 · tags=length4_remove_candidate
-- ЈУТО · status=review · score=90 · tags=length4_remove_candidate
-- ЈУТУ · status=review · score=90 · tags=length4_remove_candidate
-- ЉУБО · status=review · score=90 · tags=length4_remove_candidate
-- ЉУБУ · status=review · score=90 · tags=length4_remove_candidate
-- ЉУША · status=review · score=90 · tags=length4_remove_candidate
-- ЊУРИ · status=review · score=90 · tags=length4_remove_candidate
-- ЋАБА · status=review · score=90 · tags=length4_remove_candidate
-- ЋАБЕ · status=review · score=90 · tags=length4_remove_candidate
-- ЋАБИ · status=review · score=90 · tags=length4_remove_candidate
-- ЋАБО · status=review · score=90 · tags=length4_remove_candidate
-- ЋАБУ · status=review · score=90 · tags=length4_remove_candidate
-- ЋУКА · status=review · score=90 · tags=length4_remove_candidate
-- ЋУКУ · status=review · score=90 · tags=length4_remove_candidate
-- ЏУЛА · status=review · score=90 · tags=length4_remove_candidate
-- ЏУЛЕ · status=review · score=90 · tags=length4_remove_candidate
-- ЏУЛУ · status=review · score=90 · tags=length4_remove_candidate
-- БЉАЧ · status=review · score=90 · tags=length4_remove_candidate
-- БАЈЕ · status=review · score=90 · tags=length4_remove_candidate
-- БАЈИ · status=review · score=90 · tags=length4_remove_candidate
-- БАЈО · status=review · score=90 · tags=length4_remove_candidate
-- БАЈУ · status=review · score=90 · tags=length4_remove_candidate
-- БАЊЕ · status=review · score=90 · tags=length4_remove_candidate
-- БАЊО · status=review · score=90 · tags=length4_remove_candidate
-- БАЏЕ · status=review · score=90 · tags=length4_remove_candidate
-- БАЏИ · status=review · score=90 · tags=length4_remove_candidate
-- БАЏО · status=review · score=90 · tags=length4_remove_candidate
-- БАЏУ · status=review · score=90 · tags=length4_remove_candidate
-- БАНА · status=review · score=90 · tags=length4_remove_candidate
-- БАТЕ · status=review · score=90 · tags=length4_remove_candidate
-- БАТИ · status=review · score=90 · tags=length4_remove_candidate
-- БАТУ · status=review · score=90 · tags=length4_remove_candidate
-- БАШЕ · status=review · score=90 · tags=length4_remove_candidate
-- БАШИ · status=review · score=90 · tags=length4_remove_candidate
-- БАШО · status=review · score=90 · tags=length4_remove_candidate
-- БАШУ · status=review · score=90 · tags=length4_remove_candidate
-- БИОЦ · status=review · score=90 · tags=length4_remove_candidate
-- БОЈО · status=review · score=90 · tags=length4_remove_candidate
-- БОНА · status=review · score=90 · tags=length4_remove_candidate
-- БОНУ · status=review · score=90 · tags=length4_remove_candidate
-- БОРО · status=review · score=90 · tags=length4_remove_candidate
-- БОРУ · status=review · score=90 · tags=length4_remove_candidate
-- БОЦО · status=review · score=90 · tags=length4_remove_candidate
-- БРАЧ · status=review · score=90 · tags=length4_remove_candidate
-- БРИЖ · status=review · score=90 · tags=length4_remove_candidate
-- БРНО · status=review · score=90 · tags=length4_remove_candidate
-- БУЈЕ · status=review · score=90 · tags=length4_remove_candidate
-- БУАР · status=review · score=90 · tags=length4_remove_candidate
-- БУБИ · status=review · score=90 · tags=length4_remove_candidate
-- БУБО · status=review · score=90 · tags=length4_remove_candidate
-- БУКИ · status=review · score=90 · tags=length4_remove_candidate
-- БУРО · status=review · score=90 · tags=length4_remove_candidate
-- БУХА · status=review · score=90 · tags=length4_remove_candidate
-- БУХЕ · status=review · score=90 · tags=length4_remove_candidate
-- БУХИ · status=review · score=90 · tags=length4_remove_candidate
-- БУХО · status=review · score=90 · tags=length4_remove_candidate
-- БУХУ · status=review · score=90 · tags=length4_remove_candidate
-- БУШО · status=review · score=90 · tags=length4_remove_candidate
-- БУШУ · status=review · score=90 · tags=length4_remove_candidate
-- ВАВА · status=review · score=90 · tags=length4_remove_candidate
-- ВАГЕ · status=review · score=90 · tags=length4_remove_candidate
-- ВАГИ · status=review · score=90 · tags=length4_remove_candidate
-- ... još 457 u JSON izveštaju
-
-## manual_review_high (616)
-
-- АЈА · status=home_only · score=145 · tags=ambiguous_homograph_pending,home_beta_review
-- АВР · status=review · score=145 · tags=ambiguous_homograph_pending,home_beta_review
-- БАН · status=home_only · score=145 · tags=ambiguous_homograph_pending,home_beta_review
-- БАТ · status=home_only · score=145 · tags=ambiguous_homograph_pending,home_beta_review
-- БАХ · status=review · score=145 · tags=ambiguous_homograph_pending,home_beta_review
-- БАЧ · status=review · score=145 · tags=ambiguous_homograph_pending,home_beta_review
-- БЕР · status=review · score=145 · tags=ambiguous_homograph_pending,home_beta_review
-- БЕЧ · status=review · score=145 · tags=ambiguous_homograph_pending,home_beta_review
-- БИЛ · status=review · score=145 · tags=ambiguous_homograph_pending,home_beta_review
-- БИМ · status=review · score=145 · tags=ambiguous_homograph_pending,home_beta_review
-- БЕЉА · status=ok · score=125 · tags=ambiguous_homograph_pending,length4_no_frequency
-- АДА · status=ok · score=115 · tags=ambiguous_homograph_pending,three_letter_review
-- АДЕ · status=ok · score=115 · tags=ambiguous_homograph_pending,three_letter_review
-- АЛИ · status=ok · score=115 · tags=ambiguous_homograph_pending,three_letter_review
-- ЕЛ · status=review · score=75 · tags=home_beta_review
-- ИЖ · status=review · score=75 · tags=home_beta_review
-- ОБ · status=review · score=75 · tags=home_beta_review
-- ОМ · status=review · score=75 · tags=home_beta_review
-- УБ · status=review · score=75 · tags=home_beta_review
-- ЂЕР · status=review · score=75 · tags=home_beta_review
-- ЈЕЖ · status=home_only · score=75 · tags=home_beta_review
-- ЈОН · status=home_only · score=75 · tags=home_beta_review
-- ЈУГ · status=home_only · score=75 · tags=home_beta_review
-- ЉЕБ · status=review · score=75 · tags=home_beta_review
-- ЉЕШ · status=review · score=75 · tags=home_beta_review
-- ЉИГ · status=review · score=75 · tags=home_beta_review
-- ЋУК · status=home_only · score=75 · tags=home_beta_review
-- ЏУЛ · status=home_only · score=75 · tags=home_beta_review
-- АДИ · status=home_only · score=75 · tags=home_beta_review
-- АДО · status=home_only · score=75 · tags=home_beta_review
-- БОБ · status=home_only · score=75 · tags=home_beta_review
-- БОН · status=home_only · score=75 · tags=home_beta_review
-- БОР · status=home_only · score=75 · tags=home_beta_review
-- ВЕС · status=review · score=75 · tags=home_beta_review
-- ВИД · status=home_only · score=75 · tags=home_beta_review
-- ВИС · status=home_only · score=75 · tags=home_beta_review
-- ВИТ · status=home_only · score=75 · tags=home_beta_review
-- ВУС · status=review · score=75 · tags=home_beta_review
-- ГАЈ · status=home_only · score=75 · tags=home_beta_review
-- ГАК · status=home_only · score=75 · tags=home_beta_review
-- ГИБ · status=review · score=75 · tags=home_beta_review
-- ГОЧ · status=review · score=75 · tags=home_beta_review
-- ГРК · status=home_only · score=75 · tags=home_beta_review
-- ДАЉ · status=review · score=75 · tags=home_beta_review
-- ДЕЛ · status=review · score=75 · tags=home_beta_review
-- ДЕЧ · status=review · score=75 · tags=home_beta_review
-- ДОЛ · status=home_only · score=75 · tags=home_beta_review
-- ДОН · status=review · score=75 · tags=home_beta_review
-- ДУБ · status=home_only · score=75 · tags=home_beta_review
-- ЕЈР · status=review · score=75 · tags=home_beta_review
-- ЕРА · status=home_only · score=75 · tags=home_beta_review
-- ЕРД · status=review · score=75 · tags=home_beta_review
-- ЕРЕ · status=home_only · score=75 · tags=home_beta_review
-- ЕРИ · status=home_only · score=75 · tags=home_beta_review
-- ЕРО · status=review · score=75 · tags=home_beta_review
-- ЕРУ · status=home_only · score=75 · tags=home_beta_review
-- ЖАМ · status=review · score=75 · tags=home_beta_review
-- ЖУР · status=home_only · score=75 · tags=home_beta_review
-- ИВА · status=review · score=75 · tags=home_beta_review
-- ИВЕ · status=review · score=75 · tags=home_beta_review
-- ИВИ · status=review · score=75 · tags=home_beta_review
-- ИВО · status=review · score=75 · tags=home_beta_review
-- ИВУ · status=review · score=75 · tags=home_beta_review
-- ИНД · status=review · score=75 · tags=home_beta_review
-- ИРИ · status=review · score=75 · tags=home_beta_review
-- ИСТ · status=review · score=75 · tags=home_beta_review
-- КАЋ · status=review · score=75 · tags=home_beta_review
-- КЕШ · status=home_only · score=75 · tags=home_beta_review
-- КИК · status=review · score=75 · tags=home_beta_review
-- КИЛ · status=review · score=75 · tags=home_beta_review
-- КИР · status=review · score=75 · tags=home_beta_review
-- КОС · status=home_only · score=75 · tags=home_beta_review
-- КОТ · status=review · score=75 · tags=home_beta_review
-- КРК · status=review · score=75 · tags=home_beta_review
-- КУК · status=home_only · score=75 · tags=home_beta_review
-- ЛЕМ · status=home_only · score=75 · tags=home_beta_review
-- ЛЕЦ · status=review · score=75 · tags=home_beta_review
-- ЛИВ · status=review · score=75 · tags=home_beta_review
-- ЛИЛ · status=review · score=75 · tags=home_beta_review
-- ЛИМ · status=home_only · score=75 · tags=home_beta_review
-- ЛИС · status=review · score=75 · tags=home_beta_review
-- ЛОЂ · status=review · score=75 · tags=home_beta_review
-- ЛОК · status=review · score=75 · tags=home_beta_review
-- ЛУГ · status=home_only · score=75 · tags=home_beta_review
-- МАТ · status=home_only · score=75 · tags=home_beta_review
-- МИГ · status=home_only · score=75 · tags=home_beta_review
-- МОЛ · status=home_only · score=75 · tags=home_beta_review
-- МУР · status=review · score=75 · tags=home_beta_review
-- НЕС · status=review · score=75 · tags=home_beta_review
-- НИЛ · status=review · score=75 · tags=home_beta_review
-- НИН · status=review · score=75 · tags=home_beta_review
-- НИШ · status=review · score=75 · tags=home_beta_review
-- НУК · status=review · score=75 · tags=home_beta_review
-- ОМЕ · status=review · score=75 · tags=home_beta_review
-- ОМУ · status=review · score=75 · tags=home_beta_review
-- ОРА · status=review · score=75 · tags=home_beta_review
-- ОРО · status=home_only · score=75 · tags=home_beta_review
-- ПАГ · status=review · score=75 · tags=home_beta_review
-- ПЕЋ · status=home_only · score=75 · tags=home_beta_review
-- ПИР · status=home_only · score=75 · tags=home_beta_review
-- ПОП · status=home_only · score=75 · tags=home_beta_review
-- ПОТ · status=home_only · score=75 · tags=home_beta_review
-- РАБ · status=home_only · score=75 · tags=home_beta_review
-- РАК · status=home_only · score=75 · tags=home_beta_review
-- РАМ · status=home_only · score=75 · tags=home_beta_review
-- РВЕ · status=home_only · score=75 · tags=home_beta_review
-- РВИ · status=home_only · score=75 · tags=home_beta_review
-- РВУ · status=home_only · score=75 · tags=home_beta_review
-- РЕМ · status=home_only · score=75 · tags=home_beta_review
-- РЕН · status=home_only · score=75 · tags=home_beta_review
-- РИЊ · status=review · score=75 · tags=home_beta_review
-- РТИ · status=review · score=75 · tags=home_beta_review
-- РУС · status=home_only · score=75 · tags=home_beta_review
-- СЕЊ · status=review · score=75 · tags=home_beta_review
-- СЕР · status=home_only · score=75 · tags=home_beta_review
-- СИЊ · status=home_only · score=75 · tags=home_beta_review
-- СИП · status=review · score=75 · tags=home_beta_review
-- СОТ · status=review · score=75 · tags=home_beta_review
-- ТАО · status=home_only · score=75 · tags=home_beta_review
-- ТЕЛ · status=review · score=75 · tags=home_beta_review
-- ... još 496 u JSON izveštaju
-
-## manual_review (1291)
-
-- ЕМ · status=ok · score=125 · tags=ai_played_word,two_letter_review · ai=3x avg=3.0 max=3
-- АС · status=ok · score=105 · tags=ai_played_word,two_letter_review · ai=2x avg=3.0 max=3
-- АТ · status=ok · score=105 · tags=ai_played_word,two_letter_review · ai=2x avg=3.0 max=3
-- ПА · status=ok · score=105 · tags=ai_played_word,two_letter_review · ai=2x avg=4.0 max=4
-- ТЕ · status=ok · score=105 · tags=ai_played_word,two_letter_review · ai=2x avg=3.0 max=3
-- АР · status=ok · score=85 · tags=ai_played_word,two_letter_review · ai=1x avg=2.0 max=2
-- БЕ · status=ok · score=85 · tags=ai_played_word,two_letter_review · ai=1x avg=5.0 max=5
-- ГО · status=ok · score=85 · tags=ai_played_word,two_letter_review · ai=1x avg=13.0 max=13
-- ДЕ · status=ok · score=85 · tags=ai_played_word,two_letter_review · ai=1x avg=6.0 max=6
-- ЕС · status=ok · score=85 · tags=ai_played_word,two_letter_review · ai=1x avg=2.0 max=2
-- ЕФ · status=ok · score=85 · tags=ai_played_word,two_letter_review · ai=1x avg=16.0 max=16
-- МА · status=ok · score=85 · tags=ai_played_word,two_letter_review · ai=1x avg=9.0 max=9
-- МЕ · status=ok · score=85 · tags=ai_played_word,two_letter_review · ai=1x avg=3.0 max=3
-- НО · status=ok · score=85 · tags=ai_played_word,two_letter_review · ai=1x avg=2.0 max=2
-- ОЈ · status=ok · score=85 · tags=ai_played_word,two_letter_review · ai=1x avg=3.0 max=3
-- ПИ · status=ok · score=85 · tags=ai_played_word,two_letter_review · ai=1x avg=4.0 max=4
-- ТА · status=ok · score=85 · tags=ai_played_word,two_letter_review · ai=1x avg=3.0 max=3
-- ТО · status=ok · score=85 · tags=ai_played_word,two_letter_review · ai=1x avg=3.0 max=3
-- ТУ · status=ok · score=85 · tags=ai_played_word,two_letter_review · ai=1x avg=8.0 max=8
-- УД · status=ok · score=85 · tags=ai_played_word,two_letter_review · ai=1x avg=4.0 max=4
-- УШ · status=ok · score=85 · tags=ai_played_word,two_letter_review · ai=1x avg=6.0 max=6
-- ХЕ · status=ok · score=85 · tags=ai_played_word,two_letter_review · ai=1x avg=7.0 max=7
-- ВОЊЕ · status=ok · score=75 · tags=ai_played_word,length4_no_frequency · ai=1x avg=11.0 max=11
-- ДРАХ · status=ok · score=75 · tags=ai_played_word,length4_no_frequency · ai=1x avg=11.0 max=11
-- ИЊЕМ · status=ok · score=75 · tags=ai_played_word,length4_no_frequency · ai=1x avg=10.0 max=10
-- КИСТ · status=ok · score=75 · tags=ai_played_word,length4_no_frequency · ai=1x avg=10.0 max=10
-- ЛИЈИ · status=ok · score=75 · tags=ai_played_word,length4_no_frequency · ai=1x avg=6.0 max=6
-- ЛИВА · status=ok · score=75 · tags=ai_played_word,length4_no_frequency · ai=1x avg=27.0 max=27
-- МЕДЕ · status=ok · score=75 · tags=ai_played_word,length4_no_frequency · ai=1x avg=6.0 max=6
-- МЕЛЕ · status=ok · score=75 · tags=ai_played_word,length4_no_frequency · ai=1x avg=10.0 max=10
-- ОВИЈ · status=ok · score=75 · tags=ai_played_word,length4_no_frequency · ai=1x avg=7.0 max=7
-- ОВЦИ · status=ok · score=75 · tags=ai_played_word,length4_no_frequency · ai=1x avg=22.0 max=22
-- ОТМИ · status=ok · score=75 · tags=ai_played_word,length4_no_frequency · ai=1x avg=9.0 max=9
-- ПАСЕ · status=ok · score=75 · tags=ai_played_word,length4_no_frequency · ai=1x avg=6.0 max=6
-- СЕЉЕ · status=ok · score=75 · tags=ai_played_word,length4_no_frequency · ai=1x avg=27.0 max=27
-- ТЕЛИ · status=ok · score=75 · tags=ai_played_word,length4_no_frequency · ai=1x avg=7.0 max=7
-- ТОВИ · status=ok · score=75 · tags=ai_played_word,length4_no_frequency · ai=1x avg=7.0 max=7
-- ТОНО · status=ok · score=75 · tags=ai_played_word,length4_no_frequency · ai=1x avg=5.0 max=5
-- УМИЈ · status=ok · score=75 · tags=ai_played_word,length4_no_frequency · ai=1x avg=11.0 max=11
-- УПНИ · status=ok · score=75 · tags=ai_played_word,length4_no_frequency · ai=1x avg=14.0 max=14
-- ЂА · status=review · score=65 · tags=two_letter_review
-- ЂИ · status=review · score=65 · tags=two_letter_review
-- ЈУ · status=review · score=65 · tags=two_letter_review
-- ЉУ · status=review · score=65 · tags=two_letter_review
-- ЋА · status=review · score=65 · tags=two_letter_review
-- ЋУ · status=ok · score=65 · tags=two_letter_review
-- ЏА · status=review · score=65 · tags=two_letter_review
-- АЈ · status=ok · score=65 · tags=two_letter_review
-- АВ · status=review · score=65 · tags=two_letter_review
-- АД · status=ok · score=65 · tags=two_letter_review
-- АЗ · status=ok · score=65 · tags=two_letter_review
-- АИ · status=review · score=65 · tags=two_letter_review
-- АМ · status=ok · score=65 · tags=two_letter_review
-- АО · status=review · score=65 · tags=two_letter_review
-- АП · status=review · score=65 · tags=two_letter_review
-- АУ · status=ok · score=65 · tags=two_letter_review
-- БА · status=review · score=65 · tags=two_letter_review
-- БО · status=review · score=65 · tags=two_letter_review
-- БР · status=review · score=65 · tags=two_letter_review
-- БУ · status=ok · score=65 · tags=two_letter_review
-- ВО · status=ok · score=65 · tags=two_letter_review
-- ВР · status=review · score=65 · tags=two_letter_review
-- ГА · status=ok · score=65 · tags=two_letter_review
-- ГЕ · status=ok · score=65 · tags=two_letter_review
-- ГР · status=review · score=65 · tags=two_letter_review
-- ГУ · status=review · score=65 · tags=two_letter_review
-- ДИ · status=review · score=65 · tags=two_letter_review
-- ДР · status=review · score=65 · tags=two_letter_review
-- ДУ · status=review · score=65 · tags=two_letter_review
-- ЕП · status=review · score=65 · tags=two_letter_review
-- ЕХ · status=ok · score=65 · tags=two_letter_review
-- ИЧ · status=review · score=65 · tags=two_letter_review
-- ИШ · status=ok · score=65 · tags=two_letter_review
-- КА · status=ok · score=65 · tags=two_letter_review
-- КГ · status=review · score=65 · tags=two_letter_review
-- КМ · status=review · score=65 · tags=two_letter_review
-- ЛА · status=review · score=65 · tags=two_letter_review
-- ЛИ · status=ok · score=65 · tags=two_letter_review
-- МР · status=review · score=65 · tags=two_letter_review
-- НИ · status=ok · score=65 · tags=two_letter_review
-- НУ · status=review · score=65 · tags=two_letter_review
-- ОО · status=review · score=65 · tags=two_letter_review
-- ОП · status=ok · score=65 · tags=two_letter_review
-- ОС · status=review · score=65 · tags=two_letter_review
-- ПУ · status=ok · score=65 · tags=two_letter_review
-- РТ · status=ok · score=65 · tags=two_letter_review
-- СВ · status=review · score=65 · tags=two_letter_review
-- СЛ · status=review · score=65 · tags=two_letter_review
-- СО · status=ok · score=65 · tags=two_letter_review
-- ТЈ · status=review · score=65 · tags=two_letter_review
-- УЈ · status=review · score=65 · tags=two_letter_review
-- УА · status=review · score=65 · tags=two_letter_review
-- УЛ · status=review · score=65 · tags=two_letter_review
-- УМ · status=ok · score=65 · tags=two_letter_review
-- УФ · status=ok · score=65 · tags=two_letter_review
-- УХ · status=ok · score=65 · tags=two_letter_review
-- ФА · status=ok · score=65 · tags=two_letter_review
-- ФИ · status=ok · score=65 · tags=two_letter_review
-- ФУ · status=ok · score=65 · tags=two_letter_review
-- ХА · status=ok · score=65 · tags=two_letter_review
-- ХУ · status=review · score=65 · tags=two_letter_review
-- ЦЕ · status=ok · score=65 · tags=two_letter_review
-- ЦМ · status=review · score=65 · tags=two_letter_review
-- ЧУ · status=ok · score=65 · tags=two_letter_review
-- ЈИН · status=ok · score=65 · tags=ai_played_word,three_letter_review · ai=1x avg=12.0 max=12
-- ЊЕМ · status=ok · score=65 · tags=ai_played_word,three_letter_review · ai=1x avg=15.0 max=15
-- ЏИП · status=ok · score=65 · tags=ai_played_word,three_letter_review · ai=1x avg=14.0 max=14
-- АМУ · status=ok · score=65 · tags=ai_played_word,three_letter_review · ai=1x avg=5.0 max=5
-- АРО · status=ok · score=65 · tags=ai_played_word,three_letter_review · ai=1x avg=3.0 max=3
-- АСУ · status=ok · score=65 · tags=ai_played_word,three_letter_review · ai=1x avg=4.0 max=4
-- ИЗА · status=ok · score=65 · tags=ai_played_word,three_letter_review · ai=1x avg=6.0 max=6
-- ИОН · status=ok · score=65 · tags=ai_played_word,three_letter_review · ai=1x avg=4.0 max=4
-- ИХА · status=ok · score=65 · tags=ai_played_word,three_letter_review · ai=1x avg=8.0 max=8
-- МЕД · status=ok · score=65 · tags=ai_played_word,three_letter_review · ai=1x avg=5.0 max=5
-- ОВИ · status=ok · score=65 · tags=ai_played_word,three_letter_review · ai=1x avg=5.0 max=5
-- ОКЕ · status=ok · score=65 · tags=ai_played_word,three_letter_review · ai=1x avg=5.0 max=5
-- ОНИ · status=ok · score=65 · tags=ai_played_word,three_letter_review · ai=1x avg=3.0 max=3
-- ПАС · status=ok · score=65 · tags=ai_played_word,three_letter_review · ai=1x avg=5.0 max=5
-- ПАТ · status=ok · score=65 · tags=ai_played_word,three_letter_review · ai=1x avg=6.0 max=6
-- СЕО · status=ok · score=65 · tags=ai_played_word,three_letter_review · ai=1x avg=6.0 max=6
-- ... još 1171 u JSON izveštaju
+- ТИР · status=ok · score=195 · tags=ai_played_word,already_removed_or_proper,home_beta_review · ai=1x avg=4.0 max=4
+- ЂАЛА · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- ЂАНА · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- ЈАГА · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- ЈАФА · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- ЈЕША · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- ЊУРИ · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- АДЕН · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- АКРА · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- АЛПИ · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- АРАД · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- АТОС · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- АХЕН · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- БЉАЧ · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- БЕРН · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- БИОЦ · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- БРИЖ · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- БРНО · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- БУЈЕ · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- БУАР · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- ВАВА · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- ВИКС · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- ВИЧА · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- ВОКИ · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- ВУСИ · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- ГАНА · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- ГВАМ · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- ГЕНТ · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- ГЕРА · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- ГИЗА · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- ГРАЦ · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- ГУЧА · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- ДЉИН · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- ДЕРА · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- ДЕША · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- ДИЛИ · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- ДОХА · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- ДРИМ · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- ДУЛЕ · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- ЕГЕЈ · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- ЕЛБА · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- ЕЛЧЕ · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- ЕПИР · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- ЕРЕЧ · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- ЕСЕН · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- ЖИЧА · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- ЖЛНЕ · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- ЗЈУМ · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- ЗЛИН · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- ЗРЗЕ · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- ИЂОШ · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- ИБАР · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- ИЛОК · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- ИРИГ · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- КЕЛН · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- КЕЛТ · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- КИЋА · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- КЛИТ · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- КЛУЖ · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- КНИЋ · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- КНИН · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- КОРК · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- КРЋЕ · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- КРАЊ · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- КРАШ · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- КРИТ · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- ЛАОС · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- ЛЕЧА · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- ЛИДС · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- ЛИНЦ · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- ЛИПЕ · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- ЛИХТ · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- МЉЕТ · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- МИНТ · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- МУРЕ · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- НАНТ · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- НЕВА · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- НЕРА · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- НИЦА · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- НОЈС · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- ОВЧА · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- ОГАР · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- ОЗАЉ · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- ОМЕР · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- ОМИШ · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- ОМСК · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- ОРЉА · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- ОРЉЕ · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- ОРИД · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- ОРОМ · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- ОСЛО · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- ОТАЊ · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- ОУЛУ · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- ПЕАР · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- ПЕРМ · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- ПЕРТ · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- ПЛЕШ · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- ПТУЈ · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- ПУЛА · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- РАЛИ · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- РАЧА · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- РЕМС · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- РЗАВ · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- РОГЕ · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- РТАЊ · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- РУЂА · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- СЕУЛ · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- СИНД · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- СЛУЊ · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- СРЊЕ · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- СРЕМ · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- СУЕЦ · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- ТАОР · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- ТОБА · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- ТОЦИ · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- ТРИЉ · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- ТРСТ · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- ТУВА · status=review · score=190 · tags=already_removed_or_proper,length4_remove_candidate
+- ... još 2380 u JSON izveštaju

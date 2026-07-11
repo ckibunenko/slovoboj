@@ -2,7 +2,7 @@
   "name": "manual-lexicon-quality-gate-v1",
   "description": "Ручно дефинисан quality gate: очекивања су лингвистичке одлуке ревизора, НЕ извод из индекса који се тестира. Неуспех значи или рупу у лексикону (решава се override-ом) или грешку у очекивању (решава се изменом уз евиденцију).",
   "policy_version": "competition-hardening-v2",
-  "entry_count": 2186,
+  "entry_count": 2193,
   "entries": [
     {
       "word": "кућа",
@@ -19677,6 +19677,69 @@
       "expectedReasonCode": "VALID",
       "rationale": "потврђена заједничка реч — clean-excluded ревизија v1.4 (srLex Np шум од презимена/имена)",
       "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "word": "до",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "солмизациони слог, назив првог тона",
+      "reviewedBy": "Codex, по захтеву Aleksandra, 2026-07-11"
+    },
+    {
+      "word": "ре",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "солмизациони слог, назив другог тона",
+      "reviewedBy": "Codex, по захтеву Aleksandra, 2026-07-11"
+    },
+    {
+      "word": "ми",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "солмизациони слог, назив трећег тона",
+      "reviewedBy": "Codex, по захтеву Aleksandra, 2026-07-11"
+    },
+    {
+      "word": "фа",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "солмизациони слог, назив четвртог тона",
+      "reviewedBy": "Codex, по захтеву Aleksandra, 2026-07-11"
+    },
+    {
+      "word": "сол",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "солмизациони слог, назив петог тона",
+      "reviewedBy": "Codex, по захтеву Aleksandra, 2026-07-11"
+    },
+    {
+      "word": "ла",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "солмизациони слог, назив шестог тона",
+      "reviewedBy": "Codex, по захтеву Aleksandra, 2026-07-11"
+    },
+    {
+      "word": "си",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "солмизациони слог, назив седмог тона",
+      "reviewedBy": "Codex, по захтеву Aleksandra, 2026-07-11"
     }
   ]
 }
