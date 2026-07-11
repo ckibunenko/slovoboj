@@ -164,7 +164,8 @@ PRESETS = {
     "blic": {"label": "Блиц (60+2)", "tiles": 60},
 }
 AI_DIFFICULTY_OPTIONS = {
-    key: {"label": value["label"]}
+    key: {"label": value["label"], "name": value["name"],
+          "avatar": value["avatar"], "description": value["description"]}
     for key, value in AI_DIFFICULTIES.items()
 }
 
@@ -340,6 +341,10 @@ def public_state(game, preset, last_move, rack_index=None, can_act=True,
         "aiDifficulty": normalize_difficulty(ai_difficulty) if mode == "ai" else None,
         "aiDifficultyLabel": AI_DIFFICULTIES[normalize_difficulty(ai_difficulty)]["label"]
                              if mode == "ai" else None,
+        "aiBotName": AI_DIFFICULTIES[normalize_difficulty(ai_difficulty)]["name"]
+                     if mode == "ai" else None,
+        "aiBotAvatar": AI_DIFFICULTIES[normalize_difficulty(ai_difficulty)]["avatar"]
+                       if mode == "ai" else None,
         "preset": preset,
         "presetLabel": PRESETS[preset]["label"],
         "board": board_state(game),
@@ -448,8 +453,8 @@ class HotSeat:
         self.ai = (MediumAI(status, mode=lexicon_mode,
                             difficulty=self.ai_difficulty)
                    if self.ai_enabled else None)
-        if self.ai_enabled and len(self.names) > 1:
-            self.names[1] = self.names[1] if self.names[1] != "Играч 2" else "AI"
+        if self.ai_enabled and len(self.names) > 1 and self.names[1] in ("Играч 2", "AI"):
+            self.names[1] = AI_DIFFICULTIES[self.ai_difficulty]["name"]
         for p, n in zip(self.game.players, self.names):
             p.name = (n or p.name).strip()[:20] or p.name
         self.last_move = None

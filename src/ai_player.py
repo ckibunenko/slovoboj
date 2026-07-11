@@ -14,26 +14,66 @@ from itertools import combinations
 from pathlib import Path
 
 from game_engine import (BLANK, BOARD_SIZE, CENTER, MoveError, Placement,
-                         validate_and_score)
+                         PREMIUMS, validate_and_score)
 
 ROOT = Path(__file__).resolve().parent.parent
 MAX_SPAN = 8
 AZBUKA = list("АБВГДЂЕЖЗИЈКЛЉМНЊОПРСТЋУФХЦЧЏШ")
+VOWELS = set("АЕИОУ")
+PREMIUM_WEIGHTS = {"TW": 3, "DW": 2, "TL": 2, "DL": 1}
 DEFAULT_DIFFICULTY = "normal"
 AI_DIFFICULTIES = {
     "easy": {"label": "Лак", "primary": (0.35, 1.0), "fallback": (0.0, 0.35),
-             "fallbackChance": 0.10, "bestChance": 0.0},
+             "fallbackChance": 0.10, "bestChance": 0.0,
+             "name": "Бака Мара", "avatar": "👵",
+             "description": "Опуштена партија — кратке, познате речи.",
+             "style": "short", "styleChance": 0.8},
     "normal": {"label": "Нормалан", "primary": (0.15, 0.65), "fallback": (0.0, 0.15),
-               "fallbackChance": 0.20, "bestChance": 0.0},
+               "fallbackChance": 0.20, "bestChance": 0.0,
+               "name": "Лука", "avatar": "🎓",
+               "description": "Студент — уравнотежен противник.",
+               "style": None, "styleChance": 0.0},
     "hard": {"label": "Јак", "primary": (0.0, 0.35), "fallback": (0.35, 0.60),
-             "fallbackChance": 0.12, "bestChance": 0.0},
-    "expert": {"label": "Експерт", "primary": (0.0, 0.10), "fallback": (0.0, 0.10),
-               "fallbackChance": 0.0, "bestChance": 0.65},
+             "fallbackChance": 0.12, "bestChance": 0.0,
+             "name": "Вук", "avatar": "🐺",
+             "description": "Лови премијум поља и дуже речи.",
+             "style": "premium", "styleChance": 0.7},
+    "expert": {"label": "Експерт", "primary": (0.0, 0.20), "fallback": (0.10, 0.35),
+               "fallbackChance": 0.10, "bestChance": 0.20,
+               "name": "Софија", "avatar": "🦉",
+               "description": "Мајстор табле — јака, али не непобедива.",
+               "style": "leave", "styleChance": 1.0},
 }
 
 
 def normalize_difficulty(difficulty):
     return difficulty if difficulty in AI_DIFFICULTIES else DEFAULT_DIFFICULTY
+
+
+def rack_after(rack, placements):
+    """Сталак после потеза: одиграна слова се скидају (бланко као BLANK)."""
+    leave = list(rack)
+    for p in placements:
+        tile = BLANK if p.is_blank else p.letter
+        if tile in leave:
+            leave.remove(tile)
+    return leave
+
+
+def leave_quality(leave):
+    """Квалитет преосталог сталка: казна за дупликате и неравнотежу
+    самогласник/сугласник, бонус за бланко."""
+    dupes = len(leave) - len(set(leave))
+    vowels = sum(1 for t in leave if t in VOWELS)
+    consonants = sum(1 for t in leave if t != BLANK and t not in VOWELS)
+    blanks = leave.count(BLANK)
+    return -2.0 * dupes - 1.5 * abs(vowels - consonants) + 2.0 * blanks
+
+
+def premium_weight(placements):
+    """Колико потез искоришћава премијум поља."""
+    return sum(PREMIUM_WEIGHTS.get(PREMIUMS.get((p.row, p.col)), 0)
+               for p in placements)
 
 
 @lru_cache(maxsize=4)
@@ -165,7 +205,7 @@ class MoveGenerator:
 
 
 class MediumAI:
-    def __init__(self, word_status, mode="home", seed=20260705, difficulty=DEFAULT_DIFFICULTY):
+    def __init__(self, word_status, mode="home", seed=None, difficulty=DEFAULT_DIFFICULTY):
         self.rng = random.Random(seed)
         self.difficulty = normalize_difficulty(difficulty)
         self.generator = MoveGenerator(load_sig_words(mode), word_status, mode=mode)
@@ -176,19 +216,34 @@ class MediumAI:
         end = min(n, max(start + 1, int(math.ceil(n * end_pct))))
         return moves[start:end]
 
-    def _pick_move(self, moves):
+    def _style_score(self, style, item, rack):
+        result, placements = item
+        if style == "short":
+            return -len(placements)
+        if style == "premium":
+            return premium_weight(placements) + 0.3 * len(placements)
+        if style == "leave":
+            return leave_quality(rack_after(rack, placements))
+        return 0.0
+
+    def _pick_move(self, moves, rack):
         profile = AI_DIFFICULTIES[self.difficulty]
         if profile["bestChance"] and self.rng.random() < profile["bestChance"]:
             return moves[0]
         span = profile["fallback"] if self.rng.random() < profile["fallbackChance"] else profile["primary"]
         pool = self._rank_slice(moves, span[0], span[1])
+        style = profile.get("style")
+        if style and len(pool) > 1 and self.rng.random() < profile["styleChance"]:
+            return max(pool, key=lambda item: (self._style_score(style, item, rack),
+                                               self.rng.random()))
         return self.rng.choice(pool)
 
     def choose(self, game):
-        moves = self.generator.all_moves(game.board, game.current.rack)
+        rack = game.current.rack
+        moves = self.generator.all_moves(game.board, rack)
         if not moves:
             return {"action": "exchange" if len(game.bag) >= 7 else "pass",
-                    "tiles": list(game.current.rack)}
+                    "tiles": list(rack)}
         moves.sort(key=lambda item: item[0].score, reverse=True)
-        result, placements = self._pick_move(moves)
+        result, placements = self._pick_move(moves, rack)
         return {"action": "move", "result": result, "placements": placements}

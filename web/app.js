@@ -564,7 +564,36 @@ function endStartBusy() {
   });
 }
 
+function renderAiDifficultyChoices() {
+  const fieldset = $("ai-difficulty-wrap");
+  if (!fieldset || !CONFIG.aiDifficulties) return;
+  const legend = fieldset.querySelector("legend");
+  fieldset.innerHTML = "";
+  if (legend) fieldset.appendChild(legend);
+  Object.entries(CONFIG.aiDifficulties).forEach(([key, info]) => {
+    const label = document.createElement("label");
+    const input = document.createElement("input");
+    const text = document.createElement("span");
+    const avatar = document.createElement("span");
+    const title = document.createElement("b");
+    const description = document.createElement("small");
+    input.type = "radio";
+    input.name = "ai-difficulty";
+    input.value = key;
+    avatar.className = "bot-avatar";
+    avatar.textContent = info.avatar || "🤖";
+    avatar.setAttribute("aria-hidden", "true");
+    title.textContent = info.name || info.label || key;
+    description.textContent = info.description
+      ? `${info.label} · ${info.description}` : (info.label || "");
+    text.append(title, description);
+    label.append(input, avatar, text);
+    fieldset.appendChild(label);
+  });
+}
+
 function syncAiDifficultyChoices() {
+  renderAiDifficultyChoices();
   const defaultDifficulty = CONFIG.defaultAiDifficulty || "normal";
   const defaultInput = document.querySelector(
     `input[name="ai-difficulty"][value="${defaultDifficulty}"]`,
@@ -1215,8 +1244,11 @@ function renderSide() {
       <div class="score">${p.score}</div>`;
     wrap.appendChild(div);
   });
+  const aiLabel = STATE.aiBotName
+    ? `${STATE.aiBotAvatar ? STATE.aiBotAvatar + " " : ""}${STATE.aiBotName}`
+    : (STATE.aiDifficultyLabel || "Нормалан");
   const modeLabel = IS_ONLINE ? "Online" : STATE.mode === "ai"
-    ? `Против AI · ${escapeHtml(STATE.aiDifficultyLabel || "Нормалан")}`
+    ? `Против AI · ${escapeHtml(aiLabel)}`
     : "На истом уређају";
   const lexiconInfo = CONFIG && CONFIG.lexicons && CONFIG.lexicons[STATE.lexiconMode];
   const lexiconDesc = lexiconDescriptionText(lexiconInfo);
@@ -1655,7 +1687,8 @@ async function newAiGame() {
     const preset = document.querySelector('input[name="preset"]:checked').value;
     const lexiconMode = selectedLexiconMode();
     const aiDifficulty = selectedAiDifficulty();
-    const names = [setPlayerName($("profile-name").value || $("name1").value), "AI"];
+    const botName = CONFIG.aiDifficulties?.[aiDifficulty]?.name || "AI";
+    const names = [setPlayerName($("profile-name").value || $("name1").value), botName];
     const res = await api("/api/new-game", {
       preset, playerNames: names, vsAi: true, lexiconMode, aiDifficulty,
     });

@@ -1,0 +1,201 @@
+{
+  "seed_base": 20260711,
+  "mode": "home",
+  "games_per_pair": 30,
+  "difficulties": {
+    "easy": {
+      "label": "Лак",
+      "primary": [
+        0.35,
+        1.0
+      ],
+      "fallback": [
+        0.0,
+        0.35
+      ],
+      "fallbackChance": 0.1,
+      "bestChance": 0.0,
+      "style": "short",
+      "styleChance": 0.8
+    },
+    "normal": {
+      "label": "Нормалан",
+      "primary": [
+        0.15,
+        0.65
+      ],
+      "fallback": [
+        0.0,
+        0.15
+      ],
+      "fallbackChance": 0.2,
+      "bestChance": 0.0,
+      "style": null,
+      "styleChance": 0.0
+    },
+    "hard": {
+      "label": "Јак",
+      "primary": [
+        0.0,
+        0.35
+      ],
+      "fallback": [
+        0.35,
+        0.6
+      ],
+      "fallbackChance": 0.12,
+      "bestChance": 0.0,
+      "style": "premium",
+      "styleChance": 0.7
+    },
+    "expert": {
+      "label": "Експерт",
+      "primary": [
+        0.0,
+        0.2
+      ],
+      "fallback": [
+        0.1,
+        0.35
+      ],
+      "fallbackChance": 0.1,
+      "bestChance": 0.2,
+      "style": "leave",
+      "styleChance": 1.0
+    }
+  },
+  "results": {
+    "easy_vs_normal": {
+      "games": 30,
+      "wins": {
+        "easy": 0,
+        "normal": 30,
+        "draws": 0
+      },
+      "win_rate": {
+        "easy": 0.0,
+        "normal": 1.0
+      },
+      "avg_score": {
+        "easy": 161.7,
+        "normal": 322.5
+      },
+      "avg_move_score": {
+        "easy": 7.14,
+        "normal": 14.53
+      },
+      "avg_bingos": {
+        "easy": 0.0,
+        "normal": 0.03
+      },
+      "avg_exchanges": {
+        "easy": 0.03,
+        "normal": 0.07
+      },
+      "avg_passes": {
+        "easy": 2.63,
+        "normal": 3.53
+      },
+      "wall_seconds": 124.7
+    },
+    "normal_vs_hard": {
+      "games": 30,
+      "wins": {
+        "normal": 0,
+        "hard": 30,
+        "draws": 0
+      },
+      "win_rate": {
+        "normal": 0.0,
+        "hard": 1.0
+      },
+      "avg_score": {
+        "normal": 197.0,
+        "hard": 388.6
+      },
+      "avg_move_score": {
+        "normal": 12.9,
+        "hard": 25.02
+      },
+      "avg_bingos": {
+        "normal": 0.0,
+        "hard": 0.9
+      },
+      "avg_exchanges": {
+        "normal": 0.03,
+        "hard": 0.03
+      },
+      "avg_passes": {
+        "normal": 1.3,
+        "hard": 1.57
+      },
+      "wall_seconds": 118.5
+    },
+    "hard_vs_expert": {
+      "games": 30,
+      "wins": {
+        "hard": 8,
+        "expert": 22,
+        "draws": 0
+      },
+      "win_rate": {
+        "hard": 0.267,
+        "expert": 0.733
+      },
+      "avg_score": {
+        "hard": 285.4,
+        "expert": 347.2
+      },
+      "avg_move_score": {
+        "hard": 21.29,
+        "expert": 24.67
+      },
+      "avg_bingos": {
+        "hard": 0.5,
+        "expert": 0.57
+      },
+      "avg_exchanges": {
+        "hard": 0.03,
+        "expert": 0.03
+      },
+      "avg_passes": {
+        "hard": 0.37,
+        "expert": 0.5
+      },
+      "wall_seconds": 302.8
+    },
+    "expert_vs_greedy": {
+      "games": 30,
+      "wins": {
+        "expert": 2,
+        "greedy": 28,
+        "draws": 0
+      },
+      "win_rate": {
+        "expert": 0.067,
+        "greedy": 0.933
+      },
+      "avg_score": {
+        "expert": 291.7,
+        "greedy": 475.7
+      },
+      "avg_move_score": {
+        "expert": 22.97,
+        "greedy": 37.77
+      },
+      "avg_bingos": {
+        "expert": 0.43,
+        "greedy": 1.97
+      },
+      "avg_exchanges": {
+        "expert": 0.03,
+        "greedy": 0.03
+      },
+      "avg_passes": {
+        "expert": 0.4,
+        "greedy": 0.37
+      },
+      "wall_seconds": 190.2
+    }
+  }
+}

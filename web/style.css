@@ -519,6 +519,11 @@ body.is-fullscreen #board {
 .ai-difficulty-choice span { display: flex; flex-direction: column; gap: 2px; line-height: 1.2; }
 .lexicon-choice small,
 .ai-difficulty-choice small { color: #6d675a; font-size: .78rem; }
+.ai-difficulty-choice .bot-avatar,
+.setup-form .ai-difficulty-choice label span.bot-avatar {
+  display: block; flex: 0 0 auto; align-self: flex-start;
+  font-size: 1.3rem; line-height: 1.1;
+}
 .new-game-actions { display: grid; gap: 8px; }
 .new-game-actions button { width: 100%; }
 .new-game-actions .secondary {

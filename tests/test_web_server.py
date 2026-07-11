@@ -120,6 +120,10 @@ class TestWebServer(unittest.TestCase):
         self.assertEqual(res["aiDifficulties"]["normal"]["label"], "Нормалан")
         self.assertEqual(res["aiDifficulties"]["hard"]["label"], "Јак")
         self.assertEqual(res["aiDifficulties"]["expert"]["label"], "Експерт")
+        for key in ("easy", "normal", "hard", "expert"):
+            for field in ("name", "avatar", "description"):
+                self.assertTrue(res["aiDifficulties"][key][field])
+        self.assertEqual(res["aiDifficulties"]["normal"]["name"], "Лука")
         if web_server.LEXICONS["pravi"]["available"]:
             self.assertGreater(res["lexicons"]["pravi"]["wordCount"], 0)
             self.assertTrue(res["lexicons"]["pravi"]["wordCountLabel"].endswith(" речи"))
@@ -428,12 +432,18 @@ class TestWebServer(unittest.TestCase):
             before, _ = call("/api/state")
             self.assertEqual(before["aiDifficulty"], "easy")
             self.assertEqual(before["aiDifficultyLabel"], "Лак")
+            bot = web_server.AI_DIFFICULTIES["easy"]
+            self.assertEqual(before["aiBotName"], bot["name"])
+            self.assertEqual(before["aiBotAvatar"], bot["avatar"])
+            self.assertEqual(before["players"][1]["name"], bot["name"])
 
             web_server.HOTSEAT = web_server.HotSeat(save_path=SAVE_PATH,
                                                     autoload=True)
             after, _ = call("/api/state")
             self.assertEqual(after["aiDifficulty"], "easy")
             self.assertEqual(after["aiDifficultyLabel"], "Лак")
+            self.assertEqual(after["aiBotName"], bot["name"])
+            self.assertEqual(after["players"][1]["name"], bot["name"])
         finally:
             web_server.MediumAI = old_ai
 
