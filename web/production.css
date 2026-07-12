@@ -181,7 +181,12 @@ body[data-view="content"] #btn-profile { min-height: var(--control-height); bord
 .content-back { display: inline-flex; align-items: center; min-height: 42px; color: rgba(255,255,255,.66); padding: 8px 0; text-decoration: none; }
 .content-back:hover { color: var(--brand-gold-light); }
 .product-page { --page-line: rgba(255,255,255,.12); }
-.content-screen .page-masthead { position: relative; display: block; width: auto; max-width: none; min-height: 370px; box-sizing: border-box; padding: clamp(50px, 6vw, 78px) min(32vw, 360px) clamp(44px, 5vw, 64px) 0; border-bottom: 1px solid var(--page-line); }
+.content-screen .page-masthead {
+  position: relative; display: block; width: auto; max-width: none; min-height: 370px;
+  box-sizing: border-box; padding: clamp(50px, 6vw, 78px) min(32vw, 360px) clamp(44px, 5vw, 64px) 0;
+  color: inherit; background: transparent; border: 0; border-bottom: 1px solid var(--page-line);
+  box-shadow: none;
+}
 .content-screen .page-masthead::after { position: absolute; right: clamp(40px, 8vw, 120px); top: 50%; display: grid; place-items: center; width: clamp(126px, 14vw, 178px); aspect-ratio: 1; border: 1px solid rgba(255,255,255,.48); border-radius: 28px; color: #193126; background: linear-gradient(145deg, #fff2cf, #d5ae5e); box-shadow: inset 0 -9px rgba(93,57,25,.14), 0 28px 70px rgba(0,0,0,.25); font-family: Georgia, serif; font-size: clamp(4rem, 7vw, 6.2rem); font-weight: 900; line-height: 1; text-shadow: 0 2px rgba(255,255,255,.4); transform: translateY(-50%) rotate(5deg); }
 .rules-page .page-masthead::after { content: "★"; }.bots-page .page-masthead::after { content: "AI"; font-family: inherit; font-size: clamp(2.8rem,5vw,4.2rem); transform: translateY(-50%) rotate(-5deg); }.lexicons-page .page-masthead::after { content: "А"; }.games-page .page-masthead::after { content: "7"; transform: translateY(-50%) rotate(-4deg); }.not-found-page .page-masthead::after { content: "?"; }
 .page-eyebrow, .page-section-label, .page-section-heading > span, .page-cta span, .lexicon-callout span, .profile-access > div > span {
