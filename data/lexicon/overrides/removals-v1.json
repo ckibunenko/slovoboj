@@ -322,14 +322,6 @@
       "author": "Claude (Sonnet 5), одобрио Aleksandar"
     },
     {
-      "word": "ОМ",
-      "reason": "ручна ревизија кратких речи (2-3 слова): није препознатљива савремена реч",
-      "date": "2026-07-06",
-      "source": "ручна ревизија кратких речи (2-3 слова), short-word-decisions-v1",
-      "type": "remove_word_to_review",
-      "author": "Claude (Sonnet 5), одобрио Aleksandar"
-    },
-    {
       "word": "ОО",
       "reason": "ручна ревизија кратких речи (2-3 слова): није препознатљива савремена реч",
       "date": "2026-07-06",
@@ -1082,14 +1074,6 @@
       "author": "Claude (Sonnet 5), одобрио Aleksandar"
     },
     {
-      "word": "ДАЉ",
-      "reason": "ручна ревизија кратких речи (2-3 слова): властито име / скраћеница имена",
-      "date": "2026-07-06",
-      "source": "ручна ревизија кратких речи (2-3 слова), short-word-decisions-v1",
-      "type": "remove_word_to_review",
-      "author": "Claude (Sonnet 5), одобрио Aleksandar"
-    },
-    {
       "word": "ДЕЛ",
       "reason": "ручна ревизија кратких речи (2-3 слова): изведени фрагментарни облик без самосталне вредности",
       "date": "2026-07-06",
@@ -1426,46 +1410,6 @@
       "author": "Claude (Sonnet 5), одобрио Aleksandar"
     },
     {
-      "word": "ИВА",
-      "reason": "ручна ревизија кратких речи (2-3 слова): властито име / скраћеница имена",
-      "date": "2026-07-06",
-      "source": "ручна ревизија кратких речи (2-3 слова), short-word-decisions-v1",
-      "type": "remove_word_to_review",
-      "author": "Claude (Sonnet 5), одобрио Aleksandar"
-    },
-    {
-      "word": "ИВЕ",
-      "reason": "ручна ревизија кратких речи (2-3 слова): властито име / скраћеница имена",
-      "date": "2026-07-06",
-      "source": "ручна ревизија кратких речи (2-3 слова), short-word-decisions-v1",
-      "type": "remove_word_to_review",
-      "author": "Claude (Sonnet 5), одобрио Aleksandar"
-    },
-    {
-      "word": "ИВИ",
-      "reason": "ручна ревизија кратких речи (2-3 слова): властито име / скраћеница имена",
-      "date": "2026-07-06",
-      "source": "ручна ревизија кратких речи (2-3 слова), short-word-decisions-v1",
-      "type": "remove_word_to_review",
-      "author": "Claude (Sonnet 5), одобрио Aleksandar"
-    },
-    {
-      "word": "ИВО",
-      "reason": "ручна ревизија кратких речи (2-3 слова): властито име / скраћеница имена",
-      "date": "2026-07-06",
-      "source": "ручна ревизија кратких речи (2-3 слова), short-word-decisions-v1",
-      "type": "remove_word_to_review",
-      "author": "Claude (Sonnet 5), одобрио Aleksandar"
-    },
-    {
-      "word": "ИВУ",
-      "reason": "ручна ревизија кратких речи (2-3 слова): властито име / скраћеница имена",
-      "date": "2026-07-06",
-      "source": "ручна ревизија кратких речи (2-3 слова), short-word-decisions-v1",
-      "type": "remove_word_to_review",
-      "author": "Claude (Sonnet 5), одобрио Aleksandar"
-    },
-    {
       "word": "ИДО",
       "reason": "ручна ревизија кратких речи (2-3 слова): страна реч без адаптације у српском",
       "date": "2026-07-06",
@@ -1746,24 +1690,8 @@
       "author": "Claude (Sonnet 5), одобрио Aleksandar"
     },
     {
-      "word": "ЛИВ",
-      "reason": "ручна ревизија кратких речи (2-3 слова): изведени фрагментарни облик без самосталне вредности",
-      "date": "2026-07-06",
-      "source": "ручна ревизија кратких речи (2-3 слова), short-word-decisions-v1",
-      "type": "remove_word_to_review",
-      "author": "Claude (Sonnet 5), одобрио Aleksandar"
-    },
-    {
       "word": "ЛИЛ",
       "reason": "ручна ревизија кратких речи (2-3 слова): страна реч без адаптације у српском",
-      "date": "2026-07-06",
-      "source": "ручна ревизија кратких речи (2-3 слова), short-word-decisions-v1",
-      "type": "remove_word_to_review",
-      "author": "Claude (Sonnet 5), одобрио Aleksandar"
-    },
-    {
-      "word": "ЛИС",
-      "reason": "ручна ревизија кратких речи (2-3 слова): изведени фрагментарни облик без самосталне вредности",
       "date": "2026-07-06",
       "source": "ручна ревизија кратких речи (2-3 слова), short-word-decisions-v1",
       "type": "remove_word_to_review",
@@ -1988,22 +1916,6 @@
     {
       "word": "ОДО",
       "reason": "ручна ревизија кратких речи (2-3 слова): властито име / скраћеница имена",
-      "date": "2026-07-06",
-      "source": "ручна ревизија кратких речи (2-3 слова), short-word-decisions-v1",
-      "type": "remove_word_to_review",
-      "author": "Claude (Sonnet 5), одобрио Aleksandar"
-    },
-    {
-      "word": "ОМЕ",
-      "reason": "ручна ревизија кратких речи (2-3 слова): изведени фрагментарни облик без самосталне вредности",
-      "date": "2026-07-06",
-      "source": "ручна ревизија кратких речи (2-3 слова), short-word-decisions-v1",
-      "type": "remove_word_to_review",
-      "author": "Claude (Sonnet 5), одобрио Aleksandar"
-    },
-    {
-      "word": "ОМУ",
-      "reason": "ручна ревизија кратких речи (2-3 слова): изведени фрагментарни облик без самосталне вредности",
       "date": "2026-07-06",
       "source": "ручна ревизија кратких речи (2-3 слова), short-word-decisions-v1",
       "type": "remove_word_to_review",
@@ -2308,14 +2220,6 @@
     {
       "word": "ТЕЈ",
       "reason": "ручна ревизија кратких речи (2-3 слова): није препознатљива савремена реч",
-      "date": "2026-07-06",
-      "source": "ручна ревизија кратких речи (2-3 слова), short-word-decisions-v1",
-      "type": "remove_word_to_review",
-      "author": "Claude (Sonnet 5), одобрио Aleksandar"
-    },
-    {
-      "word": "ТЕЛ",
-      "reason": "ручна ревизија кратких речи (2-3 слова): скраћеница",
       "date": "2026-07-06",
       "source": "ручна ревизија кратких речи (2-3 слова), short-word-decisions-v1",
       "type": "remove_word_to_review",
@@ -2676,14 +2580,6 @@
     {
       "word": "ХОЈ",
       "reason": "ручна ревизија кратких речи (2-3 слова): није препознатљива савремена реч",
-      "date": "2026-07-06",
-      "source": "ручна ревизија кратких речи (2-3 слова), short-word-decisions-v1",
-      "type": "remove_word_to_review",
-      "author": "Claude (Sonnet 5), одобрио Aleksandar"
-    },
-    {
-      "word": "ХУД",
-      "reason": "ручна ревизија кратких речи (2-3 слова): страна реч без адаптације у српском",
       "date": "2026-07-06",
       "source": "ручна ревизија кратких речи (2-3 слова), short-word-decisions-v1",
       "type": "remove_word_to_review",
@@ -3683,14 +3579,6 @@
     },
     {
       "word": "ЛИНЦ",
-      "reason": "строга ревизија четворословних речи: home_beta хомограф без фреквенцијског сигнала; блокира се до ручне потврде",
-      "date": "2026-07-06",
-      "source": "строга ревизија четворословних речи, length4-decisions-v1",
-      "type": "remove_word_to_review",
-      "author": "Codex, одобрио Aleksandar"
-    },
-    {
-      "word": "ЛИПЕ",
       "reason": "строга ревизија четворословних речи: home_beta хомограф без фреквенцијског сигнала; блокира се до ручне потврде",
       "date": "2026-07-06",
       "source": "строга ревизија четворословних речи, length4-decisions-v1",

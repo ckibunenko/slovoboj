@@ -135,6 +135,20 @@ def load_short_word_decisions():
     return keep, remove
 
 
+def load_general_block_ack():
+    """Свесно признати general-vs-block сукоби (в. guardrail у main)."""
+    path = OVERRIDES / "general-block-ack-v1.json"
+    if not path.exists():
+        return []
+    data = json.loads(path.read_text(encoding="utf-8"))
+    out = []
+    for e in data.get("entries", []):
+        if not e.get("word") or not e.get("reason"):
+            raise SystemExit(f"{path}: непотпун запис {e!r}")
+        out.append(e)
+    return out
+
+
 def titlecase_twins(dic_path):
     """Ћириличне леме малим словом које у извору постоје и као Titlecase.
 
@@ -200,6 +214,7 @@ def main():
     forms_amb = set()        # хомографи без одлуке → само home_beta
     vulgar_forms = set()
     review_forms = set()     # уклоњено/потврђено властито → review
+    general_forms = set()    # облици изведени из GENERAL_WORD_CONFIRMED лема
     amb_lemma_list = []
     amb_lemma_seen = set()
 
@@ -255,11 +270,14 @@ def main():
                     amb_lemma_list.append(w)
             else:
                 target = forms_clean
+            is_general = w in general_lemmas
             for form in local:
                 canon = to_canonical(form)
                 if len(canon) < MIN_LEN:
                     reject("krace_od_2_slova", canon)
                     continue
+                if is_general:
+                    general_forms.add(canon)
                 if target is not forms_clean and target is not vulgar_forms \
                         and KTETIC.search(form):
                     forms_clean.add(canon)  # ктетик: општа реч по Правопису
@@ -295,6 +313,19 @@ def main():
     forms_amb -= short_keep | short_remove
     review_forms |= short_remove
     review_forms -= short_keep
+
+    # Guardrail (класа A): облик изведен из GENERAL_WORD_CONFIRMED леме, а
+    # блокиран преко short_remove/removal, је сукоб две одлуке (узрок ОМ бага —
+    # тихо погрешно разрешење). Сваки такав сукоб мора бити СВЕСНО признат у
+    # general-block-ack-v1.json; непризнат сукоб гаси билд да не прође нечујно.
+    ack_blocked = {to_canonical(e["word"])
+                   for e in load_general_block_ack()}
+    general_blocked = general_forms & (short_remove | removal_words)
+    unacknowledged = general_blocked - ack_blocked
+    if unacknowledged:
+        raise SystemExit(
+            "GENERAL-vs-BLOCK непризнати сукоби (реши у overrides или признај у "
+            f"general-block-ack-v1.json): {sorted(unacknowledged)}")
 
     competition = forms_clean
     home_beta = forms_clean | forms_amb

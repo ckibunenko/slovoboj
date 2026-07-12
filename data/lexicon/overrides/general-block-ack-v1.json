@@ -1,0 +1,90 @@
+{
+  "description": "Свесно признати конфликти: облик изведен из GENERAL_WORD_CONFIRMED леме који је НАМЕРНО задржан блокиран (short_remove/removal) јер кратак облик нема common srLex сигнал и носи ризик топонима/имена. build_lexicon.py тврди да сваки general-vs-block конфликт мора бити овде — иначе билд пада (спречава ОМ-класу тихог погрешног разрешења).",
+  "policy_version": "competition-hardening-v2",
+  "entries": [
+    {
+      "word": "БАЧ",
+      "reason": "лема бач GENERAL, али облик БАЧ: срлекс само proper (град Бач, freq 840); задржано блокирано",
+      "date": "2026-07-12",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "word": "БЕР",
+      "reason": "лема бер GENERAL, облик БЕР без common срлекс сигнала",
+      "date": "2026-07-12",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "word": "ВЕС",
+      "reason": "лема вес GENERAL, облик ВЕС: срлекс common 0",
+      "date": "2026-07-12",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "word": "ГОЧ",
+      "reason": "лема гоч (бубањ) GENERAL, али облик ГОЧ без корпусног сигнала; ризик топонима (планина Гоч)",
+      "date": "2026-07-12",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "word": "ЕРО",
+      "reason": "лема ера GENERAL, али ЕРО ≠ падеж од ера; срлекс common 24 (шум/име Еро)",
+      "date": "2026-07-12",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "word": "ИСТ",
+      "reason": "лема ист GENERAL, облик ИСТ без common срлекс сигнала",
+      "date": "2026-07-12",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "word": "КИР",
+      "reason": "лема кир GENERAL, али облик КИР само proper (freq 385)",
+      "date": "2026-07-12",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "word": "КОТ",
+      "reason": "лема кот GENERAL, облик КОТ: срлекс common 0",
+      "date": "2026-07-12",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "word": "ЛОК",
+      "reason": "лема лок GENERAL, облик ЛОК без common сигнала",
+      "date": "2026-07-12",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "word": "МУР",
+      "reason": "лема мур GENERAL, облик МУР без common сигнала (река Мур)",
+      "date": "2026-07-12",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "word": "ОРА",
+      "reason": "лема оро GENERAL, облик ОРА без корпусног сигнала",
+      "date": "2026-07-12",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "word": "ОРОМ",
+      "reason": "лема оро GENERAL, облик ОРОМ без корпусног сигнала",
+      "date": "2026-07-12",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "word": "ХАМ",
+      "reason": "лема хам GENERAL, али облик ХАМ само proper (freq 170, име Хам)",
+      "date": "2026-07-12",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    },
+    {
+      "word": "ЧЕН",
+      "reason": "лема чен GENERAL, облик ЧЕН без common сигнала",
+      "date": "2026-07-12",
+      "author": "Claude (Fable 5), одобрио Aleksandar"
+    }
+  ]
+}

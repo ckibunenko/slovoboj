@@ -41,15 +41,15 @@
   "artifacts": {
     "competition": {
       "path": "data/lexicon/processed/accepted-competition-v1.txt.gz",
-      "entries": 2335866,
-      "sha256_uncompressed": "2db49f4e17e341762e4d4f60d47fbbbd17d5f45c9ad88c2a5f7fe887417d3d59",
-      "sha256_gzip": "15d9476bbac0de1cca4287633f74d40992bc3ed871465193f17e48e616dff2e8"
+      "entries": 2335875,
+      "sha256_uncompressed": "7a46781bfc116d3ce88a0abb509de3cc4758d8e43b88aeefa67c0bf8de55df1b",
+      "sha256_gzip": "3bfac0d18a4c72eb66f35e9583772d57fc1a2e5117644d9b8c77660aa7613251"
     },
     "home_beta": {
       "path": "data/lexicon/processed/accepted-home-beta-v1.txt.gz",
-      "entries": 2335866,
-      "sha256_uncompressed": "2db49f4e17e341762e4d4f60d47fbbbd17d5f45c9ad88c2a5f7fe887417d3d59",
-      "sha256_gzip": "15d9476bbac0de1cca4287633f74d40992bc3ed871465193f17e48e616dff2e8"
+      "entries": 2335875,
+      "sha256_uncompressed": "7a46781bfc116d3ce88a0abb509de3cc4758d8e43b88aeefa67c0bf8de55df1b",
+      "sha256_gzip": "3bfac0d18a4c72eb66f35e9583772d57fc1a2e5117644d9b8c77660aa7613251"
     },
     "home_beta_only": {
       "path": "data/lexicon/processed/home-beta-only-forms-v1.txt.gz",
@@ -65,9 +65,9 @@
     },
     "review_required_forms": {
       "path": "data/lexicon/processed/review-required-forms-v1.txt.gz",
-      "entries": 18280,
-      "sha256_uncompressed": "843e0198489c1faf3ac4445f0cd85bcd776bdcc4e159ecf51e32703cbe0c2ffe",
-      "sha256_gzip": "d10526ce1009303195895293dbcd6d06dfb8e00d1460c5bcb6958b41e0b6a6d1"
+      "entries": 18271,
+      "sha256_uncompressed": "4e7abe4eeeec41d4579a4bb3ff3b3783086660c46d7624d1cc832cb0e9ead422",
+      "sha256_gzip": "b02a2904dec7e02a9b3ab5a8433e51ba3484ed87e6996e1a1355abb7754c382b"
     }
   },
   "stats": {
@@ -82,11 +82,11 @@
     },
     "accepted_lemmas": 185347,
     "hunspell_generated_forms_total": 2355005,
-    "accepted_competition": 2335866,
-    "accepted_home_beta": 2335866,
+    "accepted_competition": 2335875,
+    "accepted_home_beta": 2335875,
     "home_beta_only": 0,
     "vulgar_flagged": 859,
-    "review_required_forms": 18280,
+    "review_required_forms": 18271,
     "review_frequent_missing": 0,
     "ambiguous_lemmas_pending": 0,
     "homograph_decisions": {
@@ -96,7 +96,7 @@
     },
     "overrides": {
       "additions": 183,
-      "removals": 1007,
+      "removals": 993,
       "frequency_gap_decisions": 231,
       "frequency_gap_additions": 7,
       "frequency_gap_rejections": 224,
@@ -201,8 +201,8 @@
         "јебачина",
         "јебен"
       ],
-      "short_word_keep": 915,
-      "short_word_remove": 341
+      "short_word_keep": 923,
+      "short_word_remove": 333
     }
   }
 }

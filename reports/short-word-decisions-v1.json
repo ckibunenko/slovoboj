@@ -2073,8 +2073,8 @@
     },
     {
       "word": "ДАЉ",
-      "decision": "remove",
-      "note": ""
+      "decision": "keep",
+      "note": "ревизија 2026-07-12 (класа A, general-vs-block): срлекс common freq=780 (скок у даљ); лема даљ GENERAL"
     },
     {
       "word": "ДАМ",
@@ -2743,23 +2743,23 @@
     },
     {
       "word": "ИВЕ",
-      "decision": "remove",
-      "note": ""
+      "decision": "keep",
+      "note": "ревизија 2026-07-12 (класа A, general-vs-block): облик леме ива (врба), GENERAL; срлекс common 115"
     },
     {
       "word": "ИВИ",
-      "decision": "remove",
-      "note": ""
+      "decision": "keep",
+      "note": "ревизија 2026-07-12 (класа A, general-vs-block): облик леме ива (врба); срлекс common 97"
     },
     {
       "word": "ИВО",
-      "decision": "remove",
-      "note": ""
+      "decision": "keep",
+      "note": "ревизија 2026-07-12 (класа A, general-vs-block): облик леме ива (врба); срлекс common 16, proper 0"
     },
     {
       "word": "ИВУ",
-      "decision": "remove",
-      "note": ""
+      "decision": "keep",
+      "note": "ревизија 2026-07-12 (класа A, general-vs-block): облик леме ива (врба); срлекс common 97"
     },
     {
       "word": "ИДЕ",
@@ -3353,8 +3353,8 @@
     },
     {
       "word": "ЛИВ",
-      "decision": "remove",
-      "note": ""
+      "decision": "keep",
+      "note": "ревизија 2026-07-12 (класа A, general-vs-block): срлекс common freq=294 (лив/ливење); лема лив GENERAL"
     },
     {
       "word": "ЛИЗ",
@@ -3983,13 +3983,13 @@
     },
     {
       "word": "ОМЕ",
-      "decision": "remove",
-      "note": ""
+      "decision": "keep",
+      "note": "ревизија 2026-07-12 (класа A, general-vs-block): облик леме ом (Ω јединица); срлекс common 70"
     },
     {
       "word": "ОМУ",
-      "decision": "remove",
-      "note": ""
+      "decision": "keep",
+      "note": "ревизија 2026-07-12 (класа A, general-vs-block): облик леме ом (Ω јединица); срлекс common 18"
     },
     {
       "word": "ОНА",
