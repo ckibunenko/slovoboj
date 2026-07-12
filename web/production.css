@@ -22,6 +22,7 @@ html { scroll-behavior: smooth; }
 body { background: var(--brand-forest); }
 button, a { -webkit-tap-highlight-color: transparent; }
 button { font-family: inherit; }
+.overlay { z-index: 2000; }
 button:focus-visible, a:focus-visible {
   outline: 3px solid rgba(241,216,146,.72); outline-offset: 3px;
 }
@@ -101,37 +102,24 @@ body[data-view="content"] #btn-profile { min-height: var(--control-height); bord
 .ai-difficulty-choice .bot-fallback { font-size: 1.7rem; }
 
 #dlg-new .setup-form { padding-bottom: 28px; }
-#dlg-new .setup-form .ai-difficulty-choice { gap: 10px; }
+#dlg-new .setup-form .preset-choice label,
+#dlg-new .setup-form .lexicon-choice label,
 #dlg-new .setup-form .ai-difficulty-choice label {
   position: relative;
-  display: grid;
-  grid-template-columns: 18px 58px minmax(0,1fr);
-  align-items: center;
-  gap: 12px;
-  min-height: 78px;
-  padding: 10px 42px 10px 12px;
+  padding-right: 42px;
 }
+#dlg-new .setup-form .ai-difficulty-choice { gap: 10px; }
+#dlg-new .setup-form .preset-choice input[type="radio"],
+#dlg-new .setup-form .lexicon-choice input[type="radio"],
 #dlg-new .setup-form .ai-difficulty-choice input[type="radio"] {
   position: absolute;
   width: 1px;
   height: 1px;
   margin: 0;
   opacity: 0;
-  pointer-events: none;
 }
-#dlg-new .setup-form .ai-difficulty-choice label::before {
-  content: "";
-  width: 16px;
-  height: 16px;
-  border: 1px solid #9f9583;
-  border-radius: 50%;
-  background: #fffdf8;
-  box-shadow: inset 0 0 0 3px #fffdf8;
-}
-#dlg-new .setup-form .ai-difficulty-choice label:has(input:checked)::before {
-  border-color: #315d3e;
-  background: #315d3e;
-}
+#dlg-new .setup-form .preset-choice label:has(input:checked)::after,
+#dlg-new .setup-form .lexicon-choice label:has(input:checked)::after,
 #dlg-new .setup-form .ai-difficulty-choice label:has(input:checked)::after {
   content: "✓";
   position: absolute;
@@ -147,6 +135,20 @@ body[data-view="content"] #btn-profile { min-height: var(--control-height); bord
   font-size: .74rem;
   font-weight: 950;
   box-shadow: 0 4px 10px rgba(49,93,62,.18);
+}
+#dlg-new .setup-form .preset-choice label:has(input:focus-visible),
+#dlg-new .setup-form .lexicon-choice label:has(input:focus-visible),
+#dlg-new .setup-form .ai-difficulty-choice label:has(input:focus-visible) {
+  outline: 3px solid rgba(220,185,103,.3);
+  outline-offset: 2px;
+}
+#dlg-new .setup-form .ai-difficulty-choice label {
+  display: grid;
+  grid-template-columns: 58px minmax(0,1fr);
+  align-items: center;
+  gap: 12px;
+  min-height: 78px;
+  padding: 10px 42px 10px 12px;
 }
 #dlg-new .setup-form .ai-difficulty-choice .bot-avatar {
   align-self: center;
