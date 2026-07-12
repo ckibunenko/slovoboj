@@ -89,12 +89,13 @@ class TestHomographPolicy(unittest.TestCase):
     """GENERAL сме у competition; PROPER не сме; AMBIGUOUS чека одлуку."""
 
     def test_general_confirmed(self):
-        for w in ("или", "џеп", "њива", "лука", "вук", "јагода", "новак"):
+        for w in ("или", "џеп", "њива", "лука", "вук", "јагода", "новак",
+                  "американац", "бошњак", "швајцарац"):
             r = validate_word(w, mode="competition")
             self.assertTrue(r.isValid, f"{w}: {r.reasonCode}")
 
     def test_proper_confirmed(self):
-        for w in ("дунав", "американац", "божић"):
+        for w in ("дунав", "божић"):
             self.assertFalse(validate_word(w, mode="competition").isValid, w)
             self.assertFalse(validate_word(w, mode="home").isValid, w)
 

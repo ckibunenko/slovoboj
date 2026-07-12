@@ -9,21 +9,21 @@
     "crtica_ili_simbol": 16
   },
   "accepted_lemmas": 185347,
-  "hunspell_generated_forms_total": 2354962,
-  "accepted_competition": 2335768,
-  "accepted_home_beta": 2335768,
+  "hunspell_generated_forms_total": 2355005,
+  "accepted_competition": 2335866,
+  "accepted_home_beta": 2335866,
   "home_beta_only": 0,
   "vulgar_flagged": 859,
-  "review_required_forms": 18335,
+  "review_required_forms": 18280,
   "review_frequent_missing": 0,
   "ambiguous_lemmas_pending": 0,
   "homograph_decisions": {
-    "GENERAL_WORD_CONFIRMED": 2078,
-    "PROPER_NOUN_CONFIRMED": 5368,
+    "GENERAL_WORD_CONFIRMED": 2081,
+    "PROPER_NOUN_CONFIRMED": 5365,
     "AMBIGUOUS_NEEDS_REVIEW_default": 0
   },
   "overrides": {
-    "additions": 140,
+    "additions": 183,
     "removals": 1007,
     "frequency_gap_decisions": 231,
     "frequency_gap_additions": 7,

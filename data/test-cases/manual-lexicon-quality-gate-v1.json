@@ -11175,12 +11175,12 @@
     },
     {
       "word": "бошњак",
-      "category": "must_reject",
-      "expectedHome": false,
-      "expectedCompetition": false,
-      "expectedReasonCode": "REVIEW_REQUIRED",
-      "rationale": "PROPER_NOUN_CONFIRMED — фаза 3 AI адјудикације: AI адјудикација (Fable 5): топоним/презиме/лично име без заједничког читања (srLex Np-only, преглед целе партиције) [decisions-proper-candidates.json]",
-      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника, фаза 3, 2026-07-09"
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "РЕВИДИРАНО 2026-07-12: демоним (припадник народа) — иста политика као американац/швајцарац; претходна PROPER_NOUN_CONFIRMED одлука (фаза 3, 2026-07-09) замењена одлуком о целој категорији демонима (одобрио Aleksandar)",
+      "reviewedBy": "Claude (Fable 5), одобрио Aleksandar — ревизија политике демонима, 2026-07-12"
     },
     {
       "word": "подлокањ",

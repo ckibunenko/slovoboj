@@ -628,11 +628,11 @@
     },
     {
       "lemma": "американац",
-      "classification": "PROPER_NOUN_CONFIRMED",
-      "reason": "припадник народа — по Правопису искључиво великим словом; мала почетница није стандардна",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "припадник народа — по Правопису искључиво великим словом; мала почетница није стандардна | РЕВИДИРАНО 2026-07-12: демоним (припадник народа) је обична именица за игру речима без обзира на конвенцију великог слова у писаном тексту — плочице немају велика/мала слова; одлука о целој категорији (одобрио Aleksandar)",
       "date": "2026-07-04",
       "source": "Правопис српскога језика (правила о великом слову)",
-      "author": "Claude (Fable 5), одобрио Aleksandar"
+      "author": "Claude (Fable 5), одобрио Aleksandar | ревидирано: Claude (Fable 5)"
     },
     {
       "lemma": "дунав",
@@ -15428,11 +15428,11 @@
     },
     {
       "lemma": "бошњак",
-      "classification": "PROPER_NOUN_CONFIRMED",
-      "reason": "AI адјудикација (Fable 5): топоним/презиме/лично име без заједничког читања (srLex Np-only, преглед целе партиције) [decisions-proper-candidates.json]",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "AI адјудикација (Fable 5): топоним/презиме/лично име без заједничког читања (srLex Np-only, преглед целе партиције) [decisions-proper-candidates.json] | РЕВИДИРАНО 2026-07-12: демоним (припадник народа) је обична именица за игру речима без обзира на конвенцију великог слова у писаном тексту — плочице немају велика/мала слова; одлука о целој категорији (одобрио Aleksandar)",
       "date": "2026-07-10",
       "source": "AI адјудикација фазе 3, phase3-adjudication-decisions-v1.json",
-      "author": "Claude (Fable 5) — AI адјудикација по одлуци корисника (фаза 3)"
+      "author": "Claude (Fable 5) — AI адјудикација по одлуци корисника (фаза 3) | ревидирано: Claude (Fable 5)"
     },
     {
       "lemma": "бојић",
@@ -19588,11 +19588,11 @@
     },
     {
       "lemma": "швајцарац",
-      "classification": "PROPER_NOUN_CONFIRMED",
-      "reason": "AI адјудикација (Fable 5): топоним/презиме/лично име без заједничког читања (srLex Np-only, преглед целе партиције) [decisions-proper-candidates.json]",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "AI адјудикација (Fable 5): топоним/презиме/лично име без заједничког читања (srLex Np-only, преглед целе партиције) [decisions-proper-candidates.json] | РЕВИДИРАНО 2026-07-12: демоним (припадник народа) је обична именица за игру речима без обзира на конвенцију великог слова у писаном тексту — плочице немају велика/мала слова; одлука о целој категорији (одобрио Aleksandar)",
       "date": "2026-07-10",
       "source": "AI адјудикација фазе 3, phase3-adjudication-decisions-v1.json",
-      "author": "Claude (Fable 5) — AI адјудикација по одлуци корисника (фаза 3)"
+      "author": "Claude (Fable 5) — AI адјудикација по одлуци корисника (фаза 3) | ревидирано: Claude (Fable 5)"
     },
     {
       "lemma": "шербеџија",

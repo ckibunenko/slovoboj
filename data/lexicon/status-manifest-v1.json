@@ -12,15 +12,15 @@
   "sets": {
     "accepted_competition": {
       "path": "data/lexicon/processed/accepted-competition-v1.txt.gz",
-      "entries": 2335768,
-      "sha256_uncompressed": "2d953fe75535565057771c0b36a4bd3e5bdbdf64d180f35c639ee747c4fb577d",
-      "sha256_gzip": "76e2f73473c64cb6448a59c3f221d3a882a2c43018ab1f9c46438872c110419d"
+      "entries": 2335866,
+      "sha256_uncompressed": "2db49f4e17e341762e4d4f60d47fbbbd17d5f45c9ad88c2a5f7fe887417d3d59",
+      "sha256_gzip": "15d9476bbac0de1cca4287633f74d40992bc3ed871465193f17e48e616dff2e8"
     },
     "accepted_home_beta": {
       "path": "data/lexicon/processed/accepted-home-beta-v1.txt.gz",
-      "entries": 2335768,
-      "sha256_uncompressed": "2d953fe75535565057771c0b36a4bd3e5bdbdf64d180f35c639ee747c4fb577d",
-      "sha256_gzip": "76e2f73473c64cb6448a59c3f221d3a882a2c43018ab1f9c46438872c110419d"
+      "entries": 2335866,
+      "sha256_uncompressed": "2db49f4e17e341762e4d4f60d47fbbbd17d5f45c9ad88c2a5f7fe887417d3d59",
+      "sha256_gzip": "15d9476bbac0de1cca4287633f74d40992bc3ed871465193f17e48e616dff2e8"
     },
     "home_beta_only_delta": {
       "path": "data/lexicon/processed/home-beta-only-forms-v1.txt.gz",
@@ -30,9 +30,9 @@
     },
     "review_required_forms": {
       "path": "data/lexicon/processed/review-required-forms-v1.txt.gz",
-      "entries": 18335,
-      "sha256_uncompressed": "d097f75d9c2ca545b35b8179d4b6bb34db1076792e44713f4de7e1c020c9d3e8",
-      "sha256_gzip": "186654058c318a30b3e285d28dff663f9eb6958f59c97434414315472b847c20"
+      "entries": 18280,
+      "sha256_uncompressed": "843e0198489c1faf3ac4445f0cd85bcd776bdcc4e159ecf51e32703cbe0c2ffe",
+      "sha256_gzip": "d10526ce1009303195895293dbcd6d06dfb8e00d1460c5bcb6958b41e0b6a6d1"
     },
     "vulgar_flagged": {
       "path": "data/lexicon/processed/vulgar-flagged-v1.txt.gz",
@@ -42,18 +42,18 @@
     }
   },
   "counts": {
-    "hunspell_generated_forms_total": 2354962,
-    "accepted_competition": 2335768,
-    "accepted_home_beta": 2335768,
+    "hunspell_generated_forms_total": 2355005,
+    "accepted_competition": 2335866,
+    "accepted_home_beta": 2335866,
     "excluded_only_from_competition": 0,
-    "review_required_forms": 18335,
+    "review_required_forms": 18280,
     "rejected_lemmas": 66202,
     "vulgar_flagged": 859,
     "ambiguous_lemmas_pending": 0
   },
   "homograph_decisions": {
-    "GENERAL_WORD_CONFIRMED": 2078,
-    "PROPER_NOUN_CONFIRMED": 5368,
+    "GENERAL_WORD_CONFIRMED": 2081,
+    "PROPER_NOUN_CONFIRMED": 5365,
     "AMBIGUOUS_NEEDS_REVIEW_default": 0
   },
   "provenance": "свака одлука је следљива: overrides/*.json (разлог, датум, извор, аутор) + detectedBy поља у review-required-v1.json"

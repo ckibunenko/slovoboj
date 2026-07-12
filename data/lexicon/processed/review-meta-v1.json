@@ -721,16 +721,6 @@
       "homeAllowed": false
     },
     {
-      "word": "АМЕРИКАНАЦ",
-      "scope": "lemma_paradigm",
-      "reason": "PROPER_NOUN_CONFIRMED",
-      "source": "hunspell",
-      "detectedBy": "homograph-decisions",
-      "reviewPriority": "high",
-      "competitionAllowed": false,
-      "homeAllowed": false
-    },
-    {
       "word": "АМЕРИЋ",
       "scope": "lemma_paradigm",
       "reason": "PROPER_NOUN_CONFIRMED",
@@ -5042,16 +5032,6 @@
     },
     {
       "word": "БОШКОВИЋИ",
-      "scope": "lemma_paradigm",
-      "reason": "PROPER_NOUN_CONFIRMED",
-      "source": "hunspell",
-      "detectedBy": "homograph-decisions",
-      "reviewPriority": "high",
-      "competitionAllowed": false,
-      "homeAllowed": false
-    },
-    {
-      "word": "БОШЊАК",
       "scope": "lemma_paradigm",
       "reason": "PROPER_NOUN_CONFIRMED",
       "source": "hunspell",
@@ -50502,16 +50482,6 @@
     },
     {
       "word": "ШАЈНОВЦЕ",
-      "scope": "lemma_paradigm",
-      "reason": "PROPER_NOUN_CONFIRMED",
-      "source": "hunspell",
-      "detectedBy": "homograph-decisions",
-      "reviewPriority": "high",
-      "competitionAllowed": false,
-      "homeAllowed": false
-    },
-    {
-      "word": "ШВАЈЦАРАЦ",
       "scope": "lemma_paradigm",
       "reason": "PROPER_NOUN_CONFIRMED",
       "source": "hunspell",
