@@ -153,7 +153,21 @@ class MoveGenerator:
         letters = sorted(t for t in rack if t != BLANK)
         n_blanks = rack.count(BLANK)
         blank_pool = cap_blank_letters or AZBUKA
+        # Исти подскупови сталка и бланко варијанте су се раније поново
+        # правили за сваки могући распон на табли. Сталак се током једног
+        # AI потеза не мења, па их израчунавамо само једном.
+        subsets_by_need = {
+            need: tuple(sorted(set(combinations(letters, need))))
+            for need in range(0, min(7, len(letters)) + 1)
+        }
+        wilds_by_count = {0: ((),)}
+        if n_blanks >= 1:
+            wilds_by_count[1] = tuple((x,) for x in blank_pool)
+        if n_blanks >= 2:
+            wilds_by_count[2] = tuple(
+                (x, y) for x in blank_pool for y in blank_pool)
         moves = []
+        seen = set()
         for cells, fixed, empties in self._span_candidates(board, first_move):
             k = len(empties)
             fixed_letters = "".join(fixed.values())
@@ -161,14 +175,8 @@ class MoveGenerator:
                 need = k - nb
                 if need > len(letters):
                     continue
-                for sub in set(combinations(letters, need)):
-                    if nb == 0:
-                        wilds = [()]
-                    elif nb == 1:
-                        wilds = [(x,) for x in blank_pool]
-                    else:
-                        wilds = [(x, y) for x in blank_pool for y in blank_pool]
-                    for wild in wilds:
+                for sub in subsets_by_need[need]:
+                    for wild in wilds_by_count[nb]:
                         sig = "".join(sorted(fixed_letters + "".join(sub) + "".join(wild)))
                         for word in self.sig_words.get(sig, ()):
                             if any(word[i] != ch for i, ch in fixed.items()):
@@ -177,6 +185,12 @@ class MoveGenerator:
                                                      word, sub, wild)
                             if placements is None:
                                 continue
+                            move_key = tuple(
+                                (p.row, p.col, p.letter, p.is_blank)
+                                for p in placements)
+                            if move_key in seen:
+                                continue
+                            seen.add(move_key)
                             try:
                                 result = validate_and_score(
                                     board, placements, self.word_status,

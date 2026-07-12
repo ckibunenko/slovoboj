@@ -27,6 +27,7 @@ const PLAYER_ID_KEY = "slovobojPlayerId";
 const PLAYER_NAME_KEY = "slovobojPlayerName";
 const KNOWN_GAMES_KEY = "slovobojKnownOnlineGames";
 let pollTimer = null;
+let pollInFlight = false;
 let lastRevision = null;
 let lastCanAct = null;
 let turnAlertTimer = null;
@@ -37,6 +38,9 @@ let APP_VIEW = "boot";
 let SETUP_MODE = "ai";
 let SETUP_TRIGGER = null;
 let SETUP_STEP = 1;
+let stateRefreshSeq = 0;
+let renderedSideSignature = "";
+const renderedBoardKeys = Array(15 * 15).fill(null);
 
 const ACTION_INFO = {
   submit: {
@@ -182,13 +186,15 @@ function navigateRoute(url, replace = false) {
 }
 
 /* ---------------------------------------------------------------- util */
-async function api(path, body) {
+async function api(path, body, {signal} = {}) {
   let actualPath = path;
   let actualBody = body;
   if (IS_ONLINE) {
     if (path === "/api/state") {
       const q = new URLSearchParams({game: ONLINE_GAME, token: ONLINE_TOKEN});
-      const res = await fetch(`/api/online/state?${q}`);
+      const res = await fetch(`/api/online/state?${q}`, {
+        cache: "no-store", headers: {Accept: "application/json"}, signal,
+      });
       return res.json();
     }
     const onlineActions = {
@@ -202,10 +208,14 @@ async function api(path, body) {
       actualBody = Object.assign({}, body || {}, {game: ONLINE_GAME, token: ONLINE_TOKEN});
     }
   }
-  const res = await fetch(actualPath, actualBody === undefined ? {} : {
-    method: "POST", headers: {"Content-Type": "application/json"},
+  const request = actualBody === undefined
+    ? {cache: "no-store", headers: {Accept: "application/json"}, signal}
+    : {
+    method: "POST", headers: {"Content-Type": "application/json", Accept: "application/json"},
     body: JSON.stringify(actualBody),
-  });
+    signal,
+  };
+  const res = await fetch(actualPath, request);
   return res.json();
 }
 
@@ -468,11 +478,21 @@ function beginAction(name) {
   if (pendingAction) return false;
   pendingAction = name;
   renderControls();
+  if (!IS_ONLINE && STATE?.mode === "ai" && ["submit", "exchange", "pass"].includes(name)) {
+    const box = $("preview");
+    box.hidden = false;
+    setPreviewMessage(box, "thinking", "AI размишља", "Противник припрема потез…", "·");
+  }
   return true;
 }
 
 function endAction(name) {
   if (pendingAction === name) pendingAction = null;
+  const box = $("preview");
+  if (box?.classList.contains("thinking")) {
+    if (temp.length) refreshPreview();
+    else box.hidden = true;
+  }
   renderControls();
 }
 
@@ -982,28 +1002,37 @@ function cellAt(r, c) {
 function renderBoard() {
   const last = new Set(
     (STATE.lastMove && STATE.lastMove.cells || []).map((x) => `${x[0]},${x[1]}`));
+  const temporary = new Map(temp.map((p) => [`${p.row},${p.col}`, p]));
   for (let r = 0; r < 15; r++) {
     for (let c = 0; c < 15; c++) {
       const cell = cellAt(r, c);
+      const coord = `${r},${c}`;
+      const pending = temporary.get(coord);
+      const boardTile = STATE.board[r][c];
+      const renderKey = pending
+        ? `t:${pending.letter}:${pending.isBlank ? 0 : CONFIG.letterPoints[pending.letter]}`
+        : boardTile
+          ? `b:${boardTile.l}:${boardTile.p}:${last.has(coord) ? 1 : 0}`
+          : "empty";
+      const keyIndex = r * 15 + c;
+      if (renderedBoardKeys[keyIndex] === renderKey) continue;
+      renderedBoardKeys[keyIndex] = renderKey;
       const old = cell.querySelector(".tile");
       if (old) old.remove();
       cell.classList.remove("occupied");
-      const t = STATE.board[r][c];
-      if (t) {
-        const el = tileEl(t.l, t.p, t.p === 0 ? "blank" : "");
-        if (last.has(`${r},${c}`)) el.classList.add("lastmove");
+      if (pending) {
+        const points = pending.isBlank ? 0 : CONFIG.letterPoints[pending.letter];
+        const el = tileEl(pending.letter, points, "temp");
+        if (pending.isBlank) el.classList.add("blank");
+        cell.appendChild(el);
+        cell.classList.add("occupied");
+      } else if (boardTile) {
+        const el = tileEl(boardTile.l, boardTile.p, boardTile.p === 0 ? "blank" : "");
+        if (last.has(coord)) el.classList.add("lastmove");
         cell.appendChild(el);
         cell.classList.add("occupied");
       }
     }
-  }
-  // привремене плочице овог потеза
-  for (const p of temp) {
-    const el = tileEl(p.letter, p.isBlank ? 0 : CONFIG.letterPoints[p.letter], "temp");
-    if (p.isBlank) el.classList.add("blank");
-    const cell = cellAt(p.row, p.col);
-    cell.appendChild(el);
-    cell.classList.add("occupied");
   }
 }
 
@@ -1176,6 +1205,15 @@ function renderRack() {
 }
 
 function renderSide() {
+  const signature = JSON.stringify({
+    players: STATE.players, currentIndex: STATE.currentIndex, over: STATE.over,
+    mode: STATE.mode, aiBotName: STATE.aiBotName, aiBotAvatar: STATE.aiBotAvatar,
+    aiDifficultyLabel: STATE.aiDifficultyLabel, presetLabel: STATE.presetLabel,
+    bagCount: STATE.bagCount, scorelessStreak: STATE.scorelessStreak,
+    bestWord: STATE.bestWord, lastMove: STATE.lastMove, history: STATE.history,
+  });
+  if (signature === renderedSideSignature) return;
+  renderedSideSignature = signature;
   const wrap = $("players");
   wrap.innerHTML = "";
   STATE.players.forEach((p, i) => {
@@ -1361,6 +1399,7 @@ function openBlankPicker() {
 }
 
 let previewTimer = null;
+let previewController = null;
 let previewSeq = 0;
 function setPreviewMessage(box, tone, title, message, icon) {
   box.className = `preview ${tone}`;
@@ -1382,6 +1421,8 @@ function setPreviewMessage(box, tone, title, message, icon) {
 function refreshPreview() {
   const box = $("preview");
   clearTimeout(previewTimer);
+  if (previewController) previewController.abort();
+  previewController = null;
   previewSeq += 1;
   const seq = previewSeq;
   if (temp.length === 0) {
@@ -1392,25 +1433,39 @@ function refreshPreview() {
   }
   previewTimer = setTimeout(async () => {
     const placements = temp.map((p) => Object.assign({}, p));
-    const res = await api("/api/preview", {placements});
-    if (seq !== previewSeq || pendingAction ||
-        JSON.stringify(placements) !== JSON.stringify(temp)) return;
-    box.hidden = false;
-    if (res.ok) {
-      previewValid = true;
-      setPreviewMessage(box, "ok", "Добар потез", moveSummary(res.words, res.score, res.bingo), "✓");
-    } else {
-      previewValid = false;
-      setPreviewMessage(box, "err", "Није дозвољено", res.message, "!");
+    previewController = new AbortController();
+    try {
+      const res = await api("/api/preview", {placements}, {signal: previewController.signal});
+      if (seq !== previewSeq || pendingAction ||
+          JSON.stringify(placements) !== JSON.stringify(temp)) return;
+      box.hidden = false;
+      if (res.ok) {
+        previewValid = true;
+        setPreviewMessage(box, "ok", "Добар потез", moveSummary(res.words, res.score, res.bingo), "✓");
+      } else {
+        previewValid = false;
+        setPreviewMessage(box, "err", "Није дозвољено", res.message, "!");
+      }
+      renderControls();
+    } catch (error) {
+      if (error.name !== "AbortError" && seq === previewSeq) {
+        previewValid = false;
+        box.hidden = false;
+        setPreviewMessage(box, "err", "Веза је прекинута", "Покушај поново.", "!");
+        renderControls();
+      }
+    } finally {
+      if (seq === previewSeq) previewController = null;
     }
-    renderControls();
-  }, 220);
+  }, 120);
 }
 
 async function submitMove() {
   if (!beginAction("submit")) return;
   stopTurnAlertLoop();
   clearTimeout(previewTimer);
+  if (previewController) previewController.abort();
+  previewController = null;
   previewSeq += 1;
   const placements = temp.map((p) => Object.assign({}, p));
   try {
@@ -1498,7 +1553,7 @@ async function deleteOnlineGame() {
   }).then((r) => r.json());
   if (!res.ok) { toast(res.message); return; }
   stopTurnAlertLoop();
-  if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+  if (pollTimer) { clearTimeout(pollTimer); pollTimer = null; }
   document.querySelectorAll(".overlay").forEach((el) => { el.hidden = true; });
   STATE = null;
   APP_VIEW = "system";
@@ -1510,9 +1565,12 @@ async function deleteOnlineGame() {
 
 /* ------------------------------------------------------ stanje/handover */
 async function refreshState() {
+  const refreshSeq = ++stateRefreshSeq;
   const oldRevision = lastRevision;
   const oldCanAct = lastCanAct;
-  STATE = await api("/api/state");
+  const nextState = await api("/api/state");
+  if (refreshSeq !== stateRefreshSeq) return;
+  STATE = nextState;
   if (!STATE.active) {
     stopTurnAlertLoop();
     showStartScreen();
@@ -1536,6 +1594,8 @@ async function refreshState() {
     syncViewChrome();
     return;
   }
+  if (IS_ONLINE && oldRevision !== null && STATE.revision === oldRevision &&
+      STATE.canAct === oldCanAct) return;
   showGameView();
   if (!sameTileMultiset(rackOrder, STATE.rack)) rackOrder = [...STATE.rack];
   temp = []; selectedRack = null; previewValid = false;
@@ -1553,12 +1613,39 @@ async function refreshState() {
   renderAll();
 }
 
+function scheduleOnlinePoll(delay) {
+  if (!IS_ONLINE) return;
+  if (pollTimer) clearTimeout(pollTimer);
+  pollTimer = setTimeout(runOnlinePoll, delay);
+}
+
+async function runOnlinePoll() {
+  pollTimer = null;
+  if (!IS_ONLINE) return;
+  if (document.hidden) return;
+  if (shouldDeferOnlineRefresh() || pollInFlight) {
+    scheduleOnlinePoll(800);
+    return;
+  }
+  pollInFlight = true;
+  try {
+    await refreshState();
+  } catch {
+    // Мрежа може кратко да нестане; наредни poll покушава поново.
+  } finally {
+    pollInFlight = false;
+    scheduleOnlinePoll(STATE?.canAct === false ? 1200 : 3500);
+  }
+}
+
 function startOnlinePolling() {
-  if (!IS_ONLINE || pollTimer) return;
-  pollTimer = setInterval(() => {
-    if (shouldDeferOnlineRefresh()) return;
-    refreshState().catch(() => {});
-  }, 4000);
+  if (!IS_ONLINE || pollTimer || pollInFlight) return;
+  scheduleOnlinePoll(1200);
+}
+
+function wakeOnlinePolling() {
+  if (!IS_ONLINE || document.hidden || shouldDeferOnlineRefresh()) return;
+  scheduleOnlinePoll(80);
 }
 
 function showHandover() {
@@ -1932,9 +2019,20 @@ async function init() {
   if (fullscreenQuery.addEventListener) fullscreenQuery.addEventListener("change", syncFullscreenButton);
   else if (fullscreenQuery.addListener) fullscreenQuery.addListener(syncFullscreenButton);
   syncFullscreenButton();
-  document.addEventListener("visibilitychange", syncTurnAlertLoop);
-  window.addEventListener("focus", syncTurnAlertLoop);
+  document.addEventListener("visibilitychange", () => {
+    syncTurnAlertLoop();
+    wakeOnlinePolling();
+  });
+  window.addEventListener("focus", () => {
+    syncTurnAlertLoop();
+    wakeOnlinePolling();
+  });
   window.addEventListener("blur", syncTurnAlertLoop);
+  window.addEventListener("online", wakeOnlinePolling);
+  window.addEventListener("pagehide", () => {
+    if (pollTimer) clearTimeout(pollTimer);
+    pollTimer = null;
+  });
   $("btn-brand-home").addEventListener("click", () => navigateRoute("/"));
   $("btn-deleted-home").addEventListener("click", () => {
     $("dlg-deleted").hidden = true;

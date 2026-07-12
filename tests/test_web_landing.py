@@ -97,6 +97,18 @@ class TestLandingHub(unittest.TestCase):
                       self.production_style)
         self.assertIn(".content-screen", self.production_style)
 
+    def test_gameplay_responsiveness_and_polling_are_optimized(self):
+        self.assertIn("const renderedBoardKeys", self.app)
+        self.assertIn("let pollInFlight = false", self.app)
+        self.assertIn("STATE.revision === oldRevision", self.app)
+        self.assertIn("new AbortController()", self.app)
+        self.assertNotRegex(self.app, re.compile(
+            r"pollTimer\s*=\s*setInterval", re.S,
+        ))
+        self.assertIn("grid-template-columns: minmax(0,1fr)",
+                      self.production_style)
+        self.assertIn(".preview.thinking", self.production_style)
+
     def test_dictionary_choice_ui_is_removed(self):
         removed = {"lexicon-badge", "lexicon-badge-text", "lexicon-popover",
                    "lexicon-popover-close", "lexicon-overview-list",
