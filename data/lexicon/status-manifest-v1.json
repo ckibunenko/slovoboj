@@ -12,15 +12,15 @@
   "sets": {
     "accepted_competition": {
       "path": "data/lexicon/processed/accepted-competition-v1.txt.gz",
-      "entries": 2335875,
-      "sha256_uncompressed": "7a46781bfc116d3ce88a0abb509de3cc4758d8e43b88aeefa67c0bf8de55df1b",
-      "sha256_gzip": "3bfac0d18a4c72eb66f35e9583772d57fc1a2e5117644d9b8c77660aa7613251"
+      "entries": 2340327,
+      "sha256_uncompressed": "f106d744fdcb4c7f3a5763c17335472163d46e9d1c6a9fd618f6b443a72112b8",
+      "sha256_gzip": "5f85f87d933713ba908e20dd3bee5bb9a03f45c36e104090ba64028c905d8635"
     },
     "accepted_home_beta": {
       "path": "data/lexicon/processed/accepted-home-beta-v1.txt.gz",
-      "entries": 2335875,
-      "sha256_uncompressed": "7a46781bfc116d3ce88a0abb509de3cc4758d8e43b88aeefa67c0bf8de55df1b",
-      "sha256_gzip": "3bfac0d18a4c72eb66f35e9583772d57fc1a2e5117644d9b8c77660aa7613251"
+      "entries": 2340327,
+      "sha256_uncompressed": "f106d744fdcb4c7f3a5763c17335472163d46e9d1c6a9fd618f6b443a72112b8",
+      "sha256_gzip": "5f85f87d933713ba908e20dd3bee5bb9a03f45c36e104090ba64028c905d8635"
     },
     "home_beta_only_delta": {
       "path": "data/lexicon/processed/home-beta-only-forms-v1.txt.gz",
@@ -30,9 +30,9 @@
     },
     "review_required_forms": {
       "path": "data/lexicon/processed/review-required-forms-v1.txt.gz",
-      "entries": 18271,
-      "sha256_uncompressed": "4e7abe4eeeec41d4579a4bb3ff3b3783086660c46d7624d1cc832cb0e9ead422",
-      "sha256_gzip": "b02a2904dec7e02a9b3ab5a8433e51ba3484ed87e6996e1a1355abb7754c382b"
+      "entries": 13819,
+      "sha256_uncompressed": "75c8a8b8b19c73fd628dd30ec1c3d56732c9bbcc07b511ef354cd7cefd3558a8",
+      "sha256_gzip": "e8647b0fc82a42ce756f86d2adb846d7700367e28d1e27e5691f492d9678f156"
     },
     "vulgar_flagged": {
       "path": "data/lexicon/processed/vulgar-flagged-v1.txt.gz",
@@ -43,11 +43,11 @@
   },
   "counts": {
     "hunspell_generated_forms_total": 2355005,
-    "accepted_competition": 2335875,
-    "accepted_home_beta": 2335875,
+    "accepted_competition": 2340327,
+    "accepted_home_beta": 2340327,
     "excluded_only_from_competition": 0,
-    "review_required_forms": 18271,
-    "rejected_lemmas": 66202,
+    "review_required_forms": 13819,
+    "rejected_lemmas": 66200,
     "vulgar_flagged": 859,
     "ambiguous_lemmas_pending": 0
   },

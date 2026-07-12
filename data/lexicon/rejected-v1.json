@@ -4,7 +4,7 @@
   "set": "rejected",
   "description": "Уноси трајно одбачени при изградњи — никад валидни. Бројеви су на нивоу лема извора; узорци до 300 по разлогу.",
   "rejected_by_reason": {
-    "nije_cirilica": 102,
+    "nije_cirilica": 100,
     "vlastito_ime_veliko_slovo": 66077,
     "krace_od_2_slova": 7,
     "crtica_ili_simbol": 16
@@ -117,9 +117,7 @@
       "xxxv",
       "xxxvi",
       "xxxvii",
-      "xxxviii",
-      "корејa",
-      "папратиштe"
+      "xxxviii"
     ],
     "vlastito_ime_veliko_slovo": [
       "C",

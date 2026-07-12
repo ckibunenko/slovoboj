@@ -1,0 +1,229 @@
+{
+  "description": "Класа C: PROPER леме груписане по суфиксу, укрштене са srLex common сигналом. Категорија са много common-сигнал лема је кандидат за политичку реклasifikaciju (као демоними). НИЈЕ аутоматска одлука.",
+  "min_common": 20,
+  "proper_total": 5365,
+  "flagged_total": 26,
+  "by_category": [
+    {
+      "category": "остало",
+      "total": 4736,
+      "with_common": 21,
+      "pct": 0.4,
+      "examples": [
+        "к(149711)",
+        "кавала(229)",
+        "келт(752)",
+        "коцељ(40)",
+        "краков(113)",
+        "манча(56)",
+        "мастерс(1576)",
+        "медан(536)",
+        "минт(355)",
+        "нес(597)",
+        "рзав(628)",
+        "рига(720)"
+      ]
+    },
+    {
+      "category": "-ин (припадник)",
+      "total": 110,
+      "with_common": 2,
+      "pct": 1.8,
+      "examples": [
+        "жељин(20)",
+        "константин(22)"
+      ]
+    },
+    {
+      "category": "-ер",
+      "total": 37,
+      "with_common": 2,
+      "pct": 5.4,
+      "examples": [
+        "омер(644)",
+        "твитер(4673)"
+      ]
+    },
+    {
+      "category": "-ац (становник/припадник)",
+      "total": 478,
+      "with_common": 1,
+      "pct": 0.2,
+      "examples": [
+        "афроамериканац(151)"
+      ]
+    },
+    {
+      "category": "-анин/-јанин (становник/припадник)",
+      "total": 3,
+      "with_common": 0,
+      "pct": 0.0,
+      "examples": []
+    },
+    {
+      "category": "-ист(а) (следбеник/струка)",
+      "total": 1,
+      "with_common": 0,
+      "pct": 0.0,
+      "examples": []
+    }
+  ],
+  "flagged_lemmas": [
+    {
+      "lemma": "к",
+      "category": "остало",
+      "common_freq": 149711,
+      "has_common_reading": true
+    },
+    {
+      "lemma": "србија",
+      "category": "остало",
+      "common_freq": 18385,
+      "has_common_reading": true
+    },
+    {
+      "lemma": "фејсбук",
+      "category": "остало",
+      "common_freq": 11170,
+      "has_common_reading": true
+    },
+    {
+      "lemma": "твитер",
+      "category": "-ер",
+      "common_freq": 4673,
+      "has_common_reading": true
+    },
+    {
+      "lemma": "шкода",
+      "category": "остало",
+      "common_freq": 4415,
+      "has_common_reading": true
+    },
+    {
+      "lemma": "мастерс",
+      "category": "остало",
+      "common_freq": 1576,
+      "has_common_reading": true
+    },
+    {
+      "lemma": "ферари",
+      "category": "остало",
+      "common_freq": 1122,
+      "has_common_reading": true
+    },
+    {
+      "lemma": "таково",
+      "category": "остало",
+      "common_freq": 1038,
+      "has_common_reading": true
+    },
+    {
+      "lemma": "келт",
+      "category": "остало",
+      "common_freq": 752,
+      "has_common_reading": true
+    },
+    {
+      "lemma": "уна",
+      "category": "остало",
+      "common_freq": 724,
+      "has_common_reading": true
+    },
+    {
+      "lemma": "рига",
+      "category": "остало",
+      "common_freq": 720,
+      "has_common_reading": true
+    },
+    {
+      "lemma": "шоп",
+      "category": "остало",
+      "common_freq": 676,
+      "has_common_reading": true
+    },
+    {
+      "lemma": "омер",
+      "category": "-ер",
+      "common_freq": 644,
+      "has_common_reading": true
+    },
+    {
+      "lemma": "рзав",
+      "category": "остало",
+      "common_freq": 628,
+      "has_common_reading": true
+    },
+    {
+      "lemma": "нес",
+      "category": "остало",
+      "common_freq": 597,
+      "has_common_reading": true
+    },
+    {
+      "lemma": "медан",
+      "category": "остало",
+      "common_freq": 536,
+      "has_common_reading": true
+    },
+    {
+      "lemma": "сузуки",
+      "category": "остало",
+      "common_freq": 466,
+      "has_common_reading": true
+    },
+    {
+      "lemma": "минт",
+      "category": "остало",
+      "common_freq": 355,
+      "has_common_reading": true
+    },
+    {
+      "lemma": "тимор",
+      "category": "остало",
+      "common_freq": 273,
+      "has_common_reading": true
+    },
+    {
+      "lemma": "кавала",
+      "category": "остало",
+      "common_freq": 229,
+      "has_common_reading": true
+    },
+    {
+      "lemma": "афроамериканац",
+      "category": "-ац (становник/припадник)",
+      "common_freq": 151,
+      "has_common_reading": true
+    },
+    {
+      "lemma": "краков",
+      "category": "остало",
+      "common_freq": 113,
+      "has_common_reading": true
+    },
+    {
+      "lemma": "манча",
+      "category": "остало",
+      "common_freq": 56,
+      "has_common_reading": true
+    },
+    {
+      "lemma": "коцељ",
+      "category": "остало",
+      "common_freq": 40,
+      "has_common_reading": true
+    },
+    {
+      "lemma": "константин",
+      "category": "-ин (припадник)",
+      "common_freq": 22,
+      "has_common_reading": true
+    },
+    {
+      "lemma": "жељин",
+      "category": "-ин (припадник)",
+      "common_freq": 20,
+      "has_common_reading": true
+    }
+  ]
+}

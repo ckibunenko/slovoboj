@@ -1,0 +1,5722 @@
+{
+  "description": "Класа B: review облици које srLex потврђује као претежно обичне речи. НИЈЕ коначна одлука — сваки тражи граматичку верификацију пре additions override.",
+  "stats": {
+    "review_total": 18271,
+    "review_with_any_common_srlex": 874,
+    "candidates_predominantly_common": 465,
+    "min_freq": 20
+  },
+  "candidates": [
+    {
+      "form": "СРПСКОЈ",
+      "common_freq": 30850,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "srpski"
+      ]
+    },
+    {
+      "form": "ЈУ",
+      "common_freq": 30587,
+      "proper_freq": 0,
+      "msd": [
+        "Pp3f"
+      ],
+      "gram": "MSD Pp3f",
+      "srlex_lemmas": [
+        "on"
+      ]
+    },
+    {
+      "form": "ЕВРОПСКОЈ",
+      "common_freq": 19374,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "evropski"
+      ]
+    },
+    {
+      "form": "БЕОГРАДСКОЈ",
+      "common_freq": 7301,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "beogradski"
+      ]
+    },
+    {
+      "form": "АМЕРИЧКОЈ",
+      "common_freq": 5574,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "američki"
+      ]
+    },
+    {
+      "form": "ФЕЈСБУК",
+      "common_freq": 5374,
+      "proper_freq": 0,
+      "msd": [
+        "Ncms"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "fejsbuk"
+      ]
+    },
+    {
+      "form": "РУСКОЈ",
+      "common_freq": 4329,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "ruski"
+      ]
+    },
+    {
+      "form": "КОСОВСКОЈ",
+      "common_freq": 4210,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "kosovski"
+      ]
+    },
+    {
+      "form": "СРЕМСКОЈ",
+      "common_freq": 4135,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "sremski"
+      ]
+    },
+    {
+      "form": "ДУ",
+      "common_freq": 4013,
+      "proper_freq": 0,
+      "msd": [
+        "Vmr3"
+      ],
+      "gram": "глагол (презент)",
+      "srlex_lemmas": [
+        "dati"
+      ]
+    },
+    {
+      "form": "ФЕЈСБУКУ",
+      "common_freq": 3457,
+      "proper_freq": 0,
+      "msd": [
+        "Ncms"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "fejsbuk"
+      ]
+    },
+    {
+      "form": "БО",
+      "common_freq": 3090,
+      "proper_freq": 0,
+      "msd": [
+        "Vmp-"
+      ],
+      "gram": "глаголски придев",
+      "srlex_lemmas": [
+        "bosti"
+      ]
+    },
+    {
+      "form": "ШКОДА",
+      "common_freq": 2722,
+      "proper_freq": 0,
+      "msd": [
+        "Ncfp",
+        "Ncfs"
+      ],
+      "gram": "именица ж.р.",
+      "srlex_lemmas": [
+        "škoda"
+      ]
+    },
+    {
+      "form": "ТВИТЕРУ",
+      "common_freq": 2572,
+      "proper_freq": 0,
+      "msd": [
+        "Ncms"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "tviter"
+      ]
+    },
+    {
+      "form": "РАВНЕ",
+      "common_freq": 2288,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf",
+        "Agpm"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "ravan"
+      ]
+    },
+    {
+      "form": "ФЕЈСБУКА",
+      "common_freq": 2181,
+      "proper_freq": 0,
+      "msd": [
+        "Ncms"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "fejsbuk"
+      ]
+    },
+    {
+      "form": "НИШКОЈ",
+      "common_freq": 1719,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "niški"
+      ]
+    },
+    {
+      "form": "КИНЕСКОЈ",
+      "common_freq": 1501,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "kineski"
+      ]
+    },
+    {
+      "form": "НОВОСАДСКОЈ",
+      "common_freq": 1492,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "novosadski"
+      ]
+    },
+    {
+      "form": "ТВИТЕР",
+      "common_freq": 1473,
+      "proper_freq": 0,
+      "msd": [
+        "Ncms"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "tviter"
+      ]
+    },
+    {
+      "form": "ВРЊАЧКОЈ",
+      "common_freq": 1383,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "vrnjački"
+      ]
+    },
+    {
+      "form": "ЈУГОСЛОВЕНСКОЈ",
+      "common_freq": 1347,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "jugoslovenski"
+      ]
+    },
+    {
+      "form": "БРИТАНСКОЈ",
+      "common_freq": 1311,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "britanski"
+      ]
+    },
+    {
+      "form": "ГЂА",
+      "common_freq": 1307,
+      "proper_freq": 0,
+      "msd": [
+        "Ncfp",
+        "Ncfs"
+      ],
+      "gram": "именица ж.р.",
+      "srlex_lemmas": [
+        "gđa"
+      ]
+    },
+    {
+      "form": "ИТАЛИЈАНСКОЈ",
+      "common_freq": 1267,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "italijanski"
+      ]
+    },
+    {
+      "form": "НЕО",
+      "common_freq": 1159,
+      "proper_freq": 0,
+      "msd": [
+        "Ncms"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "neo"
+      ]
+    },
+    {
+      "form": "ЦРНОГОРСКОЈ",
+      "common_freq": 1094,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "crnogorski"
+      ]
+    },
+    {
+      "form": "СМЕДЕРЕВСКОЈ",
+      "common_freq": 1094,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "smederevski"
+      ]
+    },
+    {
+      "form": "ЕГА",
+      "common_freq": 1050,
+      "proper_freq": 0,
+      "msd": [
+        "Ncmp",
+        "Ncms"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "ego"
+      ]
+    },
+    {
+      "form": "РАВНОМ",
+      "common_freq": 1047,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf",
+        "Agpm",
+        "Agpn"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "ravan"
+      ]
+    },
+    {
+      "form": "ПАНЧЕВАЧКОЈ",
+      "common_freq": 963,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "pančevački"
+      ]
+    },
+    {
+      "form": "РАВНОГ",
+      "common_freq": 957,
+      "proper_freq": 0,
+      "msd": [
+        "Agpm",
+        "Agpn"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "ravan"
+      ]
+    },
+    {
+      "form": "КИКИНДСКОЈ",
+      "common_freq": 876,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "kikindski"
+      ]
+    },
+    {
+      "form": "ЈАДРАНСКОЈ",
+      "common_freq": 867,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "jadranski"
+      ]
+    },
+    {
+      "form": "РИМСКОЈ",
+      "common_freq": 840,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "rimski"
+      ]
+    },
+    {
+      "form": "КРАГУЈЕВАЧКОЈ",
+      "common_freq": 829,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "kragujevački"
+      ]
+    },
+    {
+      "form": "ВАЉЕВСКОЈ",
+      "common_freq": 823,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "valjevski"
+      ]
+    },
+    {
+      "form": "ФИС",
+      "common_freq": 819,
+      "proper_freq": 0,
+      "msd": [
+        "Ncms"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "fis"
+      ]
+    },
+    {
+      "form": "БАЛКАНСКОЈ",
+      "common_freq": 807,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "balkanski"
+      ]
+    },
+    {
+      "form": "ЈАПАНСКОЈ",
+      "common_freq": 788,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "japanski"
+      ]
+    },
+    {
+      "form": "ОС",
+      "common_freq": 778,
+      "proper_freq": 0,
+      "msd": [
+        "Ncfs"
+      ],
+      "gram": "именица ж.р.",
+      "srlex_lemmas": [
+        "os"
+      ]
+    },
+    {
+      "form": "РАВНОЈ",
+      "common_freq": 772,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "ravan"
+      ]
+    },
+    {
+      "form": "ВРАЊСКОЈ",
+      "common_freq": 772,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "vranjski"
+      ]
+    },
+    {
+      "form": "ПЕТРОВАРАДИНСКОЈ",
+      "common_freq": 760,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "petrovaradinski"
+      ]
+    },
+    {
+      "form": "СУБОТИЧКОЈ",
+      "common_freq": 758,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "subotički"
+      ]
+    },
+    {
+      "form": "ИНЕ",
+      "common_freq": 755,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf",
+        "Agpm"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "ini"
+      ]
+    },
+    {
+      "form": "МАСТЕРС",
+      "common_freq": 746,
+      "proper_freq": 0,
+      "msd": [
+        "Ncms"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "masters"
+      ]
+    },
+    {
+      "form": "БОСАНСКОЈ",
+      "common_freq": 731,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "bosanski"
+      ]
+    },
+    {
+      "form": "ЛОНДОНСКОЈ",
+      "common_freq": 713,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "londonski"
+      ]
+    },
+    {
+      "form": "АЛБАНСКОЈ",
+      "common_freq": 709,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "albanski"
+      ]
+    },
+    {
+      "form": "СЛОВЕНСКОЈ",
+      "common_freq": 692,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "slovenski"
+      ]
+    },
+    {
+      "form": "ЕРГО",
+      "common_freq": 672,
+      "proper_freq": 0,
+      "msd": [
+        "Rgp"
+      ],
+      "gram": "прилог",
+      "srlex_lemmas": [
+        "ergo"
+      ]
+    },
+    {
+      "form": "ШПАНСКОЈ",
+      "common_freq": 666,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "španski"
+      ]
+    },
+    {
+      "form": "АВАЗ",
+      "common_freq": 665,
+      "proper_freq": 0,
+      "msd": [
+        "Ncms"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "avaz"
+      ]
+    },
+    {
+      "form": "ТАКОВО",
+      "common_freq": 625,
+      "proper_freq": 0,
+      "msd": [
+        "Ncms"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "takovo"
+      ]
+    },
+    {
+      "form": "ДУНАВСКОЈ",
+      "common_freq": 603,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "dunavski"
+      ]
+    },
+    {
+      "form": "БОРД",
+      "common_freq": 594,
+      "proper_freq": 0,
+      "msd": [
+        "Ncms"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "bord"
+      ]
+    },
+    {
+      "form": "ФЕРАРИЈА",
+      "common_freq": 593,
+      "proper_freq": 0,
+      "msd": [
+        "Ncmp",
+        "Ncms"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "ferari"
+      ]
+    },
+    {
+      "form": "ЗАГРЕБАЧКОЈ",
+      "common_freq": 579,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "zagrebački"
+      ]
+    },
+    {
+      "form": "САРАЈЕВСКОЈ",
+      "common_freq": 576,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "sarajevski"
+      ]
+    },
+    {
+      "form": "УЖИЧКОЈ",
+      "common_freq": 566,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "užički"
+      ]
+    },
+    {
+      "form": "ТВИТЕРА",
+      "common_freq": 551,
+      "proper_freq": 0,
+      "msd": [
+        "Ncmp",
+        "Ncms"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "tviter"
+      ]
+    },
+    {
+      "form": "ЊУЈОРШКОЈ",
+      "common_freq": 545,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "njujorški"
+      ]
+    },
+    {
+      "form": "ШКОДУ",
+      "common_freq": 532,
+      "proper_freq": 0,
+      "msd": [
+        "Ncfs"
+      ],
+      "gram": "именица ж.р.",
+      "srlex_lemmas": [
+        "škoda"
+      ]
+    },
+    {
+      "form": "ЈУЖНОАФРИЧКОЈ",
+      "common_freq": 493,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "južnoafrički"
+      ]
+    },
+    {
+      "form": "ОМЕР",
+      "common_freq": 492,
+      "proper_freq": 300,
+      "msd": [
+        "Ncms"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "omer"
+      ]
+    },
+    {
+      "form": "МАКЕДОНСКОЈ",
+      "common_freq": 465,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "makedonski"
+      ]
+    },
+    {
+      "form": "ЛИКЕ",
+      "common_freq": 462,
+      "proper_freq": 0,
+      "msd": [
+        "Ncms"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "like"
+      ]
+    },
+    {
+      "form": "КАЈ",
+      "common_freq": 460,
+      "proper_freq": 0,
+      "msd": [
+        "Vmm2"
+      ],
+      "gram": "глагол (императив)",
+      "srlex_lemmas": [
+        "kajati"
+      ]
+    },
+    {
+      "form": "ПАЛИЋКОГ",
+      "common_freq": 451,
+      "proper_freq": 0,
+      "msd": [
+        "Agpm",
+        "Agpn"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "palićki"
+      ]
+    },
+    {
+      "form": "ТИМОЧКОЈ",
+      "common_freq": 451,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "timočki"
+      ]
+    },
+    {
+      "form": "НЕГОВАНА",
+      "common_freq": 446,
+      "proper_freq": 35,
+      "msd": [
+        "Appf",
+        "Appm",
+        "Appn"
+      ],
+      "gram": "MSD Appf",
+      "srlex_lemmas": [
+        "negovati"
+      ]
+    },
+    {
+      "form": "ИЋА",
+      "common_freq": 439,
+      "proper_freq": 0,
+      "msd": [
+        "Ncnp",
+        "Ncns"
+      ],
+      "gram": "именица с.р.",
+      "srlex_lemmas": [
+        "iće"
+      ]
+    },
+    {
+      "form": "ПАРИСКОЈ",
+      "common_freq": 433,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "pariski"
+      ]
+    },
+    {
+      "form": "ДЕФ",
+      "common_freq": 432,
+      "proper_freq": 0,
+      "msd": [
+        "Ncms"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "def"
+      ]
+    },
+    {
+      "form": "БЕЧКОЈ",
+      "common_freq": 431,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "bečki"
+      ]
+    },
+    {
+      "form": "РУМУНСКОЈ",
+      "common_freq": 424,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "rumunski"
+      ]
+    },
+    {
+      "form": "ИНДИЈСКОЈ",
+      "common_freq": 420,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "indijski"
+      ]
+    },
+    {
+      "form": "МОСКОВСКОЈ",
+      "common_freq": 402,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "moskovski"
+      ]
+    },
+    {
+      "form": "СИРИЈСКОЈ",
+      "common_freq": 396,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "sirijski"
+      ]
+    },
+    {
+      "form": "РЗАВ",
+      "common_freq": 394,
+      "proper_freq": 0,
+      "msd": [
+        "Agpm"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "rzav"
+      ]
+    },
+    {
+      "form": "МАСТЕРСА",
+      "common_freq": 381,
+      "proper_freq": 0,
+      "msd": [
+        "Ncmp",
+        "Ncms"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "masters"
+      ]
+    },
+    {
+      "form": "ДЕНС",
+      "common_freq": 377,
+      "proper_freq": 0,
+      "msd": [
+        "Ncms"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "dens"
+      ]
+    },
+    {
+      "form": "ФЕЈС",
+      "common_freq": 377,
+      "proper_freq": 0,
+      "msd": [
+        "Ncms"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "fejs"
+      ]
+    },
+    {
+      "form": "ФЕРАРИ",
+      "common_freq": 360,
+      "proper_freq": 0,
+      "msd": [
+        "Ncms"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "ferari"
+      ]
+    },
+    {
+      "form": "АФРИЧКОЈ",
+      "common_freq": 349,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "afrički"
+      ]
+    },
+    {
+      "form": "ФАДО",
+      "common_freq": 338,
+      "proper_freq": 0,
+      "msd": [
+        "Ncms"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "fado"
+      ]
+    },
+    {
+      "form": "УКРАЈИНСКОЈ",
+      "common_freq": 332,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "ukrajinski"
+      ]
+    },
+    {
+      "form": "МАСТЕРСУ",
+      "common_freq": 326,
+      "proper_freq": 0,
+      "msd": [
+        "Ncms"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "masters"
+      ]
+    },
+    {
+      "form": "ПЛАК",
+      "common_freq": 324,
+      "proper_freq": 0,
+      "msd": [
+        "Ncms"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "plak"
+      ]
+    },
+    {
+      "form": "ДУА",
+      "common_freq": 319,
+      "proper_freq": 0,
+      "msd": [
+        "Ncmp",
+        "Ncms"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "duo"
+      ]
+    },
+    {
+      "form": "ЗРЕЊАНИНСКОЈ",
+      "common_freq": 318,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "zrenjaninski"
+      ]
+    },
+    {
+      "form": "ОЏАЧКОЈ",
+      "common_freq": 308,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "odžački"
+      ]
+    },
+    {
+      "form": "ЕГИПАТСКОЈ",
+      "common_freq": 300,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "egipatski"
+      ]
+    },
+    {
+      "form": "ЧАЧАНСКОЈ",
+      "common_freq": 299,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "čačanski"
+      ]
+    },
+    {
+      "form": "ШАБАЧКОЈ",
+      "common_freq": 296,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "šabački"
+      ]
+    },
+    {
+      "form": "ЗЕМУНСКОЈ",
+      "common_freq": 293,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "zemunski"
+      ]
+    },
+    {
+      "form": "БАНОВЦИ",
+      "common_freq": 292,
+      "proper_freq": 0,
+      "msd": [
+        "Ncmp"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "banovac"
+      ]
+    },
+    {
+      "form": "НЕГОВАН",
+      "common_freq": 283,
+      "proper_freq": 163,
+      "msd": [
+        "Appm"
+      ],
+      "gram": "MSD Appm",
+      "srlex_lemmas": [
+        "negovati"
+      ]
+    },
+    {
+      "form": "ПРЕШЕВСКОЈ",
+      "common_freq": 277,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "preševski"
+      ]
+    },
+    {
+      "form": "МИНТ",
+      "common_freq": 269,
+      "proper_freq": 0,
+      "msd": [
+        "Ncms"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "mint"
+      ]
+    },
+    {
+      "form": "СУЗУКИ",
+      "common_freq": 268,
+      "proper_freq": 0,
+      "msd": [
+        "Ncms"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "suzuki"
+      ]
+    },
+    {
+      "form": "ИНОК",
+      "common_freq": 267,
+      "proper_freq": 19,
+      "msd": [
+        "Ncms"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "inok"
+      ]
+    },
+    {
+      "form": "НИКШИЋКЕ",
+      "common_freq": 263,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf",
+        "Agpm"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "nikšićki"
+      ]
+    },
+    {
+      "form": "ПАЛИЋКОМ",
+      "common_freq": 263,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf",
+        "Agpm",
+        "Agpn"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "palićki"
+      ]
+    },
+    {
+      "form": "ХАШКОЈ",
+      "common_freq": 261,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "haški"
+      ]
+    },
+    {
+      "form": "ИЗРАЕЛСКОЈ",
+      "common_freq": 259,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "izraelski"
+      ]
+    },
+    {
+      "form": "АРАПСКОЈ",
+      "common_freq": 254,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "arapski"
+      ]
+    },
+    {
+      "form": "СОМБОРСКОЈ",
+      "common_freq": 254,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "somborski"
+      ]
+    },
+    {
+      "form": "МЕДИТЕРАНСКОЈ",
+      "common_freq": 252,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "mediteranski"
+      ]
+    },
+    {
+      "form": "АЗИЈСКОЈ",
+      "common_freq": 250,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "azijski"
+      ]
+    },
+    {
+      "form": "ЉУБЉАНСКОЈ",
+      "common_freq": 248,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "ljubljanski"
+      ]
+    },
+    {
+      "form": "ЛЕСКОВАЧКОЈ",
+      "common_freq": 242,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "leskovački"
+      ]
+    },
+    {
+      "form": "НЕГОТИНСКОЈ",
+      "common_freq": 241,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "negotinski"
+      ]
+    },
+    {
+      "form": "НЕГОВАНЕ",
+      "common_freq": 241,
+      "proper_freq": 0,
+      "msd": [
+        "Appf",
+        "Appm"
+      ],
+      "gram": "MSD Appf",
+      "srlex_lemmas": [
+        "negovati"
+      ]
+    },
+    {
+      "form": "КРАЉЕВАЧКОЈ",
+      "common_freq": 240,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "kraljevački"
+      ]
+    },
+    {
+      "form": "ПОЖАРЕВАЧКОЈ",
+      "common_freq": 238,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "požarevački"
+      ]
+    },
+    {
+      "form": "ШУМАДИЈСКОЈ",
+      "common_freq": 237,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "šumadijski"
+      ]
+    },
+    {
+      "form": "КАНАДСКОЈ",
+      "common_freq": 233,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "kanadski"
+      ]
+    },
+    {
+      "form": "ХОЛАНДСКОЈ",
+      "common_freq": 232,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "holandski"
+      ]
+    },
+    {
+      "form": "КАРЛОВАЧКОЈ",
+      "common_freq": 230,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "karlovački"
+      ]
+    },
+    {
+      "form": "ПАНОНСКОЈ",
+      "common_freq": 230,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "panonski"
+      ]
+    },
+    {
+      "form": "ОФИС",
+      "common_freq": 228,
+      "proper_freq": 0,
+      "msd": [
+        "Ncms"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "ofis"
+      ]
+    },
+    {
+      "form": "ХИНТ",
+      "common_freq": 225,
+      "proper_freq": 0,
+      "msd": [
+        "Ncms"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "hint"
+      ]
+    },
+    {
+      "form": "НОВОБЕОГРАДСКОЈ",
+      "common_freq": 222,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "novobeogradski"
+      ]
+    },
+    {
+      "form": "УДЕ",
+      "common_freq": 222,
+      "proper_freq": 0,
+      "msd": [
+        "Ncms",
+        "Vmr3"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "ud",
+        "uditi"
+      ]
+    },
+    {
+      "form": "КРУШЕВАЧКОЈ",
+      "common_freq": 217,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "kruševački"
+      ]
+    },
+    {
+      "form": "УА",
+      "common_freq": 216,
+      "proper_freq": 0,
+      "msd": [
+        "I"
+      ],
+      "gram": "MSD I",
+      "srlex_lemmas": [
+        "ua"
+      ]
+    },
+    {
+      "form": "ПАОР",
+      "common_freq": 214,
+      "proper_freq": 0,
+      "msd": [
+        "Ncms"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "paor"
+      ]
+    },
+    {
+      "form": "ПАЛИЋКИ",
+      "common_freq": 213,
+      "proper_freq": 0,
+      "msd": [
+        "Agpm",
+        "Rgp"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "palićki"
+      ]
+    },
+    {
+      "form": "ГАЦКО",
+      "common_freq": 212,
+      "proper_freq": 0,
+      "msd": [
+        "Agpn"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "gacki"
+      ]
+    },
+    {
+      "form": "ХАЏ",
+      "common_freq": 212,
+      "proper_freq": 0,
+      "msd": [
+        "Ncms"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "hadž"
+      ]
+    },
+    {
+      "form": "ЛАЈК",
+      "common_freq": 207,
+      "proper_freq": 0,
+      "msd": [
+        "Ncms"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "lajk"
+      ]
+    },
+    {
+      "form": "ИНЂИЈСКОЈ",
+      "common_freq": 206,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "inđijski"
+      ]
+    },
+    {
+      "form": "НОВОПАЗАРСКОЈ",
+      "common_freq": 203,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "novopazarski"
+      ]
+    },
+    {
+      "form": "ОБИ",
+      "common_freq": 203,
+      "proper_freq": 0,
+      "msd": [
+        "Vma2",
+        "Vma3"
+      ],
+      "gram": "MSD Vma2",
+      "srlex_lemmas": [
+        "obiti"
+      ]
+    },
+    {
+      "form": "ИЋУ",
+      "common_freq": 200,
+      "proper_freq": 0,
+      "msd": [
+        "Ncns"
+      ],
+      "gram": "именица с.р.",
+      "srlex_lemmas": [
+        "iće"
+      ]
+    },
+    {
+      "form": "ГОРД",
+      "common_freq": 195,
+      "proper_freq": 0,
+      "msd": [
+        "Agpm"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "gord"
+      ]
+    },
+    {
+      "form": "ПРЕСТОНИ",
+      "common_freq": 194,
+      "proper_freq": 0,
+      "msd": [
+        "Agpm"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "prestoni"
+      ]
+    },
+    {
+      "form": "БАЊАЛУЧКОЈ",
+      "common_freq": 191,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "banjalučki"
+      ]
+    },
+    {
+      "form": "БОЛОЊСКОЈ",
+      "common_freq": 191,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "bolonjski"
+      ]
+    },
+    {
+      "form": "НИКШИЋКОГ",
+      "common_freq": 191,
+      "proper_freq": 0,
+      "msd": [
+        "Agpm",
+        "Agpn"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "nikšićki"
+      ]
+    },
+    {
+      "form": "РЕСАВСКОЈ",
+      "common_freq": 191,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "resavski"
+      ]
+    },
+    {
+      "form": "ЕГУ",
+      "common_freq": 188,
+      "proper_freq": 0,
+      "msd": [
+        "Ncms"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "ego"
+      ]
+    },
+    {
+      "form": "КОВИНСКОЈ",
+      "common_freq": 185,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "kovinski"
+      ]
+    },
+    {
+      "form": "ПОЖЕШКОЈ",
+      "common_freq": 185,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "požeški"
+      ]
+    },
+    {
+      "form": "ПУСИ",
+      "common_freq": 183,
+      "proper_freq": 0,
+      "msd": [
+        "Ncmp"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "puh"
+      ]
+    },
+    {
+      "form": "НЕГОВАНИ",
+      "common_freq": 174,
+      "proper_freq": 0,
+      "msd": [
+        "Appm"
+      ],
+      "gram": "MSD Appm",
+      "srlex_lemmas": [
+        "negovati"
+      ]
+    },
+    {
+      "form": "ПОДГОРИЧКОЈ",
+      "common_freq": 173,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "podgorički"
+      ]
+    },
+    {
+      "form": "БУДВАНСКОЈ",
+      "common_freq": 172,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "budvanski"
+      ]
+    },
+    {
+      "form": "ДОМИНИКАНСКОЈ",
+      "common_freq": 170,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "dominikanski"
+      ]
+    },
+    {
+      "form": "БРАЗИЛСКОЈ",
+      "common_freq": 169,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "brazilski"
+      ]
+    },
+    {
+      "form": "ПАЛИЋКО",
+      "common_freq": 169,
+      "proper_freq": 0,
+      "msd": [
+        "Agpn"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "palićki"
+      ]
+    },
+    {
+      "form": "РУДИНЕ",
+      "common_freq": 165,
+      "proper_freq": 0,
+      "msd": [
+        "Aspf",
+        "Aspm",
+        "Ncfp",
+        "Ncfs"
+      ],
+      "gram": "MSD Aspf",
+      "srlex_lemmas": [
+        "rudin",
+        "rudina"
+      ]
+    },
+    {
+      "form": "ФУТОШКОЈ",
+      "common_freq": 164,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "futoški"
+      ]
+    },
+    {
+      "form": "НЕРАВНОМ",
+      "common_freq": 164,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf",
+        "Agpm",
+        "Agpn"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "neravan"
+      ]
+    },
+    {
+      "form": "ЗАЈЕЧАРСКОЈ",
+      "common_freq": 164,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "zaječarski"
+      ]
+    },
+    {
+      "form": "ДАЛМАТИНСКОЈ",
+      "common_freq": 162,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "dalmatinski"
+      ]
+    },
+    {
+      "form": "ИЋЕ",
+      "common_freq": 160,
+      "proper_freq": 0,
+      "msd": [
+        "Ncns"
+      ],
+      "gram": "именица с.р.",
+      "srlex_lemmas": [
+        "iće"
+      ]
+    },
+    {
+      "form": "ЈАГОДИНСКОЈ",
+      "common_freq": 160,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "jagodinski"
+      ]
+    },
+    {
+      "form": "КОТОРСКОЈ",
+      "common_freq": 160,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "kotorski"
+      ]
+    },
+    {
+      "form": "ХОЛИВУДСКОЈ",
+      "common_freq": 159,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "holivudski"
+      ]
+    },
+    {
+      "form": "САВСКОЈ",
+      "common_freq": 157,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "savski"
+      ]
+    },
+    {
+      "form": "ЛАЗАРЕВАЧКОЈ",
+      "common_freq": 156,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "lazarevački"
+      ]
+    },
+    {
+      "form": "ДРАЖЕН",
+      "common_freq": 154,
+      "proper_freq": 0,
+      "msd": [
+        "Appm"
+      ],
+      "gram": "MSD Appm",
+      "srlex_lemmas": [
+        "dražiti"
+      ]
+    },
+    {
+      "form": "ПАЛЕСТИНСКОЈ",
+      "common_freq": 153,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "palestinski"
+      ]
+    },
+    {
+      "form": "ПРИЈЕПОЉСКОЈ",
+      "common_freq": 153,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "prijepoljski"
+      ]
+    },
+    {
+      "form": "ПИРОТСКОЈ",
+      "common_freq": 151,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "pirotski"
+      ]
+    },
+    {
+      "form": "БРИСЕЛСКОЈ",
+      "common_freq": 150,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "briselski"
+      ]
+    },
+    {
+      "form": "ИРАНСКОЈ",
+      "common_freq": 150,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "iranski"
+      ]
+    },
+    {
+      "form": "МИЛАНСКОЈ",
+      "common_freq": 149,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "milanski"
+      ]
+    },
+    {
+      "form": "ПРЕСТОНЕ",
+      "common_freq": 148,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf",
+        "Agpm"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "prestoni"
+      ]
+    },
+    {
+      "form": "ПРЕСТОНОМ",
+      "common_freq": 146,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf",
+        "Agpm",
+        "Agpn"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "prestoni"
+      ]
+    },
+    {
+      "form": "СКЕН",
+      "common_freq": 145,
+      "proper_freq": 0,
+      "msd": [
+        "Ncms"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "sken"
+      ]
+    },
+    {
+      "form": "СУР",
+      "common_freq": 145,
+      "proper_freq": 0,
+      "msd": [
+        "Agpm"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "sur"
+      ]
+    },
+    {
+      "form": "ШЈОР",
+      "common_freq": 145,
+      "proper_freq": 0,
+      "msd": [
+        "Ncms"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "šjor"
+      ]
+    },
+    {
+      "form": "БАЈ",
+      "common_freq": 144,
+      "proper_freq": 0,
+      "msd": [
+        "I"
+      ],
+      "gram": "MSD I",
+      "srlex_lemmas": [
+        "baj"
+      ]
+    },
+    {
+      "form": "ИВАНОВО",
+      "common_freq": 144,
+      "proper_freq": 0,
+      "msd": [
+        "Aspn"
+      ],
+      "gram": "MSD Aspn",
+      "srlex_lemmas": [
+        "Ivanov",
+        "ivanov"
+      ]
+    },
+    {
+      "form": "ШКОДОМ",
+      "common_freq": 142,
+      "proper_freq": 0,
+      "msd": [
+        "Ncfs"
+      ],
+      "gram": "именица ж.р.",
+      "srlex_lemmas": [
+        "škoda"
+      ]
+    },
+    {
+      "form": "ЊОКЕ",
+      "common_freq": 141,
+      "proper_freq": 0,
+      "msd": [
+        "Ncmp"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "njoki"
+      ]
+    },
+    {
+      "form": "СПЛИТСКОЈ",
+      "common_freq": 141,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "splitski"
+      ]
+    },
+    {
+      "form": "ЧЕМ",
+      "common_freq": 140,
+      "proper_freq": 0,
+      "msd": [
+        "Pi3n",
+        "Pq3n"
+      ],
+      "gram": "MSD Pi3n",
+      "srlex_lemmas": [
+        "što"
+      ]
+    },
+    {
+      "form": "НЕРАВНИМ",
+      "common_freq": 135,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf",
+        "Agpm",
+        "Agpn"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "neravan"
+      ]
+    },
+    {
+      "form": "БЕРЛИНСКОЈ",
+      "common_freq": 133,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "berlinski"
+      ]
+    },
+    {
+      "form": "СКАДАРСКОЈ",
+      "common_freq": 132,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "skadarski"
+      ]
+    },
+    {
+      "form": "ПАКРАЧКОЈ",
+      "common_freq": 131,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "pakrački"
+      ]
+    },
+    {
+      "form": "ТИМОР",
+      "common_freq": 131,
+      "proper_freq": 0,
+      "msd": [
+        "Ncms"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "timor"
+      ]
+    },
+    {
+      "form": "УДУ",
+      "common_freq": 131,
+      "proper_freq": 0,
+      "msd": [
+        "Ncms"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "ud"
+      ]
+    },
+    {
+      "form": "ОХРИДСКОЈ",
+      "common_freq": 130,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "ohridski"
+      ]
+    },
+    {
+      "form": "КОЛУБАРСКОЈ",
+      "common_freq": 129,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "kolubarski"
+      ]
+    },
+    {
+      "form": "КНИНСКОЈ",
+      "common_freq": 126,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "kninski"
+      ]
+    },
+    {
+      "form": "ШАНГАЈСКОЈ",
+      "common_freq": 126,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "šangajski"
+      ]
+    },
+    {
+      "form": "ФЕЈК",
+      "common_freq": 125,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf",
+        "Agpm",
+        "Agpn",
+        "Rgp"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "fejk"
+      ]
+    },
+    {
+      "form": "НЕРАВАН",
+      "common_freq": 125,
+      "proper_freq": 0,
+      "msd": [
+        "Agpm"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "neravan"
+      ]
+    },
+    {
+      "form": "СРЕБРЕНИЧКОЈ",
+      "common_freq": 125,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "srebrenički"
+      ]
+    },
+    {
+      "form": "ШОПОВИМА",
+      "common_freq": 124,
+      "proper_freq": 0,
+      "msd": [
+        "Aspf",
+        "Aspm",
+        "Aspn",
+        "Ncmp"
+      ],
+      "gram": "MSD Aspf",
+      "srlex_lemmas": [
+        "šop",
+        "šopov"
+      ]
+    },
+    {
+      "form": "НИКШИЋКО",
+      "common_freq": 121,
+      "proper_freq": 0,
+      "msd": [
+        "Agpn"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "nikšićki"
+      ]
+    },
+    {
+      "form": "ФЕЈСБУКОМ",
+      "common_freq": 120,
+      "proper_freq": 0,
+      "msd": [
+        "Ncms"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "fejsbuk"
+      ]
+    },
+    {
+      "form": "ТАКОВСКОЈ",
+      "common_freq": 120,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "takovski"
+      ]
+    },
+    {
+      "form": "ШОПУ",
+      "common_freq": 119,
+      "proper_freq": 0,
+      "msd": [
+        "Ncms"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "šop"
+      ]
+    },
+    {
+      "form": "УЗИ",
+      "common_freq": 118,
+      "proper_freq": 0,
+      "msd": [
+        "Ncms"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "uzi"
+      ]
+    },
+    {
+      "form": "ВИШЕГРАДСКОЈ",
+      "common_freq": 117,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "višegradski"
+      ]
+    },
+    {
+      "form": "ЛИБИЈСКОЈ",
+      "common_freq": 116,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "libijski"
+      ]
+    },
+    {
+      "form": "МАЦ",
+      "common_freq": 116,
+      "proper_freq": 0,
+      "msd": [
+        "I"
+      ],
+      "gram": "MSD I",
+      "srlex_lemmas": [
+        "mac"
+      ]
+    },
+    {
+      "form": "НИКШИЋКОЈ",
+      "common_freq": 116,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "nikšićki"
+      ]
+    },
+    {
+      "form": "АТИНСКОЈ",
+      "common_freq": 115,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "atinski"
+      ]
+    },
+    {
+      "form": "ПРИШТИНСКОЈ",
+      "common_freq": 115,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "prištinski"
+      ]
+    },
+    {
+      "form": "ДУШАНОВО",
+      "common_freq": 114,
+      "proper_freq": 0,
+      "msd": [
+        "Aspn"
+      ],
+      "gram": "MSD Aspn",
+      "srlex_lemmas": [
+        "Dušanov"
+      ]
+    },
+    {
+      "form": "ВЕНЕЦИЈАНСКОЈ",
+      "common_freq": 114,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "venecijanski"
+      ]
+    },
+    {
+      "form": "УРУ",
+      "common_freq": 113,
+      "proper_freq": 0,
+      "msd": [
+        "Ncms"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "ur"
+      ]
+    },
+    {
+      "form": "ПАЛИЋКЕ",
+      "common_freq": 111,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf",
+        "Agpm"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "palićki"
+      ]
+    },
+    {
+      "form": "ОБРЕНОВАЧКОЈ",
+      "common_freq": 109,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "obrenovački"
+      ]
+    },
+    {
+      "form": "АУДИЈЕМ",
+      "common_freq": 108,
+      "proper_freq": 98,
+      "msd": [
+        "Ncms"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "audio"
+      ]
+    },
+    {
+      "form": "ЦЕТИЊСКОЈ",
+      "common_freq": 108,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "cetinjski"
+      ]
+    },
+    {
+      "form": "ИРАЧКОЈ",
+      "common_freq": 107,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "irački"
+      ]
+    },
+    {
+      "form": "КИЈЕВСКОЈ",
+      "common_freq": 107,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "kijevski"
+      ]
+    },
+    {
+      "form": "НИКШИЋКИ",
+      "common_freq": 105,
+      "proper_freq": 0,
+      "msd": [
+        "Agpm",
+        "Rgp"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "nikšićki"
+      ]
+    },
+    {
+      "form": "МАРТИНИ",
+      "common_freq": 103,
+      "proper_freq": 0,
+      "msd": [
+        "Ncms"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "martini"
+      ]
+    },
+    {
+      "form": "СТОЈКА",
+      "common_freq": 103,
+      "proper_freq": 0,
+      "msd": [
+        "Ncfp",
+        "Ncfs"
+      ],
+      "gram": "именица ж.р.",
+      "srlex_lemmas": [
+        "stojka"
+      ]
+    },
+    {
+      "form": "МАЧВАНСКОЈ",
+      "common_freq": 102,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "mačvanski"
+      ]
+    },
+    {
+      "form": "ПРЕСТОНОГ",
+      "common_freq": 101,
+      "proper_freq": 0,
+      "msd": [
+        "Agpm",
+        "Agpn"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "prestoni"
+      ]
+    },
+    {
+      "form": "НЕРАВНЕ",
+      "common_freq": 100,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf",
+        "Agpm"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "neravan"
+      ]
+    },
+    {
+      "form": "ПОРТУГАЛСКОЈ",
+      "common_freq": 100,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "portugalski"
+      ]
+    },
+    {
+      "form": "АВГАНИСТАНСКОЈ",
+      "common_freq": 99,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "avganistanski"
+      ]
+    },
+    {
+      "form": "БОЕ",
+      "common_freq": 98,
+      "proper_freq": 0,
+      "msd": [
+        "Ncfp",
+        "Ncfs"
+      ],
+      "gram": "именица ж.р.",
+      "srlex_lemmas": [
+        "boa"
+      ]
+    },
+    {
+      "form": "ФЛОП",
+      "common_freq": 96,
+      "proper_freq": 0,
+      "msd": [
+        "Ncms"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "flop"
+      ]
+    },
+    {
+      "form": "НЕГОВАНО",
+      "common_freq": 96,
+      "proper_freq": 0,
+      "msd": [
+        "Appn"
+      ],
+      "gram": "MSD Appn",
+      "srlex_lemmas": [
+        "negovati"
+      ]
+    },
+    {
+      "form": "ЧИКАШКОЈ",
+      "common_freq": 95,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "čikaški"
+      ]
+    },
+    {
+      "form": "ОДО",
+      "common_freq": 94,
+      "proper_freq": 0,
+      "msd": [
+        "Ncfs"
+      ],
+      "gram": "именица ж.р.",
+      "srlex_lemmas": [
+        "oda"
+      ]
+    },
+    {
+      "form": "ПЕВ",
+      "common_freq": 94,
+      "proper_freq": 0,
+      "msd": [
+        "Ncms"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "pev"
+      ]
+    },
+    {
+      "form": "ШОПОВА",
+      "common_freq": 94,
+      "proper_freq": 0,
+      "msd": [
+        "Aspf",
+        "Aspm",
+        "Aspn",
+        "Ncmp"
+      ],
+      "gram": "MSD Aspf",
+      "srlex_lemmas": [
+        "šop",
+        "šopov"
+      ]
+    },
+    {
+      "form": "ДЕЧАНСКОЈ",
+      "common_freq": 92,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "dečanski"
+      ]
+    },
+    {
+      "form": "КУМАНОВСКОЈ",
+      "common_freq": 92,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "kumanovski"
+      ]
+    },
+    {
+      "form": "АПАТИНСКОЈ",
+      "common_freq": 90,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "apatinski"
+      ]
+    },
+    {
+      "form": "ХИХИ",
+      "common_freq": 90,
+      "proper_freq": 0,
+      "msd": [
+        "I"
+      ],
+      "gram": "MSD I",
+      "srlex_lemmas": [
+        "hihi"
+      ]
+    },
+    {
+      "form": "НЕРАВНА",
+      "common_freq": 90,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf",
+        "Agpm",
+        "Agpn"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "neravan"
+      ]
+    },
+    {
+      "form": "ТОКИЈСКОЈ",
+      "common_freq": 90,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "tokijski"
+      ]
+    },
+    {
+      "form": "ЧУЊ",
+      "common_freq": 90,
+      "proper_freq": 0,
+      "msd": [
+        "Ncms"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "čunj"
+      ]
+    },
+    {
+      "form": "ТУЗЛАНСКОЈ",
+      "common_freq": 89,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "tuzlanski"
+      ]
+    },
+    {
+      "form": "ДЕЈТ",
+      "common_freq": 88,
+      "proper_freq": 0,
+      "msd": [
+        "Ncms"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "dejt"
+      ]
+    },
+    {
+      "form": "ЕЈУ",
+      "common_freq": 87,
+      "proper_freq": 0,
+      "msd": [
+        "Ncfs"
+      ],
+      "gram": "именица ж.р.",
+      "srlex_lemmas": [
+        "eja"
+      ]
+    },
+    {
+      "form": "ВАТИКАНСКОЈ",
+      "common_freq": 87,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "vatikanski"
+      ]
+    },
+    {
+      "form": "КАЛИФОРНИЈСКОЈ",
+      "common_freq": 86,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "kalifornijski"
+      ]
+    },
+    {
+      "form": "ФЕРАРИЈУ",
+      "common_freq": 85,
+      "proper_freq": 0,
+      "msd": [
+        "Ncms"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "ferari"
+      ]
+    },
+    {
+      "form": "ЕХА",
+      "common_freq": 84,
+      "proper_freq": 0,
+      "msd": [
+        "Ncmp",
+        "Ncms"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "eho"
+      ]
+    },
+    {
+      "form": "БУДИМПЕШТАНСКОЈ",
+      "common_freq": 82,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "budimpeštanski"
+      ]
+    },
+    {
+      "form": "ФАДА",
+      "common_freq": 82,
+      "proper_freq": 0,
+      "msd": [
+        "Ncms"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "fado"
+      ]
+    },
+    {
+      "form": "ВИНЧАНСКОЈ",
+      "common_freq": 82,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "vinčanski"
+      ]
+    },
+    {
+      "form": "КЊАЖЕВАЧКОЈ",
+      "common_freq": 80,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "knjaževački"
+      ]
+    },
+    {
+      "form": "НЕРАВНО",
+      "common_freq": 79,
+      "proper_freq": 0,
+      "msd": [
+        "Agpn",
+        "Rgp"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "neravan",
+        "neravno"
+      ]
+    },
+    {
+      "form": "ЖЊЕ",
+      "common_freq": 78,
+      "proper_freq": 0,
+      "msd": [
+        "Vmr3"
+      ],
+      "gram": "глагол (презент)",
+      "srlex_lemmas": [
+        "žeti"
+      ]
+    },
+    {
+      "form": "АРГЕНТИНСКОЈ",
+      "common_freq": 77,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "argentinski"
+      ]
+    },
+    {
+      "form": "ЛУЖНИЦЕ",
+      "common_freq": 77,
+      "proper_freq": 0,
+      "msd": [
+        "Ncfp",
+        "Ncfs"
+      ],
+      "gram": "именица ж.р.",
+      "srlex_lemmas": [
+        "lužnica"
+      ]
+    },
+    {
+      "form": "СКАНДИНАВСКОЈ",
+      "common_freq": 77,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "skandinavski"
+      ]
+    },
+    {
+      "form": "ВРДА",
+      "common_freq": 77,
+      "proper_freq": 0,
+      "msd": [
+        "Vmr3"
+      ],
+      "gram": "глагол (презент)",
+      "srlex_lemmas": [
+        "vrdati"
+      ]
+    },
+    {
+      "form": "ЖЊУ",
+      "common_freq": 77,
+      "proper_freq": 0,
+      "msd": [
+        "Vmr3"
+      ],
+      "gram": "глагол (презент)",
+      "srlex_lemmas": [
+        "žeti"
+      ]
+    },
+    {
+      "form": "СОЛУНСКОЈ",
+      "common_freq": 75,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "solunski"
+      ]
+    },
+    {
+      "form": "ДРИНСКОЈ",
+      "common_freq": 74,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "drinski"
+      ]
+    },
+    {
+      "form": "ПАКИСТАНСКОЈ",
+      "common_freq": 74,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "pakistanski"
+      ]
+    },
+    {
+      "form": "ЖЕНЕВСКОЈ",
+      "common_freq": 73,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "ženevski"
+      ]
+    },
+    {
+      "form": "БЕЧЕЈСКОЈ",
+      "common_freq": 72,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "bečejski"
+      ]
+    },
+    {
+      "form": "НИКШИЋКИХ",
+      "common_freq": 72,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf",
+        "Agpm",
+        "Agpn"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "nikšićki"
+      ]
+    },
+    {
+      "form": "ПРЕСТОНИХ",
+      "common_freq": 72,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf",
+        "Agpm",
+        "Agpn"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "prestoni"
+      ]
+    },
+    {
+      "form": "ТИМОРА",
+      "common_freq": 72,
+      "proper_freq": 0,
+      "msd": [
+        "Ncmp",
+        "Ncms"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "timor"
+      ]
+    },
+    {
+      "form": "КОЧИЋЕВО",
+      "common_freq": 71,
+      "proper_freq": 0,
+      "msd": [
+        "Aspn"
+      ],
+      "gram": "MSD Aspn",
+      "srlex_lemmas": [
+        "Kočićev"
+      ]
+    },
+    {
+      "form": "ГЕГ",
+      "common_freq": 69,
+      "proper_freq": 0,
+      "msd": [
+        "Ncms"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "geg"
+      ]
+    },
+    {
+      "form": "НИКШИЋКОМ",
+      "common_freq": 69,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf",
+        "Agpm",
+        "Agpn"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "nikšićki"
+      ]
+    },
+    {
+      "form": "ЈЕРУСАЛИМСКОЈ",
+      "common_freq": 68,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "jerusalimski"
+      ]
+    },
+    {
+      "form": "ПЛИШ",
+      "common_freq": 68,
+      "proper_freq": 0,
+      "msd": [
+        "Ncms"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "pliš"
+      ]
+    },
+    {
+      "form": "ЖИЧКОЈ",
+      "common_freq": 67,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "žički"
+      ]
+    },
+    {
+      "form": "ГРУЗИЈСКОЈ",
+      "common_freq": 65,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "gruzijski"
+      ]
+    },
+    {
+      "form": "НИКШИЋКА",
+      "common_freq": 65,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf",
+        "Agpn"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "nikšićki"
+      ]
+    },
+    {
+      "form": "АУДИЈИМА",
+      "common_freq": 64,
+      "proper_freq": 3,
+      "msd": [
+        "Ncmp"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "audio"
+      ]
+    },
+    {
+      "form": "ШОПОВИ",
+      "common_freq": 64,
+      "proper_freq": 0,
+      "msd": [
+        "Aspm",
+        "Ncmp"
+      ],
+      "gram": "MSD Aspm",
+      "srlex_lemmas": [
+        "šop",
+        "šopov"
+      ]
+    },
+    {
+      "form": "БЕЛОРУСКОЈ",
+      "common_freq": 63,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "beloruski"
+      ]
+    },
+    {
+      "form": "ЈЕРМЕНСКОЈ",
+      "common_freq": 63,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "jermenski"
+      ]
+    },
+    {
+      "form": "МОСТАРСКОЈ",
+      "common_freq": 63,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "mostarski"
+      ]
+    },
+    {
+      "form": "ЗАДАРСКОЈ",
+      "common_freq": 63,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "zadarski"
+      ]
+    },
+    {
+      "form": "КАРПАТСКОЈ",
+      "common_freq": 62,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "karpatski"
+      ]
+    },
+    {
+      "form": "КОЧИНЕ",
+      "common_freq": 62,
+      "proper_freq": 0,
+      "msd": [
+        "Aspf",
+        "Aspm"
+      ],
+      "gram": "MSD Aspf",
+      "srlex_lemmas": [
+        "kočin"
+      ]
+    },
+    {
+      "form": "КУРШУМЛИЈСКОЈ",
+      "common_freq": 62,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "kuršumlijski"
+      ]
+    },
+    {
+      "form": "ПАРАЋИНСКОЈ",
+      "common_freq": 62,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "paraćinski"
+      ]
+    },
+    {
+      "form": "РАВНИЈИ",
+      "common_freq": 62,
+      "proper_freq": 0,
+      "msd": [
+        "Agcm"
+      ],
+      "gram": "придев (компаратив)",
+      "srlex_lemmas": [
+        "ravan"
+      ]
+    },
+    {
+      "form": "КРАКОВ",
+      "common_freq": 60,
+      "proper_freq": 0,
+      "msd": [
+        "Aspm"
+      ],
+      "gram": "MSD Aspm",
+      "srlex_lemmas": [
+        "krakov"
+      ]
+    },
+    {
+      "form": "СТАРЧЕВАЧКОЈ",
+      "common_freq": 60,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "starčevački"
+      ]
+    },
+    {
+      "form": "ТИМОРУ",
+      "common_freq": 60,
+      "proper_freq": 0,
+      "msd": [
+        "Ncms"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "timor"
+      ]
+    },
+    {
+      "form": "АЛЕКСАНДРИЈСКОЈ",
+      "common_freq": 59,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "aleksandrijski"
+      ]
+    },
+    {
+      "form": "МИНТА",
+      "common_freq": 59,
+      "proper_freq": 0,
+      "msd": [
+        "Ncms"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "mint"
+      ]
+    },
+    {
+      "form": "РАВНИЈЕ",
+      "common_freq": 59,
+      "proper_freq": 0,
+      "msd": [
+        "Agcf",
+        "Agcm",
+        "Agcn",
+        "Rgc"
+      ],
+      "gram": "придев (компаратив)",
+      "srlex_lemmas": [
+        "ravan",
+        "ravno"
+      ]
+    },
+    {
+      "form": "ВАШИНГТОНСКОЈ",
+      "common_freq": 58,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "vašingtonski"
+      ]
+    },
+    {
+      "form": "ВУКОВАРСКОЈ",
+      "common_freq": 58,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "vukovarski"
+      ]
+    },
+    {
+      "form": "ЗБИ",
+      "common_freq": 58,
+      "proper_freq": 0,
+      "msd": [
+        "Vma2",
+        "Vma3"
+      ],
+      "gram": "MSD Vma2",
+      "srlex_lemmas": [
+        "zbiti"
+      ]
+    },
+    {
+      "form": "ТРЕБИЊСКОЈ",
+      "common_freq": 57,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "trebinjski"
+      ]
+    },
+    {
+      "form": "ХЕРЦЕГНОВСКОЈ",
+      "common_freq": 55,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "hercegnovski"
+      ]
+    },
+    {
+      "form": "НЕРАВНОГ",
+      "common_freq": 55,
+      "proper_freq": 0,
+      "msd": [
+        "Agpm",
+        "Agpn"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "neravan"
+      ]
+    },
+    {
+      "form": "НИКШИЋКУ",
+      "common_freq": 55,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "nikšićki"
+      ]
+    },
+    {
+      "form": "КОРЕЈСКОЈ",
+      "common_freq": 54,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "korejski"
+      ]
+    },
+    {
+      "form": "НЕГОВАНУ",
+      "common_freq": 54,
+      "proper_freq": 4,
+      "msd": [
+        "Appf",
+        "Appm",
+        "Appn"
+      ],
+      "gram": "MSD Appf",
+      "srlex_lemmas": [
+        "negovati"
+      ]
+    },
+    {
+      "form": "ТВИТЕРОМ",
+      "common_freq": 54,
+      "proper_freq": 0,
+      "msd": [
+        "Ncms"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "tviter"
+      ]
+    },
+    {
+      "form": "АЛЕКСИНАЧКОЈ",
+      "common_freq": 53,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "aleksinački"
+      ]
+    },
+    {
+      "form": "ФРАНКФУРТСКОЈ",
+      "common_freq": 53,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "frankfurtski"
+      ]
+    },
+    {
+      "form": "ПЕШ",
+      "common_freq": 53,
+      "proper_freq": 0,
+      "msd": [
+        "Ncms"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "peš"
+      ]
+    },
+    {
+      "form": "СИНАЈСКОЈ",
+      "common_freq": 53,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "sinajski"
+      ]
+    },
+    {
+      "form": "СЛАВОНСКОЈ",
+      "common_freq": 53,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "slavonski"
+      ]
+    },
+    {
+      "form": "ЕЈА",
+      "common_freq": 52,
+      "proper_freq": 4,
+      "msd": [
+        "Ncfp",
+        "Ncfs"
+      ],
+      "gram": "именица ж.р.",
+      "srlex_lemmas": [
+        "eja"
+      ]
+    },
+    {
+      "form": "ВАРШАВСКОЈ",
+      "common_freq": 52,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "varšavski"
+      ]
+    },
+    {
+      "form": "ДРПИ",
+      "common_freq": 51,
+      "proper_freq": 0,
+      "msd": [
+        "Vma2",
+        "Vma3",
+        "Vmm2",
+        "Vmr3"
+      ],
+      "gram": "MSD Vma2",
+      "srlex_lemmas": [
+        "drpiti"
+      ]
+    },
+    {
+      "form": "ФЕРАРИЈЕМ",
+      "common_freq": 51,
+      "proper_freq": 0,
+      "msd": [
+        "Ncms"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "ferari"
+      ]
+    },
+    {
+      "form": "КРАЊСКОЈ",
+      "common_freq": 51,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "kranjski"
+      ]
+    },
+    {
+      "form": "ДРАЖЕНЕ",
+      "common_freq": 50,
+      "proper_freq": 0,
+      "msd": [
+        "Appf",
+        "Appm"
+      ],
+      "gram": "MSD Appf",
+      "srlex_lemmas": [
+        "dražiti"
+      ]
+    },
+    {
+      "form": "ОМЕРУ",
+      "common_freq": 50,
+      "proper_freq": 13,
+      "msd": [
+        "Ncms"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "omer"
+      ]
+    },
+    {
+      "form": "УБСКОЈ",
+      "common_freq": 50,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "ubski"
+      ]
+    },
+    {
+      "form": "ДЕЈТОНСКОЈ",
+      "common_freq": 49,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "dejtonski"
+      ]
+    },
+    {
+      "form": "ДУУ",
+      "common_freq": 49,
+      "proper_freq": 0,
+      "msd": [
+        "Ncms"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "duo"
+      ]
+    },
+    {
+      "form": "НИКШИЋКИМ",
+      "common_freq": 49,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf",
+        "Agpm",
+        "Agpn"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "nikšićki"
+      ]
+    },
+    {
+      "form": "ПРЕСТОНА",
+      "common_freq": 49,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf",
+        "Agpn"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "prestoni"
+      ]
+    },
+    {
+      "form": "АПСЕ",
+      "common_freq": 48,
+      "proper_freq": 0,
+      "msd": [
+        "Ncms",
+        "Vmr3"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "aps",
+        "apsiti"
+      ]
+    },
+    {
+      "form": "ИСТАНБУЛСКОЈ",
+      "common_freq": 48,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "istanbulski"
+      ]
+    },
+    {
+      "form": "МИШИЋЕВО",
+      "common_freq": 48,
+      "proper_freq": 0,
+      "msd": [
+        "Aspn"
+      ],
+      "gram": "MSD Aspn",
+      "srlex_lemmas": [
+        "Mišićev",
+        "mišićev"
+      ]
+    },
+    {
+      "form": "НЕРАВНОЈ",
+      "common_freq": 48,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "neravan"
+      ]
+    },
+    {
+      "form": "БАЛТИЧКОЈ",
+      "common_freq": 47,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "baltički"
+      ]
+    },
+    {
+      "form": "МАСТЕРСЕ",
+      "common_freq": 47,
+      "proper_freq": 0,
+      "msd": [
+        "Ncmp",
+        "Ncms"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "masters"
+      ]
+    },
+    {
+      "form": "НЕРАВНИХ",
+      "common_freq": 47,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf",
+        "Agpm",
+        "Agpn"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "neravan"
+      ]
+    },
+    {
+      "form": "БИХАЋКЕ",
+      "common_freq": 46,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf",
+        "Agpm"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "bihaćki"
+      ]
+    },
+    {
+      "form": "ПАЛИЋКИХ",
+      "common_freq": 46,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf",
+        "Agpm",
+        "Agpn"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "palićki"
+      ]
+    },
+    {
+      "form": "ПЕТНИЧКОЈ",
+      "common_freq": 46,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "petnički"
+      ]
+    },
+    {
+      "form": "РОГЕ",
+      "common_freq": 46,
+      "proper_freq": 0,
+      "msd": [
+        "Ncmp"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "rog"
+      ]
+    },
+    {
+      "form": "ВАРДАРСКОЈ",
+      "common_freq": 46,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "vardarski"
+      ]
+    },
+    {
+      "form": "ШИДСКОЈ",
+      "common_freq": 46,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "šidski"
+      ]
+    },
+    {
+      "form": "ЕЈЕ",
+      "common_freq": 45,
+      "proper_freq": 1,
+      "msd": [
+        "Ncfp",
+        "Ncfs"
+      ],
+      "gram": "именица ж.р.",
+      "srlex_lemmas": [
+        "eja"
+      ]
+    },
+    {
+      "form": "ЈОРДАНСКОЈ",
+      "common_freq": 45,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "jordanski"
+      ]
+    },
+    {
+      "form": "МАСТЕРСИ",
+      "common_freq": 45,
+      "proper_freq": 0,
+      "msd": [
+        "Ncmp"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "masters"
+      ]
+    },
+    {
+      "form": "ДРАЖЕНА",
+      "common_freq": 44,
+      "proper_freq": 0,
+      "msd": [
+        "Appf",
+        "Appm",
+        "Appn"
+      ],
+      "gram": "MSD Appf",
+      "srlex_lemmas": [
+        "dražiti"
+      ]
+    },
+    {
+      "form": "ЛИБАНСКОЈ",
+      "common_freq": 44,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "libanski"
+      ]
+    },
+    {
+      "form": "ЛИСАБОНСКОЈ",
+      "common_freq": 44,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "lisabonski"
+      ]
+    },
+    {
+      "form": "ЛИЧКОЈ",
+      "common_freq": 44,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "lički"
+      ]
+    },
+    {
+      "form": "ПАЛИЋКА",
+      "common_freq": 44,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf",
+        "Agpn"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "palićki"
+      ]
+    },
+    {
+      "form": "АФРОАМЕРИКАНАЦ",
+      "common_freq": 43,
+      "proper_freq": 0,
+      "msd": [
+        "Ncms"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "afroamerikanac"
+      ]
+    },
+    {
+      "form": "АЛЕКСАНДРОВО",
+      "common_freq": 43,
+      "proper_freq": 0,
+      "msd": [
+        "Aspn"
+      ],
+      "gram": "MSD Aspn",
+      "srlex_lemmas": [
+        "aleksandrov"
+      ]
+    },
+    {
+      "form": "БОИ",
+      "common_freq": 43,
+      "proper_freq": 0,
+      "msd": [
+        "Ncfs"
+      ],
+      "gram": "именица ж.р.",
+      "srlex_lemmas": [
+        "boa"
+      ]
+    },
+    {
+      "form": "ЦАЗИНСКОЈ",
+      "common_freq": 43,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "cazinski"
+      ]
+    },
+    {
+      "form": "ПЕШТАНСКОЈ",
+      "common_freq": 43,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "peštanski"
+      ]
+    },
+    {
+      "form": "ЛИТВАНСКОЈ",
+      "common_freq": 42,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "litvanski"
+      ]
+    },
+    {
+      "form": "ПИНЧ",
+      "common_freq": 42,
+      "proper_freq": 0,
+      "msd": [
+        "Ncms"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "pinč"
+      ]
+    },
+    {
+      "form": "ЗВОРНИЧКОЈ",
+      "common_freq": 42,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "zvornički"
+      ]
+    },
+    {
+      "form": "ГМАЗ",
+      "common_freq": 41,
+      "proper_freq": 0,
+      "msd": [
+        "Ncms"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "gmaz"
+      ]
+    },
+    {
+      "form": "МАДРИДСКОЈ",
+      "common_freq": 41,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "madridski"
+      ]
+    },
+    {
+      "form": "ПУЛСКОЈ",
+      "common_freq": 41,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "pulski"
+      ]
+    },
+    {
+      "form": "КЕЛТСКОЈ",
+      "common_freq": 40,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "keltski"
+      ]
+    },
+    {
+      "form": "НЕГОВАНИМ",
+      "common_freq": 40,
+      "proper_freq": 0,
+      "msd": [
+        "Appf",
+        "Appm",
+        "Appn"
+      ],
+      "gram": "MSD Appf",
+      "srlex_lemmas": [
+        "negovati"
+      ]
+    },
+    {
+      "form": "ПРЕСТОНИМ",
+      "common_freq": 40,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf",
+        "Agpm",
+        "Agpn"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "prestoni"
+      ]
+    },
+    {
+      "form": "РАВНИЈА",
+      "common_freq": 39,
+      "proper_freq": 0,
+      "msd": [
+        "Agcf",
+        "Agcn"
+      ],
+      "gram": "придев (компаратив)",
+      "srlex_lemmas": [
+        "ravan"
+      ]
+    },
+    {
+      "form": "СТУДЕНИЧКОЈ",
+      "common_freq": 39,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "studenički"
+      ]
+    },
+    {
+      "form": "КЛАДОВСКОЈ",
+      "common_freq": 38,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "kladovski"
+      ]
+    },
+    {
+      "form": "НЕРАВНУ",
+      "common_freq": 38,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf",
+        "Agpm",
+        "Agpn"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "neravan"
+      ]
+    },
+    {
+      "form": "СОФИЈСКОЈ",
+      "common_freq": 38,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "sofijski"
+      ]
+    },
+    {
+      "form": "БОСТОНСКОЈ",
+      "common_freq": 37,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "bostonski"
+      ]
+    },
+    {
+      "form": "СРХ",
+      "common_freq": 37,
+      "proper_freq": 0,
+      "msd": [
+        "Ncms"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "srh"
+      ]
+    },
+    {
+      "form": "ТЕЧУ",
+      "common_freq": 37,
+      "proper_freq": 0,
+      "msd": [
+        "Ncms"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "teča"
+      ]
+    },
+    {
+      "form": "ВЛАСОТИНАЧКОЈ",
+      "common_freq": 37,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "vlasotinački"
+      ]
+    },
+    {
+      "form": "АПСИ",
+      "common_freq": 36,
+      "proper_freq": 0,
+      "msd": [
+        "Vmm2",
+        "Vmr3"
+      ],
+      "gram": "глагол (императив)",
+      "srlex_lemmas": [
+        "apsiti"
+      ]
+    },
+    {
+      "form": "ЕГЕЈСКОЈ",
+      "common_freq": 36,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "egejski"
+      ]
+    },
+    {
+      "form": "АЛЖИРСКОЈ",
+      "common_freq": 35,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "alžirski"
+      ]
+    },
+    {
+      "form": "ЛАЈКОВАЧКОЈ",
+      "common_freq": 35,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "lajkovački"
+      ]
+    },
+    {
+      "form": "НОВГОРОДСКОЈ",
+      "common_freq": 35,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "novgorodski"
+      ]
+    },
+    {
+      "form": "ПАЛИЋКИМ",
+      "common_freq": 35,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf",
+        "Agpm",
+        "Agpn"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "palićki"
+      ]
+    },
+    {
+      "form": "ИНДОНЕЖАНСКОЈ",
+      "common_freq": 34,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "indonežanski"
+      ]
+    },
+    {
+      "form": "КАРИПСКОЈ",
+      "common_freq": 34,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "karipski"
+      ]
+    },
+    {
+      "form": "СУРДУЛИЧКОЈ",
+      "common_freq": 34,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "surdulički"
+      ]
+    },
+    {
+      "form": "ТРС",
+      "common_freq": 34,
+      "proper_freq": 0,
+      "msd": [
+        "Ncms"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "trs"
+      ]
+    },
+    {
+      "form": "КОЛУМБИЈСКОЈ",
+      "common_freq": 33,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "kolumbijski"
+      ]
+    },
+    {
+      "form": "НОВСКОЈ",
+      "common_freq": 33,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "novski"
+      ]
+    },
+    {
+      "form": "ОБУ",
+      "common_freq": 33,
+      "proper_freq": 0,
+      "msd": [
+        "Vma2",
+        "Vma3"
+      ],
+      "gram": "MSD Vma2",
+      "srlex_lemmas": [
+        "obuti"
+      ]
+    },
+    {
+      "form": "ПАПАН",
+      "common_freq": 33,
+      "proper_freq": 0,
+      "msd": [
+        "Appm"
+      ],
+      "gram": "MSD Appm",
+      "srlex_lemmas": [
+        "papati"
+      ]
+    },
+    {
+      "form": "РАЛИ",
+      "common_freq": 33,
+      "proper_freq": 0,
+      "msd": [
+        "Ncfp",
+        "Ncfs"
+      ],
+      "gram": "именица ж.р.",
+      "srlex_lemmas": [
+        "ral"
+      ]
+    },
+    {
+      "form": "УРЕ",
+      "common_freq": 33,
+      "proper_freq": 0,
+      "msd": [
+        "Ncms"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "ur"
+      ]
+    },
+    {
+      "form": "ЗЛАТИБОРСКОЈ",
+      "common_freq": 33,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "zlatiborski"
+      ]
+    },
+    {
+      "form": "БИХАЋКОГ",
+      "common_freq": 32,
+      "proper_freq": 0,
+      "msd": [
+        "Agpm",
+        "Agpn"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "bihaćki"
+      ]
+    },
+    {
+      "form": "ПАЛИЋКОЈ",
+      "common_freq": 32,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "palićki"
+      ]
+    },
+    {
+      "form": "СЕЛОВА",
+      "common_freq": 32,
+      "proper_freq": 0,
+      "msd": [
+        "Aspf",
+        "Aspm",
+        "Aspn"
+      ],
+      "gram": "MSD Aspf",
+      "srlex_lemmas": [
+        "selov"
+      ]
+    },
+    {
+      "form": "СТОЈКО",
+      "common_freq": 32,
+      "proper_freq": 0,
+      "msd": [
+        "Ncfs"
+      ],
+      "gram": "именица ж.р.",
+      "srlex_lemmas": [
+        "stojka"
+      ]
+    },
+    {
+      "form": "ТАЈЛАНДСКОЈ",
+      "common_freq": 32,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "tajlandski"
+      ]
+    },
+    {
+      "form": "БИХАЋКИ",
+      "common_freq": 31,
+      "proper_freq": 0,
+      "msd": [
+        "Agpm",
+        "Rgp"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "bihaćki"
+      ]
+    },
+    {
+      "form": "ИРИШКОЈ",
+      "common_freq": 31,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "iriški"
+      ]
+    },
+    {
+      "form": "ИВАЊИЧКОЈ",
+      "common_freq": 31,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "ivanjički"
+      ]
+    },
+    {
+      "form": "ПИС",
+      "common_freq": 31,
+      "proper_freq": 0,
+      "msd": [
+        "I"
+      ],
+      "gram": "MSD I",
+      "srlex_lemmas": [
+        "pis"
+      ]
+    },
+    {
+      "form": "ПРЕСТОНУ",
+      "common_freq": 31,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "prestoni"
+      ]
+    },
+    {
+      "form": "СУРЧИНСКОЈ",
+      "common_freq": 31,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "surčinski"
+      ]
+    },
+    {
+      "form": "ТЕЧИ",
+      "common_freq": 31,
+      "proper_freq": 0,
+      "msd": [
+        "Ncms"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "teča"
+      ]
+    },
+    {
+      "form": "АФРОАМЕРИКАНАЦА",
+      "common_freq": 30,
+      "proper_freq": 0,
+      "msd": [
+        "Ncmp"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "afroamerikanac"
+      ]
+    },
+    {
+      "form": "АМАЗОНСКОЈ",
+      "common_freq": 30,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "amazonski"
+      ]
+    },
+    {
+      "form": "АЗЕРБЕЈЏАНСКОЈ",
+      "common_freq": 30,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "azerbejdžanski"
+      ]
+    },
+    {
+      "form": "ХЕЛСИНШКОЈ",
+      "common_freq": 30,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "helsinški"
+      ]
+    },
+    {
+      "form": "ИСЛАНДСКОЈ",
+      "common_freq": 30,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "islandski"
+      ]
+    },
+    {
+      "form": "КРСТИЋЕВО",
+      "common_freq": 30,
+      "proper_freq": 0,
+      "msd": [
+        "Aspn"
+      ],
+      "gram": "MSD Aspn",
+      "srlex_lemmas": [
+        "Krstićev",
+        "krstićev"
+      ]
+    },
+    {
+      "form": "ПРЕСТОНО",
+      "common_freq": 30,
+      "proper_freq": 0,
+      "msd": [
+        "Agpn",
+        "Rgp"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "prestoni",
+        "prestono"
+      ]
+    },
+    {
+      "form": "ПРЕСТОНОЈ",
+      "common_freq": 30,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "prestoni"
+      ]
+    },
+    {
+      "form": "УЛЦИЊСКОЈ",
+      "common_freq": 30,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "ulcinjski"
+      ]
+    },
+    {
+      "form": "АРИЉСКОЈ",
+      "common_freq": 29,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "ariljski"
+      ]
+    },
+    {
+      "form": "КОЗАРАЧКОЈ",
+      "common_freq": 29,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "kozarački"
+      ]
+    },
+    {
+      "form": "МОНГОЛСКОЈ",
+      "common_freq": 29,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "mongolski"
+      ]
+    },
+    {
+      "form": "ДОЛОВО",
+      "common_freq": 28,
+      "proper_freq": 0,
+      "msd": [
+        "Aspn"
+      ],
+      "gram": "MSD Aspn",
+      "srlex_lemmas": [
+        "dolov"
+      ]
+    },
+    {
+      "form": "КОСТОЛАЧКОЈ",
+      "common_freq": 28,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "kostolački"
+      ]
+    },
+    {
+      "form": "МАСТЕРСИМА",
+      "common_freq": 28,
+      "proper_freq": 0,
+      "msd": [
+        "Ncmp"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "masters"
+      ]
+    },
+    {
+      "form": "ПАПАНИ",
+      "common_freq": 28,
+      "proper_freq": 0,
+      "msd": [
+        "Appm"
+      ],
+      "gram": "MSD Appm",
+      "srlex_lemmas": [
+        "papati"
+      ]
+    },
+    {
+      "form": "ШКОДАМА",
+      "common_freq": 28,
+      "proper_freq": 0,
+      "msd": [
+        "Ncfp"
+      ],
+      "gram": "именица ж.р.",
+      "srlex_lemmas": [
+        "škoda"
+      ]
+    },
+    {
+      "form": "БИХАЋКОМ",
+      "common_freq": 27,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf",
+        "Agpm",
+        "Agpn"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "bihaćki"
+      ]
+    },
+    {
+      "form": "ДУИ",
+      "common_freq": 27,
+      "proper_freq": 0,
+      "msd": [
+        "Ncmp"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "duo"
+      ]
+    },
+    {
+      "form": "КАТАЛОНСКОЈ",
+      "common_freq": 27,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "katalonski"
+      ]
+    },
+    {
+      "form": "МАРИБОРСКОЈ",
+      "common_freq": 27,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "mariborski"
+      ]
+    },
+    {
+      "form": "ПЉУЦ",
+      "common_freq": 27,
+      "proper_freq": 0,
+      "msd": [
+        "I"
+      ],
+      "gram": "MSD I",
+      "srlex_lemmas": [
+        "pljuc"
+      ]
+    },
+    {
+      "form": "СЕМЕНОЈ",
+      "common_freq": 27,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "semeni"
+      ]
+    },
+    {
+      "form": "ТЕМИШВАРСКОЈ",
+      "common_freq": 27,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "temišvarski"
+      ]
+    },
+    {
+      "form": "МАРКОВИЋЕВО",
+      "common_freq": 26,
+      "proper_freq": 0,
+      "msd": [
+        "Aspn"
+      ],
+      "gram": "MSD Aspn",
+      "srlex_lemmas": [
+        "Markovićev"
+      ]
+    },
+    {
+      "form": "МИЛАНОВО",
+      "common_freq": 26,
+      "proper_freq": 0,
+      "msd": [
+        "Aspn"
+      ],
+      "gram": "MSD Aspn",
+      "srlex_lemmas": [
+        "Milanov"
+      ]
+    },
+    {
+      "form": "НЕГОВАНИХ",
+      "common_freq": 26,
+      "proper_freq": 0,
+      "msd": [
+        "Appf",
+        "Appm",
+        "Appn"
+      ],
+      "gram": "MSD Appf",
+      "srlex_lemmas": [
+        "negovati"
+      ]
+    },
+    {
+      "form": "СРБОБРАНСКОЈ",
+      "common_freq": 26,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "srbobranski"
+      ]
+    },
+    {
+      "form": "ШИИТ",
+      "common_freq": 26,
+      "proper_freq": 0,
+      "msd": [
+        "Ncms"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "šiit"
+      ]
+    },
+    {
+      "form": "ШОПОВЕ",
+      "common_freq": 26,
+      "proper_freq": 0,
+      "msd": [
+        "Aspf",
+        "Aspm",
+        "Ncmp"
+      ],
+      "gram": "MSD Aspf",
+      "srlex_lemmas": [
+        "šop",
+        "šopov"
+      ]
+    },
+    {
+      "form": "КАВКАСКОЈ",
+      "common_freq": 25,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "kavkaski"
+      ]
+    },
+    {
+      "form": "ТРП",
+      "common_freq": 25,
+      "proper_freq": 0,
+      "msd": [
+        "Ncms"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "trp"
+      ]
+    },
+    {
+      "form": "ЕРО",
+      "common_freq": 24,
+      "proper_freq": 0,
+      "msd": [
+        "Ncfs"
+      ],
+      "gram": "именица ж.р.",
+      "srlex_lemmas": [
+        "era"
+      ]
+    },
+    {
+      "form": "ХАЏУ",
+      "common_freq": 24,
+      "proper_freq": 0,
+      "msd": [
+        "Ncms"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "hadž"
+      ]
+    },
+    {
+      "form": "ИЗУ",
+      "common_freq": 24,
+      "proper_freq": 0,
+      "msd": [
+        "Vma2",
+        "Vma3"
+      ],
+      "gram": "MSD Vma2",
+      "srlex_lemmas": [
+        "izuti"
+      ]
+    },
+    {
+      "form": "КИЛТ",
+      "common_freq": 24,
+      "proper_freq": 0,
+      "msd": [
+        "Ncms"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "kilt"
+      ]
+    },
+    {
+      "form": "ПРИЈЕДОРСКОЈ",
+      "common_freq": 24,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "prijedorski"
+      ]
+    },
+    {
+      "form": "РАВНОГА",
+      "common_freq": 24,
+      "proper_freq": 0,
+      "msd": [
+        "Agpm",
+        "Agpn"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "ravan"
+      ]
+    },
+    {
+      "form": "СИЊСКОЈ",
+      "common_freq": 24,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "sinjski"
+      ]
+    },
+    {
+      "form": "СТОЈКУ",
+      "common_freq": 24,
+      "proper_freq": 0,
+      "msd": [
+        "Ncfs"
+      ],
+      "gram": "именица ж.р.",
+      "srlex_lemmas": [
+        "stojka"
+      ]
+    },
+    {
+      "form": "ТУТИНСКОЈ",
+      "common_freq": 24,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "tutinski"
+      ]
+    },
+    {
+      "form": "ВАФЛ",
+      "common_freq": 24,
+      "proper_freq": 0,
+      "msd": [
+        "Ncms"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "vafl"
+      ]
+    },
+    {
+      "form": "ВАРАЖДИНСКОЈ",
+      "common_freq": 24,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "varaždinski"
+      ]
+    },
+    {
+      "form": "ЕКВАДОРСКОЈ",
+      "common_freq": 23,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "ekvadorski"
+      ]
+    },
+    {
+      "form": "ЕПИК",
+      "common_freq": 23,
+      "proper_freq": 0,
+      "msd": [
+        "Ncms"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "epik"
+      ]
+    },
+    {
+      "form": "МИНТУ",
+      "common_freq": 23,
+      "proper_freq": 0,
+      "msd": [
+        "Ncms"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "mint"
+      ]
+    },
+    {
+      "form": "ПОРЕЧКОЈ",
+      "common_freq": 23,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "porečki"
+      ]
+    },
+    {
+      "form": "РАЏЕ",
+      "common_freq": 23,
+      "proper_freq": 0,
+      "msd": [
+        "Ncmp",
+        "Ncms"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "radža"
+      ]
+    },
+    {
+      "form": "СВРЉИШКОЈ",
+      "common_freq": 23,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "svrljiški"
+      ]
+    },
+    {
+      "form": "ЂАКОВАЧКОЈ",
+      "common_freq": 23,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "đakovački"
+      ]
+    },
+    {
+      "form": "АФРОАМЕРИКАНЦИ",
+      "common_freq": 22,
+      "proper_freq": 0,
+      "msd": [
+        "Ncmp"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "afroamerikanac"
+      ]
+    },
+    {
+      "form": "БИХАЋКО",
+      "common_freq": 22,
+      "proper_freq": 0,
+      "msd": [
+        "Agpn"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "bihaćki"
+      ]
+    },
+    {
+      "form": "БИОМ",
+      "common_freq": 22,
+      "proper_freq": 0,
+      "msd": [
+        "Ncms"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "biom"
+      ]
+    },
+    {
+      "form": "БОУ",
+      "common_freq": 22,
+      "proper_freq": 0,
+      "msd": [
+        "Ncfs"
+      ],
+      "gram": "именица ж.р.",
+      "srlex_lemmas": [
+        "boa"
+      ]
+    },
+    {
+      "form": "ЦИРИШКОЈ",
+      "common_freq": 22,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "ciriški"
+      ]
+    },
+    {
+      "form": "ФАДУ",
+      "common_freq": 22,
+      "proper_freq": 0,
+      "msd": [
+        "Ncms"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "fado"
+      ]
+    },
+    {
+      "form": "ПЕКИНШКОЈ",
+      "common_freq": 22,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "pekinški"
+      ]
+    },
+    {
+      "form": "РАЈНСКОЈ",
+      "common_freq": 22,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "rajnski"
+      ]
+    },
+    {
+      "form": "ТОРИНСКОЈ",
+      "common_freq": 22,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "torinski"
+      ]
+    },
+    {
+      "form": "ТРШЋАНСКОЈ",
+      "common_freq": 22,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "tršćanski"
+      ]
+    },
+    {
+      "form": "УПИ",
+      "common_freq": 22,
+      "proper_freq": 0,
+      "msd": [
+        "Vma2",
+        "Vma3"
+      ],
+      "gram": "MSD Vma2",
+      "srlex_lemmas": [
+        "upiti"
+      ]
+    },
+    {
+      "form": "ШПАР",
+      "common_freq": 22,
+      "proper_freq": 0,
+      "msd": [
+        "Ncms"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "špar"
+      ]
+    },
+    {
+      "form": "АМСТЕРДАМСКОЈ",
+      "common_freq": 21,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "amsterdamski"
+      ]
+    },
+    {
+      "form": "АРАНЂЕЛОВАЧКОЈ",
+      "common_freq": 21,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "aranđelovački"
+      ]
+    },
+    {
+      "form": "БАРАЊСКОЈ",
+      "common_freq": 21,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "baranjski"
+      ]
+    },
+    {
+      "form": "ФЕРАРИЈЕ",
+      "common_freq": 21,
+      "proper_freq": 0,
+      "msd": [
+        "Ncmp"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "ferari"
+      ]
+    },
+    {
+      "form": "КОЦЕЉ",
+      "common_freq": 21,
+      "proper_freq": 0,
+      "msd": [
+        "Ncms"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "kocelj"
+      ]
+    },
+    {
+      "form": "АФРОАМЕРИКАНЦА",
+      "common_freq": 20,
+      "proper_freq": 0,
+      "msd": [
+        "Ncms"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "afroamerikanac"
+      ]
+    },
+    {
+      "form": "ЕХУ",
+      "common_freq": 20,
+      "proper_freq": 0,
+      "msd": [
+        "Ncms"
+      ],
+      "gram": "именица м.р.",
+      "srlex_lemmas": [
+        "eho"
+      ]
+    },
+    {
+      "form": "ИНДИЈАНСКОЈ",
+      "common_freq": 20,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "indijanski"
+      ]
+    },
+    {
+      "form": "МИТРОВИЧКОЈ",
+      "common_freq": 20,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "mitrovički"
+      ]
+    },
+    {
+      "form": "СИЦИЛИЈАНСКОЈ",
+      "common_freq": 20,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "sicilijanski"
+      ]
+    },
+    {
+      "form": "СИНГАПУРСКОЈ",
+      "common_freq": 20,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "singapurski"
+      ]
+    },
+    {
+      "form": "ТАЈВАНСКОЈ",
+      "common_freq": 20,
+      "proper_freq": 0,
+      "msd": [
+        "Agpf"
+      ],
+      "gram": "придев",
+      "srlex_lemmas": [
+        "tajvanski"
+      ]
+    },
+    {
+      "form": "ТРНОВО",
+      "common_freq": 20,
+      "proper_freq": 0,
+      "msd": [
+        "Aspn"
+      ],
+      "gram": "MSD Aspn",
+      "srlex_lemmas": [
+        "trnov"
+      ]
+    },
+    {
+      "form": "УДАН",
+      "common_freq": 20,
+      "proper_freq": 0,
+      "msd": [
+        "Appm"
+      ],
+      "gram": "MSD Appm",
+      "srlex_lemmas": [
+        "udati"
+      ]
+    }
+  ]
+}

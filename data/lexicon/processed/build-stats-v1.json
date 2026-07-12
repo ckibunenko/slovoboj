@@ -3,18 +3,18 @@
   "policy_version": "competition-hardening-v2",
   "raw_lemmas": 251549,
   "rejected_lemmas_by_reason": {
-    "nije_cirilica": 102,
+    "nije_cirilica": 100,
     "vlastito_ime_veliko_slovo": 66077,
     "krace_od_2_slova": 7,
     "crtica_ili_simbol": 16
   },
-  "accepted_lemmas": 185347,
+  "accepted_lemmas": 185349,
   "hunspell_generated_forms_total": 2355005,
-  "accepted_competition": 2335875,
-  "accepted_home_beta": 2335875,
+  "accepted_competition": 2340327,
+  "accepted_home_beta": 2340327,
   "home_beta_only": 0,
   "vulgar_flagged": 859,
-  "review_required_forms": 18271,
+  "review_required_forms": 13819,
   "review_frequent_missing": 0,
   "ambiguous_lemmas_pending": 0,
   "homograph_decisions": {
