@@ -1,18 +1,11 @@
 # Блокирани а обични — кандидати (класа B)
 
-review облика: 18,271 · са било каквим srLex common сигналом: 874 · претежно-common (freq≥20): **465**
+review облика: 13,819 · са било каквим srLex common сигналом: 419 · претежно-common (freq≥20): **232**
 
 ## Топ 150 по common фреквенцији
 
-- **СРПСКОЈ** · придев (Agpf) · common=30,850 proper=0 · лема srpski
 - **ЈУ** · MSD Pp3f (Pp3f) · common=30,587 proper=0 · лема on
-- **ЕВРОПСКОЈ** · придев (Agpf) · common=19,374 proper=0 · лема evropski
-- **БЕОГРАДСКОЈ** · придев (Agpf) · common=7,301 proper=0 · лема beogradski
-- **АМЕРИЧКОЈ** · придев (Agpf) · common=5,574 proper=0 · лема američki
 - **ФЕЈСБУК** · именица м.р. (Ncms) · common=5,374 proper=0 · лема fejsbuk
-- **РУСКОЈ** · придев (Agpf) · common=4,329 proper=0 · лема ruski
-- **КОСОВСКОЈ** · придев (Agpf) · common=4,210 proper=0 · лема kosovski
-- **СРЕМСКОЈ** · придев (Agpf) · common=4,135 proper=0 · лема sremski
 - **ДУ** · глагол (презент) (Vmr3) · common=4,013 proper=0 · лема dati
 - **ФЕЈСБУКУ** · именица м.р. (Ncms) · common=3,457 proper=0 · лема fejsbuk
 - **БО** · глаголски придев (Vmp-) · common=3,090 proper=0 · лема bosti
@@ -20,137 +13,144 @@ review облика: 18,271 · са било каквим srLex common сигн�
 - **ТВИТЕРУ** · именица м.р. (Ncms) · common=2,572 proper=0 · лема tviter
 - **РАВНЕ** · придев (Agpf,Agpm) · common=2,288 proper=0 · лема ravan
 - **ФЕЈСБУКА** · именица м.р. (Ncms) · common=2,181 proper=0 · лема fejsbuk
-- **НИШКОЈ** · придев (Agpf) · common=1,719 proper=0 · лема niški
-- **КИНЕСКОЈ** · придев (Agpf) · common=1,501 proper=0 · лема kineski
-- **НОВОСАДСКОЈ** · придев (Agpf) · common=1,492 proper=0 · лема novosadski
 - **ТВИТЕР** · именица м.р. (Ncms) · common=1,473 proper=0 · лема tviter
-- **ВРЊАЧКОЈ** · придев (Agpf) · common=1,383 proper=0 · лема vrnjački
-- **ЈУГОСЛОВЕНСКОЈ** · придев (Agpf) · common=1,347 proper=0 · лема jugoslovenski
-- **БРИТАНСКОЈ** · придев (Agpf) · common=1,311 proper=0 · лема britanski
 - **ГЂА** · именица ж.р. (Ncfp,Ncfs) · common=1,307 proper=0 · лема gđa
-- **ИТАЛИЈАНСКОЈ** · придев (Agpf) · common=1,267 proper=0 · лема italijanski
 - **НЕО** · именица м.р. (Ncms) · common=1,159 proper=0 · лема neo
-- **ЦРНОГОРСКОЈ** · придев (Agpf) · common=1,094 proper=0 · лема crnogorski
-- **СМЕДЕРЕВСКОЈ** · придев (Agpf) · common=1,094 proper=0 · лема smederevski
 - **ЕГА** · именица м.р. (Ncmp,Ncms) · common=1,050 proper=0 · лема ego
 - **РАВНОМ** · придев (Agpf,Agpm,Agpn) · common=1,047 proper=0 · лема ravan
-- **ПАНЧЕВАЧКОЈ** · придев (Agpf) · common=963 proper=0 · лема pančevački
 - **РАВНОГ** · придев (Agpm,Agpn) · common=957 proper=0 · лема ravan
-- **КИКИНДСКОЈ** · придев (Agpf) · common=876 proper=0 · лема kikindski
-- **ЈАДРАНСКОЈ** · придев (Agpf) · common=867 proper=0 · лема jadranski
-- **РИМСКОЈ** · придев (Agpf) · common=840 proper=0 · лема rimski
-- **КРАГУЈЕВАЧКОЈ** · придев (Agpf) · common=829 proper=0 · лема kragujevački
-- **ВАЉЕВСКОЈ** · придев (Agpf) · common=823 proper=0 · лема valjevski
 - **ФИС** · именица м.р. (Ncms) · common=819 proper=0 · лема fis
-- **БАЛКАНСКОЈ** · придев (Agpf) · common=807 proper=0 · лема balkanski
-- **ЈАПАНСКОЈ** · придев (Agpf) · common=788 proper=0 · лема japanski
 - **ОС** · именица ж.р. (Ncfs) · common=778 proper=0 · лема os
 - **РАВНОЈ** · придев (Agpf) · common=772 proper=0 · лема ravan
-- **ВРАЊСКОЈ** · придев (Agpf) · common=772 proper=0 · лема vranjski
-- **ПЕТРОВАРАДИНСКОЈ** · придев (Agpf) · common=760 proper=0 · лема petrovaradinski
-- **СУБОТИЧКОЈ** · придев (Agpf) · common=758 proper=0 · лема subotički
 - **ИНЕ** · придев (Agpf,Agpm) · common=755 proper=0 · лема ini
 - **МАСТЕРС** · именица м.р. (Ncms) · common=746 proper=0 · лема masters
-- **БОСАНСКОЈ** · придев (Agpf) · common=731 proper=0 · лема bosanski
-- **ЛОНДОНСКОЈ** · придев (Agpf) · common=713 proper=0 · лема londonski
-- **АЛБАНСКОЈ** · придев (Agpf) · common=709 proper=0 · лема albanski
-- **СЛОВЕНСКОЈ** · придев (Agpf) · common=692 proper=0 · лема slovenski
 - **ЕРГО** · прилог (Rgp) · common=672 proper=0 · лема ergo
-- **ШПАНСКОЈ** · придев (Agpf) · common=666 proper=0 · лема španski
 - **АВАЗ** · именица м.р. (Ncms) · common=665 proper=0 · лема avaz
 - **ТАКОВО** · именица м.р. (Ncms) · common=625 proper=0 · лема takovo
-- **ДУНАВСКОЈ** · придев (Agpf) · common=603 proper=0 · лема dunavski
 - **БОРД** · именица м.р. (Ncms) · common=594 proper=0 · лема bord
 - **ФЕРАРИЈА** · именица м.р. (Ncmp,Ncms) · common=593 proper=0 · лема ferari
-- **ЗАГРЕБАЧКОЈ** · придев (Agpf) · common=579 proper=0 · лема zagrebački
-- **САРАЈЕВСКОЈ** · придев (Agpf) · common=576 proper=0 · лема sarajevski
-- **УЖИЧКОЈ** · придев (Agpf) · common=566 proper=0 · лема užički
 - **ТВИТЕРА** · именица м.р. (Ncmp,Ncms) · common=551 proper=0 · лема tviter
-- **ЊУЈОРШКОЈ** · придев (Agpf) · common=545 proper=0 · лема njujorški
 - **ШКОДУ** · именица ж.р. (Ncfs) · common=532 proper=0 · лема škoda
-- **ЈУЖНОАФРИЧКОЈ** · придев (Agpf) · common=493 proper=0 · лема južnoafrički
 - **ОМЕР** · именица м.р. (Ncms) · common=492 proper=300 · лема omer
-- **МАКЕДОНСКОЈ** · придев (Agpf) · common=465 proper=0 · лема makedonski
 - **ЛИКЕ** · именица м.р. (Ncms) · common=462 proper=0 · лема like
 - **КАЈ** · глагол (императив) (Vmm2) · common=460 proper=0 · лема kajati
 - **ПАЛИЋКОГ** · придев (Agpm,Agpn) · common=451 proper=0 · лема palićki
-- **ТИМОЧКОЈ** · придев (Agpf) · common=451 proper=0 · лема timočki
 - **НЕГОВАНА** · MSD Appf (Appf,Appm,Appn) · common=446 proper=35 · лема negovati
 - **ИЋА** · именица с.р. (Ncnp,Ncns) · common=439 proper=0 · лема iće
-- **ПАРИСКОЈ** · придев (Agpf) · common=433 proper=0 · лема pariski
 - **ДЕФ** · именица м.р. (Ncms) · common=432 proper=0 · лема def
-- **БЕЧКОЈ** · придев (Agpf) · common=431 proper=0 · лема bečki
-- **РУМУНСКОЈ** · придев (Agpf) · common=424 proper=0 · лема rumunski
-- **ИНДИЈСКОЈ** · придев (Agpf) · common=420 proper=0 · лема indijski
-- **МОСКОВСКОЈ** · придев (Agpf) · common=402 proper=0 · лема moskovski
-- **СИРИЈСКОЈ** · придев (Agpf) · common=396 proper=0 · лема sirijski
 - **РЗАВ** · придев (Agpm) · common=394 proper=0 · лема rzav
 - **МАСТЕРСА** · именица м.р. (Ncmp,Ncms) · common=381 proper=0 · лема masters
 - **ДЕНС** · именица м.р. (Ncms) · common=377 proper=0 · лема dens
 - **ФЕЈС** · именица м.р. (Ncms) · common=377 proper=0 · лема fejs
 - **ФЕРАРИ** · именица м.р. (Ncms) · common=360 proper=0 · лема ferari
-- **АФРИЧКОЈ** · придев (Agpf) · common=349 proper=0 · лема afrički
 - **ФАДО** · именица м.р. (Ncms) · common=338 proper=0 · лема fado
-- **УКРАЈИНСКОЈ** · придев (Agpf) · common=332 proper=0 · лема ukrajinski
 - **МАСТЕРСУ** · именица м.р. (Ncms) · common=326 proper=0 · лема masters
 - **ПЛАК** · именица м.р. (Ncms) · common=324 proper=0 · лема plak
 - **ДУА** · именица м.р. (Ncmp,Ncms) · common=319 proper=0 · лема duo
-- **ЗРЕЊАНИНСКОЈ** · придев (Agpf) · common=318 proper=0 · лема zrenjaninski
-- **ОЏАЧКОЈ** · придев (Agpf) · common=308 proper=0 · лема odžački
-- **ЕГИПАТСКОЈ** · придев (Agpf) · common=300 proper=0 · лема egipatski
-- **ЧАЧАНСКОЈ** · придев (Agpf) · common=299 proper=0 · лема čačanski
-- **ШАБАЧКОЈ** · придев (Agpf) · common=296 proper=0 · лема šabački
-- **ЗЕМУНСКОЈ** · придев (Agpf) · common=293 proper=0 · лема zemunski
 - **БАНОВЦИ** · именица м.р. (Ncmp) · common=292 proper=0 · лема banovac
 - **НЕГОВАН** · MSD Appm (Appm) · common=283 proper=163 · лема negovati
-- **ПРЕШЕВСКОЈ** · придев (Agpf) · common=277 proper=0 · лема preševski
 - **МИНТ** · именица м.р. (Ncms) · common=269 proper=0 · лема mint
 - **СУЗУКИ** · именица м.р. (Ncms) · common=268 proper=0 · лема suzuki
 - **ИНОК** · именица м.р. (Ncms) · common=267 proper=19 · лема inok
 - **НИКШИЋКЕ** · придев (Agpf,Agpm) · common=263 proper=0 · лема nikšićki
 - **ПАЛИЋКОМ** · придев (Agpf,Agpm,Agpn) · common=263 proper=0 · лема palićki
-- **ХАШКОЈ** · придев (Agpf) · common=261 proper=0 · лема haški
-- **ИЗРАЕЛСКОЈ** · придев (Agpf) · common=259 proper=0 · лема izraelski
-- **АРАПСКОЈ** · придев (Agpf) · common=254 proper=0 · лема arapski
-- **СОМБОРСКОЈ** · придев (Agpf) · common=254 proper=0 · лема somborski
-- **МЕДИТЕРАНСКОЈ** · придев (Agpf) · common=252 proper=0 · лема mediteranski
-- **АЗИЈСКОЈ** · придев (Agpf) · common=250 proper=0 · лема azijski
-- **ЉУБЉАНСКОЈ** · придев (Agpf) · common=248 proper=0 · лема ljubljanski
-- **ЛЕСКОВАЧКОЈ** · придев (Agpf) · common=242 proper=0 · лема leskovački
-- **НЕГОТИНСКОЈ** · придев (Agpf) · common=241 proper=0 · лема negotinski
 - **НЕГОВАНЕ** · MSD Appf (Appf,Appm) · common=241 proper=0 · лема negovati
-- **КРАЉЕВАЧКОЈ** · придев (Agpf) · common=240 proper=0 · лема kraljevački
-- **ПОЖАРЕВАЧКОЈ** · придев (Agpf) · common=238 proper=0 · лема požarevački
-- **ШУМАДИЈСКОЈ** · придев (Agpf) · common=237 proper=0 · лема šumadijski
-- **КАНАДСКОЈ** · придев (Agpf) · common=233 proper=0 · лема kanadski
-- **ХОЛАНДСКОЈ** · придев (Agpf) · common=232 proper=0 · лема holandski
-- **КАРЛОВАЧКОЈ** · придев (Agpf) · common=230 proper=0 · лема karlovački
-- **ПАНОНСКОЈ** · придев (Agpf) · common=230 proper=0 · лема panonski
 - **ОФИС** · именица м.р. (Ncms) · common=228 proper=0 · лема ofis
 - **ХИНТ** · именица м.р. (Ncms) · common=225 proper=0 · лема hint
-- **НОВОБЕОГРАДСКОЈ** · придев (Agpf) · common=222 proper=0 · лема novobeogradski
 - **УДЕ** · именица м.р. (Ncms,Vmr3) · common=222 proper=0 · лема ud, uditi
-- **КРУШЕВАЧКОЈ** · придев (Agpf) · common=217 proper=0 · лема kruševački
 - **УА** · MSD I (I) · common=216 proper=0 · лема ua
 - **ПАОР** · именица м.р. (Ncms) · common=214 proper=0 · лема paor
 - **ПАЛИЋКИ** · придев (Agpm,Rgp) · common=213 proper=0 · лема palićki
 - **ГАЦКО** · придев (Agpn) · common=212 proper=0 · лема gacki
 - **ХАЏ** · именица м.р. (Ncms) · common=212 proper=0 · лема hadž
 - **ЛАЈК** · именица м.р. (Ncms) · common=207 proper=0 · лема lajk
-- **ИНЂИЈСКОЈ** · придев (Agpf) · common=206 proper=0 · лема inđijski
-- **НОВОПАЗАРСКОЈ** · придев (Agpf) · common=203 proper=0 · лема novopazarski
 - **ОБИ** · MSD Vma2 (Vma2,Vma3) · common=203 proper=0 · лема obiti
 - **ИЋУ** · именица с.р. (Ncns) · common=200 proper=0 · лема iće
 - **ГОРД** · придев (Agpm) · common=195 proper=0 · лема gord
 - **ПРЕСТОНИ** · придев (Agpm) · common=194 proper=0 · лема prestoni
-- **БАЊАЛУЧКОЈ** · придев (Agpf) · common=191 proper=0 · лема banjalučki
-- **БОЛОЊСКОЈ** · придев (Agpf) · common=191 proper=0 · лема bolonjski
 - **НИКШИЋКОГ** · придев (Agpm,Agpn) · common=191 proper=0 · лема nikšićki
-- **РЕСАВСКОЈ** · придев (Agpf) · common=191 proper=0 · лема resavski
 - **ЕГУ** · именица м.р. (Ncms) · common=188 proper=0 · лема ego
-- **КОВИНСКОЈ** · придев (Agpf) · common=185 proper=0 · лема kovinski
-- **ПОЖЕШКОЈ** · придев (Agpf) · common=185 proper=0 · лема požeški
 - **ПУСИ** · именица м.р. (Ncmp) · common=183 proper=0 · лема puh
 - **НЕГОВАНИ** · MSD Appm (Appm) · common=174 proper=0 · лема negovati
-- **ПОДГОРИЧКОЈ** · придев (Agpf) · common=173 proper=0 · лема podgorički
-- **БУДВАНСКОЈ** · придев (Agpf) · common=172 proper=0 · лема budvanski
+- **ПАЛИЋКО** · придев (Agpn) · common=169 proper=0 · лема palićki
+- **РУДИНЕ** · MSD Aspf (Aspf,Aspm,Ncfp,Ncfs) · common=165 proper=0 · лема rudin, rudina
+- **НЕРАВНОМ** · придев (Agpf,Agpm,Agpn) · common=164 proper=0 · лема neravan
+- **ИЋЕ** · именица с.р. (Ncns) · common=160 proper=0 · лема iće
+- **ДРАЖЕН** · MSD Appm (Appm) · common=154 proper=0 · лема dražiti
+- **ПРЕСТОНЕ** · придев (Agpf,Agpm) · common=148 proper=0 · лема prestoni
+- **ПРЕСТОНОМ** · придев (Agpf,Agpm,Agpn) · common=146 proper=0 · лема prestoni
+- **СКЕН** · именица м.р. (Ncms) · common=145 proper=0 · лема sken
+- **СУР** · придев (Agpm) · common=145 proper=0 · лема sur
+- **ШЈОР** · именица м.р. (Ncms) · common=145 proper=0 · лема šjor
+- **БАЈ** · MSD I (I) · common=144 proper=0 · лема baj
+- **ИВАНОВО** · MSD Aspn (Aspn) · common=144 proper=0 · лема Ivanov, ivanov
+- **ШКОДОМ** · именица ж.р. (Ncfs) · common=142 proper=0 · лема škoda
+- **ЊОКЕ** · именица м.р. (Ncmp) · common=141 proper=0 · лема njoki
+- **ЧЕМ** · MSD Pi3n (Pi3n,Pq3n) · common=140 proper=0 · лема što
+- **НЕРАВНИМ** · придев (Agpf,Agpm,Agpn) · common=135 proper=0 · лема neravan
+- **ТИМОР** · именица м.р. (Ncms) · common=131 proper=0 · лема timor
+- **УДУ** · именица м.р. (Ncms) · common=131 proper=0 · лема ud
+- **ФЕЈК** · придев (Agpf,Agpm,Agpn,Rgp) · common=125 proper=0 · лема fejk
+- **НЕРАВАН** · придев (Agpm) · common=125 proper=0 · лема neravan
+- **ШОПОВИМА** · MSD Aspf (Aspf,Aspm,Aspn,Ncmp) · common=124 proper=0 · лема šop, šopov
+- **НИКШИЋКО** · придев (Agpn) · common=121 proper=0 · лема nikšićki
+- **ФЕЈСБУКОМ** · именица м.р. (Ncms) · common=120 proper=0 · лема fejsbuk
+- **ШОПУ** · именица м.р. (Ncms) · common=119 proper=0 · лема šop
+- **УЗИ** · именица м.р. (Ncms) · common=118 proper=0 · лема uzi
+- **МАЦ** · MSD I (I) · common=116 proper=0 · лема mac
+- **НИКШИЋКОЈ** · придев (Agpf) · common=116 proper=0 · лема nikšićki
+- **ДУШАНОВО** · MSD Aspn (Aspn) · common=114 proper=0 · лема Dušanov
+- **УРУ** · именица м.р. (Ncms) · common=113 proper=0 · лема ur
+- **ПАЛИЋКЕ** · придев (Agpf,Agpm) · common=111 proper=0 · лема palićki
+- **АУДИЈЕМ** · именица м.р. (Ncms) · common=108 proper=98 · лема audio
+- **НИКШИЋКИ** · придев (Agpm,Rgp) · common=105 proper=0 · лема nikšićki
+- **МАРТИНИ** · именица м.р. (Ncms) · common=103 proper=0 · лема martini
+- **СТОЈКА** · именица ж.р. (Ncfp,Ncfs) · common=103 proper=0 · лема stojka
+- **ПРЕСТОНОГ** · придев (Agpm,Agpn) · common=101 proper=0 · лема prestoni
+- **НЕРАВНЕ** · придев (Agpf,Agpm) · common=100 proper=0 · лема neravan
+- **БОЕ** · именица ж.р. (Ncfp,Ncfs) · common=98 proper=0 · лема boa
+- **ФЛОП** · именица м.р. (Ncms) · common=96 proper=0 · лема flop
+- **НЕГОВАНО** · MSD Appn (Appn) · common=96 proper=0 · лема negovati
+- **ОДО** · именица ж.р. (Ncfs) · common=94 proper=0 · лема oda
+- **ПЕВ** · именица м.р. (Ncms) · common=94 proper=0 · лема pev
+- **ШОПОВА** · MSD Aspf (Aspf,Aspm,Aspn,Ncmp) · common=94 proper=0 · лема šop, šopov
+- **ХИХИ** · MSD I (I) · common=90 proper=0 · лема hihi
+- **НЕРАВНА** · придев (Agpf,Agpm,Agpn) · common=90 proper=0 · лема neravan
+- **ЧУЊ** · именица м.р. (Ncms) · common=90 proper=0 · лема čunj
+- **ДЕЈТ** · именица м.р. (Ncms) · common=88 proper=0 · лема dejt
+- **ЕЈУ** · именица ж.р. (Ncfs) · common=87 proper=0 · лема eja
+- **ФЕРАРИЈУ** · именица м.р. (Ncms) · common=85 proper=0 · лема ferari
+- **ЕХА** · именица м.р. (Ncmp,Ncms) · common=84 proper=0 · лема eho
+- **ФАДА** · именица м.р. (Ncms) · common=82 proper=0 · лема fado
+- **НЕРАВНО** · придев (Agpn,Rgp) · common=79 proper=0 · лема neravan, neravno
+- **ЖЊЕ** · глагол (презент) (Vmr3) · common=78 proper=0 · лема žeti
+- **ЛУЖНИЦЕ** · именица ж.р. (Ncfp,Ncfs) · common=77 proper=0 · лема lužnica
+- **ВРДА** · глагол (презент) (Vmr3) · common=77 proper=0 · лема vrdati
+- **ЖЊУ** · глагол (презент) (Vmr3) · common=77 proper=0 · лема žeti
+- **НИКШИЋКИХ** · придев (Agpf,Agpm,Agpn) · common=72 proper=0 · лема nikšićki
+- **ПРЕСТОНИХ** · придев (Agpf,Agpm,Agpn) · common=72 proper=0 · лема prestoni
+- **ТИМОРА** · именица м.р. (Ncmp,Ncms) · common=72 proper=0 · лема timor
+- **КОЧИЋЕВО** · MSD Aspn (Aspn) · common=71 proper=0 · лема Kočićev
+- **ГЕГ** · именица м.р. (Ncms) · common=69 proper=0 · лема geg
+- **НИКШИЋКОМ** · придев (Agpf,Agpm,Agpn) · common=69 proper=0 · лема nikšićki
+- **ПЛИШ** · именица м.р. (Ncms) · common=68 proper=0 · лема pliš
+- **НИКШИЋКА** · придев (Agpf,Agpn) · common=65 proper=0 · лема nikšićki
+- **АУДИЈИМА** · именица м.р. (Ncmp) · common=64 proper=3 · лема audio
+- **ШОПОВИ** · MSD Aspm (Aspm,Ncmp) · common=64 proper=0 · лема šop, šopov
+- **КОЧИНЕ** · MSD Aspf (Aspf,Aspm) · common=62 proper=0 · лема kočin
+- **РАВНИЈИ** · придев (компаратив) (Agcm) · common=62 proper=0 · лема ravan
+- **КРАКОВ** · MSD Aspm (Aspm) · common=60 proper=0 · лема krakov
+- **ТИМОРУ** · именица м.р. (Ncms) · common=60 proper=0 · лема timor
+- **МИНТА** · именица м.р. (Ncms) · common=59 proper=0 · лема mint
+- **РАВНИЈЕ** · придев (компаратив) (Agcf,Agcm,Agcn,Rgc) · common=59 proper=0 · лема ravan, ravno
+- **ЗБИ** · MSD Vma2 (Vma2,Vma3) · common=58 proper=0 · лема zbiti
+- **НЕРАВНОГ** · придев (Agpm,Agpn) · common=55 proper=0 · лема neravan
+- **НИКШИЋКУ** · придев (Agpf) · common=55 proper=0 · лема nikšićki
+- **НЕГОВАНУ** · MSD Appf (Appf,Appm,Appn) · common=54 proper=4 · лема negovati
+- **ТВИТЕРОМ** · именица м.р. (Ncms) · common=54 proper=0 · лема tviter
+- **ПЕШ** · именица м.р. (Ncms) · common=53 proper=0 · лема peš
+- **ЕЈА** · именица ж.р. (Ncfp,Ncfs) · common=52 proper=4 · лема eja
+- **ДРПИ** · MSD Vma2 (Vma2,Vma3,Vmm2,Vmr3) · common=51 proper=0 · лема drpiti
+- **ФЕРАРИЈЕМ** · именица м.р. (Ncms) · common=51 proper=0 · лема ferari
+- **ДРАЖЕНЕ** · MSD Appf (Appf,Appm) · common=50 proper=0 · лема dražiti
+- **ОМЕРУ** · именица м.р. (Ncms) · common=50 proper=13 · лема omer

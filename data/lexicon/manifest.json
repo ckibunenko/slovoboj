@@ -41,15 +41,15 @@
   "artifacts": {
     "competition": {
       "path": "data/lexicon/processed/accepted-competition-v1.txt.gz",
-      "entries": 2340327,
-      "sha256_uncompressed": "f106d744fdcb4c7f3a5763c17335472163d46e9d1c6a9fd618f6b443a72112b8",
-      "sha256_gzip": "5f85f87d933713ba908e20dd3bee5bb9a03f45c36e104090ba64028c905d8635"
+      "entries": 2345506,
+      "sha256_uncompressed": "c36e21c8117134db4e63466332786041dc074c9319fb6672f212e3534e96beed",
+      "sha256_gzip": "aaed9a6b3f3634c0a93735158bc207697e4c4e12f7a14bb8fd10fa4415eab31f"
     },
     "home_beta": {
       "path": "data/lexicon/processed/accepted-home-beta-v1.txt.gz",
-      "entries": 2340327,
-      "sha256_uncompressed": "f106d744fdcb4c7f3a5763c17335472163d46e9d1c6a9fd618f6b443a72112b8",
-      "sha256_gzip": "5f85f87d933713ba908e20dd3bee5bb9a03f45c36e104090ba64028c905d8635"
+      "entries": 2345506,
+      "sha256_uncompressed": "c36e21c8117134db4e63466332786041dc074c9319fb6672f212e3534e96beed",
+      "sha256_gzip": "aaed9a6b3f3634c0a93735158bc207697e4c4e12f7a14bb8fd10fa4415eab31f"
     },
     "home_beta_only": {
       "path": "data/lexicon/processed/home-beta-only-forms-v1.txt.gz",
@@ -65,9 +65,9 @@
     },
     "review_required_forms": {
       "path": "data/lexicon/processed/review-required-forms-v1.txt.gz",
-      "entries": 13819,
-      "sha256_uncompressed": "75c8a8b8b19c73fd628dd30ec1c3d56732c9bbcc07b511ef354cd7cefd3558a8",
-      "sha256_gzip": "e8647b0fc82a42ce756f86d2adb846d7700367e28d1e27e5691f492d9678f156"
+      "entries": 8640,
+      "sha256_uncompressed": "1d0e715320d22150a89f3e515447a148913992c050b8544a0a037769b832ce3c",
+      "sha256_gzip": "67158ad8d539eb8df1e6e9b47f32914c9dd4a14998135267093a1eda53037bd8"
     }
   },
   "stats": {
@@ -82,11 +82,11 @@
     },
     "accepted_lemmas": 185349,
     "hunspell_generated_forms_total": 2355005,
-    "accepted_competition": 2340327,
-    "accepted_home_beta": 2340327,
+    "accepted_competition": 2345506,
+    "accepted_home_beta": 2345506,
     "home_beta_only": 0,
     "vulgar_flagged": 859,
-    "review_required_forms": 13819,
+    "review_required_forms": 8640,
     "review_frequent_missing": 0,
     "ambiguous_lemmas_pending": 0,
     "homograph_decisions": {
