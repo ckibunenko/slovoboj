@@ -354,13 +354,13 @@ body[data-view="game"] .site-nav-link, body[data-view="setup"] .site-nav-link { 
 /* Responsive application surfaces: setup, profile and gameplay share the same shell. */
 @media (min-width: 901px) {
   body[data-view="game"] main {
-    height: calc(100dvh - 66px); min-height: 620px; padding-block: 12px;
-    grid-template-rows: minmax(0,1fr) auto; overflow: hidden;
+    min-height: calc(100dvh - 66px); padding-block: 12px;
+    grid-template-rows: minmax(0,1fr) auto; overflow: visible;
   }
-  body[data-view="game"] #board-wrap { min-height: 0; overflow: hidden; }
-  body[data-view="game"] #board { width: min(calc(100dvh - 238px), 700px); max-width: 100%; }
+  body[data-view="game"] #board-wrap { min-height: 0; overflow: visible; }
+  body[data-view="game"] #board { width: min(calc(100dvh - 330px), 700px); max-width: 100%; }
   body[data-view="game"] #side { min-height: 0; max-height: calc(100dvh - 90px); overflow-y: auto; }
-  body[data-view="game"] #rack-area { align-self: end; padding-block: 8px 10px; }
+  body[data-view="game"] #rack-area { align-self: end; padding-block: 10px 12px; position: relative; z-index: 3; }
 }
 
 @media (max-width: 900px) {

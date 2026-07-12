@@ -1691,7 +1691,7 @@ body[data-view="game"] .history-panel { flex: 1; min-height: 130px; }
 body[data-view="game"] #history li { padding-block: 9px; border-bottom-color: #ebe3d5; }
 body[data-view="game"] #rack-area {
   padding: 12px 14px 14px; border: 1px solid #d8cdb9; border-radius: 16px;
-  background: rgba(255,252,246,.86); box-shadow: var(--shadow-sm);
+  background: #fffcf6; box-shadow: var(--shadow-sm);
 }
 body[data-view="game"] #rack {
   padding: 10px 13px 12px; border-radius: 12px;
