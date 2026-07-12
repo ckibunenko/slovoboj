@@ -16,18 +16,24 @@
   --radius-xl: 28px;
   --layer-header: 1000;
   --layer-nav: 1010;
+  --layer-overlay: 2000;
+  --layer-toast: 3000;   /* toast увек изнад модала (иначе се крије иза .overlay) */
 }
 
 html { scroll-behavior: smooth; }
 body { background: var(--brand-forest); }
 button, a { -webkit-tap-highlight-color: transparent; }
 button { font-family: inherit; }
-.overlay { z-index: 2000; }
+.overlay { z-index: var(--layer-overlay); }
+#toast { z-index: var(--layer-toast); }  /* изнад .overlay да порука не нестане иза модала */
 button:focus-visible, a:focus-visible {
   outline: 3px solid rgba(241,216,146,.72); outline-offset: 3px;
 }
 
-.app-header { z-index: var(--layer-header); min-height: 66px; background: rgba(12, 39, 29, .96); backdrop-filter: blur(18px); }
+/* position:sticky је НЕОПХОДАН — без позиције z-index не важи, па backdrop-filter
+   ствара stacking context на auto нивоу и мобилни мени (дете хедера) остаје
+   испод .menu-open backdrop-а (z:999) и позиционираног садржаја. */
+.app-header { position: sticky; top: 0; z-index: var(--layer-header); min-height: 66px; background: rgba(12, 39, 29, .96); backdrop-filter: blur(18px); }
 .header-shell { max-width: 1440px; }
 .brand-name { letter-spacing: -.02em; }
 .header-right { gap: 3px; }

@@ -170,7 +170,9 @@ function applyRoute() {
   const path = window.location.pathname;
   const route = PUBLIC_ROUTES.has(path) ? path : "404";
   if (IS_ONLINE || path === "/igra") {
-    if (STATE?.active) showGameView(); else showStartScreen();
+    // мора рендеровати таблу: in-session навигација/popstate на /igra иначе
+    // показује празну/устајалу таблу (boot је раније имао компензацију, нав није)
+    if (STATE?.active) { showGameView(); renderAll(); } else showStartScreen();
     return;
   }
   if (route === "/") showStartScreen();
@@ -2237,11 +2239,8 @@ async function init() {
       if (STATE.canAct) startTurnAlertLoop();
     } else {
       stopTurnAlertLoop();
-      applyRoute();
-      if (APP_VIEW === "game") {
-        renderAll();
-        if (STATE.over) showEnd();
-      }
+      applyRoute();  // /igra грана сада сама рендерује
+      if (APP_VIEW === "game" && STATE.over) showEnd();
     }
   } else {
     stopTurnAlertLoop();
