@@ -110,7 +110,8 @@ const BOT_ASSETS = {
 function botPortrait(key, info, size = "main") {
   const asset = BOT_ASSETS[key];
   if (!asset) return `<span class="bot-fallback">${info.avatar || "AI"}</span>`;
-  return `<picture class="bot-portrait bot-portrait-${size}"><source srcset="/assets/bots/${asset.slug}.webp" type="image/webp"><img src="/assets/bots/${asset.slug}.png" alt="${asset.alt}" loading="lazy" width="320" height="320" onerror="this.closest('picture').classList.add('asset-missing')"><span class="bot-fallback" aria-hidden="true">${info.avatar || "AI"}</span></picture>`;
+  const loading = size === "small" ? "eager" : "lazy";
+  return `<picture class="bot-portrait bot-portrait-${size}"><source srcset="/assets/bots/${asset.slug}.webp" type="image/webp"><img src="/assets/bots/${asset.slug}.png" alt="${asset.alt}" loading="${loading}" width="320" height="320"></picture>`;
 }
 
 function renderBotCards(target, detailed = false) {
