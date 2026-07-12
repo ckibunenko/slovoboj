@@ -1361,16 +1361,6 @@
       "homeAllowed": false
     },
     {
-      "word": "АФРОАМЕРИКАНАЦ",
-      "scope": "lemma_paradigm",
-      "reason": "PROPER_NOUN_CONFIRMED",
-      "source": "hunspell",
-      "detectedBy": "homograph-decisions",
-      "reviewPriority": "high",
-      "competitionAllowed": false,
-      "homeAllowed": false
-    },
-    {
       "word": "АХВАЗ",
       "scope": "lemma_paradigm",
       "reason": "PROPER_NOUN_CONFIRMED",
