@@ -31,7 +31,7 @@ button:focus-visible, a:focus-visible {
 .header-shell { max-width: 1440px; }
 .brand-name { letter-spacing: -.02em; }
 .header-right { gap: 3px; }
-.app-header .lexicon-trigger, body[data-view="hub"] #btn-profile,
+body[data-view="hub"] #btn-profile,
 body[data-view="content"] #btn-profile { min-height: var(--control-height); border-radius: var(--control-radius); }
 .site-nav-link, .hero-link, .content-back, .section-action {
   appearance: none; border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer;
@@ -40,7 +40,6 @@ body[data-view="content"] #btn-profile { min-height: var(--control-height); bord
 .site-nav-link:hover { background: rgba(255,255,255,.08); color: #fff; }
 .header-new { min-height: var(--control-height); border-radius: var(--control-radius); box-shadow: 0 8px 22px rgba(213,174,94,.2); }
 .mobile-menu-toggle { display: none; }
-.mobile-lexicon-link { display: none; }
 .setup-mobile-nav, .setup-review { display: none; }
 
 .home-hub .hub-hero {
@@ -103,14 +102,12 @@ body[data-view="content"] #btn-profile { min-height: var(--control-height); bord
 
 #dlg-new .setup-form { padding-bottom: 28px; }
 #dlg-new .setup-form .preset-choice label,
-#dlg-new .setup-form .lexicon-choice label,
 #dlg-new .setup-form .ai-difficulty-choice label {
   position: relative;
   padding-right: 42px;
 }
 #dlg-new .setup-form .ai-difficulty-choice { gap: 10px; }
 #dlg-new .setup-form .preset-choice input[type="radio"],
-#dlg-new .setup-form .lexicon-choice input[type="radio"],
 #dlg-new .setup-form .ai-difficulty-choice input[type="radio"] {
   position: absolute;
   width: 1px;
@@ -119,7 +116,6 @@ body[data-view="content"] #btn-profile { min-height: var(--control-height); bord
   opacity: 0;
 }
 #dlg-new .setup-form .preset-choice label:has(input:checked)::after,
-#dlg-new .setup-form .lexicon-choice label:has(input:checked)::after,
 #dlg-new .setup-form .ai-difficulty-choice label:has(input:checked)::after {
   content: "✓";
   position: absolute;
@@ -137,7 +133,6 @@ body[data-view="content"] #btn-profile { min-height: var(--control-height); bord
   box-shadow: 0 4px 10px rgba(49,93,62,.18);
 }
 #dlg-new .setup-form .preset-choice label:has(input:focus-visible),
-#dlg-new .setup-form .lexicon-choice label:has(input:focus-visible),
 #dlg-new .setup-form .ai-difficulty-choice label:has(input:focus-visible) {
   outline: 3px solid rgba(220,185,103,.3);
   outline-offset: 2px;
@@ -188,8 +183,8 @@ body[data-view="content"] #btn-profile { min-height: var(--control-height); bord
   box-shadow: none;
 }
 .content-screen .page-masthead::after { position: absolute; right: clamp(40px, 8vw, 120px); top: 50%; display: grid; place-items: center; width: clamp(126px, 14vw, 178px); aspect-ratio: 1; border: 1px solid rgba(255,255,255,.48); border-radius: 28px; color: #193126; background: linear-gradient(145deg, #fff2cf, #d5ae5e); box-shadow: inset 0 -9px rgba(93,57,25,.14), 0 28px 70px rgba(0,0,0,.25); font-family: Georgia, serif; font-size: clamp(4rem, 7vw, 6.2rem); font-weight: 900; line-height: 1; text-shadow: 0 2px rgba(255,255,255,.4); transform: translateY(-50%) rotate(5deg); }
-.rules-page .page-masthead::after { content: "★"; }.bots-page .page-masthead::after { content: "AI"; font-family: inherit; font-size: clamp(2.8rem,5vw,4.2rem); transform: translateY(-50%) rotate(-5deg); }.lexicons-page .page-masthead::after { content: "А"; }.games-page .page-masthead::after { content: "7"; transform: translateY(-50%) rotate(-4deg); }.not-found-page .page-masthead::after { content: "?"; }
-.page-eyebrow, .page-section-label, .page-section-heading > span, .page-cta span, .lexicon-callout span, .profile-access > div > span {
+.rules-page .page-masthead::after { content: "★"; }.bots-page .page-masthead::after { content: "AI"; font-family: inherit; font-size: clamp(2.8rem,5vw,4.2rem); transform: translateY(-50%) rotate(-5deg); }.games-page .page-masthead::after { content: "7"; transform: translateY(-50%) rotate(-4deg); }.not-found-page .page-masthead::after { content: "?"; }
+.page-eyebrow, .page-section-label, .page-section-heading > span, .page-cta span, .profile-access > div > span {
   display: block; width: max-content; color: var(--brand-gold-light); font-size: .75rem; font-weight: 850; letter-spacing: .16em; line-height: 1.2; text-transform: uppercase; writing-mode: horizontal-tb;
 }
 .page-masthead h1 { max-width: 13ch; margin: 16px 0 22px; color: #fff8e8; font: 700 clamp(3rem, 5.8vw, 5.7rem)/.94 Georgia, "Times New Roman", serif; letter-spacing: -.052em; text-wrap: balance; }
@@ -201,7 +196,7 @@ body[data-view="content"] #btn-profile { min-height: var(--control-height); bord
 .rules-section, .move-guide { padding: 54px 0; border-top: 1px solid var(--page-line); }
 .rules-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .rules-steps article, .move-grid article, .profile-feature-grid article { min-width: 0; padding: 28px; border: 1px solid var(--page-line); border-radius: var(--brand-radius); background: linear-gradient(145deg, rgba(255,255,255,.06), rgba(255,255,255,.025)); box-shadow: 0 18px 50px rgba(0,0,0,.08); transition: transform .22s ease, border-color .22s ease, background .22s ease; }
-.rules-steps article:hover, .move-grid article:hover, .profile-feature-grid article:hover, .lexicon-page-card:hover { transform: translateY(-4px); border-color: rgba(213,174,94,.4); background-color: rgba(255,255,255,.07); }
+.rules-steps article:hover, .move-grid article:hover, .profile-feature-grid article:hover { transform: translateY(-4px); border-color: rgba(213,174,94,.4); background-color: rgba(255,255,255,.07); }
 .rules-steps article { display: flex; gap: 20px; }
 .rules-steps b { flex: 0 0 auto; color: var(--brand-gold); font-size: .78rem; letter-spacing: .12em; }
 .rules-steps h3, .move-grid h3 { margin: 0 0 10px; color: #fff; font-size: 1.3rem; }
@@ -225,8 +220,8 @@ body[data-view="content"] #btn-profile { min-height: var(--control-height); bord
 .rules-accordion summary::after { content: "+"; position: absolute; right: 20px; top: 50%; color: var(--brand-gold-light); font-size: 1.35rem; transform: translateY(-50%); }
 .rules-accordion details[open] summary::after { content: "−"; }
 .rules-accordion p { margin: 0; padding: 0 20px 20px; color: rgba(255,255,255,.68); line-height: 1.65; }
-.page-cta, .lexicon-callout, .profile-access { display: flex; align-items: center; justify-content: space-between; gap: 30px; margin-top: 54px; padding: 34px 38px; border: 1px solid rgba(213,174,94,.32); border-radius: var(--brand-radius); background: linear-gradient(110deg, rgba(213,174,94,.12), rgba(255,255,255,.035)); }
-.page-cta h2, .lexicon-callout h2, .profile-access h2 { margin: 7px 0 0; color: #fff; font-size: clamp(1.5rem, 3vw, 2.35rem); letter-spacing: -.025em; }
+.page-cta, .profile-access { display: flex; align-items: center; justify-content: space-between; gap: 30px; margin-top: 54px; padding: 34px 38px; border: 1px solid rgba(213,174,94,.32); border-radius: var(--brand-radius); background: linear-gradient(110deg, rgba(213,174,94,.12), rgba(255,255,255,.035)); }
+.page-cta h2, .profile-access h2 { margin: 7px 0 0; color: #fff; font-size: clamp(1.5rem, 3vw, 2.35rem); letter-spacing: -.025em; }
 .content-primary, .content-secondary { min-height: 48px; border-radius: var(--control-radius); padding: 12px 22px; font: inherit; font-weight: 800; cursor: pointer; white-space: nowrap; transition: transform .18s ease, background .18s ease, border-color .18s ease, box-shadow .18s ease; }
 .content-primary { border: 0; background: var(--brand-gold); color: var(--brand-ink); box-shadow: 0 10px 26px rgba(213,174,94,.18); }
 .content-primary:hover { background: var(--brand-gold-light); transform: translateY(-1px); }
@@ -235,15 +230,7 @@ body[data-view="content"] #btn-profile { min-height: var(--control-height); bord
 .bot-principles { display: grid; grid-template-columns: repeat(3, 1fr); margin-bottom: 42px; border-block: 1px solid var(--page-line); }
 .bot-principles span { padding: 22px 18px; color: rgba(255,255,255,.6); text-align: center; }
 .bot-principles b { color: var(--brand-gold-light); }
-.lexicon-explainer { padding: 34px; margin-bottom: 28px; border: 1px solid var(--page-line); border-radius: var(--brand-radius); background: rgba(255,255,255,.035); }
-.lexicon-explainer > div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 28px; }
-.lexicon-explainer article { padding-left: 18px; border-left: 2px solid rgba(213,174,94,.5); }
-.lexicon-explainer b { color: #fff; }.lexicon-explainer p { margin-bottom: 0; color: rgba(255,255,255,.62); line-height: 1.55; }
-.lexicon-page-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-.lexicon-page-card { display: grid; grid-template-columns: 68px 1fr; gap: 20px; padding: 26px; border: 1px solid var(--page-line); border-radius: var(--brand-radius); background: rgba(255,255,255,.05); transition: transform .22s ease, border-color .22s ease, background .22s ease; }
-.lexicon-page-card > span { display: grid; place-items: center; width: 62px; height: 62px; border-radius: 16px; background: var(--brand-paper); color: var(--brand-ink); font-size: 1.7rem; font-weight: 850; box-shadow: inset 0 -4px rgba(0,0,0,.08); }
-.lexicon-page-card h2 { margin: 5px 0 8px; color: #fff; }.lexicon-page-card p { margin: 0; color: rgba(255,255,255,.65); line-height: 1.6; }.lexicon-page-card small { color: var(--brand-gold-light); }.lexicon-page-card.recommended { border-color: rgba(213,174,94,.68); background: rgba(213,174,94,.08); }
-.lexicon-callout p, .profile-access p { max-width: 650px; margin: 9px 0 0; color: rgba(255,255,255,.64); line-height: 1.6; }
+.profile-access p { max-width: 650px; margin: 9px 0 0; color: rgba(255,255,255,.64); line-height: 1.6; }
 .profile-feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .profile-feature-grid span { display: block; color: var(--brand-gold); font-size: .75rem; font-weight: 800; letter-spacing: .12em; }
 .profile-feature-grid h2 { margin: 32px 0 12px; color: #fff; font-size: 1.7rem; }
@@ -288,7 +275,6 @@ body[data-view="game"] .site-nav-link, body[data-view="setup"] .site-nav-link { 
   .header-right { display: none; position: fixed; z-index: var(--layer-nav); left: 12px; right: 12px; top: 74px; padding: 12px; gap: 4px; border: 1px solid rgba(255,255,255,.14); border-radius: 16px; background: #15382b; box-shadow: var(--brand-shadow); }
   .menu-open .header-right { display: grid; }
   .header-right .site-nav-link { display: block; width: 100%; min-height: 46px; text-align: left; text-decoration: none; }
-  .header-right .mobile-lexicon-link { display: block; }
   .header-right .header-new, .header-right #btn-profile { width: 100%; }
 }
 
@@ -327,9 +313,9 @@ body[data-view="game"] .site-nav-link, body[data-view="setup"] .site-nav-link { 
   #landing-bot-grid .bot-card > div { display: flex; flex-direction: column; justify-content: center; padding: 15px; }
   #landing-bot-grid .bot-card h3 { font-size: 1.2rem; }
   #landing-bot-grid .bot-card button { margin-top: 8px; font-size: .72rem; }
-  .home-hub .lexicon-showcase { padding: 58px 12px; }
-  .home-hub .lexicon-showcase .hub-secondary { display: none; }
-  .bot-grid, .rules-steps, .move-grid, .lexicon-page-grid, .profile-feature-grid, .lexicon-explainer > div { grid-template-columns: 1fr; }
+  .home-hub .hub-lower { padding: 58px 12px; }
+  .home-hub .hub-lower .hub-secondary { display: none; }
+  .bot-grid, .rules-steps, .move-grid, .profile-feature-grid { grid-template-columns: 1fr; }
   .content-shell { width: min(100% - 28px, 1180px); }
   .page-masthead { padding-top: 42px; }
   .content-screen .page-masthead { min-height: 0; padding-right: 0; }
@@ -339,8 +325,8 @@ body[data-view="game"] .site-nav-link, body[data-view="setup"] .site-nav-link { 
   .page-section-heading { display: grid; }
   .score-guide { grid-template-columns: 1fr; padding: 28px; }
   .score-tiles { grid-template-columns: repeat(3, 1fr); }
-  .page-cta, .lexicon-callout { align-items: stretch; flex-direction: column; padding: 28px; }
-  .page-cta .content-primary, .lexicon-callout .content-primary { width: 100%; white-space: normal; }
+  .page-cta { align-items: stretch; flex-direction: column; padding: 28px; }
+  .page-cta .content-primary { width: 100%; white-space: normal; }
   .profile-access { grid-template-columns: auto 1fr; padding: 26px; }
   .profile-actions { grid-column: 1 / -1; margin-top: 8px; }
   .embedded-profile { margin-top: 26px; border-radius: var(--radius-lg); }

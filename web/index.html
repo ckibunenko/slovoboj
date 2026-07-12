@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Словобој — српска игра речи на ћирилици</title>
-<meta name="description" content="Играј Словобој против AI, online са пријатељем или удвоје на истом уређају — уз отворени српски такмичарски речник.">
+<meta name="description" content="Играј Словобој против AI, online са пријатељем или удвоје на истом уређају.">
 <meta name="theme-color" content="#244732">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Словобој — српска игра речи на ћирилици">
@@ -26,29 +26,10 @@
       <span class="brand-tile" aria-hidden="true">С</span>
       <span class="brand-lockup"><span class="brand-name">Словобој</span><small>Српска игра речи</small></span>
     </button>
-    <div class="header-context">
-      <div class="lexicon-menu">
-        <button id="lexicon-badge" class="badge lexicon-trigger strict" type="button" aria-expanded="false" aria-controls="lexicon-popover">
-          <span class="lexicon-status-dot" aria-hidden="true"></span>
-          <span id="lexicon-badge-text">Речници</span>
-          <span class="lexicon-caret" aria-hidden="true">⌄</span>
-        </button>
-        <section id="lexicon-popover" class="lexicon-popover" aria-labelledby="lexicon-popover-title" hidden>
-          <div class="lexicon-popover-head">
-            <div><span>РЕЧНИЦИ СЛОВОБОЈА</span><h2 id="lexicon-popover-title">Који речник да изаберем?</h2></div>
-            <button id="lexicon-popover-close" class="dialog-close" type="button" aria-label="Затвори објашњење речника">×</button>
-          </div>
-          <p>Сваки режим има другу намену. Избор се прави пре почетка партије.</p>
-          <div id="lexicon-overview-list" class="lexicon-overview-list"></div>
-          <div class="lexicon-recommendation"><span aria-hidden="true">★</span><p><b>За озбиљну игру:</b> изабери strict. За испробавање спорних речи користи beta.</p></div>
-        </section>
-      </div>
-    </div>
     <button id="btn-mobile-menu" class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Мени</button>
     <nav id="site-nav" class="header-right" aria-label="Главне опције">
       <a class="site-nav-link" href="/botovi" data-route="/botovi">AI противници</a>
       <a class="site-nav-link" href="/pravila" data-route="/pravila">Како се игра</a>
-      <a class="site-nav-link mobile-lexicon-link" href="/recnici" data-route="/recnici">Речници</a>
       <button id="btn-sound" class="icon-toggle" type="button" aria-pressed="true" title="Звук плочица">Звук</button>
       <button id="btn-fullscreen" class="ghost desktop-only" type="button" aria-pressed="false" hidden>Пун екран</button>
       <button id="btn-rules" class="ghost" type="button">Правила</button>
@@ -94,7 +75,7 @@
 
     <section class="trust-strip" aria-label="Зашто Словобој">
       <div><strong>Без налога</strong><span>Почни партију одмах</span></div>
-      <div><strong>Проверени речници</strong><span>Јасно порекло сваке речи</span></div>
+      <div><strong>Поштена правила</strong><span>Иста правила за сваку партију</span></div>
       <div><strong>3 начина игре</strong><span>AI, online или исти уређај</span></div>
     </section>
 
@@ -144,7 +125,7 @@
       <div class="play-path-intro"><span class="section-kicker">БЕЗ НАЛОГА И ЧЕКАЊА</span><strong>Од избора до првог потеза за мање од минут.</strong></div>
       <ol>
         <li><span>01</span><div><b>Изабери противника</b><small>AI, пријатељ online или исти уређај</small></div></li>
-        <li><span>02</span><div><b>Подеси партију</b><small>Дужина, речник и тежина</small></div></li>
+        <li><span>02</span><div><b>Подеси партију</b><small>Дужина, противник и темпо</small></div></li>
         <li><span>03</span><div><b>Освоји таблу</b><small>Састављај речи и сабирај поене</small></div></li>
       </ol>
     </section>
@@ -154,18 +135,12 @@
       <div id="landing-bot-grid" class="bot-grid"></div>
     </section>
 
-    <section class="hub-lower lexicon-showcase">
-      <article class="lexicon-story">
-        <div class="lexicon-story-copy">
-          <span class="section-kicker">РЕЧНИК ЗА СТВАРНУ ИГРУ</span>
-          <h2>Четири режима.<br>Јасна правила.</h2>
-          <p>Не кријемо речник у подешавањима. Пре сваке партије бираш колико строг фонд речи желиш.</p>
-        </div>
-        <div class="lexicon-landing-grid">
-          <div><span class="lexicon-letter">П</span><p><b>Прави</b><small>Најшири локални фонд из РМС</small></p></div>
-          <div><span class="lexicon-letter">S</span><p><b>standard</b><small>Уравнотежен за кућну игру</small></p></div>
-          <div class="recommended"><span class="lexicon-letter">S</span><p><b>strict</b><small>Потврђене речи за такмичење</small></p><em>ПРЕПОРУКА</em></div>
-          <div><span class="lexicon-letter">β</span><p><b>beta</b><small>Шири фонд за playtest</small></p></div>
+    <section class="hub-lower">
+      <article class="clarity-story">
+        <div class="clarity-story-copy">
+          <span class="section-kicker">ЈЕДНА ИГРА · ЈАСАН РИТАМ</span>
+          <h2>Мање подешавања.<br>Бржи почетак.</h2>
+          <p>Све партије крећу истим правилима, па се играчи фокусирају на потезе, не на конфигурацију.</p>
         </div>
       </article>
       <div class="hub-secondary" aria-label="Додатне опције">
@@ -191,7 +166,6 @@
         <a href="/igraj" data-route="/igraj">Играј</a>
         <a href="/botovi" data-route="/botovi">Ботови</a>
         <a href="/pravila" data-route="/pravila">Правила</a>
-        <a href="/recnici" data-route="/recnici">Речници</a>
         <a href="/partije" data-route="/partije">Партије</a>
       </nav>
     </footer>
@@ -288,21 +262,6 @@
         <label><input type="radio" name="preset" value="klasik" checked><span><b>Класик</b><small>100+2 плочице</small></span></label>
         <label><input type="radio" name="preset" value="brza"><span><b>Брза</b><small>80+2 плочице</small></span></label>
         <label><input type="radio" name="preset" value="blic"><span><b>Блиц</b><small>60+2 плочице</small></span></label>
-      </fieldset>
-      <fieldset id="lexicon-choice" class="lexicon-choice" data-setup-panel="2">
-        <legend>Речник</legend>
-        <label>
-          <input type="radio" name="lexicon-mode" value="standard" checked>
-          <span><b>standard</b><small>основни речник, без имена и топонима</small></span>
-        </label>
-        <label>
-          <input type="radio" name="lexicon-mode" value="strict">
-          <span><b>strict</b><small>строжи јавни речник, без beta/review речи</small></span>
-        </label>
-        <label>
-          <input type="radio" name="lexicon-mode" value="beta">
-          <span><b>beta</b><small>шири playtest речник за спорне облике</small></span>
-        </label>
       </fieldset>
       <fieldset id="ai-difficulty-wrap" class="ai-difficulty-choice" data-setup-panel="1">
         <legend>AI противник</legend>
@@ -437,7 +396,7 @@
         <p>Бонус је БИНГО +50 ако одиграш свих 7 плочица у једном потезу. Бланко вреди 0, али може бити било које слово. Игра се завршава кад неко потроши плочице уз празну кесу или после 6 потеза без поена.</p>
       </section>
     </div>
-    <p class="rules-note">Апликација сама проверава речник. Ако потез направи више речи одједном, све морају бити исправне и све доносе поене.</p>
+    <p class="rules-note">Апликација сама проверава потез. Ако потез направи више речи одједном, све морају бити исправне и све доносе поене.</p>
     <button id="rules-ok" class="primary big" type="button">Разумем</button>
   </div>
 </div>

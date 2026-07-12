@@ -14,7 +14,7 @@
     POST /api/pass
 
 Hot-seat приватност: state враћа плочице САМО играча који је на потезу.
-Подразумевано: 2 играча, кеса 100+2 (класик), standard речник,
+Подразумевано: 2 играча, кеса 100+2 (класик), strict фонд речи,
 casual валидација — нелегалан потез се одбија без казне.
 """
 import json
@@ -83,80 +83,32 @@ def count_label(count):
     return f"{count:,}".replace(",", ".") + " речи"
 
 
-STANDARD_WORD_COUNT = lexicon_sqlite_word_count(LOCAL_REFERENCE_LEXICON_DB)
-PRAVI_WORD_COUNT = lexicon_sqlite_word_count(PRAVI_RECNIK_DB)
 STRICT_WORD_COUNT = manifest_artifact_entries("competition")
-BETA_WORD_COUNT = manifest_artifact_entries("home_beta")
 LEXICONS = {
-    "pravi": {
-        "label": "Прави речник",
-        "badge": "речник: Прави",
-        "short": "Локални речник из Матице",
-        "description": ("Локални речник направљен из приватног PDF-а Речника "
-                        "српскога језика Матице српске. Садржи све издвојене "
-                        "играчке одреднице и поуздано генерисане облике за њих, "
-                        "без властитих имена и скраћеница; артефакт је само за "
-                        "овај уређај."),
-        "beta": False,
-        "localOnly": True,
-        "available": PRAVI_RECNIK_DB.exists(),
-        "wordCount": PRAVI_WORD_COUNT,
-        "wordCountLabel": count_label(PRAVI_WORD_COUNT),
-    },
-    "standard": {
-        "label": "standard",
-        "badge": "речник: standard",
-        "short": "Основни речник",
-        "description": ("Основни речник за нормалну игру: конзервативан, "
-                        "верзионисан и без личних имена и топонима. На овом "
-                        "уређају користи локални reference-filtered индекс "
-                        "када је генерисан."),
-        "beta": False,
-        "localOnly": True,
-        "available": LOCAL_REFERENCE_LEXICON_DB.exists(),
-        "wordCount": STANDARD_WORD_COUNT,
-        "wordCountLabel": count_label(STANDARD_WORD_COUNT),
-    },
     "strict": {
         "label": "strict",
-        "badge": "речник: strict",
-        "short": "Строжи речник",
-        "description": ("Прихвата само очишћене/потврђене облике. Не прихвата "
-                        "beta, review_required, лична имена, топониме и "
-                        "вулгарне речи."),
+        "badge": "strict",
+        "short": "Једини фонд речи",
+        "description": "Игра увек користи strict фонд речи.",
         "beta": False,
         "available": True,
         "wordCount": STRICT_WORD_COUNT,
         "wordCountLabel": count_label(STRICT_WORD_COUNT),
     },
-    "beta": {
-        "label": "beta",
-        "badge": "речник: beta · PLAYTEST",
-        "short": "Шири playtest речник",
-        "description": ("Шири playtest речник за хватање спорних случајева. "
-                        "Прихвата strict речи + нерешене beta облике; није "
-                        "ауторитативан за озбиљне партије."),
-        "beta": True,
-        "available": True,
-        "wordCount": BETA_WORD_COUNT,
-        "wordCountLabel": count_label(BETA_WORD_COUNT),
-    },
 }
 LEGACY_LEXICON_ALIASES = {
-    "v1": "standard",
+    "v1": "strict",
     "competition": "strict",
-    "home": "beta",
-    "home_beta": "beta",
+    "home": "strict",
+    "home_beta": "strict",
+    "pravi": "strict",
+    "standard": "strict",
+    "beta": "strict",
 }
 ENGINE_LEXICON_MODES = {
-    "pravi": "pravi",
-    "standard": "standard",
     "strict": "competition",
-    "beta": "home",
 }
-DEFAULT_LEXICON_MODE = ("pravi" if LEXICONS["pravi"]["available"]
-                        else "standard" if LEXICONS["standard"]["available"]
-                        else "strict")
+DEFAULT_LEXICON_MODE = "strict"
 
 PRESETS = {
     "klasik": {"label": "Класик (100+2)", "tiles": None},
@@ -182,7 +134,7 @@ FRIENDLY = {
     "FIRST_MOVE_TWO_LETTERS": "Први потез мора имати најмање 2 слова.",
     "NOT_CONNECTED": "Потез мора додиривати постојеће плочице.",
     "NO_WORD_FORMED": "Потез не формира ниједну реч од најмање 2 слова.",
-    "WORD_NOT_VALID": "Реч није у речнику: ",
+    "WORD_NOT_VALID": "Реч није дозвољена: ",
     "TILE_NOT_ON_RACK": "Та плочица није на твом сталку.",
     "EXCHANGE_COUNT": "Замена мења 1 до 7 плочица.",
     "EXCHANGE_BAG_LOW": "Замена је могућа само док у кеси има бар 7 плочица.",
@@ -204,7 +156,7 @@ def friendly_error_message(err):
         if "(review)" in (err.detail or ""):
             return (f"Реч „{word}” је означена за ревизију и тренутно се не признаје."
                     if word else "Реч је означена за ревизију и тренутно се не признаје.")
-        return f"Реч „{word}” није у речнику." if word else "Реч није у речнику."
+        return f"Реч „{word}” није дозвољена." if word else "Реч није дозвољена."
     return FRIENDLY.get(err.code, "Потез није дозвољен.")
 
 
@@ -278,8 +230,6 @@ def scaled_bag(target):
 
 def normalize_lexicon_mode(mode):
     mode = LEGACY_LEXICON_ALIASES.get(mode, mode)
-    if mode in LEXICONS and LEXICONS[mode].get("available", True):
-        return mode
     return DEFAULT_LEXICON_MODE
 
 
@@ -294,12 +244,7 @@ def word_status_for_mode(mode):
     mode = normalize_lexicon_mode(mode)
     cache_key = mode
     if cache_key not in WORD_STATUS_CACHE:
-        if mode == "pravi":
-            WORD_STATUS_CACHE[cache_key] = SqliteWordStatus(PRAVI_RECNIK_DB)
-        elif mode == "standard":
-            WORD_STATUS_CACHE[cache_key] = SqliteWordStatus(LOCAL_REFERENCE_LEXICON_DB)
-        else:
-            WORD_STATUS_CACHE[cache_key] = SqliteWordStatus()
+        WORD_STATUS_CACHE[cache_key] = SqliteWordStatus()
     return WORD_STATUS_CACHE[cache_key]
 
 
@@ -1231,7 +1176,7 @@ class Handler(BaseHTTPRequestHandler):
             return self._json({"ok": True, "service": "slovoboj"})
         # Статика и frontend history fallback. Све web руте без екстензије
         # добијају SPA shell; само непознате /api руте враћају JSON.
-        frontend_routes = {"/", "/igraj", "/botovi", "/pravila", "/recnici",
+        frontend_routes = {"/", "/igraj", "/botovi", "/pravila",
                            "/partije", "/igra"}
         is_unknown_frontend_route = (
             path not in frontend_routes and
@@ -1349,9 +1294,9 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def warm_ai_caches():
-    """Учитава AI anagram-индекс унапред, у позадини, за сваки доступни речник.
+    """Учитава AI anagram-индекс унапред, у позадини, за активни фонд речи.
 
-    load_sig_words чита цео (gzip) речник и групише облике по анаграм-потпису;
+    load_sig_words чита цео (gzip) фонд и групише облике по анаграм-потпису;
     без овога тај трошак (десетине до стотине ms по режиму, знатно спорије на
     хладном Render диску) пада на први клик „Играј против AI" и делује као да
     се ништа не дешава.

@@ -49,7 +49,7 @@ class TestLandingHub(unittest.TestCase):
 
     def test_setup_keeps_shared_and_mode_specific_controls(self):
         required = {
-            "dlg-new", "profile-name", "name2", "lexicon-choice",
+            "dlg-new", "profile-name", "name2",
             "ai-difficulty-wrap", "online-key-wrap", "btn-start",
             "btn-ai-start", "btn-online-start", "setup-identity",
             "setup-mode-symbol", "setup-benefit-1", "setup-benefit-2",
@@ -76,9 +76,9 @@ class TestLandingHub(unittest.TestCase):
         self.assertIn('application/ld+json', self.html)
 
     def test_public_navigation_and_routes_are_explicit(self):
-        for route in ("/igraj", "/botovi", "/pravila", "/recnici",
-                      "/partije", "/igra"):
+        for route in ("/igraj", "/botovi", "/pravila", "/partije", "/igra"):
             self.assertIn(f'"{route}"', self.app)
+        self.assertNotIn('"/recnici"', self.app)
         self.assertIn('id="content-screen"', self.html)
         self.assertIn('id="btn-mobile-menu"', self.html)
         self.assertIn("function navigateRoute", self.app)
@@ -97,12 +97,13 @@ class TestLandingHub(unittest.TestCase):
                       self.production_style)
         self.assertIn(".content-screen", self.production_style)
 
-    def test_header_explains_available_lexicons(self):
-        required = {"lexicon-badge", "lexicon-badge-text", "lexicon-popover",
-                    "lexicon-popover-close", "lexicon-overview-list"}
-        self.assertTrue(required <= set(self.parser.ids))
-        self.assertIn("Који речник да изаберем?", self.html)
-        self.assertIn("За озбиљну игру:", self.html)
+    def test_dictionary_choice_ui_is_removed(self):
+        removed = {"lexicon-badge", "lexicon-badge-text", "lexicon-popover",
+                   "lexicon-popover-close", "lexicon-overview-list",
+                   "lexicon-choice"}
+        self.assertTrue(removed.isdisjoint(set(self.parser.ids)))
+        self.assertNotIn("Који речник да изаберем?", self.html)
+        self.assertNotIn("/recnici", self.html)
 
     def test_hub_has_mobile_layout(self):
         self.assertIn(".hub-hero", self.style)
@@ -135,8 +136,8 @@ class TestLandingHub(unittest.TestCase):
     def test_landing_actions_follow_primary_to_secondary_hierarchy(self):
         self.assertNotIn("СРПСКА ИГРА РЕЧИ · 100% ЋИРИЛИЦА", self.html)
         nav = self.html.split('<nav id="site-nav"', 1)[1].split("</nav>", 1)[0]
-        self.assertIn('data-route="/recnici"', nav)
-        self.assertIn('href="/recnici"', nav)
+        self.assertNotIn('data-route="/recnici"', nav)
+        self.assertNotIn('href="/recnici"', nav)
         self.assertLess(nav.index('data-route="/botovi"'),
                         nav.index('data-route="/pravila"'))
         self.assertLess(nav.index('data-route="/pravila"'),
@@ -149,14 +150,14 @@ class TestLandingHub(unittest.TestCase):
                         self.html.index('id="btn-hub-profile"'))
         self.assertIn('class="section-action"', self.html)
 
-    def test_hub_uses_orbiting_tiles_and_full_lexicon_showcase(self):
+    def test_hub_uses_orbiting_tiles_without_dictionary_showcase(self):
         self.assertIn('class="hero-orbit-system"', self.html)
         self.assertGreaterEqual(self.html.count('class="space-orbit'), 10)
         self.assertNotIn('class="hero-game-preview"', self.html)
         self.assertNotIn('class="mini-board"', self.html)
-        self.assertIn('class="lexicon-landing-grid"', self.html)
-        for mode in ("Прави", "standard", "strict", "beta"):
-            self.assertIn(mode, self.html)
+        self.assertNotIn('class="lexicon-landing-grid"', self.html)
+        for mode in ("standard", "strict", "Шири фонд за playtest"):
+            self.assertNotIn(mode, self.html)
         self.assertIn('class="hub-footer"', self.html)
 
     def test_orbit_scene_is_animated_and_respects_reduced_motion(self):

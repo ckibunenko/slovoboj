@@ -80,26 +80,7 @@ const ACTION_ICON_SVG = {
   pass: '<svg viewBox="0 0 24 24"><path d="M5 6v4a4 4 0 0 0 4 4h10"/><path d="M15 10l4 4-4 4"/></svg>',
 };
 
-const LEXICON_GUIDE = {
-  pravi: {
-    use: "Најшири локални фонд",
-    choice: "Речнички фонд из РМС на овом уређају; за широку кућну игру.",
-  },
-  standard: {
-    use: "За свакодневну игру",
-    choice: "Уравнотежен и конзервативан избор без имена и топонима.",
-  },
-  strict: {
-    use: "Препоручено за такмичење",
-    choice: "Само очишћене и потврђене речи; без beta и review облика.",
-  },
-  beta: {
-    use: "За тестирање речника",
-    choice: "Шири тестни фонд са нерешеним облицима; није за озбиљан меч.",
-  },
-};
-
-const PUBLIC_ROUTES = new Set(["/", "/igraj", "/botovi", "/pravila", "/recnici", "/partije", "/igra"]);
+const PUBLIC_ROUTES = new Set(["/", "/igraj", "/botovi", "/pravila", "/partije", "/igra"]);
 const BOT_ASSETS = {
   easy: {slug: "baka-mara", playName: "Баке Маре", tagline: "Топла и стрпљива", style: "Кратке, познате речи", alt: "Бака Мара, опуштени AI противник"},
   normal: {slug: "luka", playName: "Луке", tagline: "Радознао и уравнотежен", style: "Прилагодљива игра", alt: "Лука, уравнотежени AI противник"},
@@ -127,9 +108,8 @@ function renderBotCards(target, detailed = false) {
 
 function contentMarkup(route) {
   const masthead = (eyebrow, title, lead, meta = "") => `<header class="page-masthead"><span class="page-eyebrow">${eyebrow}</span><h1>${title}</h1><p>${lead}</p>${meta ? `<div class="page-meta">${meta}</div>` : ""}</header>`;
-  if (route === "/pravila") return `<div class="product-page rules-page">${masthead("КАКО СЕ ИГРА", "Од слова до победе.", "Све што ти треба за прву партију — без ситних слова и дугог правилника.", "<span>2–4 играча</span><span>7 плочица</span><span>15 × 15 поља</span>")}<section class="rules-section"><div class="page-section-heading"><span>БРЗИ ПОЧЕТАК</span><h2>Три корака до прве речи</h2></div><div class="rules-steps"><article><b>01</b><div><h3>Постави реч</h3><p>Прва реч мора прећи преко звездице. Наредне речи се укрштају или настављају постојеће.</p></div></article><article><b>02</b><div><h3>Сабери поене</h3><p>Сабери вредности слова, па примени премије поља. Премија важи само када је први пут покријеш.</p></div></article><article><b>03</b><div><h3>Допуни сталак</h3><p>После потеза узимаш плочице до укупно седам. Игра се наставља у смеру казаљке на сату.</p></div></article></div></section><section class="score-guide"><div class="score-copy"><span class="page-section-label">ПРЕМИЈУМ ПОЉА</span><h2>Боја мења резултат.</h2><p>Премије за слово примени пре премије за целу реч. Ако једним потезом направиш више речи, бодује се свака.</p><strong>Свих 7 плочица у једном потезу: +50 поена.</strong></div><div class="score-tiles" aria-label="Врсте премијум поља"><span class="score-tile letter-two">2×<small>слово</small></span><span class="score-tile letter-three">3×<small>слово</small></span><span class="score-tile word-two">2×<small>реч</small></span><span class="score-tile word-three">3×<small>реч</small></span><span class="score-tile start-star">★<small>старт</small></span></div></section><section class="move-guide"><div class="page-section-heading"><span>НА СВОМ ПОТЕЗУ</span><h2>Изабери једну акцију</h2></div><div class="move-grid"><article><i>→</i><h3>Одиграј реч</h3><p>Постави једну или више плочица у истом реду или колони.</p></article><article><i>↻</i><h3>Замени плочице</h3><p>Врати изабране плочице у кесу и узми нове. Потез се завршава.</p></article><article><i>—</i><h3>Прескочи</h3><p>Предај потез без поена. Шест узастопних потеза без поена завршава партију.</p></article></div></section><section class="rules-details"><div class="page-section-heading"><span>ВАЖНИ ДЕТАЉИ</span><h2>Када ти затреба прецизно правило</h2></div><div class="rules-accordion"><details open><summary>Која реч је важећа?</summary><p>Важи реч коју прихвата речник изабран пре партије. Имена, топоними, скраћенице и облици ван тог фонда се одбијају.</p></details><details><summary>Како ради бланко плочица?</summary><p>Бланко може представљати било које слово, али сама плочица вреди 0 поена. Изабрано слово остаје исто до краја партије.</p></details><details><summary>Када се партија завршава?</summary><p>Партија се завршава када се кеса испразни и играч потроши све плочице, или после шест узастопних потеза без поена.</p></details><details><summary>Како се рачуна завршни резултат?</summary><p>Неодигране плочице се одузимају од резултата играча. Ако је неко испразнио сталак, добија и збир вредности преосталих плочица противника.</p></details></div></section><section class="page-cta"><div><span>СПРЕМАН ЗА ТАБЛУ?</span><h2>Најбрже се учи играјући.</h2></div><button class="content-primary" type="button" data-route="/igraj">Изабери начин игре →</button></section></div>`;
+  if (route === "/pravila") return `<div class="product-page rules-page">${masthead("КАКО СЕ ИГРА", "Од слова до победе.", "Све што ти треба за прву партију — без ситних слова и дугог правилника.", "<span>2–4 играча</span><span>7 плочица</span><span>15 × 15 поља</span>")}<section class="rules-section"><div class="page-section-heading"><span>БРЗИ ПОЧЕТАК</span><h2>Три корака до прве речи</h2></div><div class="rules-steps"><article><b>01</b><div><h3>Постави реч</h3><p>Прва реч мора прећи преко звездице. Наредне речи се укрштају или настављају постојеће.</p></div></article><article><b>02</b><div><h3>Сабери поене</h3><p>Сабери вредности слова, па примени премије поља. Премија важи само када је први пут покријеш.</p></div></article><article><b>03</b><div><h3>Допуни сталак</h3><p>После потеза узимаш плочице до укупно седам. Игра се наставља у смеру казаљке на сату.</p></div></article></div></section><section class="score-guide"><div class="score-copy"><span class="page-section-label">ПРЕМИЈУМ ПОЉА</span><h2>Боја мења резултат.</h2><p>Премије за слово примени пре премије за целу реч. Ако једним потезом направиш више речи, бодује се свака.</p><strong>Свих 7 плочица у једном потезу: +50 поена.</strong></div><div class="score-tiles" aria-label="Врсте премијум поља"><span class="score-tile letter-two">2×<small>слово</small></span><span class="score-tile letter-three">3×<small>слово</small></span><span class="score-tile word-two">2×<small>реч</small></span><span class="score-tile word-three">3×<small>реч</small></span><span class="score-tile start-star">★<small>старт</small></span></div></section><section class="move-guide"><div class="page-section-heading"><span>НА СВОМ ПОТЕЗУ</span><h2>Изабери једну акцију</h2></div><div class="move-grid"><article><i>→</i><h3>Одиграј реч</h3><p>Постави једну или више плочица у истом реду или колони.</p></article><article><i>↻</i><h3>Замени плочице</h3><p>Врати изабране плочице у кесу и узми нове. Потез се завршава.</p></article><article><i>—</i><h3>Прескочи</h3><p>Предај потез без поена. Шест узастопних потеза без поена завршава партију.</p></article></div></section><section class="rules-details"><div class="page-section-heading"><span>ВАЖНИ ДЕТАЉИ</span><h2>Када ти затреба прецизно правило</h2></div><div class="rules-accordion"><details open><summary>Која реч је важећа?</summary><p>Важи реч дозвољена правилима игре. Имена, топоними, скраћенице и недозвољени облици се одбијају.</p></details><details><summary>Како ради бланко плочица?</summary><p>Бланко може представљати било које слово, али сама плочица вреди 0 поена. Изабрано слово остаје исто до краја партије.</p></details><details><summary>Када се партија завршава?</summary><p>Партија се завршава када се кеса испразни и играч потроши све плочице, или после шест узастопних потеза без поена.</p></details><details><summary>Како се рачуна завршни резултат?</summary><p>Неодигране плочице се одузимају од резултата играча. Ако је неко испразнио сталак, добија и збир вредности преосталих плочица противника.</p></details></div></section><section class="page-cta"><div><span>СПРЕМАН ЗА ТАБЛУ?</span><h2>Најбрже се учи играјући.</h2></div><button class="content-primary" type="button" data-route="/igraj">Изабери начин игре →</button></section></div>`;
   if (route === "/botovi") return `<div class="product-page bots-page">${masthead("AI ПРОТИВНИЦИ", "Четири стила. Твој темпо.", "Изабери личност и начин размишљања, не само ниво тежине.", "<span>4 противника</span><span>Од почетника до експерта</span>")}<div class="bot-principles"><span><b>ЛАКО</b> за прву партију</span><span><b>СРЕДЊЕ</b> за уравнотежен меч</span><span><b>ТЕШКО+</b> за тактички изазов</span></div><div id="content-bot-grid" class="bot-grid bot-grid-detailed"></div><section class="page-cta"><div><span>НЕ МОЖЕШ ДА ОДЛУЧИШ?</span><h2>Лука је најбољи почетак.</h2></div><button class="content-primary" type="button" data-route="/igraj?rezim=ai&bot=normal">Играј против Луке →</button></section></div>`;
-  if (route === "/recnici") return `<div class="product-page lexicons-page">${masthead("РЕЧНИЦИ СЛОВОБОЈА", "Знај по којим речима играш.", "Пре сваке партије бираш фонд речи. Избор је видљив свим играчима и остаје исти до краја меча.", "<span>4 режима</span><span>Ћирилица</span><span>Без скривених правила</span>")}<section class="lexicon-explainer"><span class="page-section-label">КАКО ДА ИЗАБЕРЕШ</span><div><article><b>За кућу</b><p>Шири фонд прихвата више облика и доноси опуштенију игру.</p></article><article><b>За сваки дан</b><p>Standard даје добар баланс познатих речи и чистих правила.</p></article><article><b>За такмичење</b><p>Strict користи најужи, очишћен и проверен фонд.</p></article></div></section><div id="content-lexicons" class="lexicon-page-grid"></div><section class="lexicon-callout"><div><span>НАША ПРЕПОРУКА</span><h2>Strict за меч без расправе.</h2><p>Најчистији избор када су резултат и доследност важнији од ширине фонда.</p></div><button class="content-primary" type="button" data-route="/igraj">Покрени партију →</button></section></div>`;
   if (route === "/partije") return `<div class="product-page games-page">${masthead("МОЈЕ ПАРТИЈЕ", "Твој простор за игру.", "Настави активан меч, прегледај историју или упореди личне рекорде — без налога и пријаве.", "<span>Локални профил</span><span>Подаци остају на уређају</span>")}<section class="embedded-profile"><div class="embedded-profile-head"><label><span>МОЈ НАДИМАК</span><input id="content-profile-name" maxlength="20"></label><button class="content-primary" type="button" data-route="/igraj">Нова партија →</button></div><div class="profile-tabs embedded-profile-tabs" role="tablist" aria-label="Моје партије"><button type="button" role="tab" aria-selected="true" class="active" data-profile-page-tab="active">Активне</button><button type="button" role="tab" aria-selected="false" data-profile-page-tab="history">Историја</button><button type="button" role="tab" aria-selected="false" data-profile-page-tab="records">Рекорди</button></div><div id="content-profile-content" class="profile-content embedded-profile-content" aria-live="polite"></div></section></div>`;
   return `<div class="product-page not-found-page">${masthead("ГРЕШКА 404", "Овде нема плочица.", "Страница коју тражиш не постоји или је премештена.")}<section class="page-cta"><div><span>НАЗАД У ИГРУ</span><h2>Почетна је један потез далеко.</h2></div><button class="content-primary" type="button" data-route="/">На почетну →</button></section></div>`;
 }
@@ -143,10 +123,6 @@ function showContentPage(route) {
   $("content-screen").hidden = false;
   $("content-page").innerHTML = contentMarkup(route);
   if (route === "/botovi") renderBotCards($("content-bot-grid"), true);
-  if (route === "/recnici") {
-    const target = $("content-lexicons");
-    target.innerHTML = Object.entries(CONFIG.lexicons).map(([key, info]) => `<article class="lexicon-page-card ${key === "strict" ? "recommended" : ""}"><span>${key === "beta" ? "β" : key.slice(0, 1).toUpperCase()}</span><div><small>${LEXICON_GUIDE[key]?.use || "Режим речника"}</small><h2>${info.label || key}</h2><p>${info.description || LEXICON_GUIDE[key]?.choice || ""}</p></div></article>`).join("");
-  }
   if (route === "/partije") {
     $("content-profile-name").value = getPlayerName();
     $("content-profile-name").addEventListener("change", (event) => setPlayerName(event.target.value));
@@ -295,50 +271,6 @@ function toast(msg, isErr = true) {
   t.hidden = false;
   clearTimeout(t._timer);
   t._timer = setTimeout(() => { t.hidden = true; }, 3200);
-}
-
-/* ------------------------------------------------- пријава речи */
-function wordFromNotValidDetail(detail) {
-  const word = String(detail || "").split(" ")[0].trim();
-  return /^[А-ЯЂЈЉЊЋЏ]{2,15}$/.test(word) ? word : "";
-}
-
-async function reportWord(word, kind) {
-  if (!word) return;
-  try {
-    const res = await api("/api/report-word", {
-      word, kind,
-      lexiconMode: (STATE && STATE.lexiconMode) || "",
-      gameId: IS_ONLINE ? ONLINE_GAME : "",
-      playerName: getPlayerName(),
-    });
-    if (res.ok) toast(`Пријава за реч „${word}” је забележена. Хвала!`, false);
-    else toast("Пријава није успела.");
-  } catch {
-    toast("Пријава није успела.");
-  }
-}
-
-function makeReportButton(word, kind, label) {
-  const btn = document.createElement("button");
-  btn.type = "button";
-  btn.className = "report-word";
-  btn.textContent = label;
-  btn.title = kind === "wrongly_rejected"
-    ? `Пријави да реч „${word}” треба да буде у речнику`
-    : `Пријави да реч „${word}” не треба да буде у речнику`;
-  btn.addEventListener("click", () => {
-    btn.disabled = true;
-    reportWord(word, kind);
-  });
-  return btn;
-}
-
-function offerWordReport(box, res) {
-  if (!res || res.code !== "WORD_NOT_VALID") return;
-  const word = wordFromNotValidDetail(res.detail);
-  if (!word) return;
-  box.appendChild(makeReportButton(word, "wrongly_rejected", "Пријави реч"));
 }
 
 function leaveOnlineUrlForLocalGame() {
@@ -527,109 +459,9 @@ function hideActionTooltip() {
 
 function premiumOf(r, c) { return CONFIG.premiums[`${r},${c}`] || null; }
 
-function selectedLexiconMode() {
-  const checked = document.querySelector('input[name="lexicon-mode"]:checked');
-  return checked ? checked.value : (CONFIG.defaultLexiconMode || "strict");
-}
-
 function selectedAiDifficulty() {
   const checked = document.querySelector('input[name="ai-difficulty"]:checked');
   return checked ? checked.value : (CONFIG.defaultAiDifficulty || "normal");
-}
-
-function formatWordCount(count) {
-  return Number.isInteger(count) ? `${count.toLocaleString("sr-RS")} речи` : "";
-}
-
-function lexiconDescriptionText(info) {
-  if (!info) return "";
-  const base = info.short || info.description || "";
-  const count = info.wordCountLabel || formatWordCount(info.wordCount);
-  return count ? `${base} · ${count}` : base;
-}
-
-function lexiconChoiceText(mode, info) {
-  const guide = LEXICON_GUIDE[mode];
-  const base = guide ? guide.choice : (info.short || info.description || "");
-  const count = info.wordCountLabel || formatWordCount(info.wordCount);
-  return count ? `${base} · ${count}` : base;
-}
-
-function renderLexiconOverview() {
-  const list = $("lexicon-overview-list");
-  if (!list || !CONFIG.lexicons) return;
-  list.innerHTML = "";
-  Object.entries(CONFIG.lexicons).forEach(([mode, info]) => {
-    const article = document.createElement("article");
-    const head = document.createElement("div");
-    const name = document.createElement("b");
-    const use = document.createElement("span");
-    const description = document.createElement("p");
-    const meta = document.createElement("small");
-    const unavailable = info.available === false;
-    article.className = `lexicon-overview-item lexicon-${mode}` + (unavailable ? " unavailable" : "");
-    article.dataset.lexiconMode = mode;
-    name.textContent = info.label || mode;
-    use.textContent = unavailable ? "Није доступан на овом уређају" : (LEXICON_GUIDE[mode]?.use || info.short || "");
-    description.textContent = info.description || LEXICON_GUIDE[mode]?.choice || "";
-    meta.textContent = info.wordCountLabel || formatWordCount(info.wordCount) || "Број речи није доступан";
-    head.append(name, use);
-    article.append(head, description, meta);
-    list.appendChild(article);
-  });
-}
-
-function setLexiconPopover(open) {
-  const popover = $("lexicon-popover");
-  const trigger = $("lexicon-badge");
-  popover.hidden = !open;
-  trigger.setAttribute("aria-expanded", open ? "true" : "false");
-  if (open) requestAnimationFrame(() => $("lexicon-popover-close").focus({preventScroll: true}));
-}
-
-function renderLexiconChoices() {
-  const fieldset = $("lexicon-choice");
-  if (!fieldset || !CONFIG.lexicons) return;
-  const legend = fieldset.querySelector("legend");
-  fieldset.innerHTML = "";
-  if (legend) fieldset.appendChild(legend);
-  Object.entries(CONFIG.lexicons).forEach(([mode, info]) => {
-    const label = document.createElement("label");
-    const input = document.createElement("input");
-    const text = document.createElement("span");
-    const title = document.createElement("b");
-    const description = document.createElement("small");
-    input.type = "radio";
-    input.name = "lexicon-mode";
-    input.value = mode;
-    title.textContent = info.label || mode;
-    description.textContent = lexiconChoiceText(mode, info);
-    text.append(title, description);
-    label.append(input, text);
-    fieldset.appendChild(label);
-  });
-}
-
-function syncLexiconChoices() {
-  renderLexiconChoices();
-  const defaultMode = CONFIG.defaultLexiconMode || "strict";
-  let defaultInput = null;
-  document.querySelectorAll('input[name="lexicon-mode"]').forEach((input) => {
-    const info = CONFIG.lexicons && CONFIG.lexicons[input.value];
-    const label = input.closest("label");
-    const unavailable = Boolean(info && info.available === false);
-    input.disabled = unavailable;
-    if (label) {
-      label.classList.toggle("disabled", unavailable);
-      label.title = unavailable ? "Локални речник није генерисан на овом уређају." : "";
-      const small = label.querySelector("small");
-      if (small) {
-        small.textContent = lexiconChoiceText(input.value, info);
-      }
-    }
-    if (input.value === defaultMode && !unavailable) defaultInput = input;
-  });
-  if (defaultInput) defaultInput.checked = true;
 }
 
 function beginAction(name) {
@@ -752,26 +584,6 @@ async function toggleFullscreen() {
   }
 }
 
-function syncLexiconBadge() {
-  const badge = $("lexicon-badge");
-  const badgeText = $("lexicon-badge-text");
-  const inGame = APP_VIEW === "game" && STATE && STATE.active;
-  const lexicon = STATE && STATE.active
-    ? {
-        badge: STATE.lexiconBadge || `речник: ${STATE.lexicon || STATE.lexiconMode}`,
-        description: STATE.lexiconDescription || "",
-        beta: STATE.lexiconBeta,
-      }
-    : (CONFIG.lexicons[CONFIG.defaultLexiconMode || "strict"] || CONFIG.lexicons.strict);
-  badgeText.textContent = inGame ? (lexicon.badge || `речник: ${lexicon.label}`) : "Речници";
-  badge.title = lexicon.description || "";
-  badge.className = "badge lexicon-trigger" + (inGame ? (lexicon.beta ? " beta" : " strict") : " overview");
-  const activeMode = inGame ? STATE.lexiconMode : null;
-  document.querySelectorAll("[data-lexicon-mode]").forEach((item) => {
-    item.classList.toggle("active", item.dataset.lexiconMode === activeMode);
-  });
-}
-
 function canCloseNewDialog() {
   return true;
 }
@@ -785,10 +597,8 @@ function syncNewDialogCloseControls() {
 
 function syncViewChrome() {
   const inGame = APP_VIEW === "game";
-  $("lexicon-badge").hidden = false;
   $("btn-new").hidden = IS_ONLINE;
   $("btn-delete-game").hidden = !(inGame && IS_ONLINE);
-  syncLexiconBadge();
   syncFullscreenButton();
 }
 
@@ -888,11 +698,10 @@ function configureSetupMode(mode) {
 
 function setupSelectionSummary() {
   const preset = document.querySelector('input[name="preset"]:checked')?.closest("label")?.querySelector("b")?.textContent || "Класик";
-  const lexicon = document.querySelector('input[name="lexicon-mode"]:checked')?.value || "standard";
   const opponent = SETUP_MODE === "ai"
     ? document.querySelector('input[name="ai-difficulty"]:checked')?.closest("label")?.querySelector("b")?.textContent || "AI противник"
     : (SETUP_MODE === "online" ? "Online са пријатељем" : "Двоје на истом уређају");
-  return `${opponent} · ${preset} · речник ${lexicon}`;
+  return `${opponent} · ${preset}`;
 }
 
 function syncSetupStep(step = SETUP_STEP) {
@@ -1383,13 +1192,9 @@ function renderSide() {
   const modeLabel = IS_ONLINE ? "Online" : STATE.mode === "ai"
     ? `Против AI · ${escapeHtml(aiLabel)}`
     : "На истом уређају";
-  const lexiconInfo = CONFIG && CONFIG.lexicons && CONFIG.lexicons[STATE.lexiconMode];
-  const lexiconDesc = lexiconDescriptionText(lexiconInfo);
   $("game-info").innerHTML =
     `<h3>Партија</h3><div class="game-preset">${escapeHtml(STATE.presetLabel)}</div>` +
-    `<div class="game-mode">${modeLabel}</div>` +
-    `<div class="game-lexicon">Речник: <strong>${escapeHtml(STATE.lexicon || "")}</strong>` +
-    (lexiconDesc ? `<small>${escapeHtml(lexiconDesc)}</small>` : "") + `</div>`;
+    `<div class="game-mode">${modeLabel}</div>`;
   $("bag-info").innerHTML =
     `<h3>Кеса</h3><div class="bag-count"><span class="bag-icon" aria-hidden="true"><span></span></span>` +
     `<div class="bag-copy"><span class="bag-number">${STATE.bagCount}</span>` +
@@ -1410,12 +1215,6 @@ function renderSide() {
     lm.innerHTML = `<h3>Последњи потез</h3>${escapeHtml(STATE.lastMove.player)}: ` +
       STATE.lastMove.words.map((w) => `${w.word} (${w.score})`).join(", ") +
       ` — <b>${STATE.lastMove.score}</b>${STATE.lastMove.bingo ? " · БИНГО +50!" : ""}`;
-    const flags = document.createElement("div");
-    flags.className = "report-flags";
-    STATE.lastMove.words.forEach((w) => {
-      flags.appendChild(makeReportButton(w.word, "wrongly_accepted", `⚑ ${w.word}`));
-    });
-    lm.appendChild(flags);
   } else lm.hidden = true;
   const hist = $("history");
   hist.innerHTML = "";
@@ -1478,7 +1277,6 @@ function renderControls() {
 
 function renderAll() {
   renderBoard(); renderRack(); renderSide(); renderControls();
-  syncLexiconBadge();
   renderTurnNotice();
 }
 
@@ -1604,7 +1402,6 @@ function refreshPreview() {
     } else {
       previewValid = false;
       setPreviewMessage(box, "err", "Није дозвољено", res.message, "!");
-      offerWordReport(box, res);
     }
     renderControls();
   }, 220);
@@ -1798,9 +1595,8 @@ async function newGame() {
   if (!beginStartBusy()) return;
   try {
     const preset = document.querySelector('input[name="preset"]:checked').value;
-    const lexiconMode = selectedLexiconMode();
     const names = [setPlayerName($("profile-name").value || $("name1").value), $("name2").value];
-    const res = await api("/api/new-game", {preset, playerNames: names, lexiconMode});
+    const res = await api("/api/new-game", {preset, playerNames: names});
     if (!res.ok) { toast(res.message); return; }
     APP_VIEW = "game";
     closeNewDialog(true);
@@ -1818,12 +1614,11 @@ async function newAiGame() {
   if (!beginStartBusy()) return;
   try {
     const preset = document.querySelector('input[name="preset"]:checked').value;
-    const lexiconMode = selectedLexiconMode();
     const aiDifficulty = selectedAiDifficulty();
     const botName = CONFIG.aiDifficulties?.[aiDifficulty]?.name || "AI";
     const names = [setPlayerName($("profile-name").value || $("name1").value), botName];
     const res = await api("/api/new-game", {
-      preset, playerNames: names, vsAi: true, lexiconMode, aiDifficulty,
+      preset, playerNames: names, vsAi: true, aiDifficulty,
     });
     if (!res.ok) { toast(res.message); return; }
     APP_VIEW = "game";
@@ -1842,14 +1637,13 @@ async function newOnlineGame() {
   if (!beginStartBusy()) return;
   try {
     const preset = document.querySelector('input[name="preset"]:checked').value;
-    const lexiconMode = selectedLexiconMode();
     const myName = setPlayerName($("profile-name").value || $("name1").value);
     const names = [myName, $("name2").value];
     const createKey = $("online-key") ? $("online-key").value : "";
     const res = await fetch("/api/online/new-game", {
       method: "POST", headers: {"Content-Type": "application/json"},
       body: JSON.stringify({
-        preset, playerNames: names, createKey, lexiconMode,
+        preset, playerNames: names, createKey,
         playerIds: [getPlayerId(), ""],
         displayNames: [myName, names[1]],
       }),
@@ -2123,11 +1917,8 @@ async function init() {
   CONFIG = await api("/api/config");
   const initialName = getPlayerName();
   setPlayerName(initialName);
-  syncLexiconChoices();
-  renderLexiconOverview();
   syncAiDifficultyChoices();
   buildBoard();
-  syncLexiconBadge();
   $("online-key-wrap").hidden = true;
   $("btn-online-admin").hidden = true;
   syncSoundButton();
@@ -2148,18 +1939,6 @@ async function init() {
   $("btn-deleted-home").addEventListener("click", () => {
     $("dlg-deleted").hidden = true;
     showStartScreen();
-  });
-  $("lexicon-badge").addEventListener("click", () => {
-    setLexiconPopover($("lexicon-popover").hidden);
-  });
-  $("lexicon-popover-close").addEventListener("click", () => {
-    setLexiconPopover(false);
-    $("lexicon-badge").focus();
-  });
-  document.addEventListener("click", (event) => {
-    if (!$("lexicon-popover").hidden && !event.target.closest(".lexicon-menu")) {
-      setLexiconPopover(false);
-    }
   });
   $("btn-rules").addEventListener("click", () => APP_VIEW === "game" ? openRules() : navigateRoute("/pravila"));
   $("btn-profile").addEventListener("click", () => APP_VIEW === "game" ? openProfileDialog("active") : navigateRoute("/partije"));
@@ -2200,10 +1979,7 @@ async function init() {
   });
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Escape") return;
-    if (!$("lexicon-popover").hidden) {
-      setLexiconPopover(false);
-      $("lexicon-badge").focus();
-    } else if (!$("dlg-new").hidden) {
+    if (!$("dlg-new").hidden) {
       closeNewDialog();
     }
   });

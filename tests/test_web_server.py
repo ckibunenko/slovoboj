@@ -114,14 +114,9 @@ class TestWebServer(unittest.TestCase):
         self.assertEqual(res["premiums"]["0,0"], "TW")
         self.assertIn("klasik", res["presets"])
         self.assertEqual(res["defaultLexiconMode"], web_server.DEFAULT_LEXICON_MODE)
-        self.assertEqual(next(iter(res["lexicons"])), "pravi")
-        self.assertIn("pravi", res["lexicons"])
-        self.assertIn("standard", res["lexicons"])
-        self.assertIn("strict", res["lexicons"])
-        self.assertIn("beta", res["lexicons"])
-        self.assertEqual(res["lexicons"]["pravi"]["label"], "Прави речник")
-        self.assertEqual(res["lexicons"]["standard"]["label"], "standard")
-        self.assertTrue(res["lexicons"]["beta"]["beta"])
+        self.assertEqual(res["defaultLexiconMode"], "strict")
+        self.assertEqual(list(res["lexicons"].keys()), ["strict"])
+        self.assertEqual(res["lexicons"]["strict"]["label"], "strict")
         self.assertFalse(res["lexicons"]["strict"]["beta"])
         self.assertEqual(res["defaultAiDifficulty"], "normal")
         self.assertEqual(res["aiDifficulties"]["easy"]["label"], "Лак")
@@ -132,16 +127,8 @@ class TestWebServer(unittest.TestCase):
             for field in ("name", "avatar", "description"):
                 self.assertTrue(res["aiDifficulties"][key][field])
         self.assertEqual(res["aiDifficulties"]["normal"]["name"], "Лука")
-        if web_server.LEXICONS["pravi"]["available"]:
-            self.assertGreater(res["lexicons"]["pravi"]["wordCount"], 0)
-            self.assertTrue(res["lexicons"]["pravi"]["wordCountLabel"].endswith(" речи"))
-        if web_server.LEXICONS["standard"]["available"]:
-            self.assertGreater(res["lexicons"]["standard"]["wordCount"], 0)
-            self.assertTrue(res["lexicons"]["standard"]["wordCountLabel"].endswith(" речи"))
         self.assertEqual(res["lexicons"]["strict"]["wordCount"],
                          web_server.STRICT_WORD_COUNT)
-        self.assertEqual(res["lexicons"]["beta"]["wordCount"],
-                         web_server.BETA_WORD_COUNT)
 
     def test_unknown_frontend_route_returns_spa_404_shell(self):
         body, status, content_type = raw_call("/nepostojeca-stranica")
@@ -163,12 +150,10 @@ class TestWebServer(unittest.TestCase):
         self.assertEqual(st["bagCount"], 102 - 14)
         self.assertEqual(st["currentIndex"], 0)
         self.assertFalse(st["over"])
-        self.assertEqual(st["lexiconMode"], web_server.DEFAULT_LEXICON_MODE)
-        if web_server.DEFAULT_LEXICON_MODE == "beta":
-            self.assertIn("BETA", st["lexiconBadge"])
-        else:
-            self.assertIn(st["lexicon"], ("Прави речник", "standard", "strict"))
-            self.assertFalse(st["lexiconBeta"])
+        self.assertEqual(st["lexiconMode"], "strict")
+        self.assertEqual(st["engineLexiconMode"], "competition")
+        self.assertEqual(st["lexicon"], "strict")
+        self.assertFalse(st["lexiconBeta"])
 
     def test_state_history_returns_all_moves_and_play_words(self):
         web_server.HOTSEAT.game.history = [
@@ -197,102 +182,26 @@ class TestWebServer(unittest.TestCase):
         self.assertEqual(status, 400)
         self.assertEqual(res["code"], "WORD_NOT_VALID")
 
-    def test_can_start_standard_lexicon_game_when_available(self):
-        if not web_server.LEXICONS["standard"]["available"]:
-            self.skipTest("local standard lexicon is not generated")
-        res, status = call("/api/new-game",
-                           {"preset": "klasik", "playerNames": ["Ана", "Бојан"],
-                            "seed": 42, "lexiconMode": "standard"})
-        self.assertEqual(status, 200)
-        self.assertTrue(res["ok"])
-        st, _ = call("/api/state")
-        self.assertEqual(st["lexiconMode"], "standard")
-        self.assertEqual(st["lexicon"], "standard")
-        self.assertFalse(st["lexiconBeta"])
-        placements = [
-            {"row": 7, "col": 4 + i, "letter": ch}
-            for i, ch in enumerate("МЕЛБУРН")
-        ]
-        res, status = call("/api/preview", {"placements": placements})
-        self.assertEqual(status, 400)
-        self.assertEqual(res["code"], "WORD_NOT_VALID")
-
-    def test_can_start_pravi_recnik_game_when_available(self):
-        if not web_server.LEXICONS["pravi"]["available"]:
-            self.skipTest("local pravi recnik is not generated")
-        res, status = call("/api/new-game",
-                           {"preset": "klasik", "playerNames": ["Ана", "Бојан"],
-                            "seed": 42, "lexiconMode": "pravi"})
-        self.assertEqual(status, 200)
-        self.assertTrue(res["ok"])
-        st, _ = call("/api/state")
-        self.assertEqual(st["lexiconMode"], "pravi")
-        self.assertEqual(st["lexicon"], "Прави речник")
-        self.assertFalse(st["lexiconBeta"])
-        placements = [
-            {"row": 7, "col": 6 + i, "letter": ch}
-            for i, ch in enumerate("ТРН")
-        ]
-        res, status = call("/api/preview", {"placements": placements})
-        self.assertEqual(status, 200)
-        self.assertTrue(res["ok"])
-        placements = [
-            {"row": 7, "col": 5 + i, "letter": ch}
-            for i, ch in enumerate("АДАМ")
-        ]
-        res, status = call("/api/preview", {"placements": placements})
-        self.assertEqual(status, 400)
-        self.assertEqual(res["code"], "WORD_NOT_VALID")
-
-    def test_pravi_recnik_short_words_follow_manual_decisions(self):
-        if not web_server.LEXICONS["pravi"]["available"]:
-            self.skipTest("local pravi recnik is not generated")
-        items = json.loads(
-            (ROOT / "reports" / "short-word-decisions-v1.json").read_text(
-                encoding="utf-8"))["items"]
-        con = sqlite3.connect(f"file:{web_server.PRAVI_RECNIK_DB}?mode=ro", uri=True)
-        try:
-            for item in items:
-                word = to_canonical(item["word"])
-                row = con.execute(
-                    "SELECT status FROM words WHERE word = ?", (word,)).fetchone()
-                if item["decision"] == "keep":
-                    self.assertEqual(row, ("ok",), word)
-                else:
-                    self.assertIsNone(row, word)
-            rows = con.execute(
-                "SELECT word FROM words WHERE length(word) IN (2, 3)").fetchall()
-            self.assertEqual(len(rows), sum(1 for i in items if i["decision"] == "keep"))
-        finally:
-            con.close()
-
-    def test_beta_lexicon_accepts_reviewed_former_beta_word(self):
-        call("/api/new-game",
-             {"preset": "klasik", "playerNames": ["Ана", "Бојан"],
-              "seed": 42, "lexiconMode": "beta"})
-        # ЦИНЦАР је у ручној ревизији преосталих 425 лема потврђен као реч.
-        placements = [
-            {"row": 7, "col": 4 + i, "letter": ch}
-            for i, ch in enumerate("ЦИНЦАР")
-        ]
-        res, status = call("/api/preview", {"placements": placements})
-        self.assertEqual(status, 200)
-        self.assertTrue(res["ok"])
+    def test_non_strict_lexicon_requests_are_forced_to_strict(self):
+        for requested in ("standard", "pravi", "beta", "home", "home_beta", "v1"):
+            res, status = call("/api/new-game",
+                               {"preset": "klasik", "playerNames": ["Ана", "Бојан"],
+                                "seed": 42, "lexiconMode": requested})
+            self.assertEqual(status, 200)
+            self.assertTrue(res["ok"])
+            st, _ = call("/api/state")
+            self.assertEqual(st["lexiconMode"], "strict", requested)
+            self.assertEqual(st["engineLexiconMode"], "competition", requested)
 
     def test_legacy_lexicon_names_are_mapped(self):
-        for legacy, expected in (
-            ("v1", "standard" if web_server.LEXICONS["standard"]["available"]
-             else web_server.DEFAULT_LEXICON_MODE),
-            ("competition", "strict"),
-            ("home", "beta"),
-        ):
+        for legacy in ("v1", "competition", "home", "home_beta", "standard", "beta"):
             res, status = call("/api/new-game",
                                {"preset": "klasik", "playerNames": ["Ана", "Бојан"],
                                 "seed": 42, "lexiconMode": legacy})
             self.assertEqual(status, 200)
             self.assertTrue(res["ok"])
             st, _ = call("/api/state")
-            self.assertEqual(st["lexiconMode"], expected)
+            self.assertEqual(st["lexiconMode"], "strict")
 
     def test_presets_change_bag(self):
         for preset, expected in (("brza", 82 - 14), ("blic", 62 - 14)):
@@ -773,8 +682,7 @@ class TestWebServer(unittest.TestCase):
         self.assertEqual(res.headers["Content-Type"], "text/html; charset=utf-8")
 
     def test_frontend_history_routes_serve_app_shell(self):
-        for path in ("/igraj", "/botovi", "/pravila", "/recnici",
-                     "/partije", "/igra"):
+        for path in ("/igraj", "/botovi", "/pravila", "/partije", "/igra"):
             with urllib.request.urlopen(BASE + path) as res:
                 body = res.read().decode("utf-8")
             self.assertIn('id="content-screen"', body)
