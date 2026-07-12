@@ -10,6 +10,7 @@ INDEX = ROOT / "web" / "index.html"
 APP = ROOT / "web" / "app.js"
 STYLE = ROOT / "web" / "style.css"
 LANDING_STYLE = ROOT / "web" / "landing-v3.css"
+PRODUCTION_STYLE = ROOT / "web" / "production.css"
 
 
 class IdCollector(HTMLParser):
@@ -33,6 +34,7 @@ class TestLandingHub(unittest.TestCase):
         cls.app = APP.read_text(encoding="utf-8")
         cls.style = STYLE.read_text(encoding="utf-8")
         cls.landing_style = LANDING_STYLE.read_text(encoding="utf-8")
+        cls.production_style = PRODUCTION_STYLE.read_text(encoding="utf-8")
         cls.parser = IdCollector()
         cls.parser.feed(cls.html)
 
@@ -51,7 +53,8 @@ class TestLandingHub(unittest.TestCase):
             "ai-difficulty-wrap", "online-key-wrap", "btn-start",
             "btn-ai-start", "btn-online-start", "setup-identity",
             "setup-mode-symbol", "setup-benefit-1", "setup-benefit-2",
-            "setup-benefit-3", "btn-deleted-home",
+            "setup-benefit-3", "btn-deleted-home", "btn-setup-prev",
+            "btn-setup-next", "setup-review", "setup-form-scroll",
         }
         self.assertTrue(required <= set(self.parser.ids))
         self.assertIn('id="dlg-new" class="overlay" hidden', self.html)
@@ -69,6 +72,30 @@ class TestLandingHub(unittest.TestCase):
         self.assertRegex(self.html, r'<meta name="description" content="[^"]+">')
         self.assertIn('property="og:title"', self.html)
         self.assertIn('href="landing-v3.css"', self.html)
+        self.assertIn('rel="canonical"', self.html)
+        self.assertIn('application/ld+json', self.html)
+
+    def test_public_navigation_and_routes_are_explicit(self):
+        for route in ("/igraj", "/botovi", "/pravila", "/recnici",
+                      "/partije", "/igra"):
+            self.assertIn(f'"{route}"', self.app)
+        self.assertIn('id="content-screen"', self.html)
+        self.assertIn('id="btn-mobile-menu"', self.html)
+        self.assertIn("function navigateRoute", self.app)
+        self.assertIn('window.addEventListener("popstate", applyRoute)', self.app)
+
+    def test_bot_identity_uses_project_assets_with_fallback(self):
+        for slug in ("baka-mara", "luka", "vuk", "sofija"):
+            self.assertIn(slug, self.app)
+            self.assertTrue((ROOT / "web" / "assets" / "bots" /
+                             f"{slug}.webp").is_file())
+        self.assertIn("bot-fallback", self.app)
+
+    def test_production_styles_cover_mobile_and_reduced_motion(self):
+        self.assertIn("@media (max-width: 700px)", self.production_style)
+        self.assertIn("@media (prefers-reduced-motion: reduce)",
+                      self.production_style)
+        self.assertIn(".content-screen", self.production_style)
 
     def test_header_explains_available_lexicons(self):
         required = {"lexicon-badge", "lexicon-badge-text", "lexicon-popover",
@@ -105,22 +132,38 @@ class TestLandingHub(unittest.TestCase):
         for step in ("Изабери противника", "Подеси партију", "Освоји таблу"):
             self.assertIn(step, self.html)
 
-    def test_hub_uses_gameplay_preview_and_full_lexicon_showcase(self):
-        self.assertIn('class="hero-game-preview"', self.html)
-        self.assertIn('class="mini-board"', self.html)
-        self.assertIn('class="preview-tactics"', self.html)
-        self.assertIn("РАД · ЛАВ", self.html)
+    def test_landing_actions_follow_primary_to_secondary_hierarchy(self):
+        self.assertNotIn("СРПСКА ИГРА РЕЧИ · 100% ЋИРИЛИЦА", self.html)
+        nav = self.html.split('<nav id="site-nav"', 1)[1].split("</nav>", 1)[0]
+        self.assertIn('data-route="/recnici"', nav)
+        self.assertIn('href="/recnici"', nav)
+        self.assertLess(nav.index('data-route="/botovi"'),
+                        nav.index('data-route="/pravila"'))
+        self.assertLess(nav.index('data-route="/pravila"'),
+                        nav.index('id="btn-profile"'))
+        self.assertLess(nav.index('id="btn-profile"'),
+                        nav.index('id="btn-new"'))
+        self.assertLess(self.html.index('class="hero-play"'),
+                        self.html.index('class="hero-link"'))
+        self.assertLess(self.html.index('id="btn-hub-rules"'),
+                        self.html.index('id="btn-hub-profile"'))
+        self.assertIn('class="section-action"', self.html)
+
+    def test_hub_uses_orbiting_tiles_and_full_lexicon_showcase(self):
+        self.assertIn('class="hero-orbit-system"', self.html)
+        self.assertGreaterEqual(self.html.count('class="space-orbit'), 10)
+        self.assertNotIn('class="hero-game-preview"', self.html)
+        self.assertNotIn('class="mini-board"', self.html)
         self.assertIn('class="lexicon-landing-grid"', self.html)
         for mode in ("Прави", "standard", "strict", "beta"):
             self.assertIn(mode, self.html)
-        self.assertIn('class="hero-atmosphere"', self.html)
         self.assertIn('class="hub-footer"', self.html)
 
-    def test_tactical_preview_is_dense_and_static(self):
-        self.assertGreaterEqual(self.html.count('class="mini-tile'), 11)
-        self.assertNotIn("v3-board-float", self.landing_style)
-        self.assertRegex(self.landing_style, re.compile(
-            r"\.home-hub \.hero-game-preview\s*\{.*?animation:\s*none;",
+    def test_orbit_scene_is_animated_and_respects_reduced_motion(self):
+        self.assertIn("@keyframes space-orbit", self.landing_style)
+        self.assertIn("@keyframes space-counter-orbit", self.landing_style)
+        self.assertRegex(self.production_style, re.compile(
+            r"prefers-reduced-motion.*?\.hero-orbit-system.*?animation:\s*none;",
             re.S,
         ))
 
@@ -133,6 +176,26 @@ class TestLandingHub(unittest.TestCase):
     def test_view_state_is_reflected_on_body(self):
         for view in ("hub", "setup", "game"):
             self.assertIn(f'document.body.dataset.view = "{view}"', self.app)
+
+    def test_mobile_navigation_and_setup_have_explicit_state(self):
+        self.assertIn("function closeMobileMenu()", self.app)
+        self.assertIn('body.menu-open::before', self.production_style)
+        self.assertIn('var(--layer-nav)', self.production_style)
+        self.assertIn("function syncSetupStep", self.app)
+        self.assertIn('data-setup-panel="1"', self.html)
+        self.assertIn('data-setup-panel="2"', self.html)
+        self.assertIn('data-setup-panel="3"', self.html)
+
+    def test_local_active_game_is_rendered_after_route_application(self):
+        self.assertRegex(self.app, re.compile(
+            r"else \{\s*stopTurnAlertLoop\(\);\s*applyRoute\(\);\s*"
+            r"if \(APP_VIEW === \"game\"\) \{\s*renderAll\(\);",
+            re.S,
+        ))
+
+    def test_content_pages_share_global_footer(self):
+        self.assertIn('class="content-footer"', self.html)
+        self.assertIn(".content-footer", self.production_style)
 
 
 if __name__ == "__main__":

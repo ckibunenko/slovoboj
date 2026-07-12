@@ -36,6 +36,7 @@ let profileTab = "active";
 let APP_VIEW = "boot";
 let SETUP_MODE = "ai";
 let SETUP_TRIGGER = null;
+let SETUP_STEP = 1;
 
 const ACTION_INFO = {
   submit: {
@@ -97,6 +98,111 @@ const LEXICON_GUIDE = {
     choice: "Шири тестни фонд са нерешеним облицима; није за озбиљан меч.",
   },
 };
+
+const PUBLIC_ROUTES = new Set(["/", "/igraj", "/botovi", "/pravila", "/recnici", "/partije", "/igra"]);
+const BOT_ASSETS = {
+  easy: {slug: "baka-mara", playName: "Баке Маре", tagline: "Топла и стрпљива", style: "Кратке, познате речи", alt: "Бака Мара, опуштени AI противник"},
+  normal: {slug: "luka", playName: "Луке", tagline: "Радознао и уравнотежен", style: "Прилагодљива игра", alt: "Лука, уравнотежени AI противник"},
+  hard: {slug: "vuk", playName: "Вука", tagline: "Оштар тактичар", style: "Лови премијум поља", alt: "Вук, тактички AI противник"},
+  expert: {slug: "sofija", playName: "Софије", tagline: "Мирна стратегиња", style: "Планира неколико потеза", alt: "Софија, експертски AI противник"},
+};
+
+function botPortrait(key, info, size = "main") {
+  const asset = BOT_ASSETS[key];
+  if (!asset) return `<span class="bot-fallback">${info.avatar || "AI"}</span>`;
+  return `<picture class="bot-portrait bot-portrait-${size}"><source srcset="/assets/bots/${asset.slug}.webp" type="image/webp"><img src="/assets/bots/${asset.slug}.png" alt="${asset.alt}" loading="lazy" width="320" height="320" onerror="this.closest('picture').classList.add('asset-missing')"><span class="bot-fallback" aria-hidden="true">${info.avatar || "AI"}</span></picture>`;
+}
+
+function renderBotCards(target, detailed = false) {
+  if (!target || !CONFIG?.aiDifficulties) return;
+  target.innerHTML = Object.entries(CONFIG.aiDifficulties).map(([key, info]) => {
+    const asset = BOT_ASSETS[key];
+    return `<article class="bot-card bot-${key}">${botPortrait(key, info)}<div><span class="bot-level">${info.label}</span><h3>${info.name}</h3><p>${asset.tagline}</p>${detailed ? `<small>${info.description}</small><strong>${asset.style}</strong>` : ""}<button type="button" data-bot-choice="${key}">Играј против ${asset.playName || info.name} →</button></div></article>`;
+  }).join("");
+  target.querySelectorAll("[data-bot-choice]").forEach((button) => button.addEventListener("click", () => {
+    navigateRoute(`/igraj?rezim=ai&bot=${button.dataset.botChoice}`);
+  }));
+}
+
+function contentMarkup(route) {
+  const masthead = (eyebrow, title, lead, meta = "") => `<header class="page-masthead"><span class="page-eyebrow">${eyebrow}</span><h1>${title}</h1><p>${lead}</p>${meta ? `<div class="page-meta">${meta}</div>` : ""}</header>`;
+  if (route === "/pravila") return `<div class="product-page rules-page">${masthead("КАКО СЕ ИГРА", "Од слова до победе.", "Све што ти треба за прву партију — без ситних слова и дугог правилника.", "<span>2–4 играча</span><span>7 плочица</span><span>15 × 15 поља</span>")}<section class="rules-section"><div class="page-section-heading"><span>БРЗИ ПОЧЕТАК</span><h2>Три корака до прве речи</h2></div><div class="rules-steps"><article><b>01</b><div><h3>Постави реч</h3><p>Прва реч мора прећи преко звездице. Наредне речи се укрштају или настављају постојеће.</p></div></article><article><b>02</b><div><h3>Сабери поене</h3><p>Сабери вредности слова, па примени премије поља. Премија важи само када је први пут покријеш.</p></div></article><article><b>03</b><div><h3>Допуни сталак</h3><p>После потеза узимаш плочице до укупно седам. Игра се наставља у смеру казаљке на сату.</p></div></article></div></section><section class="score-guide"><div class="score-copy"><span class="page-section-label">ПРЕМИЈУМ ПОЉА</span><h2>Боја мења резултат.</h2><p>Премије за слово примени пре премије за целу реч. Ако једним потезом направиш више речи, бодује се свака.</p><strong>Свих 7 плочица у једном потезу: +50 поена.</strong></div><div class="score-tiles" aria-label="Врсте премијум поља"><span class="score-tile letter-two">2×<small>слово</small></span><span class="score-tile letter-three">3×<small>слово</small></span><span class="score-tile word-two">2×<small>реч</small></span><span class="score-tile word-three">3×<small>реч</small></span><span class="score-tile start-star">★<small>старт</small></span></div></section><section class="move-guide"><div class="page-section-heading"><span>НА СВОМ ПОТЕЗУ</span><h2>Изабери једну акцију</h2></div><div class="move-grid"><article><i>→</i><h3>Одиграј реч</h3><p>Постави једну или више плочица у истом реду или колони.</p></article><article><i>↻</i><h3>Замени плочице</h3><p>Врати изабране плочице у кесу и узми нове. Потез се завршава.</p></article><article><i>—</i><h3>Прескочи</h3><p>Предај потез без поена. Шест узастопних потеза без поена завршава партију.</p></article></div></section><section class="rules-details"><div class="page-section-heading"><span>ВАЖНИ ДЕТАЉИ</span><h2>Када ти затреба прецизно правило</h2></div><div class="rules-accordion"><details open><summary>Која реч је важећа?</summary><p>Важи реч коју прихвата речник изабран пре партије. Имена, топоними, скраћенице и облици ван тог фонда се одбијају.</p></details><details><summary>Како ради бланко плочица?</summary><p>Бланко може представљати било које слово, али сама плочица вреди 0 поена. Изабрано слово остаје исто до краја партије.</p></details><details><summary>Када се партија завршава?</summary><p>Партија се завршава када се кеса испразни и играч потроши све плочице, или после шест узастопних потеза без поена.</p></details><details><summary>Како се рачуна завршни резултат?</summary><p>Неодигране плочице се одузимају од резултата играча. Ако је неко испразнио сталак, добија и збир вредности преосталих плочица противника.</p></details></div></section><section class="page-cta"><div><span>СПРЕМАН ЗА ТАБЛУ?</span><h2>Најбрже се учи играјући.</h2></div><button class="content-primary" type="button" data-route="/igraj">Изабери начин игре →</button></section></div>`;
+  if (route === "/botovi") return `<div class="product-page bots-page">${masthead("AI ПРОТИВНИЦИ", "Четири стила. Твој темпо.", "Изабери личност и начин размишљања, не само ниво тежине.", "<span>4 противника</span><span>Од почетника до експерта</span>")}<div class="bot-principles"><span><b>ЛАКО</b> за прву партију</span><span><b>СРЕДЊЕ</b> за уравнотежен меч</span><span><b>ТЕШКО+</b> за тактички изазов</span></div><div id="content-bot-grid" class="bot-grid bot-grid-detailed"></div><section class="page-cta"><div><span>НЕ МОЖЕШ ДА ОДЛУЧИШ?</span><h2>Лука је најбољи почетак.</h2></div><button class="content-primary" type="button" data-route="/igraj?rezim=ai&bot=normal">Играј против Луке →</button></section></div>`;
+  if (route === "/recnici") return `<div class="product-page lexicons-page">${masthead("РЕЧНИЦИ СЛОВОБОЈА", "Знај по којим речима играш.", "Пре сваке партије бираш фонд речи. Избор је видљив свим играчима и остаје исти до краја меча.", "<span>4 режима</span><span>Ћирилица</span><span>Без скривених правила</span>")}<section class="lexicon-explainer"><span class="page-section-label">КАКО ДА ИЗАБЕРЕШ</span><div><article><b>За кућу</b><p>Шири фонд прихвата више облика и доноси опуштенију игру.</p></article><article><b>За сваки дан</b><p>Standard даје добар баланс познатих речи и чистих правила.</p></article><article><b>За такмичење</b><p>Strict користи најужи, очишћен и проверен фонд.</p></article></div></section><div id="content-lexicons" class="lexicon-page-grid"></div><section class="lexicon-callout"><div><span>НАША ПРЕПОРУКА</span><h2>Strict за меч без расправе.</h2><p>Најчистији избор када су резултат и доследност важнији од ширине фонда.</p></div><button class="content-primary" type="button" data-route="/igraj">Покрени партију →</button></section></div>`;
+  if (route === "/partije") return `<div class="product-page games-page">${masthead("МОЈЕ ПАРТИЈЕ", "Твој простор за игру.", "Настави активан меч, прегледај историју или упореди личне рекорде — без налога и пријаве.", "<span>Локални профил</span><span>Подаци остају на уређају</span>")}<section class="embedded-profile"><div class="embedded-profile-head"><label><span>МОЈ НАДИМАК</span><input id="content-profile-name" maxlength="20"></label><button class="content-primary" type="button" data-route="/igraj">Нова партија →</button></div><div class="profile-tabs embedded-profile-tabs" role="tablist" aria-label="Моје партије"><button type="button" role="tab" aria-selected="true" class="active" data-profile-page-tab="active">Активне</button><button type="button" role="tab" aria-selected="false" data-profile-page-tab="history">Историја</button><button type="button" role="tab" aria-selected="false" data-profile-page-tab="records">Рекорди</button></div><div id="content-profile-content" class="profile-content embedded-profile-content" aria-live="polite"></div></section></div>`;
+  return `<div class="product-page not-found-page">${masthead("ГРЕШКА 404", "Овде нема плочица.", "Страница коју тражиш не постоји или је премештена.")}<section class="page-cta"><div><span>НАЗАД У ИГРУ</span><h2>Почетна је један потез далеко.</h2></div><button class="content-primary" type="button" data-route="/">На почетну →</button></section></div>`;
+}
+
+function showContentPage(route) {
+  APP_VIEW = "content";
+  document.body.dataset.view = "content";
+  $("start-screen").hidden = true;
+  $("main").hidden = true;
+  $("dlg-new").hidden = true;
+  $("content-screen").hidden = false;
+  $("content-page").innerHTML = contentMarkup(route);
+  if (route === "/botovi") renderBotCards($("content-bot-grid"), true);
+  if (route === "/recnici") {
+    const target = $("content-lexicons");
+    target.innerHTML = Object.entries(CONFIG.lexicons).map(([key, info]) => `<article class="lexicon-page-card ${key === "strict" ? "recommended" : ""}"><span>${key === "beta" ? "β" : key.slice(0, 1).toUpperCase()}</span><div><small>${LEXICON_GUIDE[key]?.use || "Режим речника"}</small><h2>${info.label || key}</h2><p>${info.description || LEXICON_GUIDE[key]?.choice || ""}</p></div></article>`).join("");
+  }
+  if (route === "/partije") {
+    $("content-profile-name").value = getPlayerName();
+    $("content-profile-name").addEventListener("change", (event) => setPlayerName(event.target.value));
+    document.querySelectorAll("[data-profile-page-tab]").forEach((button) => {
+      button.addEventListener("click", () => loadEmbeddedProfileTab(button.dataset.profilePageTab));
+    });
+    loadEmbeddedProfileTab("active");
+  }
+  bindRouteLinks($("content-page"));
+  syncViewChrome();
+  window.scrollTo(0, 0);
+}
+
+function bindRouteLinks(root = document) {
+  root.querySelectorAll("[data-route]").forEach((button) => {
+    if (button.dataset.routeBound) return;
+    button.dataset.routeBound = "true";
+    button.addEventListener("click", (event) => {
+      event.preventDefault();
+      closeMobileMenu();
+      navigateRoute(button.dataset.route);
+    });
+  });
+}
+
+function closeMobileMenu() {
+  document.body.classList.remove("menu-open");
+  $("btn-mobile-menu")?.setAttribute("aria-expanded", "false");
+}
+
+function applyRoute() {
+  const path = window.location.pathname;
+  const route = PUBLIC_ROUTES.has(path) ? path : "404";
+  if (IS_ONLINE || path === "/igra") {
+    if (STATE?.active) showGameView(); else showStartScreen();
+    return;
+  }
+  if (route === "/") showStartScreen();
+  else if (route === "/igraj") {
+    $("content-screen").hidden = true;
+    showStartScreen();
+    requestAnimationFrame(() => $("mode-title")?.scrollIntoView({behavior: "smooth", block: "start"}));
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("rezim") === "ai") {
+      openNewDialog("ai");
+      const bot = params.get("bot");
+      document.querySelector(`input[name="ai-difficulty"][value="${bot}"]`)?.click();
+    }
+  } else showContentPage(route);
+}
+
+function navigateRoute(url, replace = false) {
+  closeMobileMenu();
+  const method = replace ? "replaceState" : "pushState";
+  history[method]({}, "", url);
+  applyRoute();
+}
 
 /* ---------------------------------------------------------------- util */
 async function api(path, body) {
@@ -581,7 +687,7 @@ function renderAiDifficultyChoices() {
     input.name = "ai-difficulty";
     input.value = key;
     avatar.className = "bot-avatar";
-    avatar.textContent = info.avatar || "🤖";
+    avatar.innerHTML = botPortrait(key, info, "small");
     avatar.setAttribute("aria-hidden", "true");
     title.textContent = info.name || info.label || key;
     description.textContent = info.description
@@ -679,7 +785,7 @@ function syncNewDialogCloseControls() {
 function syncViewChrome() {
   const inGame = APP_VIEW === "game";
   $("lexicon-badge").hidden = false;
-  $("btn-new").hidden = !inGame || IS_ONLINE;
+  $("btn-new").hidden = IS_ONLINE;
   $("btn-delete-game").hidden = !(inGame && IS_ONLINE);
   syncLexiconBadge();
   syncFullscreenButton();
@@ -703,6 +809,7 @@ function showStartScreen() {
   document.body.dataset.view = "hub";
   $("dlg-new").hidden = true;
   $("main").hidden = true;
+  $("content-screen").hidden = true;
   $("start-screen").hidden = false;
   renderHubContinue();
   syncViewChrome();
@@ -716,6 +823,7 @@ function showGameView() {
   APP_VIEW = "game";
   document.body.dataset.view = "game";
   hideStartScreen();
+  $("content-screen").hidden = true;
   $("dlg-new").hidden = true;
   $("main").hidden = false;
   syncViewChrome();
@@ -777,6 +885,29 @@ function configureSetupMode(mode) {
   $("online-links").hidden = true;
 }
 
+function setupSelectionSummary() {
+  const preset = document.querySelector('input[name="preset"]:checked')?.closest("label")?.querySelector("b")?.textContent || "Класик";
+  const lexicon = document.querySelector('input[name="lexicon-mode"]:checked')?.value || "standard";
+  const opponent = SETUP_MODE === "ai"
+    ? document.querySelector('input[name="ai-difficulty"]:checked')?.closest("label")?.querySelector("b")?.textContent || "AI противник"
+    : (SETUP_MODE === "online" ? "Online са пријатељем" : "Двоје на истом уређају");
+  return `${opponent} · ${preset} · речник ${lexicon}`;
+}
+
+function syncSetupStep(step = SETUP_STEP) {
+  SETUP_STEP = Math.max(1, Math.min(3, step));
+  const dialog = $("dlg-new");
+  dialog.dataset.setupStep = String(SETUP_STEP);
+  document.querySelectorAll(".setup-progress li").forEach((item, index) => {
+    item.classList.toggle("done", index + 1 < SETUP_STEP);
+    item.classList.toggle("current", index + 1 === SETUP_STEP);
+  });
+  $("btn-setup-prev").disabled = SETUP_STEP === 1;
+  $("btn-setup-next").hidden = SETUP_STEP === 3;
+  $("setup-review-copy").textContent = setupSelectionSummary();
+  $("setup-form-scroll").scrollTo({top: 0, behavior: "smooth"});
+}
+
 function openNewDialog(mode = null) {
   if (!mode) {
     showStartScreen();
@@ -786,6 +917,7 @@ function openNewDialog(mode = null) {
   APP_VIEW = "setup";
   document.body.dataset.view = "setup";
   configureSetupMode(mode);
+  syncSetupStep(window.matchMedia("(max-width: 900px)").matches ? 1 : 2);
   hideStartScreen();
   $("main").hidden = true;
   syncNewDialogCloseControls();
@@ -1936,6 +2068,40 @@ async function loadProfileTab(tab = profileTab) {
   }
 }
 
+async function profileMarkupForTab(tab) {
+  const playerId = getPlayerId();
+  const displayName = getPlayerName();
+  if (tab === "active") {
+    const res = await api("/api/player/active-games", {
+      playerId, displayName,
+      games: knownOnlineGames().map((game) => ({gameId: game.gameId, token: game.token})),
+    });
+    return renderActiveGames(res.activeGames || []);
+  }
+  if (tab === "history") {
+    const res = await api("/api/player/history", {playerId});
+    return renderHistoryGames(res.games || []);
+  }
+  const res = await fetch("/api/leaderboard").then((response) => response.json());
+  return renderLeaderboard(res.records || {});
+}
+
+async function loadEmbeddedProfileTab(tab = "active") {
+  const content = $("content-profile-content");
+  if (!content) return;
+  document.querySelectorAll("[data-profile-page-tab]").forEach((button) => {
+    const active = button.dataset.profilePageTab === tab;
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-selected", active ? "true" : "false");
+  });
+  content.innerHTML = "<p class=\"profile-loading\">Учитавање...</p>";
+  try {
+    content.innerHTML = await profileMarkupForTab(tab);
+  } catch {
+    content.innerHTML = profileEmpty("Није успело учитавање", "Пробај поново за који тренутак.");
+  }
+}
+
 function openProfileDialog(tab = "active") {
   $("profile-name-main").value = getPlayerName();
   $("profile-id-note").textContent = "Локални профил без налога";
@@ -1977,7 +2143,7 @@ async function init() {
   document.addEventListener("visibilitychange", syncTurnAlertLoop);
   window.addEventListener("focus", syncTurnAlertLoop);
   window.addEventListener("blur", syncTurnAlertLoop);
-  $("btn-brand-home").addEventListener("click", showStartScreen);
+  $("btn-brand-home").addEventListener("click", () => navigateRoute("/"));
   $("btn-deleted-home").addEventListener("click", () => {
     $("dlg-deleted").hidden = true;
     showStartScreen();
@@ -1994,8 +2160,8 @@ async function init() {
       setLexiconPopover(false);
     }
   });
-  $("btn-rules").addEventListener("click", openRules);
-  $("btn-profile").addEventListener("click", () => openProfileDialog("active"));
+  $("btn-rules").addEventListener("click", () => APP_VIEW === "game" ? openRules() : navigateRoute("/pravila"));
+  $("btn-profile").addEventListener("click", () => APP_VIEW === "game" ? openProfileDialog("active") : navigateRoute("/partije"));
   $("btn-hub-rules").addEventListener("click", openRules);
   $("btn-hub-profile").addEventListener("click", () => openProfileDialog("active"));
   $("btn-hub-continue").addEventListener("click", continueCurrentGame);
@@ -2043,7 +2209,24 @@ async function init() {
   $("btn-again").addEventListener("click", () => {
     $("dlg-end").hidden = true; showStartScreen();
   });
-  $("btn-new").addEventListener("click", showStartScreen);
+  $("btn-new").addEventListener("click", () => navigateRoute("/igraj"));
+  $("btn-mobile-menu").addEventListener("click", () => {
+    const open = document.body.classList.toggle("menu-open");
+    $("btn-mobile-menu").setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  $("btn-setup-prev").addEventListener("click", () => syncSetupStep(SETUP_STEP - 1));
+  $("btn-setup-next").addEventListener("click", () => syncSetupStep(SETUP_STEP + 1));
+  document.querySelectorAll('#dlg-new input[type="radio"]').forEach((input) => {
+    input.addEventListener("change", () => {
+      if (SETUP_STEP === 3) $("setup-review-copy").textContent = setupSelectionSummary();
+    });
+  });
+  document.addEventListener("click", (event) => {
+    if (document.body.classList.contains("menu-open") &&
+        !event.target.closest(".app-header")) closeMobileMenu();
+  });
+  bindRouteLinks();
+  window.addEventListener("popstate", applyRoute);
   if (IS_ONLINE) {
     $("btn-delete-game").addEventListener("click", deleteOnlineGame);
   }
@@ -2108,11 +2291,16 @@ async function init() {
       if (STATE.canAct) startTurnAlertLoop();
     } else {
       stopTurnAlertLoop();
-      showStartScreen();
+      applyRoute();
+      if (APP_VIEW === "game") {
+        renderAll();
+        if (STATE.over) showEnd();
+      }
     }
   } else {
     stopTurnAlertLoop();
-    showStartScreen();
+    applyRoute();
   }
+  renderBotCards($("landing-bot-grid"));
 }
 init();

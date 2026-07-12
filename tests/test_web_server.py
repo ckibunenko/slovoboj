@@ -48,6 +48,14 @@ def call(path, body=None):
         return json.loads(e.read()), e.code
 
 
+def raw_call(path):
+    try:
+        with urllib.request.urlopen(BASE + path) as res:
+            return res.read(), res.status, res.headers.get("Content-Type", "")
+    except urllib.error.HTTPError as e:
+        return e.read(), e.code, e.headers.get("Content-Type", "")
+
+
 def find_legal_two_tile_move(rack):
     """Нађи легалан први потез (2 плочице преко центра) преко /api/preview."""
     letters = [t for t in rack if t != "?"]
@@ -134,6 +142,18 @@ class TestWebServer(unittest.TestCase):
                          web_server.STRICT_WORD_COUNT)
         self.assertEqual(res["lexicons"]["beta"]["wordCount"],
                          web_server.BETA_WORD_COUNT)
+
+    def test_unknown_frontend_route_returns_spa_404_shell(self):
+        body, status, content_type = raw_call("/nepostojeca-stranica")
+        self.assertEqual(status, 404)
+        self.assertIn("text/html", content_type)
+        self.assertIn("Словобој".encode("utf-8"), body)
+
+    def test_unknown_api_route_stays_json(self):
+        body, status, content_type = raw_call("/api/nepostojeca-ruta")
+        self.assertEqual(status, 404)
+        self.assertIn("application/json", content_type)
+        self.assertFalse(json.loads(body)["ok"])
 
     def test_state_shape_and_hotseat_privacy(self):
         st, _ = call("/api/state")
@@ -752,6 +772,15 @@ class TestWebServer(unittest.TestCase):
         self.assertIn("Правила игре", body)
         self.assertEqual(res.headers["Content-Type"], "text/html; charset=utf-8")
 
+    def test_frontend_history_routes_serve_app_shell(self):
+        for path in ("/igraj", "/botovi", "/pravila", "/recnici",
+                     "/partije", "/igra"):
+            with urllib.request.urlopen(BASE + path) as res:
+                body = res.read().decode("utf-8")
+            self.assertIn('id="content-screen"', body)
+            self.assertEqual(res.headers["Content-Type"],
+                             "text/html; charset=utf-8")
+
     def test_path_traversal_blocked(self):
         req = urllib.request.Request(BASE + "/../CLAUDE.md")
         try:
@@ -776,6 +805,7 @@ class TestWebServer(unittest.TestCase):
         with urllib.request.urlopen(req) as res:
             body = json.loads(res.read())
         self.assertTrue(body["links"][0].startswith("https://"))
+        self.assertIn("/igra?", body["links"][0])
 
 
 if __name__ == "__main__":

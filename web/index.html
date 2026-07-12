@@ -11,10 +11,13 @@
 <meta property="og:description" content="Састављај речи, освајај поене и играј против AI или пријатеља.">
 <meta property="og:image" content="app-icon.png">
 <meta property="og:image:alt" content="Икона игре Словобој">
+<link rel="canonical" href="/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Словобој","inLanguage":"sr-Cyrl","description":"Српска игра речи на ћирилици за игру против AI или пријатеља.","applicationCategory":"Game"}</script>
 <link rel="icon" type="image/png" sizes="256x256" href="app-icon.png">
 <link rel="apple-touch-icon" href="app-icon.png">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="landing-v3.css">
+<link rel="stylesheet" href="production.css">
 </head>
 <body>
 <header class="app-header">
@@ -41,12 +44,16 @@
         </section>
       </div>
     </div>
-    <nav class="header-right" aria-label="Главне опције">
+    <button id="btn-mobile-menu" class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Мени</button>
+    <nav id="site-nav" class="header-right" aria-label="Главне опције">
+      <a class="site-nav-link" href="/botovi" data-route="/botovi">AI противници</a>
+      <a class="site-nav-link" href="/pravila" data-route="/pravila">Како се игра</a>
+      <a class="site-nav-link mobile-lexicon-link" href="/recnici" data-route="/recnici">Речници</a>
       <button id="btn-sound" class="icon-toggle" type="button" aria-pressed="true" title="Звук плочица">Звук</button>
       <button id="btn-fullscreen" class="ghost desktop-only" type="button" aria-pressed="false" hidden>Пун екран</button>
       <button id="btn-rules" class="ghost" type="button">Правила</button>
-      <button id="btn-profile" class="ghost" type="button">Партије</button>
-      <button id="btn-new" class="header-new" type="button">Нова партија</button>
+      <button id="btn-profile" class="ghost" type="button">Моје партије</button>
+      <button id="btn-new" class="header-new" type="button">Играј</button>
       <button id="btn-delete-game" class="ghost danger" hidden>Обриши партију</button>
     </nav>
   </div>
@@ -55,19 +62,12 @@
 <section id="start-screen" class="start-screen home-hub" hidden>
   <div class="hub-shell">
     <section class="hub-hero" aria-labelledby="hub-title">
-      <div class="hero-atmosphere" aria-hidden="true">
-        <span class="orbit-tile orbit-one">Љ<small>3</small></span>
-        <span class="orbit-tile orbit-two">Џ<small>5</small></span>
-        <span class="orbit-tile orbit-three">Њ<small>2</small></span>
-        <i></i><i></i><i></i>
-      </div>
       <div class="hero-copy">
-        <span class="hero-kicker"><i aria-hidden="true"></i> СРПСКА ИГРА РЕЧИ · 100% ЋИРИЛИЦА</span>
-        <h1 id="hub-title">Свака реч<br><em>мења игру.</em></h1>
-        <p>Састављај, блокирај, ризикуј. Играј на ћирилици уз пажљиво ревидиран речник — против AI, online или за истим столом.</p>
+        <h1 id="hub-title">Речи знаш.<br><em>Сада их одиграј.</em></h1>
+        <p>Премијум српска игра речи на ћирилици. Надмудри четири AI противника или изазови пријатеља.</p>
         <div class="hero-actions">
-          <button class="hero-play" type="button" data-game-mode="ai"><span>Играј против AI</span><i aria-hidden="true">→</i></button>
-          <a href="#mode-title">Сви начини игре</a>
+          <button class="hero-play" type="button" data-route="/igraj"><span>Играј бесплатно</span><i aria-hidden="true">→</i></button>
+          <button class="hero-link" type="button" data-route="/pravila">Погледај како се игра</button>
         </div>
         <div class="hero-facts" aria-label="Главне особине игре">
           <span><b>30</b> слова азбуке</span>
@@ -75,42 +75,27 @@
           <span><b>+50</b> за бинго</span>
         </div>
       </div>
-      <div class="hero-game-preview" aria-label="Пример партије Словобоја">
-        <div class="preview-live"><span></span> ПАРТИЈА У ТОКУ</div>
-        <div class="preview-scorebar">
-          <div class="preview-player active"><span>ТИ</span><strong>42</strong><small>на потезу</small></div>
-          <div class="preview-round"><span>КЛАСИК</span><b>12. потез</b></div>
-          <div class="preview-player"><span>🎓 Лука</span><strong>37</strong><small>нормалан</small></div>
-        </div>
-        <div class="preview-game-layout">
-          <div class="mini-board" aria-hidden="true">
-            <i class="mini-premium mp-1">3×Р</i><i class="mini-premium mp-2">2×С</i><i class="mini-premium mp-3">★</i><i class="mini-premium mp-4">2×Р</i>
-            <i class="mini-premium mp-5">3×С</i><i class="mini-premium mp-6">2×С</i>
-            <span class="mini-tile mt-s">С<small>1</small></span><span class="mini-tile mt-l">Л<small>2</small></span>
-            <span class="mini-tile mt-o1">О<small>1</small></span><span class="mini-tile mt-v">В<small>3</small></span>
-            <span class="mini-tile mt-o2">О<small>1</small></span><span class="mini-tile mt-b">Б<small>4</small></span>
-            <span class="mini-tile mt-j">Ј<small>2</small></span><span class="mini-tile mt-r fresh">Р<small>1</small></span>
-            <span class="mini-tile mt-a fresh">А<small>1</small></span><span class="mini-tile mt-d fresh">Д<small>1</small></span>
-            <span class="mini-tile mt-lav-v fresh">В<small>3</small></span>
-          </div>
-          <aside class="preview-tactics" aria-hidden="true">
-            <span class="tactics-kicker">ТВОЈ ПОТЕЗ</span>
-            <div class="tactics-word"><span>Р</span><span>А</span><span>Д</span></div>
-            <div class="tactics-score"><small>Две нове речи</small><strong>+18</strong><span>РАД · ЛАВ</span></div>
-            <dl>
-              <div><dt>слова</dt><dd>5</dd></div>
-              <div><dt>2× реч</dt><dd>10</dd></div>
-              <div><dt>укрштање</dt><dd>+8</dd></div>
-            </dl>
-            <div class="tactics-last"><span>ПОСЛЕДЊЕ</span><p><b>AI</b> БОЈ <strong>+12</strong></p></div>
-          </aside>
-        </div>
-        <div class="preview-rack" aria-hidden="true">
-          <span>А<small>1</small></span><span>Е<small>1</small></span><span>И<small>1</small></span>
-          <span>Н<small>1</small></span><span>Р<small>1</small></span><span>Т<small>1</small></span><span>Љ<small>3</small></span>
-        </div>
-        <div class="preview-action"><span><i aria-hidden="true">✓</i> Речи су у strict речнику</span><button type="button" tabindex="-1">Потврди +18</button></div>
+      <div class="hero-orbit-system" aria-hidden="true">
+        <div class="orbit-glow"></div>
+        <i class="space-star star-one"></i><i class="space-star star-two"></i>
+        <i class="space-star star-three"></i><i class="space-star star-four"></i>
+        <span class="space-orbit orbit-a"><b class="space-tile">С<small>1</small></b></span>
+        <span class="space-orbit orbit-b"><b class="space-tile">Л<small>2</small></b></span>
+        <span class="space-orbit orbit-c depth-back"><b class="space-tile">О<small>1</small></b></span>
+        <span class="space-orbit orbit-d"><b class="space-tile">В<small>3</small></b></span>
+        <span class="space-orbit orbit-e depth-front"><b class="space-tile">О<small>1</small></b></span>
+        <span class="space-orbit orbit-f depth-back"><b class="space-tile">Б<small>4</small></b></span>
+        <span class="space-orbit orbit-g"><b class="space-tile">О<small>1</small></b></span>
+        <span class="space-orbit orbit-h depth-front"><b class="space-tile">Ј<small>2</small></b></span>
+        <span class="space-orbit orbit-i depth-back"><b class="space-tile">Љ<small>3</small></b></span>
+        <span class="space-orbit orbit-j"><b class="space-tile">Џ<small>5</small></b></span>
       </div>
+    </section>
+
+    <section class="trust-strip" aria-label="Зашто Словобој">
+      <div><strong>Без налога</strong><span>Почни партију одмах</span></div>
+      <div><strong>Проверени речници</strong><span>Јасно порекло сваке речи</span></div>
+      <div><strong>3 начина игре</strong><span>AI, online или исти уређај</span></div>
     </section>
 
     <section id="hub-continue" class="hub-continue" hidden aria-live="polite">
@@ -164,6 +149,11 @@
       </ol>
     </section>
 
+    <section class="bot-showcase" aria-labelledby="bot-showcase-title">
+      <div class="section-heading"><div><span class="section-kicker">ЧЕТИРИ ЛИЧНОСТИ · ЧЕТИРИ СТИЛА</span><h2 id="bot-showcase-title">Пронађи достојног противника.</h2></div><button class="section-action" type="button" data-route="/botovi">Упознај све ботове <i aria-hidden="true">→</i></button></div>
+      <div id="landing-bot-grid" class="bot-grid"></div>
+    </section>
+
     <section class="hub-lower lexicon-showcase">
       <article class="lexicon-story">
         <div class="lexicon-story-copy">
@@ -179,14 +169,31 @@
         </div>
       </article>
       <div class="hub-secondary" aria-label="Додатне опције">
-        <button id="btn-hub-profile" type="button"><span>Моје партије</span><small>Активне игре, историја и рекорди</small></button>
         <button id="btn-hub-rules" type="button"><span>Како се игра?</span><small>Правила, поени и специјална поља</small></button>
+        <button id="btn-hub-profile" type="button"><span>Моје партије</span><small>Активне игре, историја и рекорди</small></button>
       </div>
     </section>
 
     <footer class="hub-footer">
       <div><span class="brand-tile" aria-hidden="true">С</span><p><b>Словобој</b><small>Речи знаш. Сада их одиграј.</small></p></div>
       <p>Направљено за српски језик, ћирилицу и поштену игру.</p>
+    </footer>
+  </div>
+</section>
+
+<section id="content-screen" class="content-screen" hidden>
+  <div class="content-shell">
+    <a class="content-back" href="/" data-route="/">← Почетна</a>
+    <div id="content-page"></div>
+    <footer class="content-footer">
+      <div><span class="brand-tile" aria-hidden="true">С</span><p><b>Словобој</b><small>Речи знаш. Сада их одиграј.</small></p></div>
+      <nav aria-label="Навигација у подножју">
+        <a href="/igraj" data-route="/igraj">Играј</a>
+        <a href="/botovi" data-route="/botovi">Ботови</a>
+        <a href="/pravila" data-route="/pravila">Правила</a>
+        <a href="/recnici" data-route="/recnici">Речници</a>
+        <a href="/partije" data-route="/partije">Партије</a>
+      </nav>
     </footer>
   </div>
 </section>
@@ -261,7 +268,7 @@
         <li id="setup-benefit-3">Без налога и пријаве</li>
       </ul>
     </aside>
-    <div class="setup-form">
+    <div id="setup-form-scroll" class="setup-form">
       <div class="setup-form-head">
         <div><span>ПОДЕШАВАЊА ПАРТИЈЕ</span><strong>Још један корак до табле</strong></div>
         <button id="btn-new-close" class="dialog-close" type="button" aria-label="Затвори">×</button>
@@ -271,18 +278,18 @@
         <li class="current"><span>2</span>Подешавања</li>
         <li><span>3</span>Табла</li>
       </ol>
-      <div class="setup-name-grid">
+      <div class="setup-name-grid" data-setup-panel="1">
         <input id="name1" type="hidden" value="Играч 1">
         <label><span id="profile-name-label">Мој надимак</span><input id="profile-name" value="Играч 1" maxlength="20"></label>
         <label id="setup-player2-wrap"><span id="player2-label">Име другог играча</span><input id="name2" value="Играч 2" maxlength="20"></label>
       </div>
-      <fieldset class="preset-choice">
+      <fieldset class="preset-choice" data-setup-panel="2">
         <legend>Дужина партије</legend>
         <label><input type="radio" name="preset" value="klasik" checked><span><b>Класик</b><small>100+2 плочице</small></span></label>
         <label><input type="radio" name="preset" value="brza"><span><b>Брза</b><small>80+2 плочице</small></span></label>
         <label><input type="radio" name="preset" value="blic"><span><b>Блиц</b><small>60+2 плочице</small></span></label>
       </fieldset>
-      <fieldset id="lexicon-choice" class="lexicon-choice">
+      <fieldset id="lexicon-choice" class="lexicon-choice" data-setup-panel="2">
         <legend>Речник</legend>
         <label>
           <input type="radio" name="lexicon-mode" value="standard" checked>
@@ -297,18 +304,27 @@
           <span><b>beta</b><small>шири playtest речник за спорне облике</small></span>
         </label>
       </fieldset>
-      <fieldset id="ai-difficulty-wrap" class="ai-difficulty-choice">
+      <fieldset id="ai-difficulty-wrap" class="ai-difficulty-choice" data-setup-panel="1">
         <legend>AI противник</legend>
       </fieldset>
-      <label id="online-key-wrap" class="online-key-field" hidden><span>Beta код за online</span>
+      <label id="online-key-wrap" class="online-key-field" data-setup-panel="1" hidden><span>Beta код за online</span>
         <input id="online-key" type="password" autocomplete="off">
       </label>
-      <div class="setup-note">
+      <div id="setup-review" class="setup-review" data-setup-panel="3">
+        <span>ПРЕГЛЕД ПАРТИЈЕ</span>
+        <strong>Све је спремно.</strong>
+        <p id="setup-review-copy"></p>
+      </div>
+      <div class="setup-note" data-setup-panel="3">
         <span aria-hidden="true">i</span>
         <p id="setup-hint">Нелегалан потез се одбија без казне.</p>
         <button id="btn-rules-from-new" class="link-button" type="button">Правила</button>
       </div>
-      <div class="new-game-actions">
+      <div class="setup-mobile-nav" aria-label="Кораци подешавања">
+        <button id="btn-setup-prev" type="button">← Назад</button>
+        <button id="btn-setup-next" class="primary" type="button">Настави →</button>
+      </div>
+      <div class="new-game-actions" data-setup-panel="3">
         <button id="btn-start" class="primary big">Почни партију</button>
         <button id="btn-ai-start" class="primary big">Играј против AI</button>
         <button id="btn-online-start" class="primary big">Направи online партију</button>

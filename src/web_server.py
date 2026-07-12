@@ -1192,7 +1192,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def _online_links(self, game_id, tokens):
         return [
-            f"{self._base_url()}/?{urlencode({'game': game_id, 'token': token})}"
+            f"{self._base_url()}/igra?{urlencode({'game': game_id, 'token': token})}"
             for token in tokens
         ]
 
@@ -1229,16 +1229,25 @@ class Handler(BaseHTTPRequestHandler):
             return self._json(ONLINE.leaderboard())
         if path == "/api/health":
             return self._json({"ok": True, "service": "slovoboj"})
-        # статика
-        rel = "index.html" if path == "/" else path.lstrip("/")
+        # Статика и frontend history fallback. Све web руте без екстензије
+        # добијају SPA shell; само непознате /api руте враћају JSON.
+        frontend_routes = {"/", "/igraj", "/botovi", "/pravila", "/recnici",
+                           "/partije", "/igra"}
+        is_unknown_frontend_route = (
+            path not in frontend_routes and
+            not path.startswith("/api/") and not Path(path).suffix
+        )
+        is_frontend_route = path in frontend_routes or is_unknown_frontend_route
+        rel = "index.html" if is_frontend_route else path.lstrip("/")
         file = (WEB_DIR / rel).resolve()
         if not str(file).startswith(str(WEB_DIR)) or not file.is_file():
             return self._json({"ok": False, "message": "не постоји"}, 404)
         ctype = {"html": "text/html", "js": "text/javascript",
-                 "css": "text/css", "svg": "image/svg+xml"}.get(
+                 "css": "text/css", "svg": "image/svg+xml",
+                 "png": "image/png", "webp": "image/webp"}.get(
             file.suffix.lstrip("."), "application/octet-stream")
         body = file.read_bytes()
-        self.send_response(200)
+        self.send_response(404 if is_unknown_frontend_route else 200)
         self.send_header("Content-Type", f"{ctype}; charset=utf-8")
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
