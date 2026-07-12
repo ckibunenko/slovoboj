@@ -100,6 +100,80 @@ body[data-view="content"] #btn-profile { min-height: var(--control-height); bord
 .ai-difficulty-choice .bot-portrait { width: 100%; height: 100%; }
 .ai-difficulty-choice .bot-fallback { font-size: 1.7rem; }
 
+#dlg-new .setup-form { padding-bottom: 28px; }
+#dlg-new .setup-form .ai-difficulty-choice { gap: 10px; }
+#dlg-new .setup-form .ai-difficulty-choice label {
+  position: relative;
+  display: grid;
+  grid-template-columns: 18px 58px minmax(0,1fr);
+  align-items: center;
+  gap: 12px;
+  min-height: 78px;
+  padding: 10px 42px 10px 12px;
+}
+#dlg-new .setup-form .ai-difficulty-choice input[type="radio"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+#dlg-new .setup-form .ai-difficulty-choice label::before {
+  content: "";
+  width: 16px;
+  height: 16px;
+  border: 1px solid #9f9583;
+  border-radius: 50%;
+  background: #fffdf8;
+  box-shadow: inset 0 0 0 3px #fffdf8;
+}
+#dlg-new .setup-form .ai-difficulty-choice label:has(input:checked)::before {
+  border-color: #315d3e;
+  background: #315d3e;
+}
+#dlg-new .setup-form .ai-difficulty-choice label:has(input:checked)::after {
+  content: "✓";
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  background: #315d3e;
+  font-size: .74rem;
+  font-weight: 950;
+  box-shadow: 0 4px 10px rgba(49,93,62,.18);
+}
+#dlg-new .setup-form .ai-difficulty-choice .bot-avatar {
+  align-self: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 15px;
+  box-shadow: 0 5px 14px rgba(27,41,31,.12);
+}
+#dlg-new .setup-form .ai-difficulty-choice label > span:last-child {
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+  line-height: 1.25;
+}
+#dlg-new .setup-form .ai-difficulty-choice label b { font-size: .9rem; }
+#dlg-new .setup-form .ai-difficulty-choice label small {
+  max-width: 29ch;
+  color: #6a6256;
+  font-size: .73rem;
+}
+#dlg-new .new-game-actions {
+  position: static;
+  margin-top: 12px;
+  padding-top: 0;
+  background: none;
+}
+
 .content-screen { min-height: calc(100vh - 70px); color: var(--brand-paper); background: radial-gradient(circle at 82% 7%, rgba(213,174,94,.13), transparent 28%), radial-gradient(circle at 8% 55%, rgba(68,126,101,.12), transparent 30%), linear-gradient(145deg, #123528, #091f17 78%); }
 .content-shell { width: min(1180px, calc(100% - 48px)); margin: auto; padding: 30px 0 100px; }
 .content-back { display: inline-flex; align-items: center; min-height: 42px; color: rgba(255,255,255,.66); padding: 8px 0; text-decoration: none; }
