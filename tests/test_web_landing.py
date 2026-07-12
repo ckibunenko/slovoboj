@@ -109,6 +109,25 @@ class TestLandingHub(unittest.TestCase):
                       self.production_style)
         self.assertIn(".preview.thinking", self.production_style)
 
+    def test_ai_turn_has_deliberate_thinking_and_tile_reveal(self):
+        self.assertIn("const AI_THINKING_RANGES", self.app)
+        for timing in ("easy: [500, 750]", "normal: [700, 1000]",
+                       "hard: [900, 1200]", "expert: [1000, 1400]"):
+            self.assertIn(timing, self.app)
+        self.assertIn("await finishAiThinkingWindow()", self.app)
+        self.assertIn("el.classList.add(\"ai-reveal\")", self.app)
+        self.assertIn(".tile.ai-reveal", self.production_style)
+        self.assertIn("@keyframes ai-tile-arrive", self.production_style)
+        self.assertIn('role="status" aria-live="polite"', self.html)
+
+    def test_active_game_refresh_preserves_state_on_api_errors(self):
+        self.assertIn("async function handleNoActiveGame", self.app)
+        self.assertIn('res?.code !== "NO_ACTIVE_GAME"', self.app)
+        self.assertIn("nextState?.ok === false && nextState.active === undefined",
+                      self.app)
+        self.assertIn("STATE.active === false", self.app)
+        self.assertNotIn("if (!STATE.active)", self.app)
+
     def test_dictionary_choice_ui_is_removed(self):
         removed = {"lexicon-badge", "lexicon-badge-text", "lexicon-popover",
                    "lexicon-popover-close", "lexicon-overview-list",

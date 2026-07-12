@@ -15,6 +15,8 @@ let rackOrder = [];          // локални редослед сталка (п
 let pendingBlankCell = null;
 let previewValid = false;
 let pendingAction = null;
+let pendingAiStartedAt = 0;
+let revealNextAiMove = false;
 let rackDrag = null;
 let suppressRackClick = false;
 let soundEnabled = localStorage.getItem("slovobojSound") !== "off";
@@ -41,6 +43,13 @@ let SETUP_STEP = 1;
 let stateRefreshSeq = 0;
 let renderedSideSignature = "";
 const renderedBoardKeys = Array(15 * 15).fill(null);
+
+const AI_THINKING_RANGES = {
+  easy: [500, 750],
+  normal: [700, 1000],
+  hard: [900, 1200],
+  expert: [1000, 1400],
+};
 
 const ACTION_INFO = {
   submit: {
@@ -479,6 +488,7 @@ function beginAction(name) {
   pendingAction = name;
   renderControls();
   if (!IS_ONLINE && STATE?.mode === "ai" && ["submit", "exchange", "pass"].includes(name)) {
+    pendingAiStartedAt = performance.now();
     const box = $("preview");
     box.hidden = false;
     setPreviewMessage(box, "thinking", "AI размишља", "Противник припрема потез…", "·");
@@ -486,8 +496,29 @@ function beginAction(name) {
   return true;
 }
 
+async function finishAiThinkingWindow() {
+  if (IS_ONLINE || STATE?.mode !== "ai" || !pendingAiStartedAt) return;
+  const range = AI_THINKING_RANGES[STATE.aiDifficulty] || AI_THINKING_RANGES.normal;
+  const target = range[0] + Math.random() * (range[1] - range[0]);
+  const remaining = Math.max(0, target - (performance.now() - pendingAiStartedAt));
+  if (remaining > 0) await new Promise((resolve) => setTimeout(resolve, remaining));
+  revealNextAiMove = true;
+}
+
+async function handleNoActiveGame(res) {
+  if (res?.code !== "NO_ACTIVE_GAME") return false;
+  toast(res.message || "Нема активне партије.");
+  try {
+    await refreshState();
+  } catch {
+    showStartScreen();
+  }
+  return true;
+}
+
 function endAction(name) {
   if (pendingAction === name) pendingAction = null;
+  pendingAiStartedAt = 0;
   const box = $("preview");
   if (box?.classList.contains("thinking")) {
     if (temp.length) refreshPreview();
@@ -1002,6 +1033,9 @@ function cellAt(r, c) {
 function renderBoard() {
   const last = new Set(
     (STATE.lastMove && STATE.lastMove.cells || []).map((x) => `${x[0]},${x[1]}`));
+  const aiReveal = revealNextAiMove && Boolean(STATE.lastMove?.ai);
+  const aiRevealOrder = new Map(
+    (STATE.lastMove?.cells || []).map((x, index) => [`${x[0]},${x[1]}`, index]));
   const temporary = new Map(temp.map((p) => [`${p.row},${p.col}`, p]));
   for (let r = 0; r < 15; r++) {
     for (let c = 0; c < 15; c++) {
@@ -1029,11 +1063,16 @@ function renderBoard() {
       } else if (boardTile) {
         const el = tileEl(boardTile.l, boardTile.p, boardTile.p === 0 ? "blank" : "");
         if (last.has(coord)) el.classList.add("lastmove");
+        if (aiReveal && aiRevealOrder.has(coord)) {
+          el.classList.add("ai-reveal");
+          el.style.setProperty("--ai-reveal-order", aiRevealOrder.get(coord));
+        }
         cell.appendChild(el);
         cell.classList.add("occupied");
       }
     }
   }
+  revealNextAiMove = false;
 }
 
 function canReorderRack() {
@@ -1470,11 +1509,16 @@ async function submitMove() {
   const placements = temp.map((p) => Object.assign({}, p));
   try {
     const res = await api("/api/move", {placements});
-    if (!res.ok) { toast(`Потез није одигран: ${res.message}`); return; }   // casual: без казне, исправи потез
+    if (!res.ok) {
+      if (await handleNoActiveGame(res)) return;
+      toast(`Потез није одигран: ${res.message}`);
+      return;
+    }   // casual: без казне, исправи потез
     temp = [];
     $("preview").hidden = true;
     toast(`Одиграно: ${res.words.map((w) => w.word).join(", ")} — ${res.score} поена` +
           (res.bingo ? " · БИНГО!" : ""), false);
+    await finishAiThinkingWindow();
     await refreshState();
   } finally {
     endAction("submit");
@@ -1509,8 +1553,13 @@ async function doExchange() {
   stopTurnAlertLoop();
   try {
     const res = await api("/api/exchange", {tiles});
-    if (!res.ok) { toast(res.message); return; }
+    if (!res.ok) {
+      if (await handleNoActiveGame(res)) return;
+      toast(res.message);
+      return;
+    }
     exchangeMode = false; exchangePicks.clear();
+    await finishAiThinkingWindow();
     await refreshState();
   } finally {
     endAction("exchange");
@@ -1537,7 +1586,12 @@ async function doPass() {
   stopTurnAlertLoop();
   try {
     const res = await api("/api/pass", {});
-    if (!res.ok) { toast(res.message); return; }
+    if (!res.ok) {
+      if (await handleNoActiveGame(res)) return;
+      toast(res.message);
+      return;
+    }
+    await finishAiThinkingWindow();
     await refreshState();
   } finally {
     endAction("pass");
@@ -1568,10 +1622,27 @@ async function refreshState() {
   const refreshSeq = ++stateRefreshSeq;
   const oldRevision = lastRevision;
   const oldCanAct = lastCanAct;
-  const nextState = await api("/api/state");
+  let nextState;
+  try {
+    nextState = await api("/api/state");
+  } catch {
+    if (STATE?.active) {
+      toast("Не могу да освежим партију. Покушај поново за тренутак.");
+      return;
+    }
+    throw new Error("state refresh failed");
+  }
   if (refreshSeq !== stateRefreshSeq) return;
+  if (nextState?.ok === false && nextState.active === undefined) {
+    if (STATE?.active) {
+      toast(nextState.message || "Не могу да освежим партију.");
+      return;
+    }
+    showStartScreen();
+    return;
+  }
   STATE = nextState;
-  if (!STATE.active) {
+  if (STATE.active === false) {
     stopTurnAlertLoop();
     showStartScreen();
     return;

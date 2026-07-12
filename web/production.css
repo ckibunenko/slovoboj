@@ -451,12 +451,23 @@ body[data-view="game"] #board { overscroll-behavior: contain; }
 }
 .preview.thinking .preview-icon { animation: thinking-pulse .9s ease-in-out infinite alternate; }
 @keyframes thinking-pulse { to { transform: scale(.78); opacity: .55; } }
+.tile.ai-reveal {
+  animation: ai-tile-arrive 320ms cubic-bezier(.2,.8,.25,1) both;
+  animation-delay: min(calc(var(--ai-reveal-order, 0) * 70ms), 280ms);
+  transform-origin: center;
+}
+@keyframes ai-tile-arrive {
+  0% { opacity: 0; transform: translateY(-45%) scale(.72) rotate(-3deg); }
+  65% { opacity: 1; transform: translateY(4%) scale(1.04) rotate(1deg); }
+  100% { opacity: 1; transform: translateY(0) scale(1) rotate(0); }
+}
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .bot-card { transition: none; transform: none; }
   .hero-orbit-system, .space-orbit, .space-tile, .space-star { animation: none; }
   .preview.thinking .preview-icon { animation: none; }
+  .tile.ai-reveal { animation: none; }
   .orbit-a { transform: rotate(18deg); }.orbit-b { transform: rotate(68deg); }
   .orbit-c { transform: rotate(122deg); }.orbit-d { transform: rotate(178deg); }
   .orbit-e { transform: rotate(218deg); }.orbit-f { transform: rotate(262deg); }

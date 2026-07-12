@@ -142,6 +142,7 @@ FRIENDLY = {
     "GAME_NOT_FOUND": "Партија није пронађена.",
     "BAD_TOKEN": "Линк није исправан.",
     "NOT_YOUR_TURN": "Није твој потез.",
+    "NO_ACTIVE_GAME": "Нема активне партије. Покушај да наставиш са почетне стране.",
     "CREATE_FORBIDDEN": "Online партију може да направи само власник beta кода.",
     "AI_UNAVAILABLE": "AI тренутно нема потез.",
     "ONLINE_STORAGE_UNAVAILABLE": "Онлајн партија тренутно није доступна "
@@ -165,7 +166,7 @@ def error_status(err):
         return 403
     if err.code == "GAME_NOT_FOUND":
         return 404
-    if err.code == "NOT_YOUR_TURN":
+    if err.code in ("NOT_YOUR_TURN", "NO_ACTIVE_GAME"):
         return 409
     if err.code == "ONLINE_STORAGE_UNAVAILABLE":
         return 503
@@ -381,6 +382,11 @@ class HotSeat:
             self.ai_difficulty = DEFAULT_DIFFICULTY
             return False
 
+    def ensure_loaded(self):
+        if self.game is not None:
+            return True
+        return self.load()
+
     def new_game(self, preset="klasik", names=None, seed=None, vs_ai=False,
                  lexicon_mode=DEFAULT_LEXICON_MODE, ai_difficulty=DEFAULT_DIFFICULTY):
         if preset not in PRESETS:
@@ -406,6 +412,7 @@ class HotSeat:
         self.save()
 
     def state(self):
+        self.ensure_loaded()
         mode = "ai" if self.ai_enabled else "hotseat"
         return public_state(self.game, self.preset, self.last_move,
                             rack_index=self.game.turn_index if self.game else 0,
@@ -1273,9 +1280,8 @@ class Handler(BaseHTTPRequestHandler):
                     return self._json(ONLINE.delete_game(game_id, token))
                 return self._json({"ok": False, "message": "непозната рута"}, 404)
             with HOTSEAT.lock:
-                if HOTSEAT.game is None:
-                    return self._json({"ok": False,
-                                       "message": "нема активне партије"}, 409)
+                if HOTSEAT.game is None and not HOTSEAT.ensure_loaded():
+                    return self._error(MoveError("NO_ACTIVE_GAME"), 409)
                 if self.path == "/api/preview":
                     return self._json(HOTSEAT.preview(data))
                 if self.path == "/api/move":

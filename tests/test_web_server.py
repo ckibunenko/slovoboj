@@ -376,6 +376,36 @@ class TestWebServer(unittest.TestCase):
         finally:
             web_server.MediumAI = old_ai
 
+    def test_ai_action_recovers_from_saved_local_game(self):
+        old_ai = web_server.MediumAI
+        web_server.MediumAI = PassingAI
+        try:
+            res, status = call("/api/new-game",
+                               {"preset": "klasik",
+                                "playerNames": ["Ана", "AI"],
+                                "seed": 42, "vsAi": True,
+                                "aiDifficulty": "hard"})
+            self.assertEqual(status, 200)
+            self.assertTrue(res["ok"])
+
+            web_server.HOTSEAT.game = None
+            web_server.HOTSEAT.ai_enabled = False
+            web_server.HOTSEAT.ai = None
+            web_server.HOTSEAT.last_move = None
+
+            res, status = call("/api/pass", {})
+            self.assertEqual(status, 200)
+            self.assertTrue(res["ok"])
+            st, _ = call("/api/state")
+            self.assertTrue(st["active"])
+            self.assertEqual(st["mode"], "ai")
+            self.assertEqual(st["aiDifficulty"], "hard")
+            self.assertEqual(st["currentIndex"], 0)
+            self.assertTrue(st["lastMove"]["ai"])
+            self.assertTrue(st["lastMove"]["pass"])
+        finally:
+            web_server.MediumAI = old_ai
+
     def test_unknown_ai_difficulty_defaults_to_normal(self):
         old_ai = web_server.MediumAI
         web_server.MediumAI = PassingAI
