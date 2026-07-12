@@ -62,6 +62,30 @@ REJECT_SAMPLE_MAX = 300
 KTETIC = re.compile(r"(ск|шк|чк)(и|а|о|е|у|ог|ога|ом|оме|им|има|их)$")
 
 
+# Класа D: латинични конфузабли (визуелно идентични ћирилици) убачени у извор
+# (нпр. SFX 448 „цoм" са латиничним o → НЕМЦОМ нестаје). Извор је непроменљив
+# (hash у manifest-у), па се исправка ради при ПАРСИРАЊУ: ако токен садржи и
+# ћирилицу и латинични конфузабл, латинични се мапира у ћирилични. Чист
+# латинични токен (римски бројеви i/ii/l) се НЕ дира — исправно се одбацује.
+CONFUSABLES = {
+    "a": "а", "c": "с", "e": "е", "j": "ј", "o": "о", "p": "р", "x": "х",
+    "y": "у", "A": "А", "B": "В", "C": "С", "E": "Е", "H": "Н", "J": "Ј",
+    "K": "К", "M": "М", "O": "О", "P": "Р", "T": "Т", "X": "Х", "Y": "У",
+}
+_CYR_RANGE = tuple("АаБбВвГгДдЂђЕеЖжЗзИиЈјКкЛлЉљМмНнЊњОоПпРрСсТтЋћУуФфХхЦцЧчЏџШш")
+
+
+def normalize_confusables(token):
+    """Мапира латиничне конфузабле → ћирилицу САМО у мешаном (ћир+лат) токену."""
+    if not token:
+        return token
+    has_cyr = any(ch in _CYR_RANGE for ch in token)
+    has_conf = any(ch in CONFUSABLES for ch in token)
+    if has_cyr and has_conf:
+        return "".join(CONFUSABLES.get(ch, ch) for ch in token)
+    return token
+
+
 def parse_aff(path):
     """Парсира SFX/PFX групе: flag → листа (strip, add) односно листа prefix."""
     sfx = defaultdict(list)
@@ -75,11 +99,11 @@ def parse_aff(path):
             if p[2] in ("Y", "N"):      # заглавље групе
                 continue
             if kind == "SFX":
-                strip = "" if p[2] == "0" else p[2]
-                add = "" if p[3] == "0" else p[3].split("/")[0]
+                strip = "" if p[2] == "0" else normalize_confusables(p[2])
+                add = "" if p[3] == "0" else normalize_confusables(p[3].split("/")[0])
                 sfx[flag].append((strip, add))
             elif kind == "PFX":
-                add = "" if p[3] == "0" else p[3].split("/")[0]
+                add = "" if p[3] == "0" else normalize_confusables(p[3].split("/")[0])
                 pfx[flag].append(add)
     return sfx, pfx
 
@@ -231,7 +255,7 @@ def main():
                 continue
             lemma_count += 1
             word, _, flagstr = line.partition("/")
-            w = nfc(word)
+            w = normalize_confusables(nfc(word))  # класа D: корејa/папратиштe
             if not w:
                 reject("prazan_zapis", line)
                 continue

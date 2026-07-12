@@ -65,6 +65,16 @@ class TestBuildGuardrail(unittest.TestCase):
             f"непризнати general-vs-block сукоби (реши или признај): "
             f"{sorted(unacknowledged)}")
 
+    def test_confusable_normalization(self):
+        # класа D: латинични конфузабл у мешаном ћир+лат токену → ћирилица;
+        # чист латинични токен (римски број) остаје нетакнут
+        from build_lexicon import normalize_confusables
+        self.assertEqual(normalize_confusables("папратиштe"), "папратиште")  # lat e
+        self.assertEqual(normalize_confusables("цoм"), "цом")                # lat o
+        self.assertEqual(normalize_confusables("корејa"), "кореја")          # lat a
+        self.assertEqual(normalize_confusables("iii"), "iii")               # римски
+        self.assertEqual(normalize_confusables("VII"), "VII")
+
     def test_om_class_victims_are_ok(self):
         # речи које су биле тихо блокиране ОМ-класом морају остати играбилне
         con = sqlite3.connect(f"file:{DB}?mode=ro", uri=True)
