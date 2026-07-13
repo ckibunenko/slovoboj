@@ -1357,8 +1357,8 @@ def main():
         port = int(sys.argv[sys.argv.index("--port") + 1])
     threading.Thread(target=warm_ai_caches, daemon=True).start()
     server = ThreadingHTTPServer((host, port), Handler)
-    print(f"Српска игра речи — сервер: http://{host}:{port}")
-    print("Заустављање: Ctrl+C")
+    print(f"Slovoboj server: http://{host}:{port}")
+    print("Stop: Ctrl+C")
     try:
         server.serve_forever()
     except KeyboardInterrupt:
