@@ -198,6 +198,43 @@ function navigateRoute(url, replace = false) {
 }
 
 /* ---------------------------------------------------------------- util */
+async function readApiResponse(res) {
+  const text = await res.text();
+  let payload = null;
+  if (text) {
+    try {
+      payload = JSON.parse(text);
+    } catch {
+      payload = null;
+    }
+  }
+  if (!payload || typeof payload !== "object") {
+    return {
+      ok: false,
+      code: "BAD_RESPONSE",
+      status: res.status,
+      message: res.status >= 500
+        ? "Сервер се тренутно опоравља. Покушај поново за тренутак."
+        : "Сервер је вратио неисправан одговор.",
+    };
+  }
+  if (!res.ok && payload.ok !== false) payload.ok = false;
+  return payload;
+}
+
+async function requestJson(path, request) {
+  try {
+    return await readApiResponse(await fetch(path, request));
+  } catch (error) {
+    if (error.name === "AbortError") throw error;
+    return {
+      ok: false,
+      code: "NETWORK_ERROR",
+      message: "Сервер тренутно није доступан. Покушај поново за тренутак.",
+    };
+  }
+}
+
 async function api(path, body, {signal} = {}) {
   let actualPath = path;
   let actualBody = body;
@@ -205,10 +242,9 @@ async function api(path, body, {signal} = {}) {
     if (path === "/api/state") {
       const q = new URLSearchParams({game: ONLINE_GAME, token: ONLINE_TOKEN});
       if (lastRevision !== null) q.set("since", String(lastRevision));
-      const res = await fetch(`/api/online/state?${q}`, {
+      return requestJson(`/api/online/state?${q}`, {
         cache: "no-store", headers: {Accept: "application/json"}, signal,
       });
-      return res.json();
     }
     const onlineActions = {
       "/api/preview": "/api/online/preview",
@@ -228,8 +264,7 @@ async function api(path, body, {signal} = {}) {
     body: JSON.stringify(actualBody),
     signal,
   };
-  const res = await fetch(actualPath, request);
-  return res.json();
+  return requestJson(actualPath, request);
 }
 
 function getPlayerId() {
@@ -1030,17 +1065,14 @@ function buildBoard() {
         cell.classList.add(prem.toLowerCase());
         addCellLabel(cell, {TW: "3×Р", DW: "2×Р", TL: "3×С", DL: "2×С"}[prem]);
       }
-      cell.addEventListener("click", () => onCellClick(r, c));
-      cell.addEventListener("dragover", (e) => { e.preventDefault(); cell.classList.add("droptarget"); });
-      cell.addEventListener("dragleave", () => cell.classList.remove("droptarget"));
-      cell.addEventListener("drop", (e) => {
-        e.preventDefault(); cell.classList.remove("droptarget");
-        const idx = Number(e.dataTransfer.getData("text/plain"));
-        if (!Number.isNaN(idx)) placeFromRack(idx, r, c);
-      });
       board.appendChild(cell);
     }
   }
+  board.addEventListener("click", (event) => {
+    const cell = event.target.closest(".cell");
+    if (!cell || cell.parentElement !== board) return;
+    onCellClick(Number(cell.dataset.row), Number(cell.dataset.col));
+  });
 }
 
 function tileEl(letter, points, extra = "") {
@@ -1121,8 +1153,8 @@ function reorderRack(fromIndex, toIndex) {
 }
 
 function clearRackDropTarget() {
-  document.querySelectorAll("#rack .rack-drop-target, #rack .rack-dragging-source").forEach((el) => {
-    el.classList.remove("rack-drop-target", "rack-dragging-source");
+  document.querySelectorAll("#rack .rack-drop-target").forEach((el) => {
+    el.classList.remove("rack-drop-target");
   });
 }
 
@@ -1139,34 +1171,31 @@ function rackIndexFromPoint(x, y) {
   return Number(rackTile.dataset.rackIndex);
 }
 
-function onRackDragOver(e) {
-  if (!canReorderRack()) return;
-  e.preventDefault();
-  e.stopPropagation();
-  const toIndex = Number(e.currentTarget.dataset.rackIndex);
-  if (!Number.isNaN(toIndex)) markRackDropTarget(toIndex);
+function boardCellFromPoint(x, y) {
+  const hit = document.elementFromPoint(x, y);
+  const cell = hit && hit.closest && hit.closest("#board .cell");
+  return cell && cell.parentElement === $("board") ? cell : null;
 }
 
-function onRackDrop(e) {
-  if (!canReorderRack()) return;
-  e.preventDefault();
-  e.stopPropagation();
-  const fromIndex = Number(e.dataTransfer.getData("text/plain"));
-  const toIndex = Number(e.currentTarget.dataset.rackIndex);
-  reorderRack(fromIndex, toIndex);
+function canDragRackTile(index) {
+  return Boolean(STATE && !STATE.over && !pendingAction && !exchangeMode &&
+    STATE.canAct !== false && !temp.some((placement) => placement.rackIndex === index));
 }
 
 function startRackPointerDrag(e, index, tile) {
-  if (e.pointerType === "mouse") return;
-  if (!canReorderRack() || e.button > 0) return;
+  if (!canDragRackTile(index) || e.button !== 0) return;
   rackDrag = {
     fromIndex: index,
-    toIndex: index,
+    toIndex: null,
     startX: e.clientX,
     startY: e.clientY,
+    clientX: e.clientX,
+    clientY: e.clientY,
     active: false,
     tile,
     ghost: null,
+    dropCell: null,
+    frame: null,
   };
   tile.addEventListener("pointermove", moveRackPointerDrag);
   tile.addEventListener("pointerup", endRackPointerDrag);
@@ -1178,6 +1207,8 @@ function moveRackPointerDrag(e) {
   if (!rackDrag) return;
   const dx = e.clientX - rackDrag.startX;
   const dy = e.clientY - rackDrag.startY;
+  rackDrag.clientX = e.clientX;
+  rackDrag.clientY = e.clientY;
   if (!rackDrag.active && Math.hypot(dx, dy) < 8) return;
   if (!rackDrag.active) {
     rackDrag.active = true;
@@ -1191,29 +1222,71 @@ function moveRackPointerDrag(e) {
     rackDrag.ghost = ghost;
     rackDrag.tile.classList.add("rack-dragging-source");
     $("rack").classList.add("reorder-active");
+    document.body.classList.add("is-dragging-tile");
   }
   e.preventDefault();
-  rackDrag.ghost.style.left = `${e.clientX}px`;
-  rackDrag.ghost.style.top = `${e.clientY}px`;
-  const toIndex = rackIndexFromPoint(e.clientX, e.clientY);
-  if (toIndex !== null && !Number.isNaN(toIndex)) {
+  if (rackDrag.frame === null) {
+    rackDrag.frame = requestAnimationFrame(updateRackPointerDrag);
+  }
+}
+
+function updateRackPointerDrag() {
+  if (!rackDrag || !rackDrag.active) return;
+  rackDrag.frame = null;
+  const {clientX, clientY, ghost} = rackDrag;
+  ghost.style.transform = `translate3d(${clientX}px, ${clientY}px, 0) translate(-50%, -50%) scale(1.04)`;
+
+  const cell = boardCellFromPoint(clientX, clientY);
+  let validCell = null;
+  if (cell) {
+    const row = Number(cell.dataset.row);
+    const col = Number(cell.dataset.col);
+    if (!STATE.board[row][col] && !temp.some((p) => p.row === row && p.col === col)) {
+      validCell = cell;
+    }
+  }
+  if (rackDrag.dropCell !== validCell) {
+    rackDrag.dropCell?.classList.remove("droptarget");
+    validCell?.classList.add("droptarget");
+    rackDrag.dropCell = validCell;
+  }
+
+  const toIndex = validCell || !canReorderRack()
+    ? null
+    : rackIndexFromPoint(clientX, clientY);
+  if (rackDrag.toIndex !== toIndex) {
     rackDrag.toIndex = toIndex;
-    markRackDropTarget(toIndex);
+    if (toIndex === null || Number.isNaN(toIndex)) clearRackDropTarget();
+    else markRackDropTarget(toIndex);
   }
 }
 
 function finishRackPointerDrag(commit) {
   if (!rackDrag) return;
-  const {fromIndex, toIndex, active, ghost, tile} = rackDrag;
+  if (rackDrag.active && rackDrag.frame !== null) {
+    cancelAnimationFrame(rackDrag.frame);
+    rackDrag.frame = null;
+    updateRackPointerDrag();
+  }
+  const {fromIndex, toIndex, active, ghost, tile, dropCell, frame} = rackDrag;
+  const dropRow = dropCell ? Number(dropCell.dataset.row) : null;
+  const dropCol = dropCell ? Number(dropCell.dataset.col) : null;
+  if (frame !== null) cancelAnimationFrame(frame);
   tile.removeEventListener("pointermove", moveRackPointerDrag);
   tile.removeEventListener("pointerup", endRackPointerDrag);
   tile.removeEventListener("pointercancel", cancelRackPointerDrag);
   tile.classList.remove("rack-dragging-source");
   $("rack").classList.remove("reorder-active");
+  document.body.classList.remove("is-dragging-tile");
+  dropCell?.classList.remove("droptarget");
   if (ghost) ghost.remove();
   rackDrag = null;
   clearRackDropTarget();
-  if (commit && active) reorderRack(fromIndex, toIndex);
+  if (!active) return;
+  setTimeout(() => { suppressRackClick = false; }, 0);
+  if (!commit) return;
+  if (dropRow !== null && dropCol !== null) placeFromRack(fromIndex, dropRow, dropCol);
+  else if (toIndex !== null && !Number.isNaN(toIndex)) reorderRack(fromIndex, toIndex);
 }
 
 function endRackPointerDrag(e) {
@@ -1245,14 +1318,6 @@ function renderRack() {
     }
     const el = tileEl(tileLetter, tileLetter === "?" ? 0 : CONFIG.letterPoints[tileLetter]);
     el.dataset.rackIndex = i;
-    el.draggable = true;
-    el.addEventListener("dragstart", (e) => {
-      e.dataTransfer.setData("text/plain", String(i));
-      e.dataTransfer.effectAllowed = "move";
-    });
-    el.addEventListener("dragover", onRackDragOver);
-    el.addEventListener("drop", onRackDrop);
-    el.addEventListener("dragend", clearRackDropTarget);
     el.addEventListener("pointerdown", (e) => startRackPointerDrag(e, i, el));
     if (exchangeMode) {
       if (exchangePicks.has(i)) el.classList.add("exchange-pick");
@@ -1849,14 +1914,11 @@ async function newOnlineGame() {
     const myName = setPlayerName($("profile-name").value || $("name1").value);
     const names = [myName, $("name2").value];
     const createKey = $("online-key") ? $("online-key").value : "";
-    const res = await fetch("/api/online/new-game", {
-      method: "POST", headers: {"Content-Type": "application/json"},
-      body: JSON.stringify({
-        preset, playerNames: names, createKey,
-        playerIds: [getPlayerId(), ""],
-        displayNames: [myName, names[1]],
-      }),
-    }).then((r) => r.json());
+    const res = await api("/api/online/new-game", {
+      preset, playerNames: names, createKey,
+      playerIds: [getPlayerId(), ""],
+      displayNames: [myName, names[1]],
+    });
     if (!res.ok) {
       toast(res.message);
       if (res.code === "CREATE_FORBIDDEN" && $("online-key")) $("online-key").focus();

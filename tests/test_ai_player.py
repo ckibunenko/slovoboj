@@ -48,6 +48,17 @@ class TestAIPlayer(unittest.TestCase):
         self.assertGreater(result.score, 0)
         self.assertEqual(len(placements), 2)
 
+    def test_wildcard_index_does_not_duplicate_signature_counters(self):
+        gen = MoveGenerator({
+            "AB": ["AB"],
+            "ABC": ["ABC"],
+            "ABD": ["ABD"],
+            "ACC": ["ACC"],
+        }, status, mode="home")
+        self.assertFalse(hasattr(gen, "_sig_counts"))
+        self.assertEqual(gen._wild_extensions("AB", 1, ("C", "D")),
+                         (("C",), ("D",)))
+
     def test_medium_ai_does_not_always_pick_best_move(self):
         ai = MediumAI.__new__(MediumAI)
         ai.rng = random.Random(1)

@@ -389,13 +389,28 @@ body[data-view="game"] .site-nav-link, body[data-view="setup"] .site-nav-link { 
 /* Responsive application surfaces: setup, profile and gameplay share the same shell. */
 @media (min-width: 901px) {
   body[data-view="game"] main {
-    min-height: calc(100dvh - 66px); padding-block: 12px;
-    grid-template-rows: minmax(0,1fr) auto; overflow: visible;
+    min-height: calc(100dvh - 66px); max-width: 1400px;
+    padding: clamp(18px, 2.4vh, 32px) clamp(18px, 2.2vw, 34px);
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 350px);
+    grid-template-rows: auto auto;
+    column-gap: clamp(18px, 2vw, 30px); row-gap: 12px;
+    align-content: center; align-items: start; overflow: visible;
   }
-  body[data-view="game"] #board-wrap { min-height: 0; overflow: visible; }
-  body[data-view="game"] #board { width: min(100%, clamp(420px, calc(100dvh - 330px), 700px)); max-width: 100%; }
-  body[data-view="game"] #side { min-height: 0; max-height: calc(100dvh - 90px); overflow-y: auto; }
-  body[data-view="game"] #rack-area { align-self: end; padding-block: 10px 12px; position: relative; z-index: 3; }
+  body[data-view="game"] #board-wrap {
+    min-height: 0; align-self: end; display: grid; justify-items: center;
+    overflow: visible;
+  }
+  body[data-view="game"] #board {
+    width: min(100%, clamp(420px, calc(100dvh - 340px), 880px));
+    max-width: 100%; contain: layout paint;
+  }
+  body[data-view="game"] #side {
+    min-height: 0; align-self: stretch; max-height: calc(100dvh - 110px);
+    overflow-y: auto; scrollbar-gutter: stable;
+  }
+  body[data-view="game"] #rack-area {
+    align-self: start; padding-block: 0 4px; position: relative; z-index: 3;
+  }
 }
 
 /* Gameplay stays comfortable on tablets and narrow laptop windows. */
@@ -403,7 +418,7 @@ body[data-view="game"] .site-nav-link, body[data-view="setup"] .site-nav-link { 
   body[data-view="game"] main {
     grid-template-columns: 1fr;
     grid-template-areas: "board" "rack" "side";
-    max-width: 820px;
+    max-width: 820px; align-content: start;
     overflow: visible;
   }
   body[data-view="game"] #board-wrap,

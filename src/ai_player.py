@@ -116,32 +116,41 @@ class MoveGenerator:
         self.word_status = word_status
         self.mode = mode
         self._sigs_by_len = defaultdict(list)
-        self._sig_counts = {}
         self._wild_cache = {}
         for sig in sig_words:
             self._sigs_by_len[len(sig)].append(sig)
-            self._sig_counts[sig] = Counter(sig)
+
+    @staticmethod
+    def _signature_residual(signature, base_signature, expected):
+        """Return the sorted letters left after removing a sorted base."""
+        residual = []
+        base_index = 0
+        for letter in signature:
+            if (base_index < len(base_signature)
+                    and letter == base_signature[base_index]):
+                base_index += 1
+            else:
+                residual.append(letter)
+                if len(residual) > expected:
+                    return None
+        if base_index != len(base_signature) or len(residual) != expected:
+            return None
+        return tuple(residual)
 
     def _wild_extensions(self, base_sig, count, blank_pool):
         key = (base_sig, count, tuple(blank_pool))
         if key in self._wild_cache:
             return self._wild_cache[key]
-        base_counts = Counter(base_sig)
         allowed = set(blank_pool)
         out = set()
         for sig in self._sigs_by_len.get(len(base_sig) + count, ()):
-            residual = []
-            for ch, total in self._sig_counts[sig].items():
-                leftover = total - base_counts.get(ch, 0)
-                if leftover < 0:
-                    residual = None
-                    break
-                if leftover:
-                    residual.extend([ch] * leftover)
-            if residual is None or len(residual) != count:
+            residual = self._signature_residual(sig, base_sig, count)
+            if residual is None:
                 continue
             if all(ch in allowed for ch in residual):
-                out.add(tuple(sorted(residual)))
+                out.add(residual)
+        if len(self._wild_cache) >= 256:
+            self._wild_cache.clear()
         self._wild_cache[key] = tuple(sorted(out))
         return self._wild_cache[key]
 

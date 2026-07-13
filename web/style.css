@@ -1013,16 +1013,20 @@ button.warn-action { background: #fff4d6; border-color: #d7a847; color: #6d4b08;
   line-height: 1.25;
 }
 
-#rack.can-reorder .tile { cursor: grab; touch-action: none; }
+#rack .tile { cursor: grab; touch-action: none; }
 #rack.reorder-active .tile { cursor: grabbing; }
 #rack .tile.rack-dragging-source { opacity: .28; transform: none; }
 #rack .tile.rack-drop-target { outline: 3px solid #e8a33d; outline-offset: 2px; }
 .rack-drag-ghost {
-  position: fixed; z-index: 40; pointer-events: none;
-  transform: translate(-50%, -50%) scale(1.04);
+  position: fixed; left: 0; top: 0; z-index: 40; pointer-events: none;
+  transform: translate3d(-100px, -100px, 0) translate(-50%, -50%) scale(1.04);
+  will-change: transform;
   opacity: .96;
   box-shadow: 0 12px 28px rgba(58,45,19,.28);
 }
+body.is-dragging-tile { cursor: grabbing; user-select: none; }
+body.is-dragging-tile .app-header { backdrop-filter: none; }
+body.is-dragging-tile .cell-label { transition: none; }
 
 #history li .move-text {
   min-width: 0; overflow-wrap: anywhere;
