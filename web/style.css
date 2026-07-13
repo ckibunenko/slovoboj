@@ -247,6 +247,10 @@ main {
 }
 #rack .tile.selected { transform: translateY(-6px); outline: 3px solid #e8a33d; }
 #rack .tile.exchange-pick { opacity: .45; outline: 3px solid var(--danger); }
+.preview-slot {
+  width: 100%; height: 42px; min-height: 42px; flex: 0 0 42px;
+  display: grid; place-items: center; overflow: hidden;
+}
 .preview {
   --preview-tone: #6d675a;
   --preview-bg: #fff;
@@ -266,7 +270,7 @@ main {
   font-size: .78rem; font-weight: 900; line-height: 1;
 }
 .preview-copy {
-  min-width: 0; display: flex; align-items: baseline; gap: 8px;
+  min-width: 0; display: flex; align-items: baseline; gap: 8px; overflow: hidden;
   color: #5f574c; font-size: .9rem; line-height: 1.15;
 }
 .preview-copy strong {
@@ -274,7 +278,9 @@ main {
   text-transform: uppercase; letter-spacing: .08em;
   white-space: nowrap;
 }
-.preview-copy span { overflow-wrap: anywhere; }
+.preview-copy span {
+  min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
 .preview.ok {
   --preview-tone: var(--accent); --preview-border: #b9d0bf;
   --preview-bg: #f5faf5;

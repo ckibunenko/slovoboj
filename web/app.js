@@ -15,12 +15,12 @@ let rackOrder = [];          // локални редослед сталка (п
 let pendingBlankCell = null;
 let previewValid = false;
 let pendingAction = null;
-let pendingAiStartedAt = 0;
 let revealNextAiMove = false;
 let rackDrag = null;
 let suppressRackClick = false;
 let soundEnabled = localStorage.getItem("slovobojSound") !== "off";
 let audioCtx = null;
+let tileNoiseBuffer = null;
 const URL_PARAMS = new URLSearchParams(window.location.search);
 const ONLINE_GAME = URL_PARAMS.get("game");
 const ONLINE_TOKEN = URL_PARAMS.get("token");
@@ -44,13 +44,6 @@ let stateRefreshSeq = 0;
 let renderedSideSignature = "";
 let renderedScorelessStreak = null;
 const renderedBoardKeys = Array(15 * 15).fill(null);
-
-const AI_THINKING_RANGES = {
-  easy: [500, 750],
-  normal: [700, 1000],
-  hard: [900, 1200],
-  expert: [1000, 1400],
-};
 
 const ACTION_INFO = {
   submit: {
@@ -527,7 +520,6 @@ function beginAction(name) {
   pendingAction = name;
   renderControls();
   if (!IS_ONLINE && STATE?.mode === "ai" && ["submit", "exchange", "pass"].includes(name)) {
-    pendingAiStartedAt = performance.now();
     const box = $("preview");
     box.hidden = false;
     setPreviewMessage(box, "thinking", "AI размишља", "Противник припрема потез…", "·");
@@ -535,13 +527,8 @@ function beginAction(name) {
   return true;
 }
 
-async function finishAiThinkingWindow() {
-  if (IS_ONLINE || STATE?.mode !== "ai" || !pendingAiStartedAt) return;
-  const range = AI_THINKING_RANGES[STATE.aiDifficulty] || AI_THINKING_RANGES.normal;
-  const target = range[0] + Math.random() * (range[1] - range[0]);
-  const remaining = Math.max(0, target - (performance.now() - pendingAiStartedAt));
-  if (remaining > 0) await new Promise((resolve) => setTimeout(resolve, remaining));
-  revealNextAiMove = true;
+function prepareAiReveal() {
+  if (!IS_ONLINE && STATE?.mode === "ai") revealNextAiMove = true;
 }
 
 async function handleNoActiveGame(res) {
@@ -557,7 +544,6 @@ async function handleNoActiveGame(res) {
 
 function endAction(name) {
   if (pendingAction === name) pendingAction = null;
-  pendingAiStartedAt = 0;
   const box = $("preview");
   if (box?.classList.contains("thinking")) {
     if (temp.length) refreshPreview();
@@ -891,20 +877,45 @@ function getAudioContext() {
 
 function unlockAudio() {
   if (!soundEnabled) return;
-  getAudioContext();
+  const ctx = getAudioContext();
+  if (ctx) getTileNoiseBuffer(ctx);
+}
+
+function getTileNoiseBuffer(ctx) {
+  if (tileNoiseBuffer && tileNoiseBuffer.sampleRate === ctx.sampleRate) {
+    return tileNoiseBuffer;
+  }
+  const duration = 0.06;
+  tileNoiseBuffer = ctx.createBuffer(
+    1, Math.floor(ctx.sampleRate * duration), ctx.sampleRate,
+  );
+  const data = tileNoiseBuffer.getChannelData(0);
+  for (let i = 0; i < data.length; i++) {
+    const fade = 1 - i / data.length;
+    data[i] = (Math.random() * 2 - 1) * fade * fade;
+  }
+  return tileNoiseBuffer;
 }
 
 let activeBellGains = [];
 
+function disconnectAudioNodes(nodes) {
+  nodes.forEach((node) => {
+    try { node.disconnect(); } catch { /* already disconnected */ }
+  });
+}
+
 function silenceTurnBell() {
   if (!activeBellGains.length) return;
-  activeBellGains.forEach(({ctx, master}) => {
+  activeBellGains.forEach((bell) => {
+    const {ctx, master, nodes} = bell;
+    clearTimeout(bell.cleanupTimer);
     try {
       const now = ctx.currentTime;
       master.gain.cancelScheduledValues(now);
       master.gain.setValueAtTime(Math.max(master.gain.value, 0.0001), now);
       master.gain.exponentialRampToValueAtTime(0.0001, now + 0.06);
-      setTimeout(() => { try { master.disconnect(); } catch { /* već ugašeno */ } }, 120);
+      setTimeout(() => disconnectAudioNodes(nodes), 120);
     } catch { /* контекст може бити угашен */ }
   });
   activeBellGains = [];
@@ -921,11 +932,13 @@ function playTurnBellSound() {
   master.gain.exponentialRampToValueAtTime(0.95, now + 0.025);
   master.gain.exponentialRampToValueAtTime(0.001, now + 1.9);
   master.connect(ctx.destination);
-  const bellRef = {ctx, master};
+  const nodes = [master];
+  const bellRef = {ctx, master, nodes, cleanupTimer: null};
   activeBellGains.push(bellRef);
-  setTimeout(() => {
+  bellRef.cleanupTimer = setTimeout(() => {
     activeBellGains = activeBellGains.filter((b) => b !== bellRef);
-  }, 2000);
+    disconnectAudioNodes(nodes);
+  }, 2100);
 
   [0, 0.2, 0.4].forEach((offset) => {
     [
@@ -942,6 +955,7 @@ function playTurnBellSound() {
       toneGain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.72);
       osc.connect(toneGain);
       toneGain.connect(master);
+      nodes.push(osc, toneGain);
       osc.start(now + offset);
       osc.stop(now + offset + 0.8);
     });
@@ -1007,22 +1021,22 @@ function playTilePlaceSound(delayMs = 0) {
   if (!soundEnabled) return;
   const ctx = getAudioContext();
   if (!ctx) return;
+  if (ctx.state === "suspended") {
+    ctx.resume()
+      .then(() => { if (soundEnabled) playTilePlaceSound(delayMs); })
+      .catch(() => {});
+    return;
+  }
 
-  const now = ctx.currentTime + Math.max(0, delayMs) / 1000;
-  const duration = 0.085;
+  const now = ctx.currentTime + 0.003 + Math.max(0, delayMs) / 1000;
+  const duration = 0.07;
   const master = ctx.createGain();
-  master.gain.setValueAtTime(0.18, now);
+  master.gain.setValueAtTime(0.16, now);
   master.gain.exponentialRampToValueAtTime(0.001, now + duration);
   master.connect(ctx.destination);
 
-  const noiseBuffer = ctx.createBuffer(1, Math.floor(ctx.sampleRate * duration), ctx.sampleRate);
-  const data = noiseBuffer.getChannelData(0);
-  for (let i = 0; i < data.length; i++) {
-    const fade = 1 - i / data.length;
-    data[i] = (Math.random() * 2 - 1) * fade * fade;
-  }
   const noise = ctx.createBufferSource();
-  noise.buffer = noiseBuffer;
+  noise.buffer = getTileNoiseBuffer(ctx);
   const band = ctx.createBiquadFilter();
   band.type = "bandpass";
   band.frequency.setValueAtTime(1250 + Math.random() * 220, now);
@@ -1042,6 +1056,10 @@ function playTilePlaceSound(delayMs = 0) {
   knockGain.connect(master);
   knock.start(now);
   knock.stop(now + duration);
+
+  setTimeout(() => {
+    disconnectAudioNodes([noise, band, knock, knockGain, master]);
+  }, Math.max(0, delayMs) + 180);
 }
 
 function playTileSequence(cells) {
@@ -1555,6 +1573,7 @@ let previewController = null;
 let previewSeq = 0;
 function setPreviewMessage(box, tone, title, message, icon) {
   box.className = `preview ${tone}`;
+  box.title = message || title || "";
   box.innerHTML = "";
   const iconEl = document.createElement("span");
   iconEl.className = "preview-icon";
@@ -1593,10 +1612,10 @@ function refreshPreview() {
       box.hidden = false;
       if (res.ok) {
         previewValid = true;
-        setPreviewMessage(box, "ok", "Потез је спреман", moveSummary(res.words, res.score, res.bingo), "✓");
+        setPreviewMessage(box, "ok", "Важи", moveSummary(res.words, res.score, res.bingo), "✓");
       } else {
         previewValid = false;
-        setPreviewMessage(box, "err", "Није дозвољено", res.message, "!");
+        setPreviewMessage(box, "err", "Исправи", res.message, "!");
       }
       renderControls();
     } catch (error) {
@@ -1609,7 +1628,7 @@ function refreshPreview() {
     } finally {
       if (seq === previewSeq) previewController = null;
     }
-  }, 120);
+  }, 45);
 }
 
 async function submitMove() {
@@ -1629,7 +1648,7 @@ async function submitMove() {
     }   // casual: без казне, исправи потез
     temp = [];
     $("preview").hidden = true;
-    await finishAiThinkingWindow();
+    prepareAiReveal();
     await refreshState(res.state);
   } finally {
     endAction("submit");
@@ -1670,7 +1689,7 @@ async function doExchange() {
       return;
     }
     exchangeMode = false; exchangePicks.clear();
-    await finishAiThinkingWindow();
+    prepareAiReveal();
     await refreshState(res.state);
   } finally {
     endAction("exchange");
@@ -1703,7 +1722,7 @@ async function doPass() {
       toast(res.message);
       return;
     }
-    await finishAiThinkingWindow();
+    prepareAiReveal();
     await refreshState(res.state);
   } finally {
     renderScorelessStatus();

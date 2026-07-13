@@ -177,12 +177,11 @@ class TestLandingHub(unittest.TestCase):
                         self.html.index('id="game-info"'))
         self.assertNotIn("Одиграно:", self.app)
 
-    def test_ai_turn_has_deliberate_thinking_and_tile_reveal(self):
-        self.assertIn("const AI_THINKING_RANGES", self.app)
-        for timing in ("easy: [500, 750]", "normal: [700, 1000]",
-                       "hard: [900, 1200]", "expert: [1000, 1400]"):
-            self.assertIn(timing, self.app)
-        self.assertIn("await finishAiThinkingWindow()", self.app)
+    def test_ai_turn_responds_immediately_and_keeps_tile_reveal(self):
+        self.assertNotIn("AI_THINKING_RANGES", self.app)
+        self.assertNotIn("finishAiThinkingWindow", self.app)
+        self.assertIn("function prepareAiReveal()", self.app)
+        self.assertIn("prepareAiReveal();", self.app)
         self.assertIn("el.classList.add(\"ai-reveal\")", self.app)
         self.assertIn("function playTileSequence(cells)", self.app)
         self.assertIn("if (aiReveal) playTileSequence", self.app)
@@ -260,15 +259,29 @@ class TestLandingHub(unittest.TestCase):
         self.assertIn(".home-hub .hero-actions .hero-link {",
                       self.production_style)
 
-    def test_move_preview_is_a_contrast_status_rail(self):
-        self.assertIn('"Потез је спреман"', self.app)
-        self.assertNotIn('"Добар потез"', self.app)
+    def test_move_preview_uses_a_stable_compact_hud(self):
+        self.assertIn('class="preview-slot"', self.html)
+        self.assertIn('"Важи"', self.app)
+        self.assertNotIn('"Потез је спреман"', self.app)
         self.assertIn('body[data-view="game"] .preview {',
                       self.production_style)
-        self.assertIn("width: min(100%, 650px); max-width: 650px;",
+        self.assertIn('body[data-view="game"] .preview-slot {',
                       self.production_style)
-        self.assertIn("background: linear-gradient(135deg,#183f2b,#2d6543);",
+        self.assertIn("height: 42px; min-height: 42px; flex-basis: 42px;",
                       self.production_style)
+        self.assertIn("height: 38px; min-height: 38px;", self.production_style)
+        self.assertIn('grid-template-areas: "rack rack" "status controls";',
+                      self.production_style)
+        self.assertNotIn("background: linear-gradient(135deg,#183f2b,#2d6543);",
+                         self.production_style)
+
+    def test_audio_graph_is_prewarmed_reused_and_disconnected(self):
+        self.assertIn("let tileNoiseBuffer = null;", self.app)
+        self.assertIn("function getTileNoiseBuffer(ctx)", self.app)
+        self.assertIn("if (ctx) getTileNoiseBuffer(ctx);", self.app)
+        self.assertIn("noise.buffer = getTileNoiseBuffer(ctx);", self.app)
+        self.assertIn("function disconnectAudioNodes(nodes)", self.app)
+        self.assertIn("disconnectAudioNodes(nodes);", self.app)
 
     def test_hub_uses_orbiting_tiles_without_dictionary_showcase(self):
         self.assertIn('class="hero-orbit-system"', self.html)
