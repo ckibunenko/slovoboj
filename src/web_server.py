@@ -448,7 +448,7 @@ class HotSeat:
         self.save()
         return {"ok": True, "score": result.score,
                 "words": [{"word": w, "score": s} for w, s in result.words],
-                "bingo": result.bingo}
+                "bingo": result.bingo, "state": self.state()}
 
     def exchange(self, data):
         self.game.exchange([str(t) for t in data.get("tiles", [])])
@@ -456,14 +456,14 @@ class HotSeat:
                           "exchange": len(data.get("tiles", []))}
         self._maybe_ai_turn()
         self.save()
-        return {"ok": True}
+        return {"ok": True, "state": self.state()}
 
     def pass_turn(self):
         self.game.pass_turn()
         self.last_move = {"player": self.game.history[-1][0], "pass": True}
         self._maybe_ai_turn()
         self.save()
-        return {"ok": True}
+        return {"ok": True, "state": self.state()}
 
     def _maybe_ai_turn(self):
         if not self.ai_enabled or self.game is None or self.game.over:
@@ -746,11 +746,13 @@ class OnlineStore:
         return Game.from_snapshot(data, word_status=status)
 
     def _save_game(self, game_id, game, last_move):
+        updated_at = time.time()
         self.con.execute(
             "UPDATE games SET snapshot = ?, last_move = ?, updated_at = ? WHERE id = ?",
             (json.dumps(game.snapshot(), ensure_ascii=False),
-             json.dumps(last_move, ensure_ascii=False), time.time(), game_id))
+             json.dumps(last_move, ensure_ascii=False), updated_at, game_id))
         self.con.commit()
+        return updated_at
 
     def _record_event(self, game_id, player_index, player_name, action,
                       words=None, score=0, bingo=False):
@@ -1019,10 +1021,29 @@ class OnlineStore:
             "biggestMargin": biggest_margins,
         }}
 
-    def state(self, game_id, token):
+    def state(self, game_id, token, since=None):
         with self.lock:
-            row = self._row(game_id)
+            try:
+                since_value = float(since) if since not in (None, "") else None
+            except (TypeError, ValueError):
+                since_value = None
+            if since_value is None:
+                row = self._row(game_id)
+            else:
+                # Један лаган упит: када је rev исти, Turso не враћа велики
+                # snapshot/last_move; када се променио, исти ред већ садржи стање.
+                row = self.con.execute(
+                    "SELECT id, token0, token1, preset, "
+                    "CASE WHEN updated_at = ? THEN NULL ELSE snapshot END, "
+                    "CASE WHEN updated_at = ? THEN NULL ELSE last_move END, "
+                    "updated_at, created_at FROM games WHERE id = ?",
+                    (since_value, since_value, game_id)).fetchone()
+                if not row:
+                    raise MoveError("GAME_NOT_FOUND")
             player_index = self._player_index(row, token)
+            if since_value is not None and row[4] is None:
+                return {"active": True, "unchanged": True,
+                        "revision": row[6]}
             game = self._load_game(row)
             last_move = json.loads(row[5]) if row[5] else None
             return public_state(game, row[3], last_move, rack_index=player_index,
@@ -1059,11 +1080,15 @@ class OnlineStore:
             self._record_event(game_id, player_index, player_name, "play",
                                [{"word": w, "score": s} for w, s in result.words],
                                result.score, result.bingo)
-            self._save_game(game_id, game, last_move)
+            revision = self._save_game(game_id, game, last_move)
             self._record_completion_if_needed(row, game, last_move)
             return {"ok": True, "score": result.score,
                     "words": [{"word": w, "score": s} for w, s in result.words],
-                    "bingo": result.bingo}
+                    "bingo": result.bingo,
+                    "state": public_state(
+                        game, row[3], last_move, rack_index=player_index,
+                        can_act=(game.turn_index == player_index), mode="online",
+                        player_index=player_index, revision=revision)}
 
     def exchange(self, game_id, token, tiles):
         with self.lock:
@@ -1077,9 +1102,12 @@ class OnlineStore:
             last_move = {"player": game.history[-1][0], "exchange": len(tiles)}
             self._record_event(game_id, player_index, player_name, "exchange",
                                [], 0, False)
-            self._save_game(game_id, game, last_move)
+            revision = self._save_game(game_id, game, last_move)
             self._record_completion_if_needed(row, game, last_move)
-            return {"ok": True}
+            return {"ok": True, "state": public_state(
+                game, row[3], last_move, rack_index=player_index,
+                can_act=(game.turn_index == player_index), mode="online",
+                player_index=player_index, revision=revision)}
 
     def pass_turn(self, game_id, token):
         with self.lock:
@@ -1093,9 +1121,12 @@ class OnlineStore:
             last_move = {"player": game.history[-1][0], "pass": True}
             self._record_event(game_id, player_index, player_name, "pass",
                                [], 0, False)
-            self._save_game(game_id, game, last_move)
+            revision = self._save_game(game_id, game, last_move)
             self._record_completion_if_needed(row, game, last_move)
-            return {"ok": True}
+            return {"ok": True, "state": public_state(
+                game, row[3], last_move, rack_index=player_index,
+                can_act=(game.turn_index == player_index), mode="online",
+                player_index=player_index, revision=revision)}
 
     def delete_game(self, game_id, token):
         with self.lock:
@@ -1158,8 +1189,9 @@ class Handler(BaseHTTPRequestHandler):
             q = parse_qs(parsed.query)
             game_id = (q.get("game") or [""])[0]
             token = (q.get("token") or [""])[0]
+            since = (q.get("since") or [None])[0]
             try:
-                return self._json(ONLINE.state(game_id, token))
+                return self._json(ONLINE.state(game_id, token, since=since))
             except MoveError as err:
                 return self._error(err, error_status(err))
             except TursoHTTPError:
@@ -1221,7 +1253,7 @@ class Handler(BaseHTTPRequestHandler):
                                                            DEFAULT_LEXICON_MODE),
                                      ai_difficulty=data.get("aiDifficulty",
                                                             DEFAULT_DIFFICULTY))
-                    return self._json({"ok": True})
+                    return self._json({"ok": True, "state": HOTSEAT.state()})
             if self.path == "/api/online/new-game":
                 require_online_create_key(data, self.headers)
                 created = ONLINE.create_game(data.get("preset", "klasik"),

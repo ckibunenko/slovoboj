@@ -8,7 +8,8 @@
 import gzip
 import math
 import random
-from collections import defaultdict
+import time
+from collections import Counter, defaultdict
 from functools import lru_cache
 from itertools import combinations
 from pathlib import Path
@@ -22,6 +23,12 @@ AZBUKA = list("АБВГДЂЕЖЗИЈКЛЉМНЊОПРСТЋУФХЦЧЏШ")
 VOWELS = set("АЕИОУ")
 PREMIUM_WEIGHTS = {"TW": 3, "DW": 2, "TL": 2, "DL": 1}
 DEFAULT_DIFFICULTY = "normal"
+AI_SEARCH_LIMITS = {
+    "easy": {"seconds": 0.45, "validations": 1200},
+    "normal": {"seconds": 0.65, "validations": 1800},
+    "hard": {"seconds": 0.90, "validations": 2600},
+    "expert": {"seconds": 1.20, "validations": 3600},
+}
 AI_DIFFICULTIES = {
     "easy": {"label": "Лак", "primary": (0.35, 1.0), "fallback": (0.0, 0.35),
              "fallbackChance": 0.10, "bestChance": 0.0,
@@ -108,6 +115,35 @@ class MoveGenerator:
         self.sig_words = sig_words
         self.word_status = word_status
         self.mode = mode
+        self._sigs_by_len = defaultdict(list)
+        self._sig_counts = {}
+        self._wild_cache = {}
+        for sig in sig_words:
+            self._sigs_by_len[len(sig)].append(sig)
+            self._sig_counts[sig] = Counter(sig)
+
+    def _wild_extensions(self, base_sig, count, blank_pool):
+        key = (base_sig, count, tuple(blank_pool))
+        if key in self._wild_cache:
+            return self._wild_cache[key]
+        base_counts = Counter(base_sig)
+        allowed = set(blank_pool)
+        out = set()
+        for sig in self._sigs_by_len.get(len(base_sig) + count, ()):
+            residual = []
+            for ch, total in self._sig_counts[sig].items():
+                leftover = total - base_counts.get(ch, 0)
+                if leftover < 0:
+                    residual = None
+                    break
+                if leftover:
+                    residual.extend([ch] * leftover)
+            if residual is None or len(residual) != count:
+                continue
+            if all(ch in allowed for ch in residual):
+                out.add(tuple(sorted(residual)))
+        self._wild_cache[key] = tuple(sorted(out))
+        return self._wild_cache[key]
 
     def _lines(self, board):
         for r in range(BOARD_SIZE):
@@ -148,11 +184,13 @@ class MoveGenerator:
                             continue
                     yield cells, fixed, empties
 
-    def all_moves(self, board, rack, cap_blank_letters=None):
+    def all_moves(self, board, rack, cap_blank_letters=None,
+                  deadline=None, max_validations=None):
         first_move = board.is_empty()
         letters = sorted(t for t in rack if t != BLANK)
         n_blanks = rack.count(BLANK)
         blank_pool = cap_blank_letters or AZBUKA
+        validation_count = 0
         # Исти подскупови сталка и бланко варијанте су се раније поново
         # правили за сваки могући распон на табли. Сталак се током једног
         # AI потеза не мења, па их израчунавамо само једном.
@@ -176,15 +214,26 @@ class MoveGenerator:
                 if need > len(letters):
                     continue
                 for sub in subsets_by_need[need]:
-                    for wild in wilds_by_count[nb]:
+                    base = fixed_letters + "".join(sub)
+                    wilds = (wilds_by_count[0] if nb == 0
+                             else self._wild_extensions(
+                                 "".join(sorted(base)), nb, tuple(blank_pool)))
+                    for wild in wilds:
                         sig = "".join(sorted(fixed_letters + "".join(sub) + "".join(wild)))
                         for word in self.sig_words.get(sig, ()):
+                            if moves:
+                                if max_validations and validation_count >= max_validations:
+                                    return moves
+                                if (deadline and validation_count % 64 == 0
+                                        and time.perf_counter() >= deadline):
+                                    return moves
                             if any(word[i] != ch for i, ch in fixed.items()):
                                 continue
                             placements = self._build(cells, fixed, empties,
                                                      word, sub, wild)
                             if placements is None:
                                 continue
+                            validation_count += 1
                             move_key = tuple(
                                 (p.row, p.col, p.letter, p.is_blank)
                                 for p in placements)
@@ -254,7 +303,14 @@ class MediumAI:
 
     def choose(self, game):
         rack = game.current.rack
-        moves = self.generator.all_moves(game.board, rack)
+        limits = AI_SEARCH_LIMITS[self.difficulty]
+        deadline = time.perf_counter() + limits["seconds"]
+        try:
+            moves = self.generator.all_moves(
+                game.board, rack, deadline=deadline,
+                max_validations=limits["validations"])
+        except TypeError:
+            moves = self.generator.all_moves(game.board, rack)
         if not moves:
             return {"action": "exchange" if len(game.bag) >= 7 else "pass",
                     "tiles": list(rack)}

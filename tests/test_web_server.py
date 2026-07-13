@@ -100,6 +100,8 @@ class TestWebServer(unittest.TestCase):
                             "seed": 42})
         self.assertEqual(status, 200)
         self.assertTrue(res["ok"])
+        self.assertTrue(res["state"]["active"])
+        self.assertEqual(res["state"]["currentIndex"], 0)
 
     def tearDown(self):
         if self._old_create_key is None:
@@ -267,6 +269,8 @@ class TestWebServer(unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertTrue(res["ok"])
         self.assertEqual(res["score"], preview["score"])
+        self.assertEqual(res["state"]["currentIndex"], 1)
+        self.assertEqual(res["state"]["lastMove"]["score"], res["score"])
         st2, _ = call("/api/state")
         self.assertEqual(st2["currentIndex"], 1)      # ред другог играча
         self.assertEqual(st2["players"][0]["score"], res["score"])
@@ -281,11 +285,14 @@ class TestWebServer(unittest.TestCase):
         st, _ = call("/api/state")
         res, status = call("/api/exchange", {"tiles": st["rack"][:3]})
         self.assertEqual(status, 200)
+        self.assertEqual(res["state"]["currentIndex"], 1)
         st2, _ = call("/api/state")
         self.assertEqual(st2["currentIndex"], 1)
         self.assertEqual(st2["bagCount"], 102 - 14)   # нето непромењено
         res, status = call("/api/pass", {})
         self.assertEqual(status, 200)
+        self.assertEqual(res["state"]["currentIndex"], 0)
+        self.assertEqual(res["state"]["scorelessStreak"], 2)
         st3, _ = call("/api/state")
         self.assertEqual(st3["currentIndex"], 0)
         self.assertEqual(st3["scorelessStreak"], 2)
@@ -589,6 +596,11 @@ class TestWebServer(unittest.TestCase):
         self.assertEqual(len(st0["rack"]), 7)
         self.assertEqual(len(st1["rack"]), 7)
         self.assertNotEqual(st0["rack"], st1["rack"])
+        unchanged, unchanged_status = call(
+            f"/api/online/state?game={game}&token={token0}&since={st0['revision']}")
+        self.assertEqual(unchanged_status, 200)
+        self.assertTrue(unchanged["unchanged"])
+        self.assertEqual(set(unchanged), {"active", "unchanged", "revision"})
         res, status = online_call("/api/online/pass", game, token1)
         self.assertEqual(status, 409)
         self.assertEqual(res["code"], "NOT_YOUR_TURN")
@@ -630,7 +642,14 @@ class TestWebServer(unittest.TestCase):
                                   {"placements": placements})
         self.assertEqual(status, 200)
         self.assertTrue(res["ok"])
-        st1, _ = call(f"/api/online/state?game={game}&token={token1}")
+        self.assertEqual(res["state"]["yourIndex"], 0)
+        self.assertEqual(res["state"]["currentIndex"], 1)
+        self.assertFalse(res["state"]["canAct"])
+        self.assertEqual(res["state"]["lastMove"]["cells"],
+                         [[p["row"], p["col"]] for p in placements])
+        st1, _ = call(
+            f"/api/online/state?game={game}&token={token1}&since={st0['revision']}")
+        self.assertNotIn("unchanged", st1)
         self.assertEqual(st1["currentIndex"], 1)
         self.assertTrue(st1["canAct"])
         self.assertEqual(st1["lastMove"]["cells"],

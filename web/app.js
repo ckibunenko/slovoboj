@@ -42,6 +42,7 @@ let SETUP_TRIGGER = null;
 let SETUP_STEP = 1;
 let stateRefreshSeq = 0;
 let renderedSideSignature = "";
+let renderedScorelessStreak = null;
 const renderedBoardKeys = Array(15 * 15).fill(null);
 
 const AI_THINKING_RANGES = {
@@ -82,7 +83,7 @@ const ACTION_INFO = {
     iconKey: "pass",
     tone: "danger",
     body: "Одустајеш од овог потеза без одигравања плочица.",
-    points: ["Добијаш 0 поена.", "Потез прелази противнику.", "Повећава низ потеза без поена; 6 таквих заредом завршава партију."],
+    points: ["Добијаш 0 поена.", "Потез прелази противнику.", "Повећава низ потеза без поена; 6 таквих заредом завршава партију.", "На крају се вредност неодиграних плочица на сталку одузима од резултата."],
   },
 };
 
@@ -121,7 +122,7 @@ function renderBotCards(target, detailed = false) {
 
 function contentMarkup(route) {
   const masthead = (eyebrow, title, lead, meta = "") => `<header class="page-masthead"><span class="page-eyebrow">${eyebrow}</span><h1>${title}</h1><p>${lead}</p>${meta ? `<div class="page-meta">${meta}</div>` : ""}</header>`;
-  if (route === "/pravila") return `<div class="product-page rules-page">${masthead("КАКО СЕ ИГРА", "Од слова до победе.", "Све што ти треба за прву партију — без ситних слова и дугог правилника.", "<span>2–4 играча</span><span>7 плочица</span><span>15 × 15 поља</span>")}<section class="rules-section"><div class="page-section-heading"><span>БРЗИ ПОЧЕТАК</span><h2>Три корака до прве речи</h2></div><div class="rules-steps"><article><b>01</b><div><h3>Постави реч</h3><p>Прва реч мора прећи преко звездице. Наредне речи се укрштају или настављају постојеће.</p></div></article><article><b>02</b><div><h3>Сабери поене</h3><p>Сабери вредности слова, па примени премије поља. Премија важи само када је први пут покријеш.</p></div></article><article><b>03</b><div><h3>Допуни сталак</h3><p>После потеза узимаш плочице до укупно седам. Игра се наставља у смеру казаљке на сату.</p></div></article></div></section><section class="score-guide"><div class="score-copy"><span class="page-section-label">ПРЕМИЈУМ ПОЉА</span><h2>Боја мења резултат.</h2><p>Премије за слово примени пре премије за целу реч. Ако једним потезом направиш више речи, бодује се свака.</p><strong>Свих 7 плочица у једном потезу: +50 поена.</strong></div><div class="score-tiles" aria-label="Врсте премијум поља"><span class="score-tile letter-two">2×<small>слово</small></span><span class="score-tile letter-three">3×<small>слово</small></span><span class="score-tile word-two">2×<small>реч</small></span><span class="score-tile word-three">3×<small>реч</small></span><span class="score-tile start-star">★<small>старт</small></span></div></section><section class="move-guide"><div class="page-section-heading"><span>НА СВОМ ПОТЕЗУ</span><h2>Изабери једну акцију</h2></div><div class="move-grid"><article><i>→</i><h3>Одиграј реч</h3><p>Постави једну или више плочица у истом реду или колони.</p></article><article><i>↻</i><h3>Замени плочице</h3><p>Врати изабране плочице у кесу и узми нове. Потез се завршава.</p></article><article><i>—</i><h3>Прескочи</h3><p>Предај потез без поена. Шест узастопних потеза без поена завршава партију.</p></article></div></section><section class="rules-details"><div class="page-section-heading"><span>ВАЖНИ ДЕТАЉИ</span><h2>Када ти затреба прецизно правило</h2></div><div class="rules-accordion"><details open><summary>Која реч је важећа?</summary><p>Важи реч дозвољена правилима игре. Имена, топоними, скраћенице и недозвољени облици се одбијају.</p></details><details><summary>Како ради бланко плочица?</summary><p>Бланко може представљати било које слово, али сама плочица вреди 0 поена. Изабрано слово остаје исто до краја партије.</p></details><details><summary>Када се партија завршава?</summary><p>Партија се завршава када се кеса испразни и играч потроши све плочице, или после шест узастопних потеза без поена.</p></details><details><summary>Како се рачуна завршни резултат?</summary><p>Неодигране плочице се одузимају од резултата играча. Ако је неко испразнио сталак, добија и збир вредности преосталих плочица противника.</p></details></div></section><section class="page-cta"><div><span>СПРЕМАН ЗА ТАБЛУ?</span><h2>Најбрже се учи играјући.</h2></div><button class="content-primary" type="button" data-route="/igraj">Изабери начин игре →</button></section></div>`;
+  if (route === "/pravila") return `<div class="product-page rules-page">${masthead("КАКО СЕ ИГРА", "Од слова до победе.", "Све што ти треба за прву партију — без ситних слова и дугог правилника.", "<span>2–4 играча</span><span>7 плочица</span><span>15 × 15 поља</span>")}<section class="rules-section"><div class="page-section-heading"><span>БРЗИ ПОЧЕТАК</span><h2>Три корака до прве речи</h2></div><div class="rules-steps"><article><b>01</b><div><h3>Постави реч</h3><p>Прва реч мора прећи преко звездице. Наредне речи се укрштају или настављају постојеће.</p></div></article><article><b>02</b><div><h3>Сабери поене</h3><p>Сабери вредности слова, па примени премије поља. Премија важи само када је први пут покријеш.</p></div></article><article><b>03</b><div><h3>Допуни сталак</h3><p>После потеза узимаш плочице до укупно седам. Игра се наставља у смеру казаљке на сату.</p></div></article></div></section><section class="score-guide"><div class="score-copy"><span class="page-section-label">ПРЕМИЈУМ ПОЉА</span><h2>Боја мења резултат.</h2><p>Премије за слово примени пре премије за целу реч. Ако једним потезом направиш више речи, бодује се свака.</p><strong>Свих 7 плочица у једном потезу: +50 поена.</strong></div><div class="score-tiles" aria-label="Врсте премијум поља"><span class="score-tile letter-two">2×<small>слово</small></span><span class="score-tile letter-three">3×<small>слово</small></span><span class="score-tile word-two">2×<small>реч</small></span><span class="score-tile word-three">3×<small>реч</small></span><span class="score-tile start-star">★<small>старт</small></span></div></section><section class="move-guide"><div class="page-section-heading"><span>НА СВОМ ПОТЕЗУ</span><h2>Изабери једну акцију</h2></div><div class="move-grid"><article><i>→</i><h3>Одиграј реч</h3><p>Постави једну или више плочица у истом реду или колони.</p></article><article><i>↻</i><h3>Замени плочице</h3><p>Врати изабране плочице у кесу и узми нове. Потез се завршава.</p></article><article><i>—</i><h3>Прескочи</h3><p>Предај потез без поена. Шест узастопних потеза без поена завршава партију.</p></article></div></section><section class="rules-details"><div class="page-section-heading"><span>ВАЖНИ ДЕТАЉИ</span><h2>Када ти затреба прецизно правило</h2></div><div class="rules-accordion"><details open><summary>Која реч је важећа?</summary><p>Важи реч дозвољена правилима игре. Имена, топоними, скраћенице и недозвољени облици се одбијају.</p></details><details><summary>Како ради бланко плочица?</summary><p>Бланко може представљати било које слово, али сама плочица вреди 0 поена. Изабрано слово остаје исто до краја партије.</p></details><details><summary>Када се партија завршава?</summary><p>Партија се завршава када се кеса испразни и играч потроши све плочице, или после шест узастопних потеза без поена. У оба случаја следи завршни обрачун плочица на сталцима.</p></details><details open><summary>Како се рачуна завршни резултат?</summary><p>Сваком играчу се од резултата одузима вредност неодиграних плочица које су му остале на сталку — не плочица на табли. Зато резултат може бити негативан: 0 поена и сталак вредан 16 дају −16. Ако је неко испразнио сталак, добија и збир вредности противничких преосталих плочица.</p></details></div></section><section class="page-cta"><div><span>СПРЕМАН ЗА ТАБЛУ?</span><h2>Најбрже се учи играјући.</h2></div><button class="content-primary" type="button" data-route="/igraj">Изабери начин игре →</button></section></div>`;
   if (route === "/botovi") return `<div class="product-page bots-page">${masthead("AI ПРОТИВНИЦИ", "Четири стила. Твој темпо.", "Изабери личност и начин размишљања, не само ниво тежине.", "<span>4 противника</span><span>Од почетника до експерта</span>")}<div class="bot-principles"><span><b>ЛАКО</b> за прву партију</span><span><b>СРЕДЊЕ</b> за уравнотежен меч</span><span><b>ТЕШКО+</b> за тактички изазов</span></div><div id="content-bot-grid" class="bot-grid bot-grid-detailed"></div><section class="page-cta"><div><span>НЕ МОЖЕШ ДА ОДЛУЧИШ?</span><h2>Лука је најбољи почетак.</h2></div><button class="content-primary" type="button" data-route="/igraj?rezim=ai&bot=normal">Играј против Луке →</button></section></div>`;
   if (route === "/partije") return `<div class="product-page games-page">${masthead("МОЈЕ ПАРТИЈЕ", "Твој простор за игру.", "Настави активан меч, прегледај историју или упореди личне рекорде — без налога и пријаве.", "<span>Локални профил</span><span>Подаци остају на уређају</span>")}<section class="embedded-profile"><div class="embedded-profile-head"><label><span>МОЈ НАДИМАК</span><input id="content-profile-name" maxlength="20"></label><button class="content-primary" type="button" data-route="/igraj">Нова партија →</button></div><div class="profile-tabs embedded-profile-tabs" role="tablist" aria-label="Моје партије"><button type="button" role="tab" aria-selected="true" class="active" data-profile-page-tab="active">Активне</button><button type="button" role="tab" aria-selected="false" data-profile-page-tab="history">Историја</button><button type="button" role="tab" aria-selected="false" data-profile-page-tab="records">Рекорди</button></div><div id="content-profile-content" class="profile-content embedded-profile-content" aria-live="polite"></div></section></div>`;
   return `<div class="product-page not-found-page">${masthead("ГРЕШКА 404", "Овде нема плочица.", "Страница коју тражиш не постоји или је премештена.")}<section class="page-cta"><div><span>НАЗАД У ИГРУ</span><h2>Почетна је један потез далеко.</h2></div><button class="content-primary" type="button" data-route="/">На почетну →</button></section></div>`;
@@ -203,6 +204,7 @@ async function api(path, body, {signal} = {}) {
   if (IS_ONLINE) {
     if (path === "/api/state") {
       const q = new URLSearchParams({game: ONLINE_GAME, token: ONLINE_TOKEN});
+      if (lastRevision !== null) q.set("since", String(lastRevision));
       const res = await fetch(`/api/online/state?${q}`, {
         cache: "no-store", headers: {Accept: "application/json"}, signal,
       });
@@ -282,7 +284,7 @@ function rememberOnlineGame({gameId, token, playerIndex = 0, playerName = ""}) {
 
 function currentOnlineUrl(gameId, token) {
   const q = new URLSearchParams({game: gameId, token});
-  return `${window.location.origin}${window.location.pathname}?${q}`;
+  return `${window.location.origin}/igra?${q}`;
 }
 
 function toast(msg, isErr = true) {
@@ -603,7 +605,10 @@ function addCellLabel(cell, text) {
 function syncSoundButton() {
   const btn = $("btn-sound");
   btn.setAttribute("aria-pressed", soundEnabled ? "true" : "false");
-  btn.textContent = soundEnabled ? "Звук" : "Тишина";
+  btn.setAttribute("aria-label", soundEnabled ? "Искључи звук" : "Укључи звук");
+  btn.innerHTML = `<span class="header-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4z"/>` +
+    (soundEnabled ? `<path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/>` : `<path d="m17 10 4 4m0-4-4 4"/>`) +
+    `</svg></span><span>${soundEnabled ? "Звук" : "Тишина"}</span>`;
   btn.title = soundEnabled ? "Искључи звук плочица и звона" : "Укључи звук плочица и звона";
 }
 
@@ -621,7 +626,12 @@ function syncFullscreenButton() {
   const active = document.fullscreenElement === document.documentElement;
   document.body.classList.toggle("is-fullscreen", active);
   btn.setAttribute("aria-pressed", active ? "true" : "false");
-  btn.textContent = active ? "Изађи" : "Пун екран";
+  btn.setAttribute("aria-label", active ? "Изађи из пуног екрана" : "Отвори пун екран");
+  btn.innerHTML = `<span class="header-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24">` +
+    (active
+      ? `<path d="M9 3v6H3M15 3v6h6M9 21v-6H3M15 21v-6h6"/>`
+      : `<path d="M9 3H3v6M15 3h6v6M9 21H3v-6M15 21h6v-6"/>`) +
+    `</svg></span><span>${active ? "Изађи" : "Пун екран"}</span>`;
   btn.title = active ? "Изађи из приказа преко целог екрана" : "Прикажи таблу преко целог екрана";
 }
 
@@ -652,6 +662,17 @@ function syncViewChrome() {
   const inGame = APP_VIEW === "game";
   $("btn-new").hidden = IS_ONLINE;
   $("btn-delete-game").hidden = !(inGame && IS_ONLINE);
+  const route = window.location.pathname || "/";
+  document.querySelectorAll(".site-nav-link, .content-footer a[data-route]").forEach((link) => {
+    const isCurrent = link.dataset.route === route;
+    if (isCurrent) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  });
+  [["btn-profile", "/partije"], ["btn-new", "/igraj"]].forEach(([id, target]) => {
+    const control = $(id);
+    if (route === target) control.setAttribute("aria-current", "page");
+    else control.removeAttribute("aria-current");
+  });
   syncFullscreenButton();
 }
 
@@ -663,7 +684,7 @@ function renderHubContinue() {
   if (!canContinue) return;
   const names = (STATE.players || []).map((player) => player.name).filter(Boolean);
   $("hub-continue-title").textContent = IS_ONLINE
-    ? "Настави online партију"
+    ? "Настави онлајн партију"
     : (STATE.mode === "ai" ? "Настави партију против AI" : "Настави локалну партију");
   $("hub-continue-detail").textContent = names.length ? names.join(" · ") : "Партија је сачувана";
 }
@@ -705,7 +726,7 @@ const SETUP_COPY = {
   },
   online: {
     symbol: "↗",
-    kicker: "ONLINE ПАРТИЈА",
+    kicker: "ОНЛАЈН ПАРТИЈА",
     title: "Позови пријатеља",
     subtitle: "Направи приватну партију и пошаљи линк супарнику.",
     profileLabel: "Мој надимак",
@@ -715,7 +736,7 @@ const SETUP_COPY = {
   },
   local: {
     symbol: "2",
-    kicker: "HOT-SEAT ПАРТИЈА",
+    kicker: "ЛОКАЛНА ПАРТИЈА",
     title: "Двоје на истом уређају",
     subtitle: "Унесите имена и предајте уређај после сваког потеза.",
     profileLabel: "Име првог играча",
@@ -753,7 +774,7 @@ function setupSelectionSummary() {
   const preset = document.querySelector('input[name="preset"]:checked')?.closest("label")?.querySelector("b")?.textContent || "Класик";
   const opponent = SETUP_MODE === "ai"
     ? document.querySelector('input[name="ai-difficulty"]:checked')?.closest("label")?.querySelector("b")?.textContent || "AI противник"
-    : (SETUP_MODE === "online" ? "Online са пријатељем" : "Двоје на истом уређају");
+    : (SETUP_MODE === "online" ? "Онлајн са пријатељем" : "Двоје на истом уређају");
   return `${opponent} · ${preset}`;
 }
 
@@ -947,12 +968,12 @@ function syncTurnAlertLoop() {
   else stopTurnAlertLoop();
 }
 
-function playTilePlaceSound() {
+function playTilePlaceSound(delayMs = 0) {
   if (!soundEnabled) return;
   const ctx = getAudioContext();
   if (!ctx) return;
 
-  const now = ctx.currentTime;
+  const now = ctx.currentTime + Math.max(0, delayMs) / 1000;
   const duration = 0.085;
   const master = ctx.createGain();
   master.gain.setValueAtTime(0.18, now);
@@ -986,6 +1007,12 @@ function playTilePlaceSound() {
   knockGain.connect(master);
   knock.start(now);
   knock.stop(now + duration);
+}
+
+function playTileSequence(cells) {
+  (cells || []).forEach((_, index) => {
+    playTilePlaceSound(Math.min(index * 70, 280));
+  });
 }
 
 /* ------------------------------------------------------------- render */
@@ -1035,7 +1062,7 @@ function cellAt(r, c) {
 function renderBoard() {
   const last = new Set(
     (STATE.lastMove && STATE.lastMove.cells || []).map((x) => `${x[0]},${x[1]}`));
-  const aiReveal = revealNextAiMove && Boolean(STATE.lastMove?.ai);
+  const aiReveal = revealNextAiMove && Boolean(STATE.lastMove?.cells?.length);
   const aiRevealOrder = new Map(
     (STATE.lastMove?.cells || []).map((x, index) => [`${x[0]},${x[1]}`, index]));
   const temporary = new Map(temp.map((p) => [`${p.row},${p.col}`, p]));
@@ -1074,6 +1101,7 @@ function renderBoard() {
       }
     }
   }
+  if (aiReveal) playTileSequence(STATE.lastMove?.cells);
   revealNextAiMove = false;
 }
 
@@ -1268,7 +1296,7 @@ function renderSide() {
   const aiLabel = STATE.aiBotName
     ? `${STATE.aiBotAvatar ? STATE.aiBotAvatar + " " : ""}${STATE.aiBotName}`
     : (STATE.aiDifficultyLabel || "Нормалан");
-  const modeLabel = IS_ONLINE ? "Online" : STATE.mode === "ai"
+  const modeLabel = IS_ONLINE ? "Онлајн" : STATE.mode === "ai"
     ? `Против AI · ${escapeHtml(aiLabel)}`
     : "На истом уређају";
   $("game-info").innerHTML =
@@ -1277,9 +1305,7 @@ function renderSide() {
   $("bag-info").innerHTML =
     `<h3>Кеса</h3><div class="bag-count"><span class="bag-icon" aria-hidden="true"><span></span></span>` +
     `<div class="bag-copy"><span class="bag-number">${STATE.bagCount}</span>` +
-    `<span class="bag-label">број преосталих плочица</span></div></div>` +
-    (STATE.scorelessStreak > 0
-      ? `<small>${STATE.scorelessStreak}/6 потеза без поена</small>` : "");
+    `<span class="bag-label">број преосталих плочица</span></div></div>`;
   const best = $("best-word");
   if (STATE.bestWord) {
     best.hidden = false;
@@ -1354,8 +1380,28 @@ function renderControls() {
   $("controls").style.display = exchangeMode ? "none" : "";
 }
 
+function renderScorelessStatus(overrideCount = null) {
+  const sourceCount = overrideCount === null ? STATE.scorelessStreak : overrideCount;
+  const count = Math.max(0, Math.min(6, Number(sourceCount) || 0));
+  if (count === renderedScorelessStreak) return;
+  renderedScorelessStreak = count;
+  const status = $("scoreless-status");
+  const remaining = 6 - count;
+  status.style.setProperty("--scoreless-hue", String(132 - count * 22));
+  status.classList.toggle("is-active", count > 0);
+  status.classList.toggle("is-danger", count >= 4);
+  $("scoreless-status-count").textContent = String(count);
+  $("scoreless-status-detail").textContent =
+    "Шести узастопни потез без поена завршава партију. " +
+    "Потез са поенима враћа бројач на 0." +
+    (count > 0 && remaining > 0 ? ` Још ${remaining} до краја.` : "");
+  status.querySelectorAll(".scoreless-meter span").forEach((segment, index) => {
+    segment.classList.toggle("filled", index < count);
+  });
+}
+
 function renderAll() {
-  renderBoard(); renderRack(); renderSide(); renderControls();
+  renderBoard(); renderRack(); renderSide(); renderScorelessStatus(); renderControls();
   renderTurnNotice();
 }
 
@@ -1482,7 +1528,7 @@ function refreshPreview() {
       box.hidden = false;
       if (res.ok) {
         previewValid = true;
-        setPreviewMessage(box, "ok", "Добар потез", moveSummary(res.words, res.score, res.bingo), "✓");
+        setPreviewMessage(box, "ok", "Потез је спреман", moveSummary(res.words, res.score, res.bingo), "✓");
       } else {
         previewValid = false;
         setPreviewMessage(box, "err", "Није дозвољено", res.message, "!");
@@ -1518,10 +1564,8 @@ async function submitMove() {
     }   // casual: без казне, исправи потез
     temp = [];
     $("preview").hidden = true;
-    toast(`Одиграно: ${res.words.map((w) => w.word).join(", ")} — ${res.score} поена` +
-          (res.bingo ? " · БИНГО!" : ""), false);
     await finishAiThinkingWindow();
-    await refreshState();
+    await refreshState(res.state);
   } finally {
     endAction("submit");
   }
@@ -1562,7 +1606,7 @@ async function doExchange() {
     }
     exchangeMode = false; exchangePicks.clear();
     await finishAiThinkingWindow();
-    await refreshState();
+    await refreshState(res.state);
   } finally {
     endAction("exchange");
   }
@@ -1586,6 +1630,7 @@ async function doPass() {
   if (!ok) return;
   if (!beginAction("pass")) return;
   stopTurnAlertLoop();
+  renderScorelessStatus(Math.min(6, (Number(STATE.scorelessStreak) || 0) + 1));
   try {
     const res = await api("/api/pass", {});
     if (!res.ok) {
@@ -1594,8 +1639,9 @@ async function doPass() {
       return;
     }
     await finishAiThinkingWindow();
-    await refreshState();
+    await refreshState(res.state);
   } finally {
+    renderScorelessStatus();
     endAction("pass");
   }
 }
@@ -1620,13 +1666,13 @@ async function deleteOnlineGame() {
 }
 
 /* ------------------------------------------------------ stanje/handover */
-async function refreshState() {
+async function refreshState(providedState) {
   const refreshSeq = ++stateRefreshSeq;
   const oldRevision = lastRevision;
   const oldCanAct = lastCanAct;
   let nextState;
   try {
-    nextState = await api("/api/state");
+    nextState = providedState || await api("/api/state");
   } catch {
     if (STATE?.active) {
       toast("Не могу да освежим партију. Покушај поново за тренутак.");
@@ -1635,6 +1681,7 @@ async function refreshState() {
     throw new Error("state refresh failed");
   }
   if (refreshSeq !== stateRefreshSeq) return;
+  if (nextState?.unchanged) return;
   if (nextState?.ok === false && nextState.active === undefined) {
     if (STATE?.active) {
       toast(nextState.message || "Не могу да освежим партију.");
@@ -1652,6 +1699,7 @@ async function refreshState() {
   if (IS_ONLINE) {
     if (oldRevision !== null && STATE.revision !== oldRevision &&
         STATE.canAct && oldCanAct === false) {
+      revealNextAiMove = Boolean(STATE.lastMove?.cells?.length);
       toast("Противник је одиграо. Ти си на потезу.", false);
       startTurnAlertLoop();
     } else if (!STATE.canAct) {
@@ -1737,7 +1785,8 @@ function showEnd() {
   $("end-title").textContent = tie ? "Нерешено" : "Крај партије";
   const reason = STATE.finisher
     ? `${escapeHtml(STATE.finisher)} је изашао/ла и покупио/ла туђе преостале поене.`
-    : "Партија је завршена после 6 потеза без поена.";
+    : "Партија је завршена после 6 потеза без поена. " +
+      "Сваком играчу је одузета вредност неодиграних плочица на сталку.";
   $("end-details").innerHTML =
     `<div class="end-winner"><span>${tie ? "Нерешено" : "Победник"}</span>` +
     `<strong>${escapeHtml(tie ? "без победника" : s[0][0])}</strong></div>` +
@@ -1764,7 +1813,7 @@ async function newGame() {
     $("dlg-end").hidden = true;
     knownPlayerIndex = null;
     if (leaveOnlineUrlForLocalGame()) return;
-    await refreshState();
+    await refreshState(res.state);
   } finally {
     endStartBusy();
   }
@@ -1787,7 +1836,7 @@ async function newAiGame() {
     $("dlg-end").hidden = true;
     knownPlayerIndex = null;
     if (leaveOnlineUrlForLocalGame()) return;
-    await refreshState();
+    await refreshState(res.state);
   } finally {
     endStartBusy();
   }
@@ -1852,10 +1901,10 @@ function renderAdminGames(games) {
   box.hidden = false;
   box.classList.add("admin-games-panel");
   if (!games.length) {
-    box.innerHTML = "<b>Активне online партије</b><p>Нема активних online партија.</p>";
+    box.innerHTML = "<b>Активне онлајн партије</b><p>Нема активних онлајн партија.</p>";
     return;
   }
-  box.innerHTML = `<b>Активне online партије</b>` + games.map((game) => {
+  box.innerHTML = `<b>Активне онлајн партије</b>` + games.map((game) => {
     const current = game.players.find((player) => player.index === game.currentIndex);
     const score = game.players
       .map((player) => `${escapeHtml(player.name)} ${player.score}`)
@@ -1873,7 +1922,7 @@ function renderAdminGames(games) {
     }).join("");
     return `<section class="admin-game">` +
       `<div class="admin-game-head">` +
-      `<strong>${escapeHtml(game.players.map((player) => player.name).join(" vs "))}</strong>` +
+      `<strong>${escapeHtml(game.players.map((player) => player.name).join(" против "))}</strong>` +
       `<span>${escapeHtml(game.presetLabel || game.preset)}</span>` +
       `</div>` +
       `<p>${score}</p>` +
@@ -1892,7 +1941,7 @@ async function showOnlineAdminGames() {
   const box = $("online-links");
   box.hidden = false;
   box.classList.add("admin-games-panel");
-  box.innerHTML = "<b>Активне online партије</b><p>Учитавање...</p>";
+  box.innerHTML = "<b>Активне онлајн партије</b><p>Учитавање...</p>";
   const res = await fetch("/api/online/admin/games", {
     method: "POST",
     headers: {"Content-Type": "application/json"},
@@ -1901,7 +1950,7 @@ async function showOnlineAdminGames() {
   if (!res.ok) {
     toast(res.message);
     if (res.code === "CREATE_FORBIDDEN" && $("online-key")) $("online-key").focus();
-    box.innerHTML = "<b>Активне online партије</b><p>Унеси исправан beta код.</p>";
+    box.innerHTML = "<b>Активне онлајн партије</b><p>Унеси исправан бета код.</p>";
     return;
   }
   renderAdminGames(res.games || []);
@@ -1922,7 +1971,7 @@ function profileEmpty(title, body) {
 
 function renderActiveGames(games) {
   if (!games.length) {
-    return profileEmpty("Нема активних партија", "Када направиш или отвориш online партију, појавиће се овде.");
+    return profileEmpty("Нема активних партија", "Када направиш или отвориш онлајн партију, појавиће се овде.");
   }
   const known = new Map(knownOnlineGames().map((g) => [g.gameId, g]));
   return games.map((game) => {
@@ -1938,7 +1987,7 @@ function renderActiveGames(games) {
         : game.lastMove && game.lastMove.exchange ? `${game.lastMove.player}: замена`
           : "Још нема потеза";
     return `<article class="profile-game ${statusClass}">` +
-      `<div><span class="profile-pill">${status}</span><h3>${escapeHtml(me.name || "Ти")} vs ${escapeHtml(opponent.name || "Противник")}</h3>` +
+      `<div><span class="profile-pill">${status}</span><h3>${escapeHtml(me.name || "Ти")} против ${escapeHtml(opponent.name || "Противник")}</h3>` +
       `<p>${score}</p><small>${escapeHtml(last)}${game.updatedAt ? " · " + escapeHtml(formatProfileTime(game.updatedAt)) : ""}</small></div>` +
       `<a class="profile-continue" href="${escapeHtml(currentOnlineUrl(game.gameId, local.token || ""))}">Настави</a>` +
       `</article>`;
@@ -1947,7 +1996,7 @@ function renderActiveGames(games) {
 
 function renderHistoryGames(games) {
   if (!games.length) {
-    return profileEmpty("Историја је празна", "Завршене online партије ће овде добити свој мали recap.");
+    return profileEmpty("Историја је празна", "Завршене онлајн партије ће овде добити свој кратак преглед.");
   }
   return games.map((game) => {
     const resultLabel = game.result === "win" ? "Победа" : game.result === "loss" ? "Пораз" : "Нерешено";
@@ -1955,7 +2004,7 @@ function renderHistoryGames(games) {
     const best = game.bestWord
       ? `<span class="profile-badge">Најјача реч: ${escapeHtml(game.bestWord.word)} +${game.bestWord.score}</span>`
       : "";
-    const bingo = game.bingoCount ? `<span class="profile-badge">БИНГО x${game.bingoCount}</span>` : "";
+    const bingo = game.bingoCount ? `<span class="profile-badge">БИНГО ×${game.bingoCount}</span>` : "";
     return `<article class="profile-game history-${game.result}">` +
       `<div><span class="profile-pill">${resultLabel}</span><h3>${score}</h3>` +
       `<p>${escapeHtml(game.presetLabel)} · ${game.moveCount} потеза · разлика ${game.scoreMargin}</p>` +
@@ -1989,7 +2038,7 @@ function renderLeaderboard(records) {
       (r) => `<strong>${escapeHtml(r.word || "")}</strong><small>${escapeHtml(r.name)} · +${r.score}</small>`) +
     recordList("Највише победа", records.mostWins || [],
       (r) => `<strong>${escapeHtml(r.name)}</strong><b>${r.wins}</b>`) +
-    recordList("Win rate", records.bestWinRate || [],
+    recordList("Проценат победа", records.bestWinRate || [],
       (r) => `<strong>${escapeHtml(r.name)}</strong><b>${Math.round((r.winRate || 0) * 100)}%</b>`) +
     recordList("БИНГО мајстори", records.mostBingos || [],
       (r) => `<strong>${escapeHtml(r.name)}</strong><b>${r.bingos}</b>`) +
@@ -2215,6 +2264,8 @@ async function init() {
   STATE = await api("/api/state");
   if (STATE.active) {
     if (IS_ONLINE) {
+      lastRevision = STATE.revision;
+      lastCanAct = STATE.canAct;
       const player = STATE.players[STATE.yourIndex] || {};
       rememberOnlineGame({
         gameId: ONLINE_GAME,

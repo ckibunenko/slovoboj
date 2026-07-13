@@ -43,7 +43,7 @@ class TestLandingHub(unittest.TestCase):
 
     def test_hub_has_all_three_game_modes(self):
         self.assertEqual(set(self.parser.game_modes), {"ai", "online", "local"})
-        for label in ("Против AI", "Online са пријатељем",
+        for label in ("Против AI", "Онлајн са пријатељем",
                       "Двоје на истом уређају"):
             self.assertIn(label, self.html)
 
@@ -83,6 +83,36 @@ class TestLandingHub(unittest.TestCase):
         self.assertIn('id="btn-mobile-menu"', self.html)
         self.assertIn("function navigateRoute", self.app)
         self.assertIn('window.addEventListener("popstate", applyRoute)', self.app)
+        self.assertIn('link.setAttribute("aria-current", "page")', self.app)
+        self.assertIn('[["btn-profile", "/partije"], ["btn-new", "/igraj"]]',
+                      self.app)
+
+    def test_active_game_links_always_open_the_game_route(self):
+        self.assertRegex(self.app, re.compile(
+            r"function currentOnlineUrl\(gameId, token\) \{.*?"
+            r"return `\$\{window\.location\.origin\}/igra\?\$\{q\}`;",
+            re.S,
+        ))
+        self.assertNotIn(
+            "${window.location.origin}${window.location.pathname}?${q}",
+            self.app,
+        )
+
+    def test_all_static_buttons_have_explicit_type(self):
+        self.assertNotRegex(self.html, re.compile(
+            r"<button(?![^>]*\btype=)[^>]*>",
+            re.I,
+        ))
+
+    def test_visible_copy_is_consistently_localized(self):
+        visible_sources = self.html + self.app
+        for prototype_copy in (
+            "Online са пријатељем", "HOT-SEAT ПАРТИЈА", "auto-save",
+            "мали recap", "Win rate", "Направи online партију",
+        ):
+            self.assertNotIn(prototype_copy, visible_sources)
+        self.assertIn("ОНЛАЈН ПАРТИЈА", visible_sources)
+        self.assertIn("ЛОКАЛНА ПАРТИЈА", visible_sources)
 
     def test_bot_identity_uses_project_assets_with_fallback(self):
         for slug in ("baka-mara", "luka", "vuk", "sofija"):
@@ -101,6 +131,9 @@ class TestLandingHub(unittest.TestCase):
         self.assertIn("const renderedBoardKeys", self.app)
         self.assertIn("let pollInFlight = false", self.app)
         self.assertIn("STATE.revision === oldRevision", self.app)
+        self.assertIn('q.set("since", String(lastRevision))', self.app)
+        self.assertIn("if (nextState?.unchanged) return", self.app)
+        self.assertIn("await refreshState(res.state)", self.app)
         self.assertIn("new AbortController()", self.app)
         self.assertNotRegex(self.app, re.compile(
             r"pollTimer\s*=\s*setInterval", re.S,
@@ -109,6 +142,41 @@ class TestLandingHub(unittest.TestCase):
                       self.production_style)
         self.assertIn(".preview.thinking", self.production_style)
 
+    def test_game_history_stays_inside_panel(self):
+        self.assertIn('body[data-view="game"] .history-panel {', self.style)
+        self.assertIn("display: flex; flex-direction: column; overflow: hidden;",
+                      self.style)
+        self.assertIn("flex: 1 1 auto; min-height: 0; max-height: none;",
+                      self.style)
+        self.assertIn("max-height: none; overflow: visible; padding-right: 0;",
+                      self.production_style)
+
+    def test_final_rack_penalty_is_explicit_in_rules(self):
+        self.assertIn("Зато завршни резултат може бити негативан.", self.html)
+        self.assertIn("не плочица на табли", self.html)
+        self.assertIn("0 поена и сталак вредан 16 дају −16", self.app)
+        self.assertIn("одузета вредност неодиграних плочица на сталку", self.app)
+        self.assertIn("overflow-x: hidden; overflow-y: auto;", self.style)
+
+    def test_scoreless_limit_is_visible_without_move_success_toast(self):
+        for element_id in ("scoreless-status", "scoreless-status-count",
+                           "scoreless-status-detail"):
+            self.assertIn(element_id, self.parser.ids)
+        self.assertIn("function renderScorelessStatus(overrideCount = null)", self.app)
+        self.assertIn('status.style.setProperty("--scoreless-hue"', self.app)
+        self.assertIn('status.classList.toggle("is-danger", count >= 4)', self.app)
+        self.assertIn(".scoreless-status", self.production_style)
+        self.assertIn("Шести узастопни потез без поена завршава партију.",
+                      self.html)
+        self.assertIn("Потез са поенима враћа бројач на 0.", self.html)
+        self.assertNotIn("scoreless-status-symbol", self.html)
+        self.assertIn("renderScorelessStatus(Math.min(6", self.app)
+        self.assertGreater(self.html.index('id="scoreless-status"'),
+                           self.html.index('id="side"'))
+        self.assertLess(self.html.index('id="scoreless-status"'),
+                        self.html.index('id="game-info"'))
+        self.assertNotIn("Одиграно:", self.app)
+
     def test_ai_turn_has_deliberate_thinking_and_tile_reveal(self):
         self.assertIn("const AI_THINKING_RANGES", self.app)
         for timing in ("easy: [500, 750]", "normal: [700, 1000]",
@@ -116,6 +184,8 @@ class TestLandingHub(unittest.TestCase):
             self.assertIn(timing, self.app)
         self.assertIn("await finishAiThinkingWindow()", self.app)
         self.assertIn("el.classList.add(\"ai-reveal\")", self.app)
+        self.assertIn("function playTileSequence(cells)", self.app)
+        self.assertIn("if (aiReveal) playTileSequence", self.app)
         self.assertIn(".tile.ai-reveal", self.production_style)
         self.assertIn("@keyframes ai-tile-arrive", self.production_style)
         self.assertIn('role="status" aria-live="polite"', self.html)
@@ -181,6 +251,25 @@ class TestLandingHub(unittest.TestCase):
                         self.html.index('id="btn-hub-profile"'))
         self.assertIn('class="section-action"', self.html)
 
+    def test_header_and_hero_actions_share_premium_hierarchy(self):
+        self.assertIn('class="header-utilities"', self.html)
+        self.assertIn('class="ghost header-action"', self.html)
+        self.assertIn('class="header-cta-arrow"', self.html)
+        self.assertIn('class="hero-link" type="button"', self.html)
+        self.assertIn(".header-right .header-action {", self.production_style)
+        self.assertIn(".home-hub .hero-actions .hero-link {",
+                      self.production_style)
+
+    def test_move_preview_is_a_contrast_status_rail(self):
+        self.assertIn('"Потез је спреман"', self.app)
+        self.assertNotIn('"Добар потез"', self.app)
+        self.assertIn('body[data-view="game"] .preview {',
+                      self.production_style)
+        self.assertIn("width: min(100%, 650px); max-width: 650px;",
+                      self.production_style)
+        self.assertIn("background: linear-gradient(135deg,#183f2b,#2d6543);",
+                      self.production_style)
+
     def test_hub_uses_orbiting_tiles_without_dictionary_showcase(self):
         self.assertIn('class="hero-orbit-system"', self.html)
         self.assertGreaterEqual(self.html.count('class="space-orbit'), 10)
@@ -220,10 +309,12 @@ class TestLandingHub(unittest.TestCase):
 
     def test_local_active_game_is_rendered_after_route_application(self):
         self.assertRegex(self.app, re.compile(
-            r"else \{\s*stopTurnAlertLoop\(\);\s*applyRoute\(\);\s*"
-            r"if \(APP_VIEW === \"game\"\) \{\s*renderAll\(\);",
+            r"if \(IS_ONLINE \|\| path === \"/igra\"\) \{.*?"
+            r"if \(STATE\?\.active\) \{ showGameView\(\); renderAll\(\); \}",
             re.S,
         ))
+        self.assertIn("applyRoute();  // /igra грана сада сама рендерује",
+                      self.app)
 
     def test_content_pages_share_global_footer(self):
         self.assertIn('class="content-footer"', self.html)

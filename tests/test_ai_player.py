@@ -8,8 +8,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
-from ai_player import (AI_DIFFICULTIES, DEFAULT_DIFFICULTY, MediumAI,  # noqa: E402
-                       MoveGenerator, leave_quality, premium_weight)
+from ai_player import (AI_DIFFICULTIES, AI_SEARCH_LIMITS, DEFAULT_DIFFICULTY,  # noqa: E402
+                       MediumAI, MoveGenerator, leave_quality, premium_weight)
 from game import Game  # noqa: E402
 from game_engine import BLANK, PREMIUMS, Placement  # noqa: E402
 
@@ -145,6 +145,12 @@ class TestAIPlayer(unittest.TestCase):
     def test_default_seed_is_not_fixed(self):
         default = inspect.signature(MediumAI.__init__).parameters["seed"].default
         self.assertIsNone(default)
+
+    def test_ai_search_limits_cover_every_difficulty(self):
+        self.assertEqual(set(AI_SEARCH_LIMITS), set(AI_DIFFICULTIES))
+        for difficulty, limits in AI_SEARCH_LIMITS.items():
+            self.assertGreater(limits["seconds"], 0, difficulty)
+            self.assertGreater(limits["validations"], 0, difficulty)
 
 
 if __name__ == "__main__":

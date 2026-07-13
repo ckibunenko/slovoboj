@@ -632,9 +632,13 @@ body.is-fullscreen #board {
 .profile-game.waiting .profile-pill { background: #f0ebe0; color: #6d675a; }
 .profile-continue {
   display: inline-flex; align-items: center; justify-content: center;
-  min-width: 92px; padding: 8px 12px; border-radius: 8px;
+  min-width: 92px; min-height: 42px; padding: 8px 12px; border-radius: 8px;
   background: var(--accent); color: #fff; text-decoration: none; font-weight: 800;
+  box-shadow: 0 3px 9px rgba(46,83,57,.2);
+  transition: transform .08s ease, box-shadow .12s ease, background .12s ease;
 }
+.profile-continue:hover { background: #234b30; box-shadow: 0 5px 13px rgba(46,83,57,.28); }
+.profile-continue:active { transform: translateY(1px); box-shadow: none; }
 .profile-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
 .profile-badge {
   font-size: .78rem; font-weight: 800; color: #6d4b08;
@@ -1420,7 +1424,10 @@ button.warn-action { background: #fff4d6; border-color: #d7a847; color: #6d4b08;
   text-align: center; border-radius: 14px; background: #f5eddd;
 }
 
-.rules-card { width: min(94vw, 900px); max-height: min(90vh, 790px); }
+.rules-card {
+  width: min(94vw, 900px); max-height: min(90vh, 790px);
+  overflow-x: hidden; overflow-y: auto; scrollbar-gutter: stable;
+}
 .rules-head { padding: 28px 32px; }
 .rules-grid {
   counter-reset: rule-step; grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1669,7 +1676,14 @@ body[data-view="game"] .player.current {
 body[data-view="game"] .player.current .turnmark { color: #f1d383; }
 body[data-view="game"] .player.current .score { color: #fff; }
 body[data-view="game"] .panel h3 { color: #9a793a; font-size: .7rem; letter-spacing: .11em; }
-body[data-view="game"] .history-panel { flex: 1; min-height: 130px; }
+body[data-view="game"] .history-panel {
+  flex: 1 1 130px; min-height: 130px;
+  display: flex; flex-direction: column; overflow: hidden;
+}
+body[data-view="game"] .history-panel > h3 { flex: 0 0 auto; }
+body[data-view="game"] #history {
+  flex: 1 1 auto; min-height: 0; max-height: none;
+}
 body[data-view="game"] #history li { padding-block: 9px; border-bottom-color: #ebe3d5; }
 body[data-view="game"] #rack-area {
   padding: 12px 14px 14px; border: 1px solid #d8cdb9; border-radius: 16px;
