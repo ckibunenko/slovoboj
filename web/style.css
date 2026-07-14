@@ -17,6 +17,10 @@
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 [hidden] { display: none !important; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
 html, body { height: 100%; }
 body {
   font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
@@ -210,6 +214,10 @@ main {
 .cell.dl { background: var(--dl); color: #2c4a71; }
 .cell.star { background: var(--dw); color: #6d2f2d; font-size: 1rem; }
 .cell.droptarget { outline: 2px dashed #fff; outline-offset: -2px; }
+.cell:focus-visible {
+  outline: 3px solid #e8a33d; outline-offset: -3px; z-index: 2;
+  box-shadow: inset 0 0 0 1px #fff;
+}
 
 /* плочице */
 .tile {
@@ -247,6 +255,10 @@ main {
 }
 #rack .tile.selected { transform: translateY(-6px); outline: 3px solid #e8a33d; }
 #rack .tile.exchange-pick { opacity: .45; outline: 3px solid var(--danger); }
+#rack [role="option"]:focus-visible {
+  outline: 3px solid #fff; outline-offset: 2px;
+  box-shadow: 0 0 0 5px #e8a33d;
+}
 .preview-slot {
   width: 100%; height: 42px; min-height: 42px; flex: 0 0 42px;
   display: grid; place-items: center; overflow: hidden;

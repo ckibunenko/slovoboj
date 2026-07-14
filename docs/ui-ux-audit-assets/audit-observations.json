@@ -1,0 +1,4876 @@
+{
+  "generatedAt": "2026-07-14T15:57:15.456Z",
+  "base": "http://127.0.0.1:8807",
+  "routes": [
+    {
+      "status": 200,
+      "label": "home-large-desktop",
+      "url": "/",
+      "title": "РЕЧМЕЧ — српска игра речи на ћирилици",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "document": {
+        "width": 1440,
+        "height": 3011,
+        "horizontalOverflow": false
+      },
+      "body": {
+        "fontFamily": "-apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", sans-serif",
+        "color": "rgb(38, 33, 26)",
+        "backgroundColor": "rgb(16, 46, 35)"
+      },
+      "headings": [
+        {
+          "level": 1,
+          "text": "Речи знаш. Сада их одиграј."
+        },
+        {
+          "level": 2,
+          "text": "Како желиш да играш?"
+        },
+        {
+          "level": 2,
+          "text": "Пронађи достојног противника."
+        },
+        {
+          "level": 3,
+          "text": "Бака Мара"
+        },
+        {
+          "level": 3,
+          "text": "Лука"
+        },
+        {
+          "level": 3,
+          "text": "Вук"
+        },
+        {
+          "level": 3,
+          "text": "Софија"
+        },
+        {
+          "level": 2,
+          "text": "Мање подешавања. Бржи почетак."
+        }
+      ],
+      "headingSkips": [],
+      "landmarkCounts": {
+        "header": 1,
+        "nav": 1,
+        "main": 0,
+        "aside": 0,
+        "footer": 1
+      },
+      "interactiveCount": 18,
+      "smallTargets": [
+        {
+          "tag": "BUTTON",
+          "id": "btn-new",
+          "text": "Играј →",
+          "width": 102,
+          "height": 42
+        }
+      ],
+      "unnamed": [],
+      "unlabeledInputs": [],
+      "duplicateIds": [],
+      "animatedElementCount": 34,
+      "board": null,
+      "rack": null,
+      "visibleDialogs": []
+    },
+    {
+      "status": 200,
+      "label": "play-large-desktop",
+      "url": "/igraj",
+      "title": "РЕЧМЕЧ — српска игра речи на ћирилици",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "document": {
+        "width": 1440,
+        "height": 1024,
+        "horizontalOverflow": false
+      },
+      "body": {
+        "fontFamily": "-apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", sans-serif",
+        "color": "rgb(38, 33, 26)",
+        "backgroundColor": "rgb(16, 46, 35)"
+      },
+      "headings": [
+        {
+          "level": 2,
+          "text": "Како желиш да играш?"
+        }
+      ],
+      "headingSkips": [],
+      "landmarkCounts": {
+        "header": 1,
+        "nav": 1,
+        "main": 0,
+        "aside": 0,
+        "footer": 0
+      },
+      "interactiveCount": 8,
+      "smallTargets": [
+        {
+          "tag": "BUTTON",
+          "id": "btn-new",
+          "text": "Играј →",
+          "width": 102,
+          "height": 42
+        }
+      ],
+      "unnamed": [],
+      "unlabeledInputs": [],
+      "duplicateIds": [],
+      "animatedElementCount": 10,
+      "board": null,
+      "rack": null,
+      "visibleDialogs": []
+    },
+    {
+      "status": 200,
+      "label": "bots-large-desktop",
+      "url": "/botovi",
+      "title": "РЕЧМЕЧ — српска игра речи на ћирилици",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "document": {
+        "width": 1440,
+        "height": 1641,
+        "horizontalOverflow": false
+      },
+      "body": {
+        "fontFamily": "-apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", sans-serif",
+        "color": "rgb(38, 33, 26)",
+        "backgroundColor": "rgb(16, 46, 35)"
+      },
+      "headings": [
+        {
+          "level": 1,
+          "text": "Четири стила. Твој темпо."
+        },
+        {
+          "level": 3,
+          "text": "Бака Мара"
+        },
+        {
+          "level": 3,
+          "text": "Лука"
+        },
+        {
+          "level": 3,
+          "text": "Вук"
+        },
+        {
+          "level": 3,
+          "text": "Софија"
+        },
+        {
+          "level": 2,
+          "text": "Лука је најбољи почетак."
+        }
+      ],
+      "headingSkips": [
+        "Бака Мара"
+      ],
+      "landmarkCounts": {
+        "header": 2,
+        "nav": 2,
+        "main": 0,
+        "aside": 0,
+        "footer": 1
+      },
+      "interactiveCount": 15,
+      "smallTargets": [
+        {
+          "tag": "BUTTON",
+          "id": "btn-new",
+          "text": "Играј →",
+          "width": 102,
+          "height": 42
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "← Почетна",
+          "width": 83,
+          "height": 42
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Играј",
+          "width": 33,
+          "height": 15
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Ботови",
+          "width": 45,
+          "height": 15
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Правила",
+          "width": 53,
+          "height": 15
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Партије",
+          "width": 48,
+          "height": 15
+        }
+      ],
+      "unnamed": [],
+      "unlabeledInputs": [],
+      "duplicateIds": [],
+      "animatedElementCount": 13,
+      "board": null,
+      "rack": null,
+      "visibleDialogs": []
+    },
+    {
+      "status": 200,
+      "label": "rules-large-desktop",
+      "url": "/pravila",
+      "title": "РЕЧМЕЧ — српска игра речи на ћирилици",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "document": {
+        "width": 1440,
+        "height": 3160,
+        "horizontalOverflow": false
+      },
+      "body": {
+        "fontFamily": "-apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", sans-serif",
+        "color": "rgb(38, 33, 26)",
+        "backgroundColor": "rgb(16, 46, 35)"
+      },
+      "headings": [
+        {
+          "level": 1,
+          "text": "Од слова до победе."
+        },
+        {
+          "level": 2,
+          "text": "Три корака до прве речи"
+        },
+        {
+          "level": 3,
+          "text": "Постави реч"
+        },
+        {
+          "level": 3,
+          "text": "Сабери поене"
+        },
+        {
+          "level": 3,
+          "text": "Допуни сталак"
+        },
+        {
+          "level": 2,
+          "text": "Боја мења резултат."
+        },
+        {
+          "level": 2,
+          "text": "Изабери једну акцију"
+        },
+        {
+          "level": 3,
+          "text": "Одиграј реч"
+        },
+        {
+          "level": 3,
+          "text": "Замени плочице"
+        },
+        {
+          "level": 3,
+          "text": "Прескочи"
+        },
+        {
+          "level": 2,
+          "text": "Када ти затреба прецизно правило"
+        },
+        {
+          "level": 2,
+          "text": "Најбрже се учи играјући."
+        }
+      ],
+      "headingSkips": [],
+      "landmarkCounts": {
+        "header": 2,
+        "nav": 2,
+        "main": 0,
+        "aside": 0,
+        "footer": 1
+      },
+      "interactiveCount": 15,
+      "smallTargets": [
+        {
+          "tag": "BUTTON",
+          "id": "btn-new",
+          "text": "Играј →",
+          "width": 102,
+          "height": 42
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "← Почетна",
+          "width": 83,
+          "height": 42
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Играј",
+          "width": 33,
+          "height": 15
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Ботови",
+          "width": 45,
+          "height": 15
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Правила",
+          "width": 53,
+          "height": 15
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Партије",
+          "width": 48,
+          "height": 15
+        }
+      ],
+      "unnamed": [],
+      "unlabeledInputs": [],
+      "duplicateIds": [],
+      "animatedElementCount": 11,
+      "board": null,
+      "rack": null,
+      "visibleDialogs": []
+    },
+    {
+      "status": 200,
+      "label": "games-large-desktop",
+      "url": "/partije",
+      "title": "РЕЧМЕЧ — српска игра речи на ћирилици",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "document": {
+        "width": 1440,
+        "height": 1340,
+        "horizontalOverflow": false
+      },
+      "body": {
+        "fontFamily": "-apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", sans-serif",
+        "color": "rgb(38, 33, 26)",
+        "backgroundColor": "rgb(16, 46, 35)"
+      },
+      "headings": [
+        {
+          "level": 1,
+          "text": "Твој простор за игру."
+        }
+      ],
+      "headingSkips": [],
+      "landmarkCounts": {
+        "header": 2,
+        "nav": 2,
+        "main": 0,
+        "aside": 0,
+        "footer": 1
+      },
+      "interactiveCount": 15,
+      "smallTargets": [
+        {
+          "tag": "BUTTON",
+          "id": "btn-new",
+          "text": "Играј →",
+          "width": 102,
+          "height": 42
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "← Почетна",
+          "width": 83,
+          "height": 42
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Играј",
+          "width": 33,
+          "height": 15
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Ботови",
+          "width": 45,
+          "height": 15
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Правила",
+          "width": 53,
+          "height": 15
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Партије",
+          "width": 48,
+          "height": 15
+        }
+      ],
+      "unnamed": [],
+      "unlabeledInputs": [],
+      "duplicateIds": [],
+      "animatedElementCount": 8,
+      "board": null,
+      "rack": null,
+      "visibleDialogs": []
+    },
+    {
+      "status": 404,
+      "label": "notfound-large-desktop",
+      "url": "/nepostojeca-stranica",
+      "title": "РЕЧМЕЧ — српска игра речи на ћирилици",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "document": {
+        "width": 1440,
+        "height": 1081,
+        "horizontalOverflow": false
+      },
+      "body": {
+        "fontFamily": "-apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", sans-serif",
+        "color": "rgb(38, 33, 26)",
+        "backgroundColor": "rgb(16, 46, 35)"
+      },
+      "headings": [
+        {
+          "level": 1,
+          "text": "Овде нема плочица."
+        },
+        {
+          "level": 2,
+          "text": "Почетна је један потез далеко."
+        }
+      ],
+      "headingSkips": [],
+      "landmarkCounts": {
+        "header": 2,
+        "nav": 2,
+        "main": 0,
+        "aside": 0,
+        "footer": 1
+      },
+      "interactiveCount": 11,
+      "smallTargets": [
+        {
+          "tag": "BUTTON",
+          "id": "btn-new",
+          "text": "Играј →",
+          "width": 102,
+          "height": 42
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "← Почетна",
+          "width": 83,
+          "height": 42
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Играј",
+          "width": 33,
+          "height": 15
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Ботови",
+          "width": 45,
+          "height": 15
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Правила",
+          "width": 53,
+          "height": 15
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Партије",
+          "width": 48,
+          "height": 15
+        }
+      ],
+      "unnamed": [],
+      "unlabeledInputs": [],
+      "duplicateIds": [],
+      "animatedElementCount": 5,
+      "board": null,
+      "rack": null,
+      "visibleDialogs": []
+    },
+    {
+      "status": 200,
+      "label": "home-laptop",
+      "url": "/",
+      "title": "РЕЧМЕЧ — српска игра речи на ћирилици",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "document": {
+        "width": 1280,
+        "height": 4085,
+        "horizontalOverflow": false
+      },
+      "body": {
+        "fontFamily": "-apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", sans-serif",
+        "color": "rgb(38, 33, 26)",
+        "backgroundColor": "rgb(16, 46, 35)"
+      },
+      "headings": [
+        {
+          "level": 1,
+          "text": "Речи знаш. Сада их одиграј."
+        },
+        {
+          "level": 2,
+          "text": "Како желиш да играш?"
+        },
+        {
+          "level": 2,
+          "text": "Пронађи достојног противника."
+        },
+        {
+          "level": 3,
+          "text": "Бака Мара"
+        },
+        {
+          "level": 3,
+          "text": "Лука"
+        },
+        {
+          "level": 3,
+          "text": "Вук"
+        },
+        {
+          "level": 3,
+          "text": "Софија"
+        },
+        {
+          "level": 2,
+          "text": "Мање подешавања. Бржи почетак."
+        }
+      ],
+      "headingSkips": [],
+      "landmarkCounts": {
+        "header": 1,
+        "nav": 1,
+        "main": 0,
+        "aside": 0,
+        "footer": 1
+      },
+      "interactiveCount": 18,
+      "smallTargets": [
+        {
+          "tag": "BUTTON",
+          "id": "btn-new",
+          "text": "Играј →",
+          "width": 102,
+          "height": 42
+        }
+      ],
+      "unnamed": [],
+      "unlabeledInputs": [],
+      "duplicateIds": [],
+      "animatedElementCount": 34,
+      "board": null,
+      "rack": null,
+      "visibleDialogs": []
+    },
+    {
+      "status": 200,
+      "label": "play-laptop",
+      "url": "/igraj",
+      "title": "РЕЧМЕЧ — српска игра речи на ћирилици",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "document": {
+        "width": 1280,
+        "height": 824,
+        "horizontalOverflow": false
+      },
+      "body": {
+        "fontFamily": "-apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", sans-serif",
+        "color": "rgb(38, 33, 26)",
+        "backgroundColor": "rgb(16, 46, 35)"
+      },
+      "headings": [
+        {
+          "level": 2,
+          "text": "Како желиш да играш?"
+        }
+      ],
+      "headingSkips": [],
+      "landmarkCounts": {
+        "header": 1,
+        "nav": 1,
+        "main": 0,
+        "aside": 0,
+        "footer": 0
+      },
+      "interactiveCount": 8,
+      "smallTargets": [
+        {
+          "tag": "BUTTON",
+          "id": "btn-new",
+          "text": "Играј →",
+          "width": 102,
+          "height": 42
+        }
+      ],
+      "unnamed": [],
+      "unlabeledInputs": [],
+      "duplicateIds": [],
+      "animatedElementCount": 10,
+      "board": null,
+      "rack": null,
+      "visibleDialogs": []
+    },
+    {
+      "status": 200,
+      "label": "bots-laptop",
+      "url": "/botovi",
+      "title": "РЕЧМЕЧ — српска игра речи на ћирилици",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "document": {
+        "width": 1280,
+        "height": 2774,
+        "horizontalOverflow": false
+      },
+      "body": {
+        "fontFamily": "-apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", sans-serif",
+        "color": "rgb(38, 33, 26)",
+        "backgroundColor": "rgb(16, 46, 35)"
+      },
+      "headings": [
+        {
+          "level": 1,
+          "text": "Четири стила. Твој темпо."
+        },
+        {
+          "level": 3,
+          "text": "Бака Мара"
+        },
+        {
+          "level": 3,
+          "text": "Лука"
+        },
+        {
+          "level": 3,
+          "text": "Вук"
+        },
+        {
+          "level": 3,
+          "text": "Софија"
+        },
+        {
+          "level": 2,
+          "text": "Лука је најбољи почетак."
+        }
+      ],
+      "headingSkips": [
+        "Бака Мара"
+      ],
+      "landmarkCounts": {
+        "header": 2,
+        "nav": 2,
+        "main": 0,
+        "aside": 0,
+        "footer": 1
+      },
+      "interactiveCount": 15,
+      "smallTargets": [
+        {
+          "tag": "BUTTON",
+          "id": "btn-new",
+          "text": "Играј →",
+          "width": 102,
+          "height": 42
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "← Почетна",
+          "width": 83,
+          "height": 42
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Играј",
+          "width": 33,
+          "height": 15
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Ботови",
+          "width": 45,
+          "height": 15
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Правила",
+          "width": 53,
+          "height": 15
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Партије",
+          "width": 48,
+          "height": 15
+        }
+      ],
+      "unnamed": [],
+      "unlabeledInputs": [],
+      "duplicateIds": [],
+      "animatedElementCount": 13,
+      "board": null,
+      "rack": null,
+      "visibleDialogs": []
+    },
+    {
+      "status": 200,
+      "label": "rules-laptop",
+      "url": "/pravila",
+      "title": "РЕЧМЕЧ — српска игра речи на ћирилици",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "document": {
+        "width": 1280,
+        "height": 3092,
+        "horizontalOverflow": false
+      },
+      "body": {
+        "fontFamily": "-apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", sans-serif",
+        "color": "rgb(38, 33, 26)",
+        "backgroundColor": "rgb(16, 46, 35)"
+      },
+      "headings": [
+        {
+          "level": 1,
+          "text": "Од слова до победе."
+        },
+        {
+          "level": 2,
+          "text": "Три корака до прве речи"
+        },
+        {
+          "level": 3,
+          "text": "Постави реч"
+        },
+        {
+          "level": 3,
+          "text": "Сабери поене"
+        },
+        {
+          "level": 3,
+          "text": "Допуни сталак"
+        },
+        {
+          "level": 2,
+          "text": "Боја мења резултат."
+        },
+        {
+          "level": 2,
+          "text": "Изабери једну акцију"
+        },
+        {
+          "level": 3,
+          "text": "Одиграј реч"
+        },
+        {
+          "level": 3,
+          "text": "Замени плочице"
+        },
+        {
+          "level": 3,
+          "text": "Прескочи"
+        },
+        {
+          "level": 2,
+          "text": "Када ти затреба прецизно правило"
+        },
+        {
+          "level": 2,
+          "text": "Најбрже се учи играјући."
+        }
+      ],
+      "headingSkips": [],
+      "landmarkCounts": {
+        "header": 2,
+        "nav": 2,
+        "main": 0,
+        "aside": 0,
+        "footer": 1
+      },
+      "interactiveCount": 15,
+      "smallTargets": [
+        {
+          "tag": "BUTTON",
+          "id": "btn-new",
+          "text": "Играј →",
+          "width": 102,
+          "height": 42
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "← Почетна",
+          "width": 83,
+          "height": 42
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Играј",
+          "width": 33,
+          "height": 15
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Ботови",
+          "width": 45,
+          "height": 15
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Правила",
+          "width": 53,
+          "height": 15
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Партије",
+          "width": 48,
+          "height": 15
+        }
+      ],
+      "unnamed": [],
+      "unlabeledInputs": [],
+      "duplicateIds": [],
+      "animatedElementCount": 11,
+      "board": null,
+      "rack": null,
+      "visibleDialogs": []
+    },
+    {
+      "status": 200,
+      "label": "games-laptop",
+      "url": "/partije",
+      "title": "РЕЧМЕЧ — српска игра речи на ћирилици",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "document": {
+        "width": 1280,
+        "height": 1320,
+        "horizontalOverflow": false
+      },
+      "body": {
+        "fontFamily": "-apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", sans-serif",
+        "color": "rgb(38, 33, 26)",
+        "backgroundColor": "rgb(16, 46, 35)"
+      },
+      "headings": [
+        {
+          "level": 1,
+          "text": "Твој простор за игру."
+        }
+      ],
+      "headingSkips": [],
+      "landmarkCounts": {
+        "header": 2,
+        "nav": 2,
+        "main": 0,
+        "aside": 0,
+        "footer": 1
+      },
+      "interactiveCount": 15,
+      "smallTargets": [
+        {
+          "tag": "BUTTON",
+          "id": "btn-new",
+          "text": "Играј →",
+          "width": 102,
+          "height": 42
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "← Почетна",
+          "width": 83,
+          "height": 42
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Играј",
+          "width": 33,
+          "height": 15
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Ботови",
+          "width": 45,
+          "height": 15
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Правила",
+          "width": 53,
+          "height": 15
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Партије",
+          "width": 48,
+          "height": 15
+        }
+      ],
+      "unnamed": [],
+      "unlabeledInputs": [],
+      "duplicateIds": [],
+      "animatedElementCount": 8,
+      "board": null,
+      "rack": null,
+      "visibleDialogs": []
+    },
+    {
+      "status": 404,
+      "label": "notfound-laptop",
+      "url": "/nepostojeca-stranica",
+      "title": "РЕЧМЕЧ — српска игра речи на ћирилици",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "document": {
+        "width": 1280,
+        "height": 941,
+        "horizontalOverflow": false
+      },
+      "body": {
+        "fontFamily": "-apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", sans-serif",
+        "color": "rgb(38, 33, 26)",
+        "backgroundColor": "rgb(16, 46, 35)"
+      },
+      "headings": [
+        {
+          "level": 1,
+          "text": "Овде нема плочица."
+        },
+        {
+          "level": 2,
+          "text": "Почетна је један потез далеко."
+        }
+      ],
+      "headingSkips": [],
+      "landmarkCounts": {
+        "header": 2,
+        "nav": 2,
+        "main": 0,
+        "aside": 0,
+        "footer": 1
+      },
+      "interactiveCount": 11,
+      "smallTargets": [
+        {
+          "tag": "BUTTON",
+          "id": "btn-new",
+          "text": "Играј →",
+          "width": 102,
+          "height": 42
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "← Почетна",
+          "width": 83,
+          "height": 42
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Играј",
+          "width": 33,
+          "height": 15
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Ботови",
+          "width": 45,
+          "height": 15
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Правила",
+          "width": 53,
+          "height": 15
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Партије",
+          "width": 48,
+          "height": 15
+        }
+      ],
+      "unnamed": [],
+      "unlabeledInputs": [],
+      "duplicateIds": [],
+      "animatedElementCount": 5,
+      "board": null,
+      "rack": null,
+      "visibleDialogs": []
+    },
+    {
+      "status": 200,
+      "label": "home-tablet",
+      "url": "/",
+      "title": "РЕЧМЕЧ — српска игра речи на ћирилици",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "document": {
+        "width": 1024,
+        "height": 3707,
+        "horizontalOverflow": false
+      },
+      "body": {
+        "fontFamily": "-apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", sans-serif",
+        "color": "rgb(38, 33, 26)",
+        "backgroundColor": "rgb(16, 46, 35)"
+      },
+      "headings": [
+        {
+          "level": 1,
+          "text": "Речи знаш. Сада их одиграј."
+        },
+        {
+          "level": 2,
+          "text": "Како желиш да играш?"
+        },
+        {
+          "level": 2,
+          "text": "Пронађи достојног противника."
+        },
+        {
+          "level": 3,
+          "text": "Бака Мара"
+        },
+        {
+          "level": 3,
+          "text": "Лука"
+        },
+        {
+          "level": 3,
+          "text": "Вук"
+        },
+        {
+          "level": 3,
+          "text": "Софија"
+        },
+        {
+          "level": 2,
+          "text": "Мање подешавања. Бржи почетак."
+        }
+      ],
+      "headingSkips": [],
+      "landmarkCounts": {
+        "header": 1,
+        "nav": 0,
+        "main": 0,
+        "aside": 0,
+        "footer": 1
+      },
+      "interactiveCount": 15,
+      "smallTargets": [],
+      "unnamed": [],
+      "unlabeledInputs": [],
+      "duplicateIds": [],
+      "animatedElementCount": 32,
+      "board": null,
+      "rack": null,
+      "visibleDialogs": []
+    },
+    {
+      "status": 200,
+      "label": "play-tablet",
+      "url": "/igraj",
+      "title": "РЕЧМЕЧ — српска игра речи на ћирилици",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "document": {
+        "width": 1024,
+        "height": 803,
+        "horizontalOverflow": false
+      },
+      "body": {
+        "fontFamily": "-apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", sans-serif",
+        "color": "rgb(38, 33, 26)",
+        "backgroundColor": "rgb(16, 46, 35)"
+      },
+      "headings": [
+        {
+          "level": 2,
+          "text": "Како желиш да играш?"
+        }
+      ],
+      "headingSkips": [],
+      "landmarkCounts": {
+        "header": 1,
+        "nav": 0,
+        "main": 0,
+        "aside": 0,
+        "footer": 0
+      },
+      "interactiveCount": 5,
+      "smallTargets": [],
+      "unnamed": [],
+      "unlabeledInputs": [],
+      "duplicateIds": [],
+      "animatedElementCount": 8,
+      "board": null,
+      "rack": null,
+      "visibleDialogs": []
+    },
+    {
+      "status": 200,
+      "label": "bots-tablet",
+      "url": "/botovi",
+      "title": "РЕЧМЕЧ — српска игра речи на ћирилици",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "document": {
+        "width": 1024,
+        "height": 2508,
+        "horizontalOverflow": false
+      },
+      "body": {
+        "fontFamily": "-apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", sans-serif",
+        "color": "rgb(38, 33, 26)",
+        "backgroundColor": "rgb(16, 46, 35)"
+      },
+      "headings": [
+        {
+          "level": 1,
+          "text": "Четири стила. Твој темпо."
+        },
+        {
+          "level": 3,
+          "text": "Бака Мара"
+        },
+        {
+          "level": 3,
+          "text": "Лука"
+        },
+        {
+          "level": 3,
+          "text": "Вук"
+        },
+        {
+          "level": 3,
+          "text": "Софија"
+        },
+        {
+          "level": 2,
+          "text": "Лука је најбољи почетак."
+        }
+      ],
+      "headingSkips": [
+        "Бака Мара"
+      ],
+      "landmarkCounts": {
+        "header": 2,
+        "nav": 1,
+        "main": 0,
+        "aside": 0,
+        "footer": 1
+      },
+      "interactiveCount": 12,
+      "smallTargets": [
+        {
+          "tag": "A",
+          "id": "",
+          "text": "← Почетна",
+          "width": 83,
+          "height": 42
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Играј",
+          "width": 33,
+          "height": 15
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Ботови",
+          "width": 45,
+          "height": 15
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Правила",
+          "width": 53,
+          "height": 15
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Партије",
+          "width": 48,
+          "height": 15
+        }
+      ],
+      "unnamed": [],
+      "unlabeledInputs": [],
+      "duplicateIds": [],
+      "animatedElementCount": 11,
+      "board": null,
+      "rack": null,
+      "visibleDialogs": []
+    },
+    {
+      "status": 200,
+      "label": "rules-tablet",
+      "url": "/pravila",
+      "title": "РЕЧМЕЧ — српска игра речи на ћирилици",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "document": {
+        "width": 1024,
+        "height": 2976,
+        "horizontalOverflow": false
+      },
+      "body": {
+        "fontFamily": "-apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", sans-serif",
+        "color": "rgb(38, 33, 26)",
+        "backgroundColor": "rgb(16, 46, 35)"
+      },
+      "headings": [
+        {
+          "level": 1,
+          "text": "Од слова до победе."
+        },
+        {
+          "level": 2,
+          "text": "Три корака до прве речи"
+        },
+        {
+          "level": 3,
+          "text": "Постави реч"
+        },
+        {
+          "level": 3,
+          "text": "Сабери поене"
+        },
+        {
+          "level": 3,
+          "text": "Допуни сталак"
+        },
+        {
+          "level": 2,
+          "text": "Боја мења резултат."
+        },
+        {
+          "level": 2,
+          "text": "Изабери једну акцију"
+        },
+        {
+          "level": 3,
+          "text": "Одиграј реч"
+        },
+        {
+          "level": 3,
+          "text": "Замени плочице"
+        },
+        {
+          "level": 3,
+          "text": "Прескочи"
+        },
+        {
+          "level": 2,
+          "text": "Када ти затреба прецизно правило"
+        },
+        {
+          "level": 2,
+          "text": "Најбрже се учи играјући."
+        }
+      ],
+      "headingSkips": [],
+      "landmarkCounts": {
+        "header": 2,
+        "nav": 1,
+        "main": 0,
+        "aside": 0,
+        "footer": 1
+      },
+      "interactiveCount": 12,
+      "smallTargets": [
+        {
+          "tag": "A",
+          "id": "",
+          "text": "← Почетна",
+          "width": 83,
+          "height": 42
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Играј",
+          "width": 33,
+          "height": 15
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Ботови",
+          "width": 45,
+          "height": 15
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Правила",
+          "width": 53,
+          "height": 15
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Партије",
+          "width": 48,
+          "height": 15
+        }
+      ],
+      "unnamed": [],
+      "unlabeledInputs": [],
+      "duplicateIds": [],
+      "animatedElementCount": 9,
+      "board": null,
+      "rack": null,
+      "visibleDialogs": []
+    },
+    {
+      "status": 200,
+      "label": "games-tablet",
+      "url": "/partije",
+      "title": "РЕЧМЕЧ — српска игра речи на ћирилици",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "document": {
+        "width": 1024,
+        "height": 1262,
+        "horizontalOverflow": false
+      },
+      "body": {
+        "fontFamily": "-apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", sans-serif",
+        "color": "rgb(38, 33, 26)",
+        "backgroundColor": "rgb(16, 46, 35)"
+      },
+      "headings": [
+        {
+          "level": 1,
+          "text": "Твој простор за игру."
+        }
+      ],
+      "headingSkips": [],
+      "landmarkCounts": {
+        "header": 2,
+        "nav": 1,
+        "main": 0,
+        "aside": 0,
+        "footer": 1
+      },
+      "interactiveCount": 12,
+      "smallTargets": [
+        {
+          "tag": "A",
+          "id": "",
+          "text": "← Почетна",
+          "width": 83,
+          "height": 42
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Играј",
+          "width": 33,
+          "height": 15
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Ботови",
+          "width": 45,
+          "height": 15
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Правила",
+          "width": 53,
+          "height": 15
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Партије",
+          "width": 48,
+          "height": 15
+        }
+      ],
+      "unnamed": [],
+      "unlabeledInputs": [],
+      "duplicateIds": [],
+      "animatedElementCount": 6,
+      "board": null,
+      "rack": null,
+      "visibleDialogs": []
+    },
+    {
+      "status": 404,
+      "label": "notfound-tablet",
+      "url": "/nepostojeca-stranica",
+      "title": "РЕЧМЕЧ — српска игра речи на ћирилици",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "document": {
+        "width": 1024,
+        "height": 919,
+        "horizontalOverflow": false
+      },
+      "body": {
+        "fontFamily": "-apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", sans-serif",
+        "color": "rgb(38, 33, 26)",
+        "backgroundColor": "rgb(16, 46, 35)"
+      },
+      "headings": [
+        {
+          "level": 1,
+          "text": "Овде нема плочица."
+        },
+        {
+          "level": 2,
+          "text": "Почетна је један потез далеко."
+        }
+      ],
+      "headingSkips": [],
+      "landmarkCounts": {
+        "header": 2,
+        "nav": 1,
+        "main": 0,
+        "aside": 0,
+        "footer": 1
+      },
+      "interactiveCount": 8,
+      "smallTargets": [
+        {
+          "tag": "A",
+          "id": "",
+          "text": "← Почетна",
+          "width": 83,
+          "height": 42
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Играј",
+          "width": 33,
+          "height": 15
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Ботови",
+          "width": 45,
+          "height": 15
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Правила",
+          "width": 53,
+          "height": 15
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Партије",
+          "width": 48,
+          "height": 15
+        }
+      ],
+      "unnamed": [],
+      "unlabeledInputs": [],
+      "duplicateIds": [],
+      "animatedElementCount": 3,
+      "board": null,
+      "rack": null,
+      "visibleDialogs": []
+    },
+    {
+      "status": 200,
+      "label": "home-mobile",
+      "url": "/",
+      "title": "РЕЧМЕЧ — српска игра речи на ћирилици",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "document": {
+        "width": 390,
+        "height": 3450,
+        "horizontalOverflow": false
+      },
+      "body": {
+        "fontFamily": "-apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", sans-serif",
+        "color": "rgb(38, 33, 26)",
+        "backgroundColor": "rgb(16, 46, 35)"
+      },
+      "headings": [
+        {
+          "level": 1,
+          "text": "Речи знаш. Сада их одиграј."
+        },
+        {
+          "level": 2,
+          "text": "Како желиш да играш?"
+        },
+        {
+          "level": 2,
+          "text": "Пронађи достојног противника."
+        },
+        {
+          "level": 3,
+          "text": "Бака Мара"
+        },
+        {
+          "level": 3,
+          "text": "Лука"
+        },
+        {
+          "level": 2,
+          "text": "Мање подешавања. Бржи почетак."
+        }
+      ],
+      "headingSkips": [],
+      "landmarkCounts": {
+        "header": 1,
+        "nav": 0,
+        "main": 0,
+        "aside": 0,
+        "footer": 1
+      },
+      "interactiveCount": 11,
+      "smallTargets": [
+        {
+          "tag": "BUTTON",
+          "id": "btn-brand-home",
+          "text": "Р РЕЧМЕЧ",
+          "width": 153,
+          "height": 42
+        }
+      ],
+      "unnamed": [],
+      "unlabeledInputs": [],
+      "duplicateIds": [],
+      "animatedElementCount": 26,
+      "board": null,
+      "rack": null,
+      "visibleDialogs": []
+    },
+    {
+      "status": 200,
+      "label": "play-mobile",
+      "url": "/igraj",
+      "title": "РЕЧМЕЧ — српска игра речи на ћирилици",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "document": {
+        "width": 390,
+        "height": 1288,
+        "horizontalOverflow": false
+      },
+      "body": {
+        "fontFamily": "-apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", sans-serif",
+        "color": "rgb(38, 33, 26)",
+        "backgroundColor": "rgb(16, 46, 35)"
+      },
+      "headings": [
+        {
+          "level": 2,
+          "text": "Како желиш да играш?"
+        }
+      ],
+      "headingSkips": [],
+      "landmarkCounts": {
+        "header": 1,
+        "nav": 0,
+        "main": 0,
+        "aside": 0,
+        "footer": 0
+      },
+      "interactiveCount": 5,
+      "smallTargets": [
+        {
+          "tag": "BUTTON",
+          "id": "btn-brand-home",
+          "text": "Р РЕЧМЕЧ",
+          "width": 153,
+          "height": 42
+        }
+      ],
+      "unnamed": [],
+      "unlabeledInputs": [],
+      "duplicateIds": [],
+      "animatedElementCount": 8,
+      "board": null,
+      "rack": null,
+      "visibleDialogs": []
+    },
+    {
+      "status": 200,
+      "label": "bots-mobile",
+      "url": "/botovi",
+      "title": "РЕЧМЕЧ — српска игра речи на ћирилици",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "document": {
+        "width": 390,
+        "height": 3732,
+        "horizontalOverflow": false
+      },
+      "body": {
+        "fontFamily": "-apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", sans-serif",
+        "color": "rgb(38, 33, 26)",
+        "backgroundColor": "rgb(16, 46, 35)"
+      },
+      "headings": [
+        {
+          "level": 1,
+          "text": "Четири стила. Твој темпо."
+        },
+        {
+          "level": 3,
+          "text": "Бака Мара"
+        },
+        {
+          "level": 3,
+          "text": "Лука"
+        },
+        {
+          "level": 3,
+          "text": "Вук"
+        },
+        {
+          "level": 3,
+          "text": "Софија"
+        },
+        {
+          "level": 2,
+          "text": "Лука је најбољи почетак."
+        }
+      ],
+      "headingSkips": [
+        "Бака Мара"
+      ],
+      "landmarkCounts": {
+        "header": 2,
+        "nav": 1,
+        "main": 0,
+        "aside": 0,
+        "footer": 1
+      },
+      "interactiveCount": 12,
+      "smallTargets": [
+        {
+          "tag": "BUTTON",
+          "id": "btn-brand-home",
+          "text": "Р РЕЧМЕЧ",
+          "width": 153,
+          "height": 42
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "← Почетна",
+          "width": 83,
+          "height": 42
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Играј",
+          "width": 33,
+          "height": 15
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Ботови",
+          "width": 45,
+          "height": 15
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Правила",
+          "width": 53,
+          "height": 15
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Партије",
+          "width": 48,
+          "height": 15
+        }
+      ],
+      "unnamed": [],
+      "unlabeledInputs": [],
+      "duplicateIds": [],
+      "animatedElementCount": 11,
+      "board": null,
+      "rack": null,
+      "visibleDialogs": []
+    },
+    {
+      "status": 200,
+      "label": "rules-mobile",
+      "url": "/pravila",
+      "title": "РЕЧМЕЧ — српска игра речи на ћирилици",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "document": {
+        "width": 390,
+        "height": 4159,
+        "horizontalOverflow": false
+      },
+      "body": {
+        "fontFamily": "-apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", sans-serif",
+        "color": "rgb(38, 33, 26)",
+        "backgroundColor": "rgb(16, 46, 35)"
+      },
+      "headings": [
+        {
+          "level": 1,
+          "text": "Од слова до победе."
+        },
+        {
+          "level": 2,
+          "text": "Три корака до прве речи"
+        },
+        {
+          "level": 3,
+          "text": "Постави реч"
+        },
+        {
+          "level": 3,
+          "text": "Сабери поене"
+        },
+        {
+          "level": 3,
+          "text": "Допуни сталак"
+        },
+        {
+          "level": 2,
+          "text": "Боја мења резултат."
+        },
+        {
+          "level": 2,
+          "text": "Изабери једну акцију"
+        },
+        {
+          "level": 3,
+          "text": "Одиграј реч"
+        },
+        {
+          "level": 3,
+          "text": "Замени плочице"
+        },
+        {
+          "level": 3,
+          "text": "Прескочи"
+        },
+        {
+          "level": 2,
+          "text": "Када ти затреба прецизно правило"
+        },
+        {
+          "level": 2,
+          "text": "Најбрже се учи играјући."
+        }
+      ],
+      "headingSkips": [],
+      "landmarkCounts": {
+        "header": 2,
+        "nav": 1,
+        "main": 0,
+        "aside": 0,
+        "footer": 1
+      },
+      "interactiveCount": 12,
+      "smallTargets": [
+        {
+          "tag": "BUTTON",
+          "id": "btn-brand-home",
+          "text": "Р РЕЧМЕЧ",
+          "width": 153,
+          "height": 42
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "← Почетна",
+          "width": 83,
+          "height": 42
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Играј",
+          "width": 33,
+          "height": 15
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Ботови",
+          "width": 45,
+          "height": 15
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Правила",
+          "width": 53,
+          "height": 15
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Партије",
+          "width": 48,
+          "height": 15
+        }
+      ],
+      "unnamed": [],
+      "unlabeledInputs": [],
+      "duplicateIds": [],
+      "animatedElementCount": 9,
+      "board": null,
+      "rack": null,
+      "visibleDialogs": []
+    },
+    {
+      "status": 200,
+      "label": "games-mobile",
+      "url": "/partije",
+      "title": "РЕЧМЕЧ — српска игра речи на ћирилици",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "document": {
+        "width": 390,
+        "height": 1298,
+        "horizontalOverflow": false
+      },
+      "body": {
+        "fontFamily": "-apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", sans-serif",
+        "color": "rgb(38, 33, 26)",
+        "backgroundColor": "rgb(16, 46, 35)"
+      },
+      "headings": [
+        {
+          "level": 1,
+          "text": "Твој простор за игру."
+        }
+      ],
+      "headingSkips": [],
+      "landmarkCounts": {
+        "header": 2,
+        "nav": 1,
+        "main": 0,
+        "aside": 0,
+        "footer": 1
+      },
+      "interactiveCount": 12,
+      "smallTargets": [
+        {
+          "tag": "BUTTON",
+          "id": "btn-brand-home",
+          "text": "Р РЕЧМЕЧ",
+          "width": 153,
+          "height": 42
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "← Почетна",
+          "width": 83,
+          "height": 42
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Играј",
+          "width": 33,
+          "height": 15
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Ботови",
+          "width": 45,
+          "height": 15
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Правила",
+          "width": 53,
+          "height": 15
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Партије",
+          "width": 48,
+          "height": 15
+        }
+      ],
+      "unnamed": [],
+      "unlabeledInputs": [],
+      "duplicateIds": [],
+      "animatedElementCount": 6,
+      "board": null,
+      "rack": null,
+      "visibleDialogs": []
+    },
+    {
+      "status": 404,
+      "label": "notfound-mobile",
+      "url": "/nepostojeca-stranica",
+      "title": "РЕЧМЕЧ — српска игра речи на ћирилици",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "document": {
+        "width": 390,
+        "height": 991,
+        "horizontalOverflow": false
+      },
+      "body": {
+        "fontFamily": "-apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", sans-serif",
+        "color": "rgb(38, 33, 26)",
+        "backgroundColor": "rgb(16, 46, 35)"
+      },
+      "headings": [
+        {
+          "level": 1,
+          "text": "Овде нема плочица."
+        },
+        {
+          "level": 2,
+          "text": "Почетна је један потез далеко."
+        }
+      ],
+      "headingSkips": [],
+      "landmarkCounts": {
+        "header": 2,
+        "nav": 1,
+        "main": 0,
+        "aside": 0,
+        "footer": 1
+      },
+      "interactiveCount": 8,
+      "smallTargets": [
+        {
+          "tag": "BUTTON",
+          "id": "btn-brand-home",
+          "text": "Р РЕЧМЕЧ",
+          "width": 153,
+          "height": 42
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "← Почетна",
+          "width": 83,
+          "height": 42
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Играј",
+          "width": 33,
+          "height": 15
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Ботови",
+          "width": 45,
+          "height": 15
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Правила",
+          "width": 53,
+          "height": 15
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Партије",
+          "width": 48,
+          "height": 15
+        }
+      ],
+      "unnamed": [],
+      "unlabeledInputs": [],
+      "duplicateIds": [],
+      "animatedElementCount": 3,
+      "board": null,
+      "rack": null,
+      "visibleDialogs": []
+    },
+    {
+      "status": 200,
+      "label": "home-narrow-mobile",
+      "url": "/",
+      "title": "РЕЧМЕЧ — српска игра речи на ћирилици",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "document": {
+        "width": 320,
+        "height": 3660,
+        "horizontalOverflow": false
+      },
+      "body": {
+        "fontFamily": "-apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", sans-serif",
+        "color": "rgb(38, 33, 26)",
+        "backgroundColor": "rgb(16, 46, 35)"
+      },
+      "headings": [
+        {
+          "level": 1,
+          "text": "Речи знаш. Сада их одиграј."
+        },
+        {
+          "level": 2,
+          "text": "Како желиш да играш?"
+        },
+        {
+          "level": 2,
+          "text": "Пронађи достојног противника."
+        },
+        {
+          "level": 3,
+          "text": "Бака Мара"
+        },
+        {
+          "level": 3,
+          "text": "Лука"
+        },
+        {
+          "level": 2,
+          "text": "Мање подешавања. Бржи почетак."
+        }
+      ],
+      "headingSkips": [],
+      "landmarkCounts": {
+        "header": 1,
+        "nav": 0,
+        "main": 0,
+        "aside": 0,
+        "footer": 1
+      },
+      "interactiveCount": 11,
+      "smallTargets": [
+        {
+          "tag": "BUTTON",
+          "id": "btn-brand-home",
+          "text": "Р РЕЧМЕЧ",
+          "width": 153,
+          "height": 42
+        }
+      ],
+      "unnamed": [],
+      "unlabeledInputs": [],
+      "duplicateIds": [],
+      "animatedElementCount": 26,
+      "board": null,
+      "rack": null,
+      "visibleDialogs": []
+    },
+    {
+      "status": 200,
+      "label": "play-narrow-mobile",
+      "url": "/igraj",
+      "title": "РЕЧМЕЧ — српска игра речи на ћирилици",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "document": {
+        "width": 320,
+        "height": 1341,
+        "horizontalOverflow": false
+      },
+      "body": {
+        "fontFamily": "-apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", sans-serif",
+        "color": "rgb(38, 33, 26)",
+        "backgroundColor": "rgb(16, 46, 35)"
+      },
+      "headings": [
+        {
+          "level": 2,
+          "text": "Како желиш да играш?"
+        }
+      ],
+      "headingSkips": [],
+      "landmarkCounts": {
+        "header": 1,
+        "nav": 0,
+        "main": 0,
+        "aside": 0,
+        "footer": 0
+      },
+      "interactiveCount": 5,
+      "smallTargets": [
+        {
+          "tag": "BUTTON",
+          "id": "btn-brand-home",
+          "text": "Р РЕЧМЕЧ",
+          "width": 153,
+          "height": 42
+        }
+      ],
+      "unnamed": [],
+      "unlabeledInputs": [],
+      "duplicateIds": [],
+      "animatedElementCount": 8,
+      "board": null,
+      "rack": null,
+      "visibleDialogs": []
+    },
+    {
+      "status": 200,
+      "label": "bots-narrow-mobile",
+      "url": "/botovi",
+      "title": "РЕЧМЕЧ — српска игра речи на ћирилици",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "document": {
+        "width": 320,
+        "height": 3550,
+        "horizontalOverflow": false
+      },
+      "body": {
+        "fontFamily": "-apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", sans-serif",
+        "color": "rgb(38, 33, 26)",
+        "backgroundColor": "rgb(16, 46, 35)"
+      },
+      "headings": [
+        {
+          "level": 1,
+          "text": "Четири стила. Твој темпо."
+        },
+        {
+          "level": 3,
+          "text": "Бака Мара"
+        },
+        {
+          "level": 3,
+          "text": "Лука"
+        },
+        {
+          "level": 3,
+          "text": "Вук"
+        },
+        {
+          "level": 3,
+          "text": "Софија"
+        },
+        {
+          "level": 2,
+          "text": "Лука је најбољи почетак."
+        }
+      ],
+      "headingSkips": [
+        "Бака Мара"
+      ],
+      "landmarkCounts": {
+        "header": 2,
+        "nav": 1,
+        "main": 0,
+        "aside": 0,
+        "footer": 1
+      },
+      "interactiveCount": 12,
+      "smallTargets": [
+        {
+          "tag": "BUTTON",
+          "id": "btn-brand-home",
+          "text": "Р РЕЧМЕЧ",
+          "width": 153,
+          "height": 42
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "← Почетна",
+          "width": 83,
+          "height": 42
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Играј",
+          "width": 33,
+          "height": 15
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Ботови",
+          "width": 45,
+          "height": 15
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Правила",
+          "width": 53,
+          "height": 15
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Партије",
+          "width": 48,
+          "height": 15
+        }
+      ],
+      "unnamed": [],
+      "unlabeledInputs": [],
+      "duplicateIds": [],
+      "animatedElementCount": 11,
+      "board": null,
+      "rack": null,
+      "visibleDialogs": []
+    },
+    {
+      "status": 200,
+      "label": "rules-narrow-mobile",
+      "url": "/pravila",
+      "title": "РЕЧМЕЧ — српска игра речи на ћирилици",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "document": {
+        "width": 320,
+        "height": 4503,
+        "horizontalOverflow": false
+      },
+      "body": {
+        "fontFamily": "-apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", sans-serif",
+        "color": "rgb(38, 33, 26)",
+        "backgroundColor": "rgb(16, 46, 35)"
+      },
+      "headings": [
+        {
+          "level": 1,
+          "text": "Од слова до победе."
+        },
+        {
+          "level": 2,
+          "text": "Три корака до прве речи"
+        },
+        {
+          "level": 3,
+          "text": "Постави реч"
+        },
+        {
+          "level": 3,
+          "text": "Сабери поене"
+        },
+        {
+          "level": 3,
+          "text": "Допуни сталак"
+        },
+        {
+          "level": 2,
+          "text": "Боја мења резултат."
+        },
+        {
+          "level": 2,
+          "text": "Изабери једну акцију"
+        },
+        {
+          "level": 3,
+          "text": "Одиграј реч"
+        },
+        {
+          "level": 3,
+          "text": "Замени плочице"
+        },
+        {
+          "level": 3,
+          "text": "Прескочи"
+        },
+        {
+          "level": 2,
+          "text": "Када ти затреба прецизно правило"
+        },
+        {
+          "level": 2,
+          "text": "Најбрже се учи играјући."
+        }
+      ],
+      "headingSkips": [],
+      "landmarkCounts": {
+        "header": 2,
+        "nav": 1,
+        "main": 0,
+        "aside": 0,
+        "footer": 1
+      },
+      "interactiveCount": 12,
+      "smallTargets": [
+        {
+          "tag": "BUTTON",
+          "id": "btn-brand-home",
+          "text": "Р РЕЧМЕЧ",
+          "width": 153,
+          "height": 42
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "← Почетна",
+          "width": 83,
+          "height": 42
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Играј",
+          "width": 33,
+          "height": 15
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Ботови",
+          "width": 45,
+          "height": 15
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Правила",
+          "width": 53,
+          "height": 15
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Партије",
+          "width": 48,
+          "height": 15
+        }
+      ],
+      "unnamed": [],
+      "unlabeledInputs": [],
+      "duplicateIds": [],
+      "animatedElementCount": 9,
+      "board": null,
+      "rack": null,
+      "visibleDialogs": []
+    },
+    {
+      "status": 200,
+      "label": "games-narrow-mobile",
+      "url": "/partije",
+      "title": "РЕЧМЕЧ — српска игра речи на ћирилици",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "document": {
+        "width": 320,
+        "height": 1326,
+        "horizontalOverflow": false
+      },
+      "body": {
+        "fontFamily": "-apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", sans-serif",
+        "color": "rgb(38, 33, 26)",
+        "backgroundColor": "rgb(16, 46, 35)"
+      },
+      "headings": [
+        {
+          "level": 1,
+          "text": "Твој простор за игру."
+        }
+      ],
+      "headingSkips": [],
+      "landmarkCounts": {
+        "header": 2,
+        "nav": 1,
+        "main": 0,
+        "aside": 0,
+        "footer": 1
+      },
+      "interactiveCount": 12,
+      "smallTargets": [
+        {
+          "tag": "BUTTON",
+          "id": "btn-brand-home",
+          "text": "Р РЕЧМЕЧ",
+          "width": 153,
+          "height": 42
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "← Почетна",
+          "width": 83,
+          "height": 42
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Играј",
+          "width": 33,
+          "height": 15
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Ботови",
+          "width": 45,
+          "height": 15
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Правила",
+          "width": 53,
+          "height": 15
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Партије",
+          "width": 48,
+          "height": 15
+        }
+      ],
+      "unnamed": [],
+      "unlabeledInputs": [],
+      "duplicateIds": [],
+      "animatedElementCount": 6,
+      "board": null,
+      "rack": null,
+      "visibleDialogs": []
+    },
+    {
+      "status": 404,
+      "label": "notfound-narrow-mobile",
+      "url": "/nepostojeca-stranica",
+      "title": "РЕЧМЕЧ — српска игра речи на ћирилици",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "document": {
+        "width": 320,
+        "height": 989,
+        "horizontalOverflow": false
+      },
+      "body": {
+        "fontFamily": "-apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", sans-serif",
+        "color": "rgb(38, 33, 26)",
+        "backgroundColor": "rgb(16, 46, 35)"
+      },
+      "headings": [
+        {
+          "level": 1,
+          "text": "Овде нема плочица."
+        },
+        {
+          "level": 2,
+          "text": "Почетна је један потез далеко."
+        }
+      ],
+      "headingSkips": [],
+      "landmarkCounts": {
+        "header": 2,
+        "nav": 1,
+        "main": 0,
+        "aside": 0,
+        "footer": 1
+      },
+      "interactiveCount": 8,
+      "smallTargets": [
+        {
+          "tag": "BUTTON",
+          "id": "btn-brand-home",
+          "text": "Р РЕЧМЕЧ",
+          "width": 153,
+          "height": 42
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "← Почетна",
+          "width": 83,
+          "height": 42
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Играј",
+          "width": 33,
+          "height": 15
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Ботови",
+          "width": 45,
+          "height": 15
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Правила",
+          "width": 53,
+          "height": 15
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Партије",
+          "width": 48,
+          "height": 15
+        }
+      ],
+      "unnamed": [],
+      "unlabeledInputs": [],
+      "duplicateIds": [],
+      "animatedElementCount": 3,
+      "board": null,
+      "rack": null,
+      "visibleDialogs": []
+    }
+  ],
+  "states": [
+    {
+      "label": "mobile-menu-mobile",
+      "url": "/",
+      "title": "РЕЧМЕЧ — српска игра речи на ћирилици",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "document": {
+        "width": 402,
+        "height": 3452,
+        "horizontalOverflow": true
+      },
+      "body": {
+        "fontFamily": "-apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", sans-serif",
+        "color": "rgb(38, 33, 26)",
+        "backgroundColor": "rgb(16, 46, 35)"
+      },
+      "headings": [
+        {
+          "level": 1,
+          "text": "Речи знаш. Сада их одиграј."
+        },
+        {
+          "level": 2,
+          "text": "Како желиш да играш?"
+        },
+        {
+          "level": 2,
+          "text": "Пронађи достојног противника."
+        },
+        {
+          "level": 3,
+          "text": "Бака Мара"
+        },
+        {
+          "level": 3,
+          "text": "Лука"
+        },
+        {
+          "level": 2,
+          "text": "Мање подешавања. Бржи почетак."
+        }
+      ],
+      "headingSkips": [],
+      "landmarkCounts": {
+        "header": 1,
+        "nav": 1,
+        "main": 0,
+        "aside": 0,
+        "footer": 1
+      },
+      "interactiveCount": 15,
+      "smallTargets": [
+        {
+          "tag": "BUTTON",
+          "id": "btn-brand-home",
+          "text": "Р РЕЧМЕЧ",
+          "width": 153,
+          "height": 42
+        }
+      ],
+      "unnamed": [],
+      "unlabeledInputs": [],
+      "duplicateIds": [],
+      "animatedElementCount": 29,
+      "board": null,
+      "rack": null,
+      "visibleDialogs": []
+    },
+    {
+      "label": "mobile-menu-narrow-mobile",
+      "url": "/",
+      "title": "РЕЧМЕЧ — српска игра речи на ћирилици",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "document": {
+        "width": 332,
+        "height": 3662,
+        "horizontalOverflow": true
+      },
+      "body": {
+        "fontFamily": "-apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", sans-serif",
+        "color": "rgb(38, 33, 26)",
+        "backgroundColor": "rgb(16, 46, 35)"
+      },
+      "headings": [
+        {
+          "level": 1,
+          "text": "Речи знаш. Сада их одиграј."
+        },
+        {
+          "level": 2,
+          "text": "Како желиш да играш?"
+        },
+        {
+          "level": 2,
+          "text": "Пронађи достојног противника."
+        },
+        {
+          "level": 3,
+          "text": "Бака Мара"
+        },
+        {
+          "level": 3,
+          "text": "Лука"
+        },
+        {
+          "level": 2,
+          "text": "Мање подешавања. Бржи почетак."
+        }
+      ],
+      "headingSkips": [],
+      "landmarkCounts": {
+        "header": 1,
+        "nav": 1,
+        "main": 0,
+        "aside": 0,
+        "footer": 1
+      },
+      "interactiveCount": 15,
+      "smallTargets": [
+        {
+          "tag": "BUTTON",
+          "id": "btn-brand-home",
+          "text": "Р РЕЧМЕЧ",
+          "width": 153,
+          "height": 42
+        }
+      ],
+      "unnamed": [],
+      "unlabeledInputs": [],
+      "duplicateIds": [],
+      "animatedElementCount": 29,
+      "board": null,
+      "rack": null,
+      "visibleDialogs": []
+    },
+    {
+      "label": "setup-ai-desktop",
+      "url": "/",
+      "title": "РЕЧМЕЧ — српска игра речи на ћирилици",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "document": {
+        "width": 1440,
+        "height": 1000,
+        "horizontalOverflow": false
+      },
+      "body": {
+        "fontFamily": "-apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", sans-serif",
+        "color": "rgb(38, 33, 26)",
+        "backgroundColor": "rgb(16, 46, 35)"
+      },
+      "headings": [
+        {
+          "level": 2,
+          "text": "Партија против AI"
+        }
+      ],
+      "headingSkips": [],
+      "landmarkCounts": {
+        "header": 1,
+        "nav": 1,
+        "main": 0,
+        "aside": 1,
+        "footer": 0
+      },
+      "interactiveCount": 17,
+      "smallTargets": [
+        {
+          "tag": "BUTTON",
+          "id": "btn-sound",
+          "text": "Звук",
+          "width": 85,
+          "height": 42
+        },
+        {
+          "tag": "BUTTON",
+          "id": "btn-rules",
+          "text": "Правила",
+          "width": 109,
+          "height": 42
+        },
+        {
+          "tag": "BUTTON",
+          "id": "btn-profile",
+          "text": "Моје партије",
+          "width": 136,
+          "height": 42
+        },
+        {
+          "tag": "BUTTON",
+          "id": "btn-new",
+          "text": "Играј →",
+          "width": 102,
+          "height": 42
+        },
+        {
+          "tag": "BUTTON",
+          "id": "btn-new-back",
+          "text": "← Сви начини игре",
+          "width": 119,
+          "height": 29
+        },
+        {
+          "tag": "BUTTON",
+          "id": "btn-new-close",
+          "text": "×",
+          "width": 34,
+          "height": 34
+        },
+        {
+          "tag": "INPUT",
+          "id": "profile-name",
+          "text": "",
+          "width": 335,
+          "height": 42
+        },
+        {
+          "tag": "INPUT",
+          "id": "",
+          "text": "",
+          "width": 1,
+          "height": 1
+        },
+        {
+          "tag": "INPUT",
+          "id": "",
+          "text": "",
+          "width": 1,
+          "height": 1
+        },
+        {
+          "tag": "INPUT",
+          "id": "",
+          "text": "",
+          "width": 1,
+          "height": 1
+        },
+        {
+          "tag": "INPUT",
+          "id": "",
+          "text": "",
+          "width": 1,
+          "height": 1
+        },
+        {
+          "tag": "INPUT",
+          "id": "",
+          "text": "",
+          "width": 1,
+          "height": 1
+        },
+        {
+          "tag": "INPUT",
+          "id": "",
+          "text": "",
+          "width": 1,
+          "height": 1
+        },
+        {
+          "tag": "INPUT",
+          "id": "",
+          "text": "",
+          "width": 1,
+          "height": 1
+        },
+        {
+          "tag": "BUTTON",
+          "id": "btn-rules-from-new",
+          "text": "Правила",
+          "width": 51,
+          "height": 15
+        }
+      ],
+      "unnamed": [],
+      "unlabeledInputs": [],
+      "duplicateIds": [],
+      "animatedElementCount": 17,
+      "board": null,
+      "rack": null,
+      "visibleDialogs": [
+        {
+          "id": "dlg-new",
+          "text": "← Сви начини игре AI ИГРА ЗА ЈЕДНОГ ИГРАЧА Партија против AI Подеси противника и започни партију одм"
+        }
+      ]
+    },
+    {
+      "label": "setup-online-desktop",
+      "url": "/",
+      "title": "РЕЧМЕЧ — српска игра речи на ћирилици",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "document": {
+        "width": 1440,
+        "height": 1000,
+        "horizontalOverflow": false
+      },
+      "body": {
+        "fontFamily": "-apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", sans-serif",
+        "color": "rgb(38, 33, 26)",
+        "backgroundColor": "rgb(16, 46, 35)"
+      },
+      "headings": [
+        {
+          "level": 2,
+          "text": "Позови пријатеља"
+        }
+      ],
+      "headingSkips": [],
+      "landmarkCounts": {
+        "header": 1,
+        "nav": 1,
+        "main": 0,
+        "aside": 1,
+        "footer": 0
+      },
+      "interactiveCount": 14,
+      "smallTargets": [
+        {
+          "tag": "BUTTON",
+          "id": "btn-sound",
+          "text": "Звук",
+          "width": 85,
+          "height": 42
+        },
+        {
+          "tag": "BUTTON",
+          "id": "btn-rules",
+          "text": "Правила",
+          "width": 109,
+          "height": 42
+        },
+        {
+          "tag": "BUTTON",
+          "id": "btn-profile",
+          "text": "Моје партије",
+          "width": 136,
+          "height": 42
+        },
+        {
+          "tag": "BUTTON",
+          "id": "btn-new",
+          "text": "Играј →",
+          "width": 102,
+          "height": 42
+        },
+        {
+          "tag": "BUTTON",
+          "id": "btn-new-back",
+          "text": "← Сви начини игре",
+          "width": 119,
+          "height": 29
+        },
+        {
+          "tag": "BUTTON",
+          "id": "btn-new-close",
+          "text": "×",
+          "width": 34,
+          "height": 34
+        },
+        {
+          "tag": "INPUT",
+          "id": "profile-name",
+          "text": "",
+          "width": 335,
+          "height": 42
+        },
+        {
+          "tag": "INPUT",
+          "id": "name2",
+          "text": "",
+          "width": 335,
+          "height": 42
+        },
+        {
+          "tag": "INPUT",
+          "id": "",
+          "text": "",
+          "width": 1,
+          "height": 1
+        },
+        {
+          "tag": "INPUT",
+          "id": "",
+          "text": "",
+          "width": 1,
+          "height": 1
+        },
+        {
+          "tag": "INPUT",
+          "id": "",
+          "text": "",
+          "width": 1,
+          "height": 1
+        },
+        {
+          "tag": "BUTTON",
+          "id": "btn-rules-from-new",
+          "text": "Правила",
+          "width": 51,
+          "height": 15
+        }
+      ],
+      "unnamed": [],
+      "unlabeledInputs": [],
+      "duplicateIds": [],
+      "animatedElementCount": 13,
+      "board": null,
+      "rack": null,
+      "visibleDialogs": [
+        {
+          "id": "dlg-new",
+          "text": "← Сви начини игре ↗ ОНЛАЈН ПАРТИЈА Позови пријатеља Направи приватну партију и пошаљи линк супарнику"
+        }
+      ]
+    },
+    {
+      "label": "setup-local-desktop",
+      "url": "/",
+      "title": "РЕЧМЕЧ — српска игра речи на ћирилици",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "document": {
+        "width": 1440,
+        "height": 1000,
+        "horizontalOverflow": false
+      },
+      "body": {
+        "fontFamily": "-apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", sans-serif",
+        "color": "rgb(38, 33, 26)",
+        "backgroundColor": "rgb(16, 46, 35)"
+      },
+      "headings": [
+        {
+          "level": 2,
+          "text": "Двоје на истом уређају"
+        }
+      ],
+      "headingSkips": [],
+      "landmarkCounts": {
+        "header": 1,
+        "nav": 1,
+        "main": 0,
+        "aside": 1,
+        "footer": 0
+      },
+      "interactiveCount": 14,
+      "smallTargets": [
+        {
+          "tag": "BUTTON",
+          "id": "btn-sound",
+          "text": "Звук",
+          "width": 85,
+          "height": 42
+        },
+        {
+          "tag": "BUTTON",
+          "id": "btn-rules",
+          "text": "Правила",
+          "width": 109,
+          "height": 42
+        },
+        {
+          "tag": "BUTTON",
+          "id": "btn-profile",
+          "text": "Моје партије",
+          "width": 136,
+          "height": 42
+        },
+        {
+          "tag": "BUTTON",
+          "id": "btn-new",
+          "text": "Играј →",
+          "width": 102,
+          "height": 42
+        },
+        {
+          "tag": "BUTTON",
+          "id": "btn-new-back",
+          "text": "← Сви начини игре",
+          "width": 119,
+          "height": 29
+        },
+        {
+          "tag": "BUTTON",
+          "id": "btn-new-close",
+          "text": "×",
+          "width": 34,
+          "height": 34
+        },
+        {
+          "tag": "INPUT",
+          "id": "profile-name",
+          "text": "",
+          "width": 335,
+          "height": 42
+        },
+        {
+          "tag": "INPUT",
+          "id": "name2",
+          "text": "",
+          "width": 335,
+          "height": 42
+        },
+        {
+          "tag": "INPUT",
+          "id": "",
+          "text": "",
+          "width": 1,
+          "height": 1
+        },
+        {
+          "tag": "INPUT",
+          "id": "",
+          "text": "",
+          "width": 1,
+          "height": 1
+        },
+        {
+          "tag": "INPUT",
+          "id": "",
+          "text": "",
+          "width": 1,
+          "height": 1
+        },
+        {
+          "tag": "BUTTON",
+          "id": "btn-rules-from-new",
+          "text": "Правила",
+          "width": 51,
+          "height": 15
+        }
+      ],
+      "unnamed": [],
+      "unlabeledInputs": [],
+      "duplicateIds": [],
+      "animatedElementCount": 13,
+      "board": null,
+      "rack": null,
+      "visibleDialogs": [
+        {
+          "id": "dlg-new",
+          "text": "← Сви начини игре 2 ЛОКАЛНА ПАРТИЈА Двоје на истом уређају Унесите имена и предајте уређај после сва"
+        }
+      ]
+    },
+    {
+      "label": "profile-dialog-active",
+      "url": "/",
+      "title": "РЕЧМЕЧ — српска игра речи на ћирилици",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "document": {
+        "width": 1440,
+        "height": 3011,
+        "horizontalOverflow": false
+      },
+      "body": {
+        "fontFamily": "-apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", sans-serif",
+        "color": "rgb(38, 33, 26)",
+        "backgroundColor": "rgb(16, 46, 35)"
+      },
+      "headings": [
+        {
+          "level": 1,
+          "text": "Речи знаш. Сада их одиграј."
+        },
+        {
+          "level": 2,
+          "text": "Како желиш да играш?"
+        },
+        {
+          "level": 2,
+          "text": "Пронађи достојног противника."
+        },
+        {
+          "level": 3,
+          "text": "Бака Мара"
+        },
+        {
+          "level": 3,
+          "text": "Лука"
+        },
+        {
+          "level": 3,
+          "text": "Вук"
+        },
+        {
+          "level": 3,
+          "text": "Софија"
+        },
+        {
+          "level": 2,
+          "text": "Мање подешавања. Бржи почетак."
+        },
+        {
+          "level": 2,
+          "text": "Партије и рекорди"
+        }
+      ],
+      "headingSkips": [],
+      "landmarkCounts": {
+        "header": 1,
+        "nav": 1,
+        "main": 0,
+        "aside": 0,
+        "footer": 1
+      },
+      "interactiveCount": 23,
+      "smallTargets": [
+        {
+          "tag": "BUTTON",
+          "id": "btn-new",
+          "text": "Играј →",
+          "width": 102,
+          "height": 42
+        },
+        {
+          "tag": "BUTTON",
+          "id": "profile-close",
+          "text": "×",
+          "width": 34,
+          "height": 34
+        },
+        {
+          "tag": "INPUT",
+          "id": "profile-name-main",
+          "text": "",
+          "width": 360,
+          "height": 40
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "text": "Активне",
+          "width": 251,
+          "height": 40
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "text": "Историја",
+          "width": 251,
+          "height": 40
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "text": "Рекорди",
+          "width": 251,
+          "height": 40
+        }
+      ],
+      "unnamed": [],
+      "unlabeledInputs": [],
+      "duplicateIds": [],
+      "animatedElementCount": 38,
+      "board": null,
+      "rack": null,
+      "visibleDialogs": [
+        {
+          "id": "dlg-profile",
+          "text": "ТВОЈ ПРОСТОР Партије и рекорди Настави где си стао и погледај најбоље резултате. × Мој надимак Локал"
+        }
+      ]
+    },
+    {
+      "label": "profile-dialog-history",
+      "url": "/",
+      "title": "РЕЧМЕЧ — српска игра речи на ћирилици",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "document": {
+        "width": 1440,
+        "height": 3011,
+        "horizontalOverflow": false
+      },
+      "body": {
+        "fontFamily": "-apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", sans-serif",
+        "color": "rgb(38, 33, 26)",
+        "backgroundColor": "rgb(16, 46, 35)"
+      },
+      "headings": [
+        {
+          "level": 1,
+          "text": "Речи знаш. Сада их одиграј."
+        },
+        {
+          "level": 2,
+          "text": "Како желиш да играш?"
+        },
+        {
+          "level": 2,
+          "text": "Пронађи достојног противника."
+        },
+        {
+          "level": 3,
+          "text": "Бака Мара"
+        },
+        {
+          "level": 3,
+          "text": "Лука"
+        },
+        {
+          "level": 3,
+          "text": "Вук"
+        },
+        {
+          "level": 3,
+          "text": "Софија"
+        },
+        {
+          "level": 2,
+          "text": "Мање подешавања. Бржи почетак."
+        },
+        {
+          "level": 2,
+          "text": "Партије и рекорди"
+        }
+      ],
+      "headingSkips": [],
+      "landmarkCounts": {
+        "header": 1,
+        "nav": 1,
+        "main": 0,
+        "aside": 0,
+        "footer": 1
+      },
+      "interactiveCount": 23,
+      "smallTargets": [
+        {
+          "tag": "BUTTON",
+          "id": "btn-new",
+          "text": "Играј →",
+          "width": 102,
+          "height": 42
+        },
+        {
+          "tag": "BUTTON",
+          "id": "profile-close",
+          "text": "×",
+          "width": 34,
+          "height": 34
+        },
+        {
+          "tag": "INPUT",
+          "id": "profile-name-main",
+          "text": "",
+          "width": 360,
+          "height": 40
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "text": "Активне",
+          "width": 251,
+          "height": 40
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "text": "Историја",
+          "width": 251,
+          "height": 40
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "text": "Рекорди",
+          "width": 251,
+          "height": 40
+        }
+      ],
+      "unnamed": [],
+      "unlabeledInputs": [],
+      "duplicateIds": [],
+      "animatedElementCount": 38,
+      "board": null,
+      "rack": null,
+      "visibleDialogs": [
+        {
+          "id": "dlg-profile",
+          "text": "ТВОЈ ПРОСТОР Партије и рекорди Настави где си стао и погледај најбоље резултате. × Мој надимак Локал"
+        }
+      ]
+    },
+    {
+      "label": "profile-dialog-records",
+      "url": "/",
+      "title": "РЕЧМЕЧ — српска игра речи на ћирилици",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "document": {
+        "width": 1440,
+        "height": 3011,
+        "horizontalOverflow": false
+      },
+      "body": {
+        "fontFamily": "-apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", sans-serif",
+        "color": "rgb(38, 33, 26)",
+        "backgroundColor": "rgb(16, 46, 35)"
+      },
+      "headings": [
+        {
+          "level": 1,
+          "text": "Речи знаш. Сада их одиграј."
+        },
+        {
+          "level": 2,
+          "text": "Како желиш да играш?"
+        },
+        {
+          "level": 2,
+          "text": "Пронађи достојног противника."
+        },
+        {
+          "level": 3,
+          "text": "Бака Мара"
+        },
+        {
+          "level": 3,
+          "text": "Лука"
+        },
+        {
+          "level": 3,
+          "text": "Вук"
+        },
+        {
+          "level": 3,
+          "text": "Софија"
+        },
+        {
+          "level": 2,
+          "text": "Мање подешавања. Бржи почетак."
+        },
+        {
+          "level": 2,
+          "text": "Партије и рекорди"
+        },
+        {
+          "level": 3,
+          "text": "НАЈВИШЕ ПОЕНА"
+        },
+        {
+          "level": 3,
+          "text": "НАЈЈАЧА РЕЧ"
+        },
+        {
+          "level": 3,
+          "text": "НАЈВИШЕ ПОБЕДА"
+        },
+        {
+          "level": 3,
+          "text": "ПРОЦЕНАТ ПОБЕДА"
+        },
+        {
+          "level": 3,
+          "text": "БИНГО МАЈСТОРИ"
+        },
+        {
+          "level": 3,
+          "text": "НАЈВЕЋА РАЗЛИКА"
+        }
+      ],
+      "headingSkips": [],
+      "landmarkCounts": {
+        "header": 1,
+        "nav": 1,
+        "main": 0,
+        "aside": 0,
+        "footer": 1
+      },
+      "interactiveCount": 23,
+      "smallTargets": [
+        {
+          "tag": "BUTTON",
+          "id": "btn-new",
+          "text": "Играј →",
+          "width": 102,
+          "height": 42
+        },
+        {
+          "tag": "BUTTON",
+          "id": "profile-close",
+          "text": "×",
+          "width": 34,
+          "height": 34
+        },
+        {
+          "tag": "INPUT",
+          "id": "profile-name-main",
+          "text": "",
+          "width": 360,
+          "height": 40
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "text": "Активне",
+          "width": 251,
+          "height": 40
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "text": "Историја",
+          "width": 251,
+          "height": 40
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "text": "Рекорди",
+          "width": 251,
+          "height": 40
+        }
+      ],
+      "unnamed": [],
+      "unlabeledInputs": [],
+      "duplicateIds": [],
+      "animatedElementCount": 38,
+      "board": null,
+      "rack": null,
+      "visibleDialogs": [
+        {
+          "id": "dlg-profile",
+          "text": "ТВОЈ ПРОСТОР Партије и рекорди Настави где си стао и погледај најбоље резултате. × Мој надимак Локал"
+        }
+      ]
+    },
+    {
+      "label": "rules-dialog",
+      "url": "/",
+      "title": "РЕЧМЕЧ — српска игра речи на ћирилици",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "document": {
+        "width": 1440,
+        "height": 3011,
+        "horizontalOverflow": false
+      },
+      "body": {
+        "fontFamily": "-apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", sans-serif",
+        "color": "rgb(38, 33, 26)",
+        "backgroundColor": "rgb(16, 46, 35)"
+      },
+      "headings": [
+        {
+          "level": 1,
+          "text": "Речи знаш. Сада их одиграј."
+        },
+        {
+          "level": 2,
+          "text": "Како желиш да играш?"
+        },
+        {
+          "level": 2,
+          "text": "Пронађи достојног противника."
+        },
+        {
+          "level": 3,
+          "text": "Бака Мара"
+        },
+        {
+          "level": 3,
+          "text": "Лука"
+        },
+        {
+          "level": 3,
+          "text": "Вук"
+        },
+        {
+          "level": 3,
+          "text": "Софија"
+        },
+        {
+          "level": 2,
+          "text": "Мање подешавања. Бржи почетак."
+        },
+        {
+          "level": 2,
+          "text": "Правила игре"
+        },
+        {
+          "level": 3,
+          "text": "ЦИЉ ИГРЕ"
+        },
+        {
+          "level": 3,
+          "text": "ТВОЈ ПОТЕЗ"
+        },
+        {
+          "level": 3,
+          "text": "КАКО СЕ ПОСТАВЉА РЕЧ"
+        },
+        {
+          "level": 3,
+          "text": "ПОЕНИ И ПОЉА"
+        },
+        {
+          "level": 3,
+          "text": "КРАЈ И ЗАВРШНИ ПОЕНИ"
+        }
+      ],
+      "headingSkips": [],
+      "landmarkCounts": {
+        "header": 1,
+        "nav": 1,
+        "main": 0,
+        "aside": 0,
+        "footer": 1
+      },
+      "interactiveCount": 20,
+      "smallTargets": [
+        {
+          "tag": "BUTTON",
+          "id": "btn-new",
+          "text": "Играј →",
+          "width": 102,
+          "height": 42
+        },
+        {
+          "tag": "BUTTON",
+          "id": "rules-close",
+          "text": "×",
+          "width": 34,
+          "height": 34
+        }
+      ],
+      "unnamed": [],
+      "unlabeledInputs": [],
+      "duplicateIds": [],
+      "animatedElementCount": 36,
+      "board": null,
+      "rack": null,
+      "visibleDialogs": [
+        {
+          "id": "dlg-rules",
+          "text": "ВОДИЧ КРОЗ ИГРУ Правила игре Пет ствари које су ти потребне за први потез. × ЦИЉ ИГРЕ Прави исправне"
+        }
+      ]
+    },
+    {
+      "label": "local-game-board",
+      "url": "/igraj",
+      "title": "РЕЧМЕЧ — српска игра речи на ћирилици",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "document": {
+        "width": 1440,
+        "height": 1000,
+        "horizontalOverflow": false
+      },
+      "body": {
+        "fontFamily": "-apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", sans-serif",
+        "color": "rgb(38, 33, 26)",
+        "backgroundColor": "rgba(0, 0, 0, 0)"
+      },
+      "headings": [
+        {
+          "level": 3,
+          "text": "ПАРТИЈА"
+        },
+        {
+          "level": 3,
+          "text": "КЕСА"
+        },
+        {
+          "level": 3,
+          "text": "ТОК ПАРТИЈЕ"
+        }
+      ],
+      "headingSkips": [],
+      "landmarkCounts": {
+        "header": 1,
+        "nav": 1,
+        "main": 1,
+        "aside": 1,
+        "footer": 0
+      },
+      "interactiveCount": 14,
+      "smallTargets": [
+        {
+          "tag": "BUTTON",
+          "id": "btn-sound",
+          "text": "Звук",
+          "width": 85,
+          "height": 42
+        },
+        {
+          "tag": "BUTTON",
+          "id": "btn-fullscreen",
+          "text": "Пун екран",
+          "width": 119,
+          "height": 42
+        },
+        {
+          "tag": "BUTTON",
+          "id": "btn-rules",
+          "text": "Правила",
+          "width": 109,
+          "height": 42
+        },
+        {
+          "tag": "BUTTON",
+          "id": "btn-profile",
+          "text": "Моје партије",
+          "width": 136,
+          "height": 42
+        },
+        {
+          "tag": "BUTTON",
+          "id": "btn-new",
+          "text": "Играј →",
+          "width": 102,
+          "height": 42
+        },
+        {
+          "tag": "BUTTON",
+          "id": "btn-submit",
+          "text": "Потврди",
+          "width": 114,
+          "height": 42
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "text": "",
+          "width": 34,
+          "height": 42
+        },
+        {
+          "tag": "BUTTON",
+          "id": "btn-recall",
+          "text": "Врати",
+          "width": 98,
+          "height": 42
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "text": "",
+          "width": 34,
+          "height": 42
+        },
+        {
+          "tag": "BUTTON",
+          "id": "btn-exchange",
+          "text": "Замени",
+          "width": 106,
+          "height": 42
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "text": "",
+          "width": 34,
+          "height": 42
+        },
+        {
+          "tag": "BUTTON",
+          "id": "btn-pass",
+          "text": "Прескочи",
+          "width": 124,
+          "height": 42
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "text": "",
+          "width": 34,
+          "height": 42
+        }
+      ],
+      "unnamed": [],
+      "unlabeledInputs": [],
+      "duplicateIds": [],
+      "animatedElementCount": 81,
+      "board": {
+        "cells": 225,
+        "keyboardReachable": 0,
+        "roles": [
+          null
+        ],
+        "named": 0
+      },
+      "rack": {
+        "tiles": 7,
+        "keyboardReachable": 0,
+        "roles": [
+          null
+        ],
+        "named": 0
+      },
+      "visibleDialogs": []
+    },
+    {
+      "label": "invalid-move-preview",
+      "url": "/igraj",
+      "title": "РЕЧМЕЧ — српска игра речи на ћирилици",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "document": {
+        "width": 1440,
+        "height": 1000,
+        "horizontalOverflow": false
+      },
+      "body": {
+        "fontFamily": "-apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", sans-serif",
+        "color": "rgb(38, 33, 26)",
+        "backgroundColor": "rgba(0, 0, 0, 0)"
+      },
+      "headings": [
+        {
+          "level": 3,
+          "text": "ПАРТИЈА"
+        },
+        {
+          "level": 3,
+          "text": "КЕСА"
+        },
+        {
+          "level": 3,
+          "text": "ТОК ПАРТИЈЕ"
+        }
+      ],
+      "headingSkips": [],
+      "landmarkCounts": {
+        "header": 1,
+        "nav": 1,
+        "main": 1,
+        "aside": 1,
+        "footer": 0
+      },
+      "interactiveCount": 14,
+      "smallTargets": [
+        {
+          "tag": "BUTTON",
+          "id": "btn-sound",
+          "text": "Звук",
+          "width": 85,
+          "height": 42
+        },
+        {
+          "tag": "BUTTON",
+          "id": "btn-fullscreen",
+          "text": "Пун екран",
+          "width": 119,
+          "height": 42
+        },
+        {
+          "tag": "BUTTON",
+          "id": "btn-rules",
+          "text": "Правила",
+          "width": 109,
+          "height": 42
+        },
+        {
+          "tag": "BUTTON",
+          "id": "btn-profile",
+          "text": "Моје партије",
+          "width": 136,
+          "height": 42
+        },
+        {
+          "tag": "BUTTON",
+          "id": "btn-new",
+          "text": "Играј →",
+          "width": 102,
+          "height": 42
+        },
+        {
+          "tag": "BUTTON",
+          "id": "btn-submit",
+          "text": "Потврди",
+          "width": 114,
+          "height": 42
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "text": "",
+          "width": 34,
+          "height": 42
+        },
+        {
+          "tag": "BUTTON",
+          "id": "btn-recall",
+          "text": "Врати",
+          "width": 98,
+          "height": 42
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "text": "",
+          "width": 34,
+          "height": 42
+        },
+        {
+          "tag": "BUTTON",
+          "id": "btn-exchange",
+          "text": "Замени",
+          "width": 106,
+          "height": 42
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "text": "",
+          "width": 34,
+          "height": 42
+        },
+        {
+          "tag": "BUTTON",
+          "id": "btn-pass",
+          "text": "Прескочи",
+          "width": 124,
+          "height": 42
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "text": "",
+          "width": 34,
+          "height": 42
+        }
+      ],
+      "unnamed": [],
+      "unlabeledInputs": [],
+      "duplicateIds": [],
+      "animatedElementCount": 82,
+      "board": {
+        "cells": 225,
+        "keyboardReachable": 0,
+        "roles": [
+          null
+        ],
+        "named": 0
+      },
+      "rack": {
+        "tiles": 6,
+        "keyboardReachable": 0,
+        "roles": [
+          null
+        ],
+        "named": 0
+      },
+      "visibleDialogs": []
+    },
+    {
+      "label": "pass-confirmation-dialog",
+      "url": "/igraj",
+      "title": "РЕЧМЕЧ — српска игра речи на ћирилици",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "document": {
+        "width": 1440,
+        "height": 1000,
+        "horizontalOverflow": false
+      },
+      "body": {
+        "fontFamily": "-apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", sans-serif",
+        "color": "rgb(38, 33, 26)",
+        "backgroundColor": "rgba(0, 0, 0, 0)"
+      },
+      "headings": [
+        {
+          "level": 3,
+          "text": "ПАРТИЈА"
+        },
+        {
+          "level": 3,
+          "text": "КЕСА"
+        },
+        {
+          "level": 3,
+          "text": "ТОК ПАРТИЈЕ"
+        },
+        {
+          "level": 2,
+          "text": "Прескочити потез?"
+        }
+      ],
+      "headingSkips": [],
+      "landmarkCounts": {
+        "header": 1,
+        "nav": 1,
+        "main": 1,
+        "aside": 1,
+        "footer": 0
+      },
+      "interactiveCount": 17,
+      "smallTargets": [
+        {
+          "tag": "BUTTON",
+          "id": "btn-sound",
+          "text": "Звук",
+          "width": 85,
+          "height": 42
+        },
+        {
+          "tag": "BUTTON",
+          "id": "btn-fullscreen",
+          "text": "Пун екран",
+          "width": 119,
+          "height": 42
+        },
+        {
+          "tag": "BUTTON",
+          "id": "btn-rules",
+          "text": "Правила",
+          "width": 109,
+          "height": 42
+        },
+        {
+          "tag": "BUTTON",
+          "id": "btn-profile",
+          "text": "Моје партије",
+          "width": 136,
+          "height": 42
+        },
+        {
+          "tag": "BUTTON",
+          "id": "btn-new",
+          "text": "Играј →",
+          "width": 102,
+          "height": 42
+        },
+        {
+          "tag": "BUTTON",
+          "id": "btn-submit",
+          "text": "Потврди",
+          "width": 114,
+          "height": 42
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "text": "",
+          "width": 34,
+          "height": 42
+        },
+        {
+          "tag": "BUTTON",
+          "id": "btn-recall",
+          "text": "Врати",
+          "width": 98,
+          "height": 42
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "text": "",
+          "width": 34,
+          "height": 42
+        },
+        {
+          "tag": "BUTTON",
+          "id": "btn-exchange",
+          "text": "Замени",
+          "width": 106,
+          "height": 42
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "text": "",
+          "width": 34,
+          "height": 42
+        },
+        {
+          "tag": "BUTTON",
+          "id": "btn-pass",
+          "text": "Прескочи",
+          "width": 124,
+          "height": 42
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "text": "",
+          "width": 34,
+          "height": 42
+        },
+        {
+          "tag": "BUTTON",
+          "id": "action-close",
+          "text": "×",
+          "width": 34,
+          "height": 34
+        },
+        {
+          "tag": "BUTTON",
+          "id": "action-cancel",
+          "text": "Одустани",
+          "width": 108,
+          "height": 37
+        },
+        {
+          "tag": "BUTTON",
+          "id": "action-confirm",
+          "text": "Прескочи",
+          "width": 108,
+          "height": 37
+        }
+      ],
+      "unnamed": [],
+      "unlabeledInputs": [],
+      "duplicateIds": [],
+      "animatedElementCount": 84,
+      "board": {
+        "cells": 225,
+        "keyboardReachable": 0,
+        "roles": [
+          null
+        ],
+        "named": 0
+      },
+      "rack": {
+        "tiles": 7,
+        "keyboardReachable": 0,
+        "roles": [
+          null
+        ],
+        "named": 0
+      },
+      "visibleDialogs": [
+        {
+          "id": "dlg-action",
+          "text": "ПОТВРДА ПРЕСКАКАЊА Прескочити потез? × Одустајеш од овог потеза без постављања плочица. Добијаш 0 по"
+        }
+      ]
+    },
+    {
+      "label": "exchange-selection",
+      "url": "/igraj",
+      "title": "РЕЧМЕЧ — српска игра речи на ћирилици",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "document": {
+        "width": 1440,
+        "height": 1000,
+        "horizontalOverflow": false
+      },
+      "body": {
+        "fontFamily": "-apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", sans-serif",
+        "color": "rgb(38, 33, 26)",
+        "backgroundColor": "rgba(0, 0, 0, 0)"
+      },
+      "headings": [
+        {
+          "level": 3,
+          "text": "ПАРТИЈА"
+        },
+        {
+          "level": 3,
+          "text": "КЕСА"
+        },
+        {
+          "level": 3,
+          "text": "ТОК ПАРТИЈЕ"
+        }
+      ],
+      "headingSkips": [],
+      "landmarkCounts": {
+        "header": 1,
+        "nav": 1,
+        "main": 1,
+        "aside": 1,
+        "footer": 0
+      },
+      "interactiveCount": 8,
+      "smallTargets": [
+        {
+          "tag": "BUTTON",
+          "id": "btn-sound",
+          "text": "Звук",
+          "width": 85,
+          "height": 42
+        },
+        {
+          "tag": "BUTTON",
+          "id": "btn-fullscreen",
+          "text": "Пун екран",
+          "width": 119,
+          "height": 42
+        },
+        {
+          "tag": "BUTTON",
+          "id": "btn-rules",
+          "text": "Правила",
+          "width": 109,
+          "height": 42
+        },
+        {
+          "tag": "BUTTON",
+          "id": "btn-profile",
+          "text": "Моје партије",
+          "width": 136,
+          "height": 42
+        },
+        {
+          "tag": "BUTTON",
+          "id": "btn-new",
+          "text": "Играј →",
+          "width": 102,
+          "height": 42
+        },
+        {
+          "tag": "BUTTON",
+          "id": "btn-exchange-ok",
+          "text": "Замени изабране",
+          "width": 169,
+          "height": 37
+        },
+        {
+          "tag": "BUTTON",
+          "id": "btn-exchange-cancel",
+          "text": "Одустани",
+          "width": 106,
+          "height": 37
+        }
+      ],
+      "unnamed": [],
+      "unlabeledInputs": [],
+      "duplicateIds": [],
+      "animatedElementCount": 71,
+      "board": {
+        "cells": 225,
+        "keyboardReachable": 0,
+        "roles": [
+          null
+        ],
+        "named": 0
+      },
+      "rack": {
+        "tiles": 7,
+        "keyboardReachable": 0,
+        "roles": [
+          null
+        ],
+        "named": 0
+      },
+      "visibleDialogs": []
+    },
+    {
+      "label": "mobile-setup-step-1",
+      "url": "/igraj",
+      "title": "РЕЧМЕЧ — српска игра речи на ћирилици",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "document": {
+        "width": 390,
+        "height": 844,
+        "horizontalOverflow": false
+      },
+      "body": {
+        "fontFamily": "-apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", sans-serif",
+        "color": "rgb(38, 33, 26)",
+        "backgroundColor": "rgb(16, 46, 35)"
+      },
+      "headings": [
+        {
+          "level": 2,
+          "text": "Двоје на истом уређају"
+        }
+      ],
+      "headingSkips": [],
+      "landmarkCounts": {
+        "header": 1,
+        "nav": 0,
+        "main": 0,
+        "aside": 1,
+        "footer": 0
+      },
+      "interactiveCount": 8,
+      "smallTargets": [
+        {
+          "tag": "BUTTON",
+          "id": "btn-brand-home",
+          "text": "Р РЕЧМЕЧ",
+          "width": 153,
+          "height": 42
+        },
+        {
+          "tag": "BUTTON",
+          "id": "btn-new-back",
+          "text": "← Сви начини игре",
+          "width": 119,
+          "height": 15
+        },
+        {
+          "tag": "BUTTON",
+          "id": "btn-new-close",
+          "text": "×",
+          "width": 34,
+          "height": 34
+        },
+        {
+          "tag": "INPUT",
+          "id": "profile-name",
+          "text": "",
+          "width": 358,
+          "height": 42
+        },
+        {
+          "tag": "INPUT",
+          "id": "name2",
+          "text": "",
+          "width": 358,
+          "height": 42
+        }
+      ],
+      "unnamed": [],
+      "unlabeledInputs": [],
+      "duplicateIds": [],
+      "animatedElementCount": 6,
+      "board": null,
+      "rack": null,
+      "visibleDialogs": [
+        {
+          "id": "dlg-new",
+          "text": "← Сви начини игре 2 ЛОКАЛНА ПАРТИЈА Двоје на истом уређају ПОДЕШАВАЊА ПАРТИЈЕ Још један корак до таб"
+        }
+      ]
+    },
+    {
+      "label": "mobile-setup-step-2",
+      "url": "/igraj",
+      "title": "РЕЧМЕЧ — српска игра речи на ћирилици",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "document": {
+        "width": 390,
+        "height": 844,
+        "horizontalOverflow": false
+      },
+      "body": {
+        "fontFamily": "-apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", sans-serif",
+        "color": "rgb(38, 33, 26)",
+        "backgroundColor": "rgb(16, 46, 35)"
+      },
+      "headings": [
+        {
+          "level": 2,
+          "text": "Двоје на истом уређају"
+        }
+      ],
+      "headingSkips": [],
+      "landmarkCounts": {
+        "header": 1,
+        "nav": 0,
+        "main": 0,
+        "aside": 1,
+        "footer": 0
+      },
+      "interactiveCount": 6,
+      "smallTargets": [
+        {
+          "tag": "BUTTON",
+          "id": "btn-brand-home",
+          "text": "Р РЕЧМЕЧ",
+          "width": 153,
+          "height": 42
+        },
+        {
+          "tag": "BUTTON",
+          "id": "btn-new-back",
+          "text": "← Сви начини игре",
+          "width": 119,
+          "height": 15
+        },
+        {
+          "tag": "BUTTON",
+          "id": "btn-new-close",
+          "text": "×",
+          "width": 34,
+          "height": 34
+        }
+      ],
+      "unnamed": [],
+      "unlabeledInputs": [],
+      "duplicateIds": [],
+      "animatedElementCount": 9,
+      "board": null,
+      "rack": null,
+      "visibleDialogs": [
+        {
+          "id": "dlg-new",
+          "text": "← Сви начини игре 2 ЛОКАЛНА ПАРТИЈА Двоје на истом уређају ПОДЕШАВАЊА ПАРТИЈЕ Још један корак до таб"
+        }
+      ]
+    },
+    {
+      "label": "mobile-setup-step-3",
+      "url": "/igraj",
+      "title": "РЕЧМЕЧ — српска игра речи на ћирилици",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "document": {
+        "width": 390,
+        "height": 844,
+        "horizontalOverflow": false
+      },
+      "body": {
+        "fontFamily": "-apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", sans-serif",
+        "color": "rgb(38, 33, 26)",
+        "backgroundColor": "rgb(16, 46, 35)"
+      },
+      "headings": [
+        {
+          "level": 2,
+          "text": "Двоје на истом уређају"
+        }
+      ],
+      "headingSkips": [],
+      "landmarkCounts": {
+        "header": 1,
+        "nav": 0,
+        "main": 0,
+        "aside": 1,
+        "footer": 0
+      },
+      "interactiveCount": 7,
+      "smallTargets": [
+        {
+          "tag": "BUTTON",
+          "id": "btn-brand-home",
+          "text": "Р РЕЧМЕЧ",
+          "width": 153,
+          "height": 42
+        },
+        {
+          "tag": "BUTTON",
+          "id": "btn-new-back",
+          "text": "← Сви начини игре",
+          "width": 119,
+          "height": 15
+        },
+        {
+          "tag": "BUTTON",
+          "id": "btn-new-close",
+          "text": "×",
+          "width": 34,
+          "height": 34
+        },
+        {
+          "tag": "BUTTON",
+          "id": "btn-rules-from-new",
+          "text": "Правила",
+          "width": 51,
+          "height": 15
+        }
+      ],
+      "unnamed": [],
+      "unlabeledInputs": [],
+      "duplicateIds": [],
+      "animatedElementCount": 7,
+      "board": null,
+      "rack": null,
+      "visibleDialogs": [
+        {
+          "id": "dlg-new",
+          "text": "← Сви начини игре 2 ЛОКАЛНА ПАРТИЈА Двоје на истом уређају ПОДЕШАВАЊА ПАРТИЈЕ Још један корак до таб"
+        }
+      ]
+    },
+    {
+      "label": "local-game-board-mobile",
+      "url": "/igraj",
+      "title": "РЕЧМЕЧ — српска игра речи на ћирилици",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "document": {
+        "width": 390,
+        "height": 1265,
+        "horizontalOverflow": false
+      },
+      "body": {
+        "fontFamily": "-apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", sans-serif",
+        "color": "rgb(38, 33, 26)",
+        "backgroundColor": "rgba(0, 0, 0, 0)"
+      },
+      "headings": [
+        {
+          "level": 3,
+          "text": "ПАРТИЈА"
+        },
+        {
+          "level": 3,
+          "text": "КЕСА"
+        },
+        {
+          "level": 3,
+          "text": "ТОК ПАРТИЈЕ"
+        }
+      ],
+      "headingSkips": [],
+      "landmarkCounts": {
+        "header": 1,
+        "nav": 0,
+        "main": 1,
+        "aside": 1,
+        "footer": 0
+      },
+      "interactiveCount": 6,
+      "smallTargets": [
+        {
+          "tag": "BUTTON",
+          "id": "btn-brand-home",
+          "text": "Р РЕЧМЕЧ",
+          "width": 153,
+          "height": 42
+        }
+      ],
+      "unnamed": [],
+      "unlabeledInputs": [],
+      "duplicateIds": [],
+      "animatedElementCount": 72,
+      "board": {
+        "cells": 225,
+        "keyboardReachable": 0,
+        "roles": [
+          null
+        ],
+        "named": 0
+      },
+      "rack": {
+        "tiles": 7,
+        "keyboardReachable": 0,
+        "roles": [
+          null
+        ],
+        "named": 0
+      },
+      "visibleDialogs": []
+    }
+  ],
+  "console": [
+    {
+      "viewport": "large-desktop",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "viewport": "laptop",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "viewport": "tablet",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "viewport": "mobile",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "viewport": "narrow-mobile",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    }
+  ],
+  "requestFailures": [],
+  "focusTrail": [
+    {
+      "tag": "BUTTON",
+      "id": "btn-brand-home",
+      "text": "Р\nРЕЧМЕЧ\nСРПСКА ИГРА РЕЧИ",
+      "outline": "solid 3px rgb(240, 197, 110)",
+      "boxShadow": "none"
+    },
+    {
+      "tag": "A",
+      "id": "",
+      "text": "AI противници",
+      "outline": "solid 3px rgba(241, 216, 146, 0.72)",
+      "boxShadow": "none"
+    },
+    {
+      "tag": "A",
+      "id": "",
+      "text": "Како се игра",
+      "outline": "solid 3px rgba(241, 216, 146, 0.72)",
+      "boxShadow": "none"
+    },
+    {
+      "tag": "BUTTON",
+      "id": "btn-profile",
+      "text": "Моје партије",
+      "outline": "solid 3px rgba(241, 216, 146, 0.72)",
+      "boxShadow": "none"
+    },
+    {
+      "tag": "BUTTON",
+      "id": "btn-new",
+      "text": "Играј\n→",
+      "outline": "solid 3px rgba(241, 216, 146, 0.72)",
+      "boxShadow": "rgba(213, 174, 94, 0.2) 0px 8px 22px 0px"
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "text": "Играј бесплатно\n→",
+      "outline": "solid 3px rgba(241, 216, 146, 0.72)",
+      "boxShadow": "rgba(255, 255, 255, 0.7) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.3) 0px 12px 28px 0px, rgba(224, 184, 90, 0) 0px 0px 0px 0px"
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "text": "Погледај како се игра\n↗",
+      "outline": "solid 3px rgba(241, 216, 146, 0.72)",
+      "boxShadow": "rgba(255, 255, 255, 0.06) 0px 1px 0px 0px inset"
+    },
+    {
+      "tag": "BUTTON",
+      "id": "btn-hub-continue",
+      "text": "Настави партију",
+      "outline": "solid 3px rgba(241, 216, 146, 0.72)",
+      "boxShadow": "rgba(46, 83, 57, 0.24) 0px 3px 9px 0px"
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "text": "01\nAI\nПРЕПОРУЧЕНО\nПротив AI\nИзабери тежину и почни одмах. Идеално за прву партиј",
+      "outline": "solid 3px rgba(241, 216, 146, 0.72)",
+      "boxShadow": "rgba(23, 55, 34, 0.24) 0px 24px 50px 0px"
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "text": "02\n↗\nОнлајн са пријатељем\nНаправи партију и пошаљи супарнику приватни позив.\nПРИ",
+      "outline": "solid 3px rgba(241, 216, 146, 0.72)",
+      "boxShadow": "rgba(45, 35, 19, 0.07) 0px 10px 28px 0px"
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "text": "03\n2\nДвоје на истом уређају\nПредајте уређај после потеза; свачије плочице остају",
+      "outline": "solid 3px rgba(241, 216, 146, 0.72)",
+      "boxShadow": "rgba(45, 35, 19, 0.07) 0px 10px 28px 0px"
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "text": "Упознај све ботове\n→",
+      "outline": "solid 3px rgba(241, 216, 146, 0.72)",
+      "boxShadow": "none"
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "text": "Играј против Баке Маре →",
+      "outline": "solid 3px rgba(241, 216, 146, 0.72)",
+      "boxShadow": "none"
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "text": "Играј против Луке →",
+      "outline": "solid 3px rgba(241, 216, 146, 0.72)",
+      "boxShadow": "none"
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "text": "Играј против Вука →",
+      "outline": "solid 3px rgba(241, 216, 146, 0.72)",
+      "boxShadow": "none"
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "text": "Играј против Софије →",
+      "outline": "solid 3px rgba(241, 216, 146, 0.72)",
+      "boxShadow": "none"
+    },
+    {
+      "tag": "BUTTON",
+      "id": "btn-hub-rules",
+      "text": "Како се игра?\nПравила, поени и специјална поља",
+      "outline": "solid 3px rgba(241, 216, 146, 0.72)",
+      "boxShadow": "none"
+    },
+    {
+      "tag": "BUTTON",
+      "id": "btn-hub-profile",
+      "text": "Моје партије\nАктивне игре, историја и рекорди",
+      "outline": "solid 3px rgba(241, 216, 146, 0.72)",
+      "boxShadow": "none"
+    }
+  ],
+  "reducedMotion": {
+    "label": "home-reduced-motion",
+    "url": "/",
+    "title": "РЕЧМЕЧ — српска игра речи на ћирилици",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "document": {
+      "width": 1280,
+      "height": 4085,
+      "horizontalOverflow": false
+    },
+    "body": {
+      "fontFamily": "-apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", sans-serif",
+      "color": "rgb(38, 33, 26)",
+      "backgroundColor": "rgb(16, 46, 35)"
+    },
+    "headings": [
+      {
+        "level": 1,
+        "text": "Речи знаш. Сада их одиграј."
+      },
+      {
+        "level": 2,
+        "text": "Како желиш да играш?"
+      },
+      {
+        "level": 2,
+        "text": "Пронађи достојног противника."
+      },
+      {
+        "level": 3,
+        "text": "Бака Мара"
+      },
+      {
+        "level": 3,
+        "text": "Лука"
+      },
+      {
+        "level": 3,
+        "text": "Вук"
+      },
+      {
+        "level": 3,
+        "text": "Софија"
+      },
+      {
+        "level": 2,
+        "text": "Мање подешавања. Бржи почетак."
+      }
+    ],
+    "headingSkips": [],
+    "landmarkCounts": {
+      "header": 1,
+      "nav": 1,
+      "main": 0,
+      "aside": 0,
+      "footer": 1
+    },
+    "interactiveCount": 18,
+    "smallTargets": [
+      {
+        "tag": "BUTTON",
+        "id": "btn-new",
+        "text": "Играј →",
+        "width": 102,
+        "height": 42
+      }
+    ],
+    "unnamed": [],
+    "unlabeledInputs": [],
+    "duplicateIds": [],
+    "animatedElementCount": 16,
+    "board": null,
+    "rack": null,
+    "visibleDialogs": [],
+    "orbitAnimations": []
+  }
+}

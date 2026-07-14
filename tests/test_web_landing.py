@@ -153,6 +153,22 @@ class TestLandingHub(unittest.TestCase):
                       self.production_style)
         self.assertIn(".preview.thinking", self.production_style)
 
+    def test_board_and_rack_have_keyboard_accessibility_contract(self):
+        self.assertIn('id="board" role="grid"', self.html)
+        self.assertIn('aria-rowcount="15" aria-colcount="15"', self.html)
+        self.assertIn('id="rack" role="listbox"', self.html)
+        self.assertIn('id="board-instructions" class="sr-only"', self.html)
+        self.assertIn('id="rack-instructions" class="sr-only"', self.html)
+        self.assertIn('cell.setAttribute("role", "gridcell")', self.app)
+        self.assertIn('cell.setAttribute("aria-label", parts.join(", "))', self.app)
+        self.assertIn('el.setAttribute("role", "option")', self.app)
+        self.assertIn('function setBoardFocus(index, moveFocus = false)', self.app)
+        self.assertIn('function onRackKeyDown(event)', self.app)
+        self.assertIn('event.key === "ArrowRight"', self.app)
+        self.assertIn('event.key === "Enter" || event.key === " "', self.app)
+        self.assertIn('.cell:focus-visible {', self.style)
+        self.assertIn('#rack [role="option"]:focus-visible {', self.style)
+
     def test_game_history_stays_inside_panel(self):
         self.assertIn('body[data-view="game"] .history-panel {', self.style)
         self.assertIn("display: flex; flex-direction: column; overflow: hidden;",

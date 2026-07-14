@@ -1,0 +1,373 @@
+{
+  "focus": {
+    "rules": [
+      {
+        "id": "rules-ok",
+        "tag": "BUTTON",
+        "text": "Разумем",
+        "dialog": "dlg-rules"
+      },
+      {
+        "id": "",
+        "tag": "BODY",
+        "text": "Р РЕЧМЕЧСрпска игра речи Мени AI противници Како се игра Звук Пун екра",
+        "dialog": null
+      },
+      {
+        "id": "btn-brand-home",
+        "tag": "BUTTON",
+        "text": "Р РЕЧМЕЧСрпска игра речи",
+        "dialog": null
+      },
+      {
+        "id": "",
+        "tag": "A",
+        "text": "AI противници",
+        "dialog": null
+      },
+      {
+        "id": "",
+        "tag": "A",
+        "text": "Како се игра",
+        "dialog": null
+      },
+      {
+        "id": "btn-profile",
+        "tag": "BUTTON",
+        "text": "Моје партије",
+        "dialog": null
+      }
+    ],
+    "setup": [
+      {
+        "id": "",
+        "tag": "INPUT",
+        "text": "",
+        "dialog": "dlg-new"
+      },
+      {
+        "id": "",
+        "tag": "INPUT",
+        "text": "",
+        "dialog": "dlg-new"
+      },
+      {
+        "id": "btn-rules-from-new",
+        "tag": "BUTTON",
+        "text": "Правила",
+        "dialog": "dlg-new"
+      },
+      {
+        "id": "btn-ai-start",
+        "tag": "BUTTON",
+        "text": "Играј против AI",
+        "dialog": "dlg-new"
+      },
+      {
+        "id": "",
+        "tag": "BODY",
+        "text": "Р РЕЧМЕЧСрпска игра речи Мени AI противници Како се игра Звук Пун екра",
+        "dialog": null
+      },
+      {
+        "id": "btn-brand-home",
+        "tag": "BUTTON",
+        "text": "Р РЕЧМЕЧСрпска игра речи",
+        "dialog": null
+      },
+      {
+        "id": "btn-sound",
+        "tag": "BUTTON",
+        "text": "Звук",
+        "dialog": null
+      },
+      {
+        "id": "btn-rules",
+        "tag": "BUTTON",
+        "text": "Правила",
+        "dialog": null
+      },
+      {
+        "id": "btn-profile",
+        "tag": "BUTTON",
+        "text": "Моје партије",
+        "dialog": null
+      },
+      {
+        "id": "btn-new",
+        "tag": "BUTTON",
+        "text": "Играј→",
+        "dialog": null
+      },
+      {
+        "id": "btn-new-back",
+        "tag": "BUTTON",
+        "text": "← Сви начини игре",
+        "dialog": "dlg-new"
+      },
+      {
+        "id": "btn-new-close",
+        "tag": "BUTTON",
+        "text": "×",
+        "dialog": "dlg-new"
+      },
+      {
+        "id": "profile-name",
+        "tag": "INPUT",
+        "text": "",
+        "dialog": "dlg-new"
+      },
+      {
+        "id": "",
+        "tag": "INPUT",
+        "text": "",
+        "dialog": "dlg-new"
+      },
+      {
+        "id": "",
+        "tag": "INPUT",
+        "text": "",
+        "dialog": "dlg-new"
+      },
+      {
+        "id": "btn-rules-from-new",
+        "tag": "BUTTON",
+        "text": "Правила",
+        "dialog": "dlg-new"
+      },
+      {
+        "id": "btn-ai-start",
+        "tag": "BUTTON",
+        "text": "Играј против AI",
+        "dialog": "dlg-new"
+      },
+      {
+        "id": "",
+        "tag": "BODY",
+        "text": "Р РЕЧМЕЧСрпска игра речи Мени AI противници Како се игра Звук Пун екра",
+        "dialog": null
+      },
+      {
+        "id": "btn-brand-home",
+        "tag": "BUTTON",
+        "text": "Р РЕЧМЕЧСрпска игра речи",
+        "dialog": null
+      },
+      {
+        "id": "btn-sound",
+        "tag": "BUTTON",
+        "text": "Звук",
+        "dialog": null
+      },
+      {
+        "id": "btn-rules",
+        "tag": "BUTTON",
+        "text": "Правила",
+        "dialog": null
+      },
+      {
+        "id": "btn-profile",
+        "tag": "BUTTON",
+        "text": "Моје партије",
+        "dialog": null
+      },
+      {
+        "id": "btn-new",
+        "tag": "BUTTON",
+        "text": "Играј→",
+        "dialog": null
+      },
+      {
+        "id": "btn-new-back",
+        "tag": "BUTTON",
+        "text": "← Сви начини игре",
+        "dialog": "dlg-new"
+      }
+    ]
+  },
+  "contrast": [
+    {
+      "route": "/",
+      "selector": ".hero-copy > p",
+      "color": "rgba(248, 242, 232, 0.76)",
+      "background": "rgb(7, 23, 14)",
+      "fontSize": "20.8px",
+      "fontWeight": "400",
+      "text": "Премијум српска игра речи на ћирилици. Надмудри четири AI противника или изазови",
+      "ratio": 16.57
+    },
+    {
+      "route": "/",
+      "selector": ".hero-facts span",
+      "color": "rgba(248, 242, 232, 0.46)",
+      "background": "rgb(7, 23, 14)",
+      "fontSize": "10.4px",
+      "fontWeight": "700",
+      "text": "30 слова азбуке",
+      "ratio": 16.57
+    },
+    {
+      "route": "/",
+      "selector": ".trust-strip span",
+      "color": "rgba(255, 255, 255, 0.62)",
+      "background": "rgb(7, 23, 14)",
+      "fontSize": "14.08px",
+      "fontWeight": "400",
+      "text": "Почни партију одмах",
+      "ratio": 18.45
+    },
+    {
+      "route": "/",
+      "selector": ".section-heading > p",
+      "color": "rgb(117, 109, 97)",
+      "background": "rgb(7, 23, 14)",
+      "fontSize": "13.92px",
+      "fontWeight": "400",
+      "text": "Подешавања ћеш изабрати у следећем кораку.",
+      "ratio": 3.62
+    },
+    {
+      "route": "/",
+      "selector": ".bot-card p",
+      "color": "rgba(255, 255, 255, 0.66)",
+      "background": "rgba(255, 255, 255, 0.055)",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "text": "Топла и стрпљива",
+      "ratio": 1
+    },
+    {
+      "route": "/",
+      "selector": ".hub-footer > p",
+      "color": "rgba(255, 255, 255, 0.42)",
+      "background": "rgb(7, 14, 9)",
+      "fontSize": "11.2px",
+      "fontWeight": "400",
+      "text": "Направљено за српски језик, ћирилицу и поштену игру.",
+      "ratio": 19.52
+    },
+    {
+      "route": "/",
+      "selector": ".site-nav-link",
+      "color": "rgba(255, 255, 255, 0.72)",
+      "background": "rgba(12, 39, 29, 0.96)",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "text": "AI противници",
+      "ratio": 15.87
+    },
+    {
+      "route": "/pravila",
+      "selector": ".page-masthead > p",
+      "color": "rgba(255, 255, 255, 0.7)",
+      "background": "rgb(16, 46, 35)",
+      "fontSize": "20px",
+      "fontWeight": "400",
+      "text": "Све што ти треба за прву партију — без ситних слова и дугог правилника.",
+      "ratio": 14.61
+    },
+    {
+      "route": "/pravila",
+      "selector": ".rules-steps p",
+      "color": "rgba(255, 255, 255, 0.66)",
+      "background": "rgb(16, 46, 35)",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "text": "Прва реч мора прећи преко звездице. Наредне речи се укрштају или настављају пост",
+      "ratio": 14.61
+    },
+    {
+      "route": "/pravila",
+      "selector": ".move-grid p",
+      "color": "rgba(255, 255, 255, 0.66)",
+      "background": "rgb(16, 46, 35)",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "text": "Постави једну или више плочица у истом реду или колони.",
+      "ratio": 14.61
+    },
+    {
+      "route": "/pravila",
+      "selector": ".rules-accordion p",
+      "color": "rgba(255, 255, 255, 0.68)",
+      "background": "rgba(255, 255, 255, 0.043)",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "text": "Важи реч дозвољена правилима игре. Имена, топоними, скраћенице и недозвољени обл",
+      "ratio": 1
+    },
+    {
+      "route": "/pravila",
+      "selector": ".content-footer a",
+      "color": "rgba(255, 255, 255, 0.68)",
+      "background": "rgb(16, 46, 35)",
+      "fontSize": "13.12px",
+      "fontWeight": "400",
+      "text": "Играј",
+      "ratio": 14.61
+    },
+    {
+      "route": "/igra",
+      "selector": ".game-mode",
+      "color": "rgb(109, 103, 90)",
+      "background": "rgba(255, 253, 248, 0.92)",
+      "fontSize": "13.44px",
+      "fontWeight": "400",
+      "text": "На истом уређају",
+      "ratio": 5.53
+    },
+    {
+      "route": "/igra",
+      "selector": ".bag-label",
+      "color": "rgb(109, 103, 90)",
+      "background": "rgba(255, 253, 248, 0.92)",
+      "fontSize": "13.76px",
+      "fontWeight": "700",
+      "text": "број преосталих плочица",
+      "ratio": 5.53
+    },
+    {
+      "route": "/igra",
+      "selector": ".scoreless-status p",
+      "color": "rgb(42, 132, 60)",
+      "background": "rgba(0, 0, 0, 0)",
+      "fontSize": "12.16px",
+      "fontWeight": "400",
+      "text": "Шести узастопни потез без поена завршава партију. Потез са поенима враћа бројач ",
+      "ratio": 4.46
+    },
+    {
+      "route": "/igra",
+      "selector": "#legend span",
+      "color": "rgb(116, 107, 93)",
+      "background": "rgba(255, 252, 246, 0.8)",
+      "fontSize": "12px",
+      "fontWeight": "400",
+      "text": "3×реч",
+      "ratio": 5.12
+    }
+  ],
+  "mobileOnline": {
+    "scrollWidth": 390,
+    "viewport": 390,
+    "panel": {
+      "x": 16,
+      "width": 358,
+      "right": 374
+    },
+    "links": [
+      {
+        "text": 75,
+        "width": 193.703125,
+        "scrollWidth": 194,
+        "overflow": "anywhere"
+      },
+      {
+        "text": 75,
+        "width": 193.703125,
+        "scrollWidth": 194,
+        "overflow": "anywhere"
+      }
+    ]
+  }
+}

@@ -434,6 +434,7 @@ body[data-view="game"] .site-nav-link, body[data-view="setup"] .site-nav-link { 
 @media (min-width: 901px) and (max-width: 1080px) {
   body[data-view="game"] main {
     grid-template-columns: 1fr;
+    grid-template-rows: max-content max-content max-content;
     grid-template-areas: "board" "rack" "side";
     max-width: 820px; align-content: start;
     overflow: visible;

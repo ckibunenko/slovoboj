@@ -18,6 +18,8 @@ let pendingAction = null;
 let revealNextAiMove = false;
 let rackDrag = null;
 let suppressRackClick = false;
+let boardFocusIndex = 7 * 15 + 7;
+let rackFocusIndex = 0;
 let soundEnabled = localStorage.getItem("recmecSound") !== "off";
 let audioCtx = null;
 let audioOutput = null;
@@ -1133,6 +1135,53 @@ function playTileSequence(cells) {
 }
 
 /* ------------------------------------------------------------- render */
+function boardCoordinate(r, c) {
+  return `${String.fromCharCode(65 + c)}${r + 1}`;
+}
+
+function pointLabel(points) {
+  return `${points} ${points === 1 ? "поен" : "поена"}`;
+}
+
+function boardPremiumLabel(r, c) {
+  if (r === 7 && c === 7) return "центар, двострука вредност речи";
+  return {
+    TW: "трострука вредност речи",
+    DW: "двострука вредност речи",
+    TL: "трострука вредност слова",
+    DL: "двострука вредност слова",
+  }[premiumOf(r, c)] || "";
+}
+
+function updateBoardCellAccessibility(cell, r, c, pending, boardTile, isLast) {
+  const parts = [boardCoordinate(r, c)];
+  if (pending) {
+    const points = pending.isBlank ? 0 : CONFIG.letterPoints[pending.letter];
+    parts.push(pending.isBlank ? `бланко као ${pending.letter}` : `слово ${pending.letter}`);
+    parts.push(pointLabel(points), "привремено постављено");
+  } else if (boardTile) {
+    parts.push(boardTile.p === 0 ? `бланко као ${boardTile.l}` : `слово ${boardTile.l}`);
+    parts.push(pointLabel(boardTile.p));
+    if (isLast) parts.push("последњи потез");
+  } else {
+    parts.push("празно");
+    const premium = boardPremiumLabel(r, c);
+    if (premium) parts.push(premium);
+  }
+  cell.setAttribute("aria-label", parts.join(", "));
+  cell.setAttribute("aria-selected", pending ? "true" : "false");
+}
+
+function setBoardFocus(index, moveFocus = false) {
+  const cells = [...$("board").children];
+  if (!cells.length) return;
+  boardFocusIndex = Math.max(0, Math.min(cells.length - 1, index));
+  cells.forEach((cell, cellIndex) => {
+    cell.tabIndex = cellIndex === boardFocusIndex ? 0 : -1;
+  });
+  if (moveFocus) cells[boardFocusIndex].focus();
+}
+
 function buildBoard() {
   const board = $("board");
   board.innerHTML = "";
@@ -1141,6 +1190,10 @@ function buildBoard() {
       const cell = document.createElement("div");
       cell.className = "cell";
       cell.dataset.row = r; cell.dataset.col = c;
+      cell.setAttribute("role", "gridcell");
+      cell.setAttribute("aria-rowindex", String(r + 1));
+      cell.setAttribute("aria-colindex", String(c + 1));
+      cell.tabIndex = r * 15 + c === boardFocusIndex ? 0 : -1;
       const prem = premiumOf(r, c);
       if (r === 7 && c === 7) { cell.classList.add("star"); addCellLabel(cell, "★"); }
       else if (prem) {
@@ -1153,7 +1206,37 @@ function buildBoard() {
   board.addEventListener("click", (event) => {
     const cell = event.target.closest(".cell");
     if (!cell || cell.parentElement !== board) return;
-    onCellClick(Number(cell.dataset.row), Number(cell.dataset.col));
+    const row = Number(cell.dataset.row);
+    const col = Number(cell.dataset.col);
+    setBoardFocus(row * 15 + col);
+    onCellClick(row, col);
+  });
+  board.addEventListener("focusin", (event) => {
+    const cell = event.target.closest(".cell");
+    if (!cell || cell.parentElement !== board) return;
+    boardFocusIndex = Number(cell.dataset.row) * 15 + Number(cell.dataset.col);
+  });
+  board.addEventListener("keydown", (event) => {
+    const cell = event.target.closest(".cell");
+    if (!cell || cell.parentElement !== board) return;
+    const row = Number(cell.dataset.row);
+    const col = Number(cell.dataset.col);
+    let nextIndex = null;
+    if (event.key === "ArrowUp") nextIndex = Math.max(0, row - 1) * 15 + col;
+    else if (event.key === "ArrowDown") nextIndex = Math.min(14, row + 1) * 15 + col;
+    else if (event.key === "ArrowLeft") nextIndex = row * 15 + Math.max(0, col - 1);
+    else if (event.key === "ArrowRight") nextIndex = row * 15 + Math.min(14, col + 1);
+    else if (event.key === "Home") nextIndex = event.ctrlKey ? 0 : row * 15;
+    else if (event.key === "End") nextIndex = event.ctrlKey ? 224 : row * 15 + 14;
+    else if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      onCellClick(row, col);
+      return;
+    }
+    if (nextIndex !== null) {
+      event.preventDefault();
+      setBoardFocus(nextIndex, true);
+    }
   });
 }
 
@@ -1192,6 +1275,7 @@ function renderBoard() {
           ? `b:${boardTile.l}:${boardTile.p}:${last.has(coord) ? 1 : 0}`
           : "empty";
       const keyIndex = r * 15 + c;
+      updateBoardCellAccessibility(cell, r, c, pending, boardTile, last.has(coord));
       if (renderedBoardKeys[keyIndex] === renderKey) continue;
       renderedBoardKeys[keyIndex] = renderKey;
       const old = cell.querySelector(".tile");
@@ -1389,35 +1473,106 @@ function renderRack() {
   const rack = $("rack");
   rack.innerHTML = "";
   rack.classList.toggle("can-reorder", canReorderRack());
+  rack.setAttribute("aria-multiselectable", exchangeMode ? "true" : "false");
+  rack.setAttribute("aria-label", exchangeMode ? "Изабери плочице за замену" : "Твоје плочице");
   const usedIdx = new Set(temp.map((p) => p.rackIndex));
+  const availableIndexes = rackOrder.map((_, index) => index)
+    .filter((index) => !usedIdx.has(index));
+  if (!availableIndexes.includes(rackFocusIndex)) {
+    rackFocusIndex = availableIndexes.includes(selectedRack)
+      ? selectedRack
+      : (availableIndexes[0] ?? 0);
+  }
   rackOrder.forEach((tileLetter, i) => {
     if (usedIdx.has(i)) {
       const slot = document.createElement("div");
       slot.className = "rack-slot empty";
       slot.dataset.rackIndex = i;
+      slot.setAttribute("aria-hidden", "true");
       rack.appendChild(slot);
       return;
     }
-    const el = tileEl(tileLetter, tileLetter === "?" ? 0 : CONFIG.letterPoints[tileLetter]);
+    const points = tileLetter === "?" ? 0 : CONFIG.letterPoints[tileLetter];
+    const el = tileEl(tileLetter, points);
     el.dataset.rackIndex = i;
+    el.setAttribute("role", "option");
+    el.tabIndex = i === rackFocusIndex ? 0 : -1;
     el.addEventListener("pointerdown", (e) => startRackPointerDrag(e, i, el));
+    const selected = exchangeMode ? exchangePicks.has(i) : selectedRack === i;
+    el.setAttribute("aria-selected", selected ? "true" : "false");
+    const tileName = tileLetter === "?" ? "бланко плочица" : `плочица ${tileLetter}`;
+    el.setAttribute(
+      "aria-label",
+      `${tileName}, ${pointLabel(points)}, позиција ${i + 1} од ${rackOrder.length}` +
+      (selected ? ", изабрана" : ""));
     if (exchangeMode) {
       if (exchangePicks.has(i)) el.classList.add("exchange-pick");
       el.addEventListener("click", () => {
         if (suppressRackClick) { suppressRackClick = false; return; }
-        exchangePicks.has(i) ? exchangePicks.delete(i) : exchangePicks.add(i);
-        renderRack();
+        activateRackTile(i);
       });
     } else {
       if (selectedRack === i) el.classList.add("selected");
       el.addEventListener("click", () => {
         if (suppressRackClick) { suppressRackClick = false; return; }
-        selectedRack = selectedRack === i ? null : i;
-        renderRack();
+        activateRackTile(i);
       });
     }
     rack.appendChild(el);
   });
+}
+
+function focusRackTile(index) {
+  const options = [...$("rack").querySelectorAll('[role="option"]')];
+  const target = options.find((option) => Number(option.dataset.rackIndex) === index);
+  if (!target) return;
+  rackFocusIndex = index;
+  options.forEach((option) => { option.tabIndex = option === target ? 0 : -1; });
+  target.focus();
+}
+
+function activateRackTile(index, fromKeyboard = false) {
+  rackFocusIndex = index;
+  if (exchangeMode) {
+    exchangePicks.has(index) ? exchangePicks.delete(index) : exchangePicks.add(index);
+    renderRack();
+    if (fromKeyboard) requestAnimationFrame(() => focusRackTile(index));
+    return;
+  }
+  const willSelect = selectedRack !== index;
+  selectedRack = willSelect ? index : null;
+  renderRack();
+  if (!fromKeyboard) return;
+  requestAnimationFrame(() => {
+    if (willSelect) setBoardFocus(boardFocusIndex, true);
+    else focusRackTile(index);
+  });
+}
+
+function onRackKeyDown(event) {
+  const option = event.target.closest('[role="option"]');
+  if (!option || option.parentElement !== $("rack")) return;
+  const indexes = [...$("rack").querySelectorAll('[role="option"]')]
+    .map((item) => Number(item.dataset.rackIndex));
+  const current = indexes.indexOf(Number(option.dataset.rackIndex));
+  let target = null;
+  if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+    target = indexes[Math.max(0, current - 1)];
+  } else if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+    target = indexes[Math.min(indexes.length - 1, current + 1)];
+  } else if (event.key === "Home") {
+    target = indexes[0];
+  } else if (event.key === "End") {
+    target = indexes[indexes.length - 1];
+  } else if (event.key === "Enter" || event.key === " ") {
+    event.preventDefault();
+    activateRackTile(Number(option.dataset.rackIndex), true);
+    return;
+  }
+  if (target !== null && target !== undefined) {
+    event.preventDefault();
+    focusRackTile(target);
+  }
 }
 
 function renderSide() {
@@ -2287,6 +2442,13 @@ async function init() {
   setPlayerName(initialName);
   syncAiDifficultyChoices();
   buildBoard();
+  $("rack").addEventListener("keydown", onRackKeyDown);
+  $("rack").addEventListener("focusin", (event) => {
+    const option = event.target.closest('[role="option"]');
+    if (option && option.parentElement === $("rack")) {
+      rackFocusIndex = Number(option.dataset.rackIndex);
+    }
+  });
   $("online-key-wrap").hidden = true;
   $("btn-online-admin").hidden = true;
   syncSoundButton();

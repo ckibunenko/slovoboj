@@ -173,7 +173,8 @@
 
 <main id="main" hidden>
   <section id="board-wrap">
-    <div id="board" aria-label="табла 15 са 15"></div>
+    <p id="board-instructions" class="sr-only">Табла 15 са 15. Користи стрелице за кретање кроз поља. Enter или размак поставља изабрану плочицу, или враћа привремено постављену плочицу на сталак.</p>
+    <div id="board" role="grid" aria-label="Табла 15 са 15" aria-describedby="board-instructions" aria-rowcount="15" aria-colcount="15"></div>
     <div id="legend">
       <span><i class="sw tw"></i>3×реч</span>
       <span><i class="sw dw"></i>2×реч</span>
@@ -211,7 +212,8 @@
   </aside>
 
   <section id="rack-area">
-    <div id="rack" aria-label="твоје плочице"></div>
+    <p id="rack-instructions" class="sr-only">Твоје плочице. Користи леву и десну стрелицу за кретање. Enter или размак бира плочицу и премешта фокус на таблу.</p>
+    <div id="rack" role="listbox" aria-label="Твоје плочице" aria-describedby="rack-instructions"></div>
     <div id="controls">
       <div id="action-submit" class="action-group action-primary">
         <button id="btn-submit" class="primary action-main" type="button" aria-label="Потврди потез" disabled><span class="btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>Потврди</button>
