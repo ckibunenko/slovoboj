@@ -169,6 +169,30 @@ class TestLandingHub(unittest.TestCase):
         self.assertIn('.cell:focus-visible {', self.style)
         self.assertIn('#rack [role="option"]:focus-visible {', self.style)
 
+    def test_custom_modals_share_focus_management_contract(self):
+        for function_name in (
+            "openModal", "closeModal", "syncModalInert",
+            "handleModalKeydown", "keepModalFocus",
+        ):
+            self.assertIn(f"function {function_name}(", self.app)
+        self.assertIn('document.addEventListener("keydown", handleModalKeydown, true)',
+                      self.app)
+        self.assertIn('document.addEventListener("focusin", keepModalFocus, true)',
+                      self.app)
+        self.assertIn('element.toggleAttribute("inert", value)', self.app)
+        self.assertIn('event.key !== "Tab"', self.app)
+        self.assertIn('event.key === "Escape"', self.app)
+        self.assertIn('onEscape: () => closeNewDialog()', self.app)
+        self.assertIn('onEscape: closeProfileDialog', self.app)
+        self.assertIn('onEscape: closeRules', self.app)
+        for blocking_dialog in ("dlg-blank", "dlg-handover", "dlg-end",
+                                "dlg-deleted"):
+            self.assertRegex(self.app, re.compile(
+                rf'openModal\(\$\("{blocking_dialog}"\), \{{.*?'
+                r'closeOnEscape: false,', re.S))
+        self.assertNotRegex(self.app, re.compile(
+            r'\$\("dlg-[^"]+"\)\.hidden\s*=\s*false'))
+
     def test_game_history_stays_inside_panel(self):
         self.assertIn('body[data-view="game"] .history-panel {', self.style)
         self.assertIn("display: flex; flex-direction: column; overflow: hidden;",

@@ -43,12 +43,18 @@ const DESKTOP_FULLSCREEN_QUERY = "(min-width: 901px) and (hover: hover) and (poi
 let profileTab = "active";
 let APP_VIEW = "boot";
 let SETUP_MODE = "ai";
-let SETUP_TRIGGER = null;
 let SETUP_STEP = 1;
 let stateRefreshSeq = 0;
 let renderedSideSignature = "";
 let renderedScorelessStreak = null;
 const renderedBoardKeys = Array(15 * 15).fill(null);
+const modalStack = [];
+const modalManagedInert = new Map();
+const MODAL_FOCUSABLE = [
+  'a[href]', 'button:not([disabled])', 'input:not([disabled])',
+  'select:not([disabled])', 'textarea:not([disabled])',
+  '[tabindex]:not([tabindex="-1"])',
+].join(",");
 
 const ACTION_INFO = {
   submit: {
@@ -131,7 +137,7 @@ function showContentPage(route) {
   document.body.dataset.view = "content";
   $("start-screen").hidden = true;
   $("main").hidden = true;
-  $("dlg-new").hidden = true;
+  if (!$("dlg-new").hidden) closeModal($("dlg-new"), {restoreFocus: false});
   $("content-screen").hidden = false;
   $("content-page").innerHTML = contentMarkup(route);
   if (route === "/botovi") renderBotCards($("content-bot-grid"), true);
@@ -403,6 +409,122 @@ function sameTileMultiset(a, b) {
   return counts.size === 0;
 }
 
+function setElementInert(element, value) {
+  element.inert = value;
+  element.toggleAttribute("inert", value);
+}
+
+function syncModalInert() {
+  modalManagedInert.forEach((wasInert, element) => {
+    setElementInert(element, wasInert);
+  });
+  modalManagedInert.clear();
+  const active = modalStack[modalStack.length - 1]?.overlay;
+  if (!active) return;
+  [...document.body.children].forEach((element) => {
+    if (element === active || element.id === "toast" || element.tagName === "SCRIPT") return;
+    modalManagedInert.set(element, element.hasAttribute("inert"));
+    setElementInert(element, true);
+  });
+}
+
+function modalFocusable(overlay) {
+  return [...overlay.querySelectorAll(MODAL_FOCUSABLE)].filter((element) =>
+    !element.hidden && !element.closest("[hidden]") && element.getClientRects().length > 0);
+}
+
+function modalFocusTarget(overlay, requested) {
+  let target = typeof requested === "function" ? requested() : requested;
+  if (typeof target === "string") target = $(target) || overlay.querySelector(target);
+  if (target instanceof HTMLElement && overlay.contains(target) && !target.hidden) return target;
+  const first = modalFocusable(overlay)[0];
+  if (first) return first;
+  const dialog = overlay.querySelector('[role="dialog"]');
+  if (dialog) dialog.tabIndex = -1;
+  return dialog;
+}
+
+function openModal(overlay, {
+  initialFocus = null,
+  closeOnEscape = true,
+  onEscape = null,
+  trigger = document.activeElement,
+} = {}) {
+  const existing = modalStack.findIndex((entry) => entry.overlay === overlay);
+  if (existing >= 0) modalStack.splice(existing, 1);
+  overlay.hidden = false;
+  modalStack.push({
+    overlay,
+    initialFocus,
+    closeOnEscape,
+    onEscape,
+    trigger: trigger instanceof HTMLElement ? trigger : null,
+  });
+  syncModalInert();
+  requestAnimationFrame(() => {
+    const top = modalStack[modalStack.length - 1];
+    if (top?.overlay !== overlay || overlay.hidden) return;
+    modalFocusTarget(overlay, initialFocus)?.focus({preventScroll: true});
+  });
+}
+
+function closeModal(overlay, {restoreFocus = true} = {}) {
+  const index = modalStack.findIndex((entry) => entry.overlay === overlay);
+  const entry = index >= 0 ? modalStack.splice(index, 1)[0] : null;
+  overlay.hidden = true;
+  syncModalInert();
+  if (!restoreFocus || !entry?.trigger?.isConnected) return;
+  requestAnimationFrame(() => {
+    if (!entry.trigger.inert && !entry.trigger.closest("[inert]")) {
+      entry.trigger.focus({preventScroll: true});
+    }
+  });
+}
+
+function closeAllModals() {
+  modalStack.splice(0).forEach((entry) => { entry.overlay.hidden = true; });
+  document.querySelectorAll(".overlay").forEach((overlay) => { overlay.hidden = true; });
+  syncModalInert();
+}
+
+function handleModalKeydown(event) {
+  const entry = modalStack[modalStack.length - 1];
+  if (!entry || entry.overlay.hidden) return;
+  if (event.key === "Escape") {
+    if (!entry.closeOnEscape) return;
+    event.preventDefault();
+    event.stopPropagation();
+    if (entry.onEscape) entry.onEscape();
+    else closeModal(entry.overlay);
+    return;
+  }
+  if (event.key !== "Tab") return;
+  const focusable = modalFocusable(entry.overlay);
+  if (!focusable.length) {
+    event.preventDefault();
+    modalFocusTarget(entry.overlay, entry.initialFocus)?.focus({preventScroll: true});
+    return;
+  }
+  const first = focusable[0];
+  const last = focusable[focusable.length - 1];
+  if (!entry.overlay.contains(document.activeElement)) {
+    event.preventDefault();
+    first.focus({preventScroll: true});
+  } else if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault();
+    last.focus({preventScroll: true});
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault();
+    first.focus({preventScroll: true});
+  }
+}
+
+function keepModalFocus(event) {
+  const entry = modalStack[modalStack.length - 1];
+  if (!entry || entry.overlay.hidden || entry.overlay.contains(event.target)) return;
+  modalFocusTarget(entry.overlay, entry.initialFocus)?.focus({preventScroll: true});
+}
+
 function openActionDialog({
   title,
   kicker = "",
@@ -431,6 +553,13 @@ function openActionDialog({
     const cancelBtn = $("action-cancel");
     const confirmBtn = $("action-confirm");
     const closeBtn = $("action-close");
+    let settled = false;
+    const finish = (value) => {
+      if (settled) return;
+      settled = true;
+      closeModal(dlg);
+      resolve(value);
+    };
 
     card.className = `card action-card tone-${tone}` +
       (options.length ? " has-options" : "") +
@@ -466,8 +595,7 @@ function openActionDialog({
         btn.appendChild(desc);
       }
       btn.addEventListener("click", () => {
-        dlg.hidden = true;
-        resolve(option.value);
+        finish(option.value);
       });
       optionsEl.appendChild(btn);
     });
@@ -479,14 +607,18 @@ function openActionDialog({
     confirmBtn.className = confirmClass;
     actionsEl.classList.toggle("single-action", !showCancel || !showConfirm);
 
-    cancelBtn.onclick = () => { dlg.hidden = true; resolve(false); };
-    closeBtn.onclick = () => { dlg.hidden = true; resolve(false); };
-    confirmBtn.onclick = () => { dlg.hidden = true; resolve(true); };
+    cancelBtn.onclick = () => finish(false);
+    closeBtn.onclick = () => finish(false);
+    confirmBtn.onclick = () => finish(true);
     dlg.onclick = (e) => {
-      if (e.target === dlg) { dlg.hidden = true; resolve(false); }
+      if (e.target === dlg) finish(false);
     };
-    dlg.hidden = false;
-    (showConfirm ? confirmBtn : optionsEl.querySelector("button") || cancelBtn).focus();
+    openModal(dlg, {
+      initialFocus: () => showConfirm
+        ? confirmBtn
+        : optionsEl.querySelector("button") || cancelBtn,
+      onEscape: () => finish(false),
+    });
   });
 }
 
@@ -501,13 +633,12 @@ function showActionInfo(kind) {
 function openRules() {
   const dialog = $("dlg-rules");
   const card = dialog.querySelector(".rules-card");
-  dialog.hidden = false;
   if (card) card.scrollTop = 0;
-  $("rules-close").focus({preventScroll: true});
+  openModal(dialog, {initialFocus: "rules-close", onEscape: closeRules});
 }
 
 function closeRules() {
-  $("dlg-rules").hidden = true;
+  closeModal($("dlg-rules"));
 }
 
 function ensureActionTooltip() {
@@ -763,7 +894,7 @@ function renderHubContinue() {
 function showStartScreen() {
   APP_VIEW = "hub";
   document.body.dataset.view = "hub";
-  $("dlg-new").hidden = true;
+  if (!$("dlg-new").hidden) closeModal($("dlg-new"), {restoreFocus: false});
   $("main").hidden = true;
   $("content-screen").hidden = true;
   $("start-screen").hidden = false;
@@ -780,7 +911,7 @@ function showGameView() {
   document.body.dataset.view = "game";
   hideStartScreen();
   $("content-screen").hidden = true;
-  $("dlg-new").hidden = true;
+  if (!$("dlg-new").hidden) closeModal($("dlg-new"), {restoreFocus: false});
   $("main").hidden = false;
   syncViewChrome();
 }
@@ -868,7 +999,6 @@ function openNewDialog(mode = null) {
     showStartScreen();
     return;
   }
-  SETUP_TRIGGER = document.activeElement instanceof HTMLElement ? document.activeElement : null;
   APP_VIEW = "setup";
   document.body.dataset.view = "setup";
   configureSetupMode(mode);
@@ -876,22 +1006,18 @@ function openNewDialog(mode = null) {
   hideStartScreen();
   $("main").hidden = true;
   syncNewDialogCloseControls();
-  $("dlg-new").hidden = false;
   syncViewChrome();
-  requestAnimationFrame(() => $("profile-name").focus());
+  openModal($("dlg-new"), {
+    initialFocus: "profile-name",
+    onEscape: () => closeNewDialog(),
+  });
 }
 
 function closeNewDialog(force = false) {
   if (!force && !canCloseNewDialog()) return false;
-  $("dlg-new").hidden = true;
+  closeModal($("dlg-new"), {restoreFocus: !force});
   if (!force) {
-    const returnFocus = SETUP_TRIGGER;
     showStartScreen();
-    if (returnFocus && returnFocus.isConnected) {
-      requestAnimationFrame(() => returnFocus.focus());
-    }
-  } else {
-    SETUP_TRIGGER = null;
   }
   return true;
 }
@@ -1777,14 +1903,16 @@ function openBlankPicker() {
       previewValid = false;
       pendingBlankCell = null;
       selectedRack = null;
-      $("dlg-blank").hidden = true;
+      closeModal($("dlg-blank"));
       playTilePlaceSound();
       renderAll(); refreshPreview();
     });
     grid.appendChild(b);
   });
-  $("dlg-blank").hidden = false;
-  requestAnimationFrame(() => grid.querySelector("button")?.focus());
+  openModal($("dlg-blank"), {
+    initialFocus: () => grid.querySelector("button"),
+    closeOnEscape: false,
+  });
 }
 
 let previewTimer = null;
@@ -1959,13 +2087,15 @@ async function deleteOnlineGame() {
   if (!res.ok) { toast(res.message); return; }
   stopTurnAlertLoop();
   if (pollTimer) { clearTimeout(pollTimer); pollTimer = null; }
-  document.querySelectorAll(".overlay").forEach((el) => { el.hidden = true; });
+  closeAllModals();
   STATE = null;
   APP_VIEW = "system";
   document.body.dataset.view = "system";
   $("main").hidden = true;
-  $("dlg-deleted").hidden = false;
-  requestAnimationFrame(() => $("btn-deleted-home").focus());
+  openModal($("dlg-deleted"), {
+    initialFocus: "btn-deleted-home",
+    closeOnEscape: false,
+  });
 }
 
 /* ------------------------------------------------------ stanje/handover */
@@ -2078,8 +2208,10 @@ function showHandover() {
   $("handover-sub").textContent =
     "Плочице су сакривене док следећи играч не потврди да је спреман.";
   $("main").style.visibility = "hidden";
-  $("dlg-handover").hidden = false;
-  requestAnimationFrame(() => $("btn-ready").focus());
+  openModal($("dlg-handover"), {
+    initialFocus: "btn-ready",
+    closeOnEscape: false,
+  });
 }
 
 function showEnd() {
@@ -2098,8 +2230,10 @@ function showEnd() {
       `<span class="rank">${i + 1}</span><span class="name">${escapeHtml(n)}</span>` +
       `<span class="score">${sc}</span></div>`).join("") + `</div>` +
     `<p class="hint">${reason}</p>`;
-  $("dlg-end").hidden = false;
-  requestAnimationFrame(() => $("btn-again").focus());
+  openModal($("dlg-end"), {
+    initialFocus: "btn-again",
+    closeOnEscape: false,
+  });
 }
 
 /* --------------------------------------------------------------- start */
@@ -2113,7 +2247,7 @@ async function newGame() {
     APP_VIEW = "game";
     closeNewDialog(true);
     hideStartScreen();
-    $("dlg-end").hidden = true;
+    closeModal($("dlg-end"), {restoreFocus: false});
     knownPlayerIndex = null;
     if (leaveOnlineUrlForLocalGame()) return;
     await refreshState(res.state);
@@ -2136,7 +2270,7 @@ async function newAiGame() {
     APP_VIEW = "game";
     closeNewDialog(true);
     hideStartScreen();
-    $("dlg-end").hidden = true;
+    closeModal($("dlg-end"), {restoreFocus: false});
     knownPlayerIndex = null;
     if (leaveOnlineUrlForLocalGame()) return;
     await refreshState(res.state);
@@ -2423,17 +2557,19 @@ async function loadEmbeddedProfileTab(tab = "active") {
 function openProfileDialog(tab = "active") {
   $("profile-name-main").value = getPlayerName();
   $("profile-id-note").textContent = "Локални профил без налога";
-  $("dlg-profile").hidden = false;
   const card = $("dlg-profile").querySelector(".profile-card");
   if (card) card.scrollTop = 0;
-  $("profile-close").focus({preventScroll: true});
+  openModal($("dlg-profile"), {
+    initialFocus: "profile-close",
+    onEscape: closeProfileDialog,
+  });
   loadProfileTab(tab).catch(() => {
     $("profile-content").innerHTML = profileEmpty("Није успело учитавање", "Пробај поново за који тренутак.");
   });
 }
 
 function closeProfileDialog() {
-  $("dlg-profile").hidden = true;
+  closeModal($("dlg-profile"));
 }
 
 async function init() {
@@ -2442,6 +2578,8 @@ async function init() {
   setPlayerName(initialName);
   syncAiDifficultyChoices();
   buildBoard();
+  document.addEventListener("keydown", handleModalKeydown, true);
+  document.addEventListener("focusin", keepModalFocus, true);
   $("rack").addEventListener("keydown", onRackKeyDown);
   $("rack").addEventListener("focusin", (event) => {
     const option = event.target.closest('[role="option"]');
@@ -2478,8 +2616,9 @@ async function init() {
   });
   $("btn-brand-home").addEventListener("click", () => navigateRoute("/"));
   $("btn-deleted-home").addEventListener("click", () => {
-    $("dlg-deleted").hidden = true;
+    closeModal($("dlg-deleted"), {restoreFocus: false});
     showStartScreen();
+    requestAnimationFrame(() => document.querySelector(".hero-play")?.focus());
   });
   $("btn-rules").addEventListener("click", () => APP_VIEW === "game" ? openRules() : navigateRoute("/pravila"));
   $("btn-profile").addEventListener("click", () => APP_VIEW === "game" ? openProfileDialog("active") : navigateRoute("/partije"));
@@ -2506,9 +2645,6 @@ async function init() {
   $("dlg-rules").addEventListener("click", (e) => {
     if (e.target === $("dlg-rules")) closeRules();
   });
-  $("dlg-rules").addEventListener("keydown", (e) => {
-    if (e.key === "Escape") closeRules();
-  });
   $("btn-start").addEventListener("click", newGame);
   $("btn-ai-start").addEventListener("click", newAiGame);
   $("btn-online-start").addEventListener("click", newOnlineGame);
@@ -2518,14 +2654,10 @@ async function init() {
   $("dlg-new").addEventListener("click", (e) => {
     if (e.target === $("dlg-new")) closeNewDialog();
   });
-  document.addEventListener("keydown", (e) => {
-    if (e.key !== "Escape") return;
-    if (!$("dlg-new").hidden) {
-      closeNewDialog();
-    }
-  });
   $("btn-again").addEventListener("click", () => {
-    $("dlg-end").hidden = true; showStartScreen();
+    closeModal($("dlg-end"), {restoreFocus: false});
+    showStartScreen();
+    requestAnimationFrame(() => document.querySelector(".hero-play")?.focus());
   });
   $("btn-new").addEventListener("click", () => navigateRoute("/igraj"));
   $("btn-mobile-menu").addEventListener("click", () => {
@@ -2562,12 +2694,6 @@ async function init() {
   });
   window.addEventListener("scroll", hideActionTooltip, true);
   window.addEventListener("resize", hideActionTooltip);
-  $("dlg-action").addEventListener("keydown", (e) => {
-    if (e.key === "Escape") {
-      hideActionTooltip();
-      $("action-cancel").click();
-    }
-  });
   $("btn-submit").addEventListener("click", submitMove);
   $("btn-recall").addEventListener("click", recall);
   $("btn-pass").addEventListener("click", doPass);
@@ -2579,8 +2705,9 @@ async function init() {
     exchangeMode = false; exchangePicks.clear(); renderAll();
   });
   $("btn-ready").addEventListener("click", () => {
-    $("dlg-handover").hidden = true;
+    closeModal($("dlg-handover"), {restoreFocus: false});
     $("main").style.visibility = "visible";
+    requestAnimationFrame(() => setBoardFocus(boardFocusIndex, true));
   });
   STATE = await api("/api/state");
   if (STATE.active) {
