@@ -114,6 +114,35 @@ class PassingAI:
         return {"action": "pass"}
 
 
+class RecordingTursoConnection(web_server.TursoConnection):
+    """Turso contract test double backed by a local SQLite connection."""
+
+    def __init__(self, backing):
+        self.backing = backing
+        self.execute_calls = []
+        self.batch_calls = []
+
+    def execute(self, sql, params=()):
+        self.execute_calls.append((sql, params))
+        return self.backing.execute(sql, params)
+
+    def batch(self, statements, mode="immediate"):
+        statements = list(statements)
+        self.batch_calls.append((statements, mode))
+        try:
+            self.backing.execute(f"BEGIN {mode.upper()}")
+            cursors = [self.backing.execute(sql, params)
+                       for sql, params in statements]
+            self.backing.commit()
+            return cursors
+        except Exception:
+            self.backing.rollback()
+            raise
+
+    def commit(self):
+        pass
+
+
 class TestWebServer(unittest.TestCase):
     def setUp(self):
         self._old_create_key = os.environ.pop("RECMEC_ONLINE_CREATE_KEY", None)
@@ -859,6 +888,61 @@ class TestWebServer(unittest.TestCase):
                 count = store.con.execute(
                     "SELECT COUNT(*) FROM word_reports").fetchone()[0]
                 self.assertEqual(count, 0)
+
+    def test_create_game_is_atomic_when_player_insert_fails(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            store = web_server.OnlineStore(
+                db_path=Path(tmp) / "create-rollback.sqlite",
+                word_status=web_server.SqliteWordStatus())
+            execute_transaction = store._execute_transaction
+
+            def fail_after_game_insert(statements):
+                statements = list(statements)
+                statements.insert(
+                    1, ("INSERT INTO table_that_does_not_exist VALUES (1)", ()))
+                return execute_transaction(statements)
+
+            store._execute_transaction = fail_after_game_insert
+            with self.assertRaises(sqlite3.OperationalError):
+                store.create_game(seed=42)
+            game_count = store.con.execute(
+                "SELECT COUNT(*) FROM games").fetchone()[0]
+            player_count = store.con.execute(
+                "SELECT COUNT(*) FROM game_players").fetchone()[0]
+            self.assertEqual(game_count, 0)
+            self.assertEqual(player_count, 0)
+
+    def test_turso_create_and_action_each_use_minimal_remote_calls(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            store = web_server.OnlineStore(
+                db_path=Path(tmp) / "remote-calls.sqlite",
+                word_status=web_server.SqliteWordStatus())
+            backing = store.con
+            remote = RecordingTursoConnection(backing)
+            store.con = remote
+
+            created = store.create_game(seed=42)
+            self.assertEqual(len(remote.execute_calls), 0)
+            self.assertEqual(len(remote.batch_calls), 1)
+            self.assertEqual(remote.batch_calls[0][1], "immediate")
+            self.assertEqual(len(remote.batch_calls[0][0]), 3)
+            game_count = backing.execute(
+                "SELECT COUNT(*) FROM games").fetchone()[0]
+            player_count = backing.execute(
+                "SELECT COUNT(*) FROM game_players").fetchone()[0]
+            self.assertEqual(game_count, 1)
+            self.assertEqual(player_count, 2)
+
+            remote.execute_calls.clear()
+            remote.batch_calls.clear()
+            result = store.pass_turn(
+                created["gameId"], created["tokens"][0], 0,
+                "remote-roundtrip-0001")
+            self.assertTrue(result["ok"])
+            self.assertEqual(len(remote.execute_calls), 1)
+            self.assertIn(
+                "LEFT JOIN online_requests", remote.execute_calls[0][0])
+            self.assertEqual(len(remote.batch_calls), 1)
 
     def test_online_move_is_visible_to_other_player_and_restored(self):
         created, _ = call("/api/online/new-game",

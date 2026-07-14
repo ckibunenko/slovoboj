@@ -829,20 +829,26 @@ class OnlineStore:
         token1 = secrets.token_urlsafe(18)
         now = time.time()
         with self.lock:
-            self.con.execute(
+            statements = [(
                 "INSERT INTO games "
                 "(id, token0, token1, preset, snapshot, last_move, created_at, "
                 "updated_at, revision) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
                 (game_id, token0, token1, preset,
                  json.dumps(game.snapshot(), ensure_ascii=False),
-                 json.dumps(None), now, now, 0))
+                 json.dumps(None), now, now, 0),
+            )]
             for index, player in enumerate(game.players):
                 player_id = clean_player_id(player_ids[index] if index < len(player_ids) else "")
                 display_name = clean_player_name(
                     display_names[index] if index < len(display_names) else player.name,
                     player.name)
-                self._upsert_game_player(game_id, index, player_id, display_name, now)
-            self.con.commit()
+                statements.append((
+                    "INSERT INTO game_players "
+                    "(game_id, player_index, player_id, display_name, updated_at) "
+                    "VALUES (?, ?, ?, ?, ?)",
+                    (game_id, index, player_id, display_name, now),
+                ))
+            self._execute_transaction(statements)
         return {"gameId": game_id, "tokens": [token0, token1]}
 
     def _row(self, game_id):
@@ -978,12 +984,32 @@ class OnlineStore:
             "SELECT player_index, action, payload_hash, base_revision, response "
             "FROM online_requests WHERE game_id = ? AND request_id = ?",
             (game_id, request_id)).fetchone()
+        return self._validate_stored_action(
+            stored, player_index, action, payload_hash, base_revision)
+
+    @staticmethod
+    def _validate_stored_action(stored, player_index, action, payload_hash,
+                                base_revision):
         if stored is None:
             return None
         if (int(stored[0]) != int(player_index) or stored[1] != action or
                 stored[2] != payload_hash or int(stored[3]) != int(base_revision)):
             raise MoveError("IDEMPOTENCY_CONFLICT")
         return json.loads(stored[4])
+
+    def _action_row(self, game_id, request_id):
+        joined = self.con.execute(
+            "SELECT g.id, g.token0, g.token1, g.preset, g.snapshot, "
+            "g.last_move, g.updated_at, g.created_at, g.revision, "
+            "r.player_index, r.action, r.payload_hash, r.base_revision, r.response "
+            "FROM games g LEFT JOIN online_requests r "
+            "ON r.game_id = g.id AND r.request_id = ? WHERE g.id = ?",
+            (request_id, game_id)).fetchone()
+        if joined is None:
+            raise MoveError("GAME_NOT_FOUND")
+        row = tuple(joined[:9])
+        stored = tuple(joined[9:]) if joined[9] is not None else None
+        return row, stored
 
     def _execute_transaction(self, statements):
         if isinstance(self.con, TursoConnection):
@@ -1372,14 +1398,13 @@ class OnlineStore:
         with self.lock:
             base_revision, request_id = self._action_request(
                 expected_revision, request_id)
-            row = self._row(game_id)
+            row, stored = self._action_row(game_id, request_id)
             player_index = self._player_index(row, token)
             payload = [[p.row, p.col, p.letter, bool(p.is_blank)]
                        for p in placements]
             payload_hash = self._action_payload_hash("play", payload)
-            duplicate = self._stored_action_response(
-                game_id, player_index, request_id, "play", payload_hash,
-                base_revision)
+            duplicate = self._validate_stored_action(
+                stored, player_index, "play", payload_hash, base_revision)
             if duplicate is not None:
                 return duplicate
             if int(row[8]) != base_revision:
@@ -1411,12 +1436,11 @@ class OnlineStore:
         with self.lock:
             base_revision, request_id = self._action_request(
                 expected_revision, request_id)
-            row = self._row(game_id)
+            row, stored = self._action_row(game_id, request_id)
             player_index = self._player_index(row, token)
             payload_hash = self._action_payload_hash("exchange", list(tiles))
-            duplicate = self._stored_action_response(
-                game_id, player_index, request_id, "exchange", payload_hash,
-                base_revision)
+            duplicate = self._validate_stored_action(
+                stored, player_index, "exchange", payload_hash, base_revision)
             if duplicate is not None:
                 return duplicate
             if int(row[8]) != base_revision:
@@ -1439,12 +1463,11 @@ class OnlineStore:
         with self.lock:
             base_revision, request_id = self._action_request(
                 expected_revision, request_id)
-            row = self._row(game_id)
+            row, stored = self._action_row(game_id, request_id)
             player_index = self._player_index(row, token)
             payload_hash = self._action_payload_hash("pass", {})
-            duplicate = self._stored_action_response(
-                game_id, player_index, request_id, "pass", payload_hash,
-                base_revision)
+            duplicate = self._validate_stored_action(
+                stored, player_index, "pass", payload_hash, base_revision)
             if duplicate is not None:
                 return duplicate
             if int(row[8]) != base_revision:

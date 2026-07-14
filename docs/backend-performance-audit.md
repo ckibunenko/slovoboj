@@ -13,8 +13,9 @@ Posle prvobitnog audita implementirani su sledeći prioritetni nalazi:
 - **B-04 lokalno rešen:** server ima bounded request concurrency (32 default, konfigurabilno), overload `503` bez stvaranja dodatne niti i bounded token-bucket rate limiting. Health ostaje izuzet za platformsku proveru.
 - **B-14 delimično rešen:** dodat je Python `3.11.11` pin, a Render build mora da izvrši ceo test suite. Eksperimentalna deploy grana ostaje nepromenjena.
 - **B-06 delimično rešen:** stdlib server sada ima bounded concurrency, ali Render plan ostaje `free`; prelazak na plaćeni always-on plan nije urađen bez vlasničke/billing odluke.
+- **B-12 dodatno optimizovan:** `create_game` sada upisuje game i oba player reda u jednom atomskom batch-u umesto pet zasebnih Turso poziva. Normalni `move`/`exchange`/`pass` preflight spaja game row i idempotency proveru u jedan `LEFT JOIN`, pa action putanja koristi jedan read i jedan write batch umesto dva read-a i batch-a. Lokalni Turso contract test meri ove granice poziva; live RTT/p50/p95 još nije izmeren.
 
-Lokalna verifikacija posle follow-up-a: `python3 -m unittest discover tests` → **275 testa, OK**. Turso batch wire format ima unit fixture, ali prava remote transakcija, Render Python 3.11 build, cold-start, SIGTERM pod in-flight zahtevom i rollout/rollback još nisu potvrđeni uživo.
+Lokalna verifikacija posle follow-up-a: `python3 -m unittest discover tests` → **277 testova, OK**. Turso batch wire format ima unit fixture, ali prava remote transakcija, Render Python 3.11 build, cold-start, SIGTERM pod in-flight zahtevom i rollout/rollback još nisu potvrđeni uživo.
 
 ## 1. Executive summary
 
@@ -139,7 +140,7 @@ Uslovi: macOS arm64, Python 3.9.6, localhost, jedan proces, SQLite, warm AI cach
 ## 7. Performance bottlenecks
 
 1. **AI cache cold-load — fixed.** `functools.lru_cache` je dozvoljavao dva concurrent miss izvršenja. Dve niti su napravile dva indeksa; peak profiler RSS 550.336 KiB i 242.727.829 B traced allocations.
-2. **Turso chatty request path — confirmed, not changed.** Svaki `execute` pravi zaseban HTTPS `/v2/pipeline` poziv i zatvara stream. Online move/pass tipično rade `_row`, event insert i snapshot update sekvencijalno. Lokalni SQLite benchmark ne predstavlja ovu mrežnu cenu.
+2. **Turso chatty request path — partially optimized.** Svaki preostali `execute` i dalje pravi zaseban HTTPS `/v2/pipeline` poziv i zatvara stream, ali `create_game` je sveden sa pet poziva na jedan batch, a normalni action preflight sa dva read poziva na jedan spojeni read. Lokalni contract test potvrđuje 1 batch za create i 1 read + 1 batch za pass; bez živog Turso okruženja ovo nije dokaz WAN latency poboljšanja.
 3. **Global serialization.** Jedan `OnlineStore.lock` serijalizuje sve online igre u procesu, a `HOTSEAT.lock` sav lokalni state. To je prihvatljivo za malu beta instancu, ali ograničava throughput pod realnim game workloadom.
 4. **AI je CPU-bound u request thread-u.** Easy endpoint p95 je oko 260–301 ms lokalno; expert budget ide do 1,2 s. Nema cancellation-a kada klijent prekine vezu.
 5. **Static fajlovi se čitaju po zahtevu.** Nije hot API putanja i nije menjano bez zasebnog static benchmarka.
@@ -315,7 +316,7 @@ Raw after evidence: [`after.json`](backend-audit-assets/after.json), [`ai-cache-
 | B-09 | Medium | Security | Baseline Host probe generated attacker origin | Phishing/incorrect invite links | Canonical env/Render external URL | Small | Fixed |
 | B-10 | Medium | Security | No body cap/security headers | DoS and browser hardening gap | 64 KiB cap + headers | Small | Fixed |
 | B-11 | Medium | Token security | Bearer player token in URL | Token leakage/replay | Session bootstrap + token rotation/revocation | Large | Confirmed |
-| B-12 | Medium | External service | Turso created a request for each execute | Remote latency and egress amplification | Batch/persistent client after transaction design | Medium | Partial: action writes batched; reads remain individual |
+| B-12 | Medium | External service | Turso created a request for each execute | Remote latency and egress amplification | Batch/persistent client after transaction design | Medium | Partial: create is one batch; action preflight is one joined read plus one batch; other reads remain individual |
 | B-13 | Medium | Observability | No latency/error/AI/Turso metrics | Slow incident diagnosis | Bounded-cardinality metrics and redacted access logs | Medium | Confirmed |
 | B-14 | Medium | Runtime/deploy | No Python pin; experimental deploy branch | Runtime drift/unreviewed deploy risk | Test supported Python and pin; use release branch | Small | Partial: pin + build test gate added; branch remains |
 | B-15 | Medium | Database concurrency | Shared read-only lexicon connection crosses two locks | Possible concurrent connection misuse | Internal serialization or connection-per-thread after benchmark | Medium | Probable |
