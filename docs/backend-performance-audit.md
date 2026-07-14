@@ -1,7 +1,20 @@
 # RečMeč backend performance, security and production audit
 
 Datum: 2026-07-14
-Status: audit završen; niskorizične potvrđene optimizacije implementirane; nije izvršen deploy niti test produkcije.
+Status: audit završen; Phase 1 follow-up implementiran i lokalno testiran; nije izvršen deploy niti test živog Turso/Render okruženja.
+
+## 0. Follow-up implementation — 2026-07-14
+
+Posle prvobitnog audita implementirani su sledeći prioritetni nalazi:
+
+- **B-05 lokalno rešen:** online `move`/`exchange`/`pass` koriste celobrojni revision, idempotency ključ i jednu atomsku `BEGIN IMMEDIATE` transakciju. Turso klijent šalje jedan Hrana batch umesto pojedinačnih write pipeline poziva. SQLite failure-injection test prolazi na svakoj statement granici; paralelni duplicate cold submission završava jednim eventom i jednim revision inkrementom.
+- **B-02 lokalno rešen:** hot-seat više nije procesni singleton za sve posetioce. Svaki browser dobija zasebnu HttpOnly/SameSite session capability, zaseban snapshot i bounded LRU/TTL lifecycle (256 sesija, 24 h).
+- **B-03 lokalno rešen:** player history zahteva player capability koji server izdaje samo uz važeći game token. Server čuva SHA-256 hash, ne plaintext capability; game-player binding se više ne može prepisati tuđim player ID-em.
+- **B-04 lokalno rešen:** server ima bounded request concurrency (32 default, konfigurabilno), overload `503` bez stvaranja dodatne niti i bounded token-bucket rate limiting. Health ostaje izuzet za platformsku proveru.
+- **B-14 delimično rešen:** dodat je Python `3.11.11` pin, a Render build mora da izvrši ceo test suite. Eksperimentalna deploy grana ostaje nepromenjena.
+- **B-06 delimično rešen:** stdlib server sada ima bounded concurrency, ali Render plan ostaje `free`; prelazak na plaćeni always-on plan nije urađen bez vlasničke/billing odluke.
+
+Lokalna verifikacija posle follow-up-a: `python3 -m unittest discover tests` → **275 testa, OK**. Turso batch wire format ima unit fixture, ali prava remote transakcija, Render Python 3.11 build, cold-start, SIGTERM pod in-flight zahtevom i rollout/rollback još nisu potvrđeni uživo.
 
 ## 1. Executive summary
 
@@ -292,19 +305,19 @@ Raw after evidence: [`after.json`](backend-audit-assets/after.json), [`ai-cache-
 | ID | Severity | Category | Evidence | Impact | Recommendation | Effort | Status |
 |---|---|---|---|---|---|---|---|
 | B-01 | High | Memory/AI | 2 concurrent cold loads: 550.336 KiB, two objects | Render OOM/restart risk | Single-flight bounded cache | Small | Fixed |
-| B-02 | High | Authorization | Public `/api/state` + `/api/new-game` share singleton `HOTSEAT` | Cross-user read/reset on public host | Disable public hot-seat or create server sessions | Large | Confirmed |
-| B-03 | High | Authorization | `/api/player/history` accepts only `playerId` | IDOR/history disclosure | Authenticated account or signed ownership capability | Large | Confirmed |
-| B-04 | High | DoS/concurrency | `ThreadingHTTPServer`, no rate limit | Thread/CPU exhaustion | Bounded production server + proxy/app rate limit | Medium | Confirmed |
-| B-05 | High | Reliability/Turso | One HTTP call per SQL; `commit()` no-op | Partial writes/lost updates | Atomic Turso pipeline + revision/idempotency | Large | Confirmed |
-| B-06 | High | Deployment | Free plan + stdlib server | Cold starts, low CPU, no production posture | Paid always-on plan + hardened server after state redesign | Medium | Confirmed |
+| B-02 | High | Authorization | Public `/api/state` + `/api/new-game` shared singleton `HOTSEAT` | Cross-user read/reset on public host | HttpOnly capability session + bounded per-session snapshots | Large | Fixed locally; deploy pending |
+| B-03 | High | Authorization | `/api/player/history` accepted only `playerId` | IDOR/history disclosure | Hashed player capability issued from game-token proof | Large | Fixed locally; deploy pending |
+| B-04 | High | DoS/concurrency | Unbounded `ThreadingHTTPServer`, no rate limit | Thread/CPU exhaustion | Bounded request slots + bounded token buckets | Medium | Fixed locally; load/deploy pending |
+| B-05 | High | Reliability/Turso | One HTTP call per SQL; `commit()` no-op | Partial writes/lost updates | Atomic batch + integer revision + idempotency | Large | Fixed locally; live Turso pending |
+| B-06 | High | Deployment | Free plan + stdlib server | Cold starts, low CPU, no production posture | Paid always-on plan + hardened server | Medium | Partial: server bounded; plan still Free |
 | B-07 | Medium | Database | Full scans at 20k/120k rows | Growth-dependent latency/CPU | Two targeted indexes | Small | Fixed |
 | B-08 | Medium | Error handling | Exception text in POST 500; GET could drop | Info leak and unreliable clients | Safe correlated global recovery | Small | Fixed |
 | B-09 | Medium | Security | Baseline Host probe generated attacker origin | Phishing/incorrect invite links | Canonical env/Render external URL | Small | Fixed |
 | B-10 | Medium | Security | No body cap/security headers | DoS and browser hardening gap | 64 KiB cap + headers | Small | Fixed |
 | B-11 | Medium | Token security | Bearer player token in URL | Token leakage/replay | Session bootstrap + token rotation/revocation | Large | Confirmed |
-| B-12 | Medium | External service | Turso creates a request for each execute | Remote latency and egress amplification | Batch/persistent client after transaction design | Medium | Confirmed |
+| B-12 | Medium | External service | Turso created a request for each execute | Remote latency and egress amplification | Batch/persistent client after transaction design | Medium | Partial: action writes batched; reads remain individual |
 | B-13 | Medium | Observability | No latency/error/AI/Turso metrics | Slow incident diagnosis | Bounded-cardinality metrics and redacted access logs | Medium | Confirmed |
-| B-14 | Medium | Runtime/deploy | No Python pin; experimental deploy branch | Runtime drift/unreviewed deploy risk | Test supported Python and pin; use release branch | Small | Confirmed |
+| B-14 | Medium | Runtime/deploy | No Python pin; experimental deploy branch | Runtime drift/unreviewed deploy risk | Test supported Python and pin; use release branch | Small | Partial: pin + build test gate added; branch remains |
 | B-15 | Medium | Database concurrency | Shared read-only lexicon connection crosses two locks | Possible concurrent connection misuse | Internal serialization or connection-per-thread after benchmark | Medium | Probable |
 | B-16 | Medium | Pagination | Admin active games/reports are unbounded | Memory/payload growth | Cursor pagination and server-side limit | Medium | Confirmed |
 | B-17 | Low | Config performance | Board JSON parsed per `/api/config` | Avoidable filesystem work | Reuse imported `PREMIUMS` | Small | Fixed |
@@ -377,12 +390,12 @@ Nema Critical nalaza u trenutnom private-beta threat modelu; B-02/B-03 postaju C
 - [x] Turso ima eksplicitan timeout.
 - [x] AI cache je bounded i concurrent cold-load je single-flight.
 - [x] SIGTERM zatvara server socket.
-- [ ] Online multi-write je atomski i idempotentan.
-- [ ] Public hot-seat je izolovan po sesiji ili ugašen.
-- [ ] Player history ima proveru ownership-a.
-- [ ] Postoje rate/concurrency limiti.
-- [ ] Produkcioni server ima bounded workers/timeouts.
-- [ ] Python verzija je testirana i pinovana.
+- [x] Online multi-write je atomski i idempotentan u lokalnim/fake-Hrana testovima; live Turso potvrda je preostala.
+- [x] Public hot-seat je izolovan po bounded capability sesiji.
+- [x] Player history ima proveru ownership capability-ja.
+- [x] Postoje bounded rate/concurrency limiti.
+- [ ] Produkcioni server ima bounded concurrency; per-request deadline/slow-client timeout ostaje.
+- [ ] Python 3.11.11 je pinovan i build pokreće testove; Render build još nije izvršen.
 - [ ] Postoje redacted metrics/logs/alerts.
 - [ ] Render/Turso staging failure i load test su prošli.
 - [ ] Plan nije Free za produkcioni SLA.

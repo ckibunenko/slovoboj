@@ -5,13 +5,17 @@ services:
     plan: free
     region: frankfurt
     branch: eksperimenti-sa-codex-ui-prototip
-    buildCommand: python3 --version
+    buildCommand: python3 --version && python3 -m unittest discover tests
     startCommand: python3 src/web_server.py
     healthCheckPath: /api/health
     autoDeployTrigger: commit
     envVars:
       - key: HOST
         value: 0.0.0.0
+      - key: RECMEC_MAX_REQUESTS
+        value: 32
+      - key: RECMEC_RATE_LIMITING
+        value: 1
       - key: RECMEC_ONLINE_CREATE_KEY
         sync: false
       - key: TURSO_DATABASE_URL

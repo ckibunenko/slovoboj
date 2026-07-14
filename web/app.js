@@ -28,6 +28,7 @@ const ONLINE_GAME = URL_PARAMS.get("game");
 const ONLINE_TOKEN = URL_PARAMS.get("token");
 const IS_ONLINE = Boolean(ONLINE_GAME && ONLINE_TOKEN);
 const PLAYER_ID_KEY = "recmecPlayerId";
+const PLAYER_AUTH_KEY = "recmecPlayerAuth";
 const PLAYER_NAME_KEY = "recmecPlayerName";
 const KNOWN_GAMES_KEY = "recmecKnownOnlineGames";
 let pollTimer = null;
@@ -233,9 +234,26 @@ async function requestJson(path, request) {
   }
 }
 
+function onlineActionRequestId(storageKey) {
+  try {
+    const existing = sessionStorage.getItem(storageKey);
+    if (existing) return existing;
+    const id = globalThis.crypto?.randomUUID
+      ? globalThis.crypto.randomUUID()
+      : `req-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+    sessionStorage.setItem(storageKey, id);
+    return id;
+  } catch (_) {
+    return globalThis.crypto?.randomUUID
+      ? globalThis.crypto.randomUUID()
+      : `req-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+  }
+}
+
 async function api(path, body, {signal} = {}) {
   let actualPath = path;
   let actualBody = body;
+  let onlineRequestStorageKey = null;
   if (IS_ONLINE) {
     if (path === "/api/state") {
       const q = new URLSearchParams({game: ONLINE_GAME, token: ONLINE_TOKEN});
@@ -252,7 +270,17 @@ async function api(path, body, {signal} = {}) {
     };
     if (onlineActions[path]) {
       actualPath = onlineActions[path];
-      actualBody = Object.assign({}, body || {}, {game: ONLINE_GAME, token: ONLINE_TOKEN});
+      const revision = STATE?.revision;
+      onlineRequestStorageKey = [
+        "recmec-online-request", ONLINE_GAME, revision, path,
+        JSON.stringify(body || {}),
+      ].join(":");
+      actualBody = Object.assign({}, body || {}, {
+        game: ONLINE_GAME,
+        token: ONLINE_TOKEN,
+        revision,
+        requestId: onlineActionRequestId(onlineRequestStorageKey),
+      });
     }
   }
   const request = actualBody === undefined
@@ -262,7 +290,11 @@ async function api(path, body, {signal} = {}) {
     body: JSON.stringify(actualBody),
     signal,
   };
-  return requestJson(actualPath, request);
+  const result = await requestJson(actualPath, request);
+  if (onlineRequestStorageKey && result.ok) {
+    try { sessionStorage.removeItem(onlineRequestStorageKey); } catch (_) { /* noop */ }
+  }
+  return result;
 }
 
 function getPlayerId() {
@@ -275,6 +307,17 @@ function getPlayerId() {
     localStorage.setItem(PLAYER_ID_KEY, id);
   }
   return id;
+}
+
+function getPlayerAuth() {
+  return localStorage.getItem(PLAYER_AUTH_KEY) || "";
+}
+
+function rememberPlayerAuth(response) {
+  if (response?.playerAuth) {
+    localStorage.setItem(PLAYER_AUTH_KEY, response.playerAuth);
+  }
+  return getPlayerAuth();
 }
 
 function getPlayerName() {
@@ -2149,6 +2192,26 @@ function renderLeaderboard(records) {
     `</div>`;
 }
 
+async function loadPlayerActiveGames(playerId, displayName) {
+  const response = await api("/api/player/active-games", {
+    playerId,
+    playerAuth: getPlayerAuth(),
+    displayName,
+    games: knownOnlineGames().map((game) => ({
+      gameId: game.gameId, token: game.token,
+    })),
+  });
+  rememberPlayerAuth(response);
+  return response;
+}
+
+async function playerHistory(playerId, displayName) {
+  if (!getPlayerAuth()) await loadPlayerActiveGames(playerId, displayName);
+  return api("/api/player/history", {
+    playerId, playerAuth: getPlayerAuth(),
+  });
+}
+
 async function loadProfileTab(tab = profileTab) {
   profileTab = tab;
   document.querySelectorAll("[data-profile-tab]").forEach((btn) => {
@@ -2160,13 +2223,10 @@ async function loadProfileTab(tab = profileTab) {
   const playerId = getPlayerId();
   const displayName = getPlayerName();
   if (profileTab === "active") {
-    const res = await api("/api/player/active-games", {
-      playerId, displayName,
-      games: knownOnlineGames().map((g) => ({gameId: g.gameId, token: g.token})),
-    });
+    const res = await loadPlayerActiveGames(playerId, displayName);
     content.innerHTML = renderActiveGames(res.activeGames || []);
   } else if (profileTab === "history") {
-    const res = await api("/api/player/history", {playerId});
+    const res = await playerHistory(playerId, displayName);
     content.innerHTML = renderHistoryGames(res.games || []);
   } else {
     const res = await fetch("/api/leaderboard").then((r) => r.json());
@@ -2178,14 +2238,11 @@ async function profileMarkupForTab(tab) {
   const playerId = getPlayerId();
   const displayName = getPlayerName();
   if (tab === "active") {
-    const res = await api("/api/player/active-games", {
-      playerId, displayName,
-      games: knownOnlineGames().map((game) => ({gameId: game.gameId, token: game.token})),
-    });
+    const res = await loadPlayerActiveGames(playerId, displayName);
     return renderActiveGames(res.activeGames || []);
   }
   if (tab === "history") {
-    const res = await api("/api/player/history", {playerId});
+    const res = await playerHistory(playerId, displayName);
     return renderHistoryGames(res.games || []);
   }
   const res = await fetch("/api/leaderboard").then((response) => response.json());
@@ -2377,9 +2434,10 @@ async function init() {
       });
       api("/api/player/active-games", {
         playerId: getPlayerId(),
+        playerAuth: getPlayerAuth(),
         displayName: getPlayerName(),
         games: [{gameId: ONLINE_GAME, token: ONLINE_TOKEN}],
-      }).catch(() => {});
+      }).then(rememberPlayerAuth).catch(() => {});
     }
     knownPlayerIndex = STATE.currentIndex;
     rackOrder = [...STATE.rack];

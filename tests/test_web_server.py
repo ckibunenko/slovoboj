@@ -2,6 +2,7 @@
 """Тестови hot-seat web сервера кроз прави HTTP (ephemeral порт)."""
 import json
 import http.client
+import itertools
 import os
 import sqlite3
 import sys
@@ -9,8 +10,9 @@ import tempfile
 import threading
 import unittest
 import urllib.request
+from http.cookiejar import CookieJar
 from urllib.parse import parse_qs, urlparse
-from http.server import ThreadingHTTPServer
+from http.server import BaseHTTPRequestHandler
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -21,21 +23,28 @@ from serbian_text import to_canonical  # noqa: E402
 TMP = tempfile.TemporaryDirectory()
 SAVE_PATH = Path(TMP.name) / "hotseat-current.json"
 web_server.HOTSEAT = web_server.HotSeat(save_path=SAVE_PATH, autoload=False)
+web_server.HOTSEAT_SESSIONS = web_server.HotSeatSessions(
+    save_dir=Path(TMP.name) / "hotseat-sessions", initial=web_server.HOTSEAT)
 ONLINE_DB = Path(TMP.name) / "online.sqlite"
 web_server.ONLINE = web_server.OnlineStore(db_path=ONLINE_DB,
                                            word_status=web_server.SqliteWordStatus())
+web_server.RATE_LIMITER.enabled = False
 
 
 def start_server():
-    srv = ThreadingHTTPServer(("127.0.0.1", 0), web_server.Handler)
+    srv = web_server.BoundedThreadingHTTPServer(
+        ("127.0.0.1", 0), web_server.Handler)
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     return srv, f"http://127.0.0.1:{srv.server_address[1]}"
 
 
 SRV, BASE = start_server()
+COOKIE_JAR = CookieJar()
+OPENER = urllib.request.build_opener(
+    urllib.request.HTTPCookieProcessor(COOKIE_JAR))
 
 
-def call(path, body=None):
+def client_call(opener, path, body=None):
     if body is None:
         req = urllib.request.Request(BASE + path)
     else:
@@ -43,15 +52,19 @@ def call(path, body=None):
             BASE + path, data=json.dumps(body).encode("utf-8"),
             headers={"Content-Type": "application/json"}, method="POST")
     try:
-        with urllib.request.urlopen(req) as res:
+        with opener.open(req) as res:
             return json.loads(res.read()), res.status
     except urllib.error.HTTPError as e:
         return json.loads(e.read()), e.code
 
 
+def call(path, body=None):
+    return client_call(OPENER, path, body)
+
+
 def raw_call(path):
     try:
-        with urllib.request.urlopen(BASE + path) as res:
+        with OPENER.open(BASE + path) as res:
             return res.read(), res.status, res.headers.get("Content-Type", "")
     except urllib.error.HTTPError as e:
         return e.read(), e.code, e.headers.get("Content-Type", "")
@@ -77,10 +90,19 @@ def online_parts(url):
     return q["game"][0], q["token"][0]
 
 
+ONLINE_REQUESTS = itertools.count(1)
+
+
 def online_call(path, game, token, body=None):
     payload = {"game": game, "token": token}
     if body:
         payload.update(body)
+    if path in ("/api/online/move", "/api/online/exchange", "/api/online/pass"):
+        if "revision" not in payload:
+            state, status = call(
+                f"/api/online/state?game={game}&token={token}")
+            payload["revision"] = state.get("revision", 0) if status == 200 else 0
+        payload.setdefault("requestId", f"test-request-{next(ONLINE_REQUESTS)}")
     return call(path, payload)
 
 
@@ -157,6 +179,103 @@ class TestWebServer(unittest.TestCase):
         self.assertEqual(st["engineLexiconMode"], "competition")
         self.assertEqual(st["lexicon"], "strict")
         self.assertFalse(st["lexiconBeta"])
+
+    def test_hotseat_is_isolated_between_browser_sessions(self):
+        jar_a = CookieJar()
+        jar_b = CookieJar()
+        client_a = urllib.request.build_opener(
+            urllib.request.HTTPCookieProcessor(jar_a))
+        client_b = urllib.request.build_opener(
+            urllib.request.HTTPCookieProcessor(jar_b))
+        created_a, status_a = client_call(client_a, "/api/new-game", {
+            "preset": "klasik", "playerNames": ["Ана А", "Бојан А"],
+            "seed": 11,
+        })
+        created_b, status_b = client_call(client_b, "/api/new-game", {
+            "preset": "klasik", "playerNames": ["Ана Б", "Бојан Б"],
+            "seed": 12,
+        })
+        self.assertEqual(status_a, 200)
+        self.assertEqual(status_b, 200)
+        self.assertNotEqual(created_a["state"]["rack"], created_b["state"]["rack"])
+        state_a, _ = client_call(client_a, "/api/state")
+        state_b, _ = client_call(client_b, "/api/state")
+        self.assertEqual([p["name"] for p in state_a["players"]],
+                         ["Ана А", "Бојан А"])
+        self.assertEqual([p["name"] for p in state_b["players"]],
+                         ["Ана Б", "Бојан Б"])
+        cookie_a = next(iter(jar_a))
+        cookie_b = next(iter(jar_b))
+        self.assertEqual(cookie_a.name, web_server.HOTSEAT_SESSION_COOKIE)
+        self.assertNotEqual(cookie_a.value, cookie_b.value)
+        self.assertIn("HttpOnly", cookie_a._rest)
+        self.assertEqual(cookie_a._rest.get("SameSite"), "Lax")
+
+    def test_rate_limiter_has_burst_and_bounded_key_storage(self):
+        limiter = web_server.RequestRateLimiter(max_keys=64, enabled=True)
+        self.assertTrue(limiter.allow(("route", "client"), 60, 2))
+        self.assertTrue(limiter.allow(("route", "client"), 60, 2))
+        self.assertFalse(limiter.allow(("route", "client"), 60, 2))
+        for index in range(100):
+            limiter.allow(("route", f"client-{index}"), 60, 1)
+        self.assertLessEqual(len(limiter.buckets), 64)
+
+    def test_bounded_server_rejects_request_above_worker_limit(self):
+        release = threading.Event()
+        all_started = threading.Event()
+        started = 0
+        started_lock = threading.Lock()
+
+        class BlockingHandler(BaseHTTPRequestHandler):
+            def log_message(self, fmt, *args):
+                pass
+
+            def do_GET(self):
+                nonlocal started
+                with started_lock:
+                    started += 1
+                    if started == 4:
+                        all_started.set()
+                release.wait(timeout=5)
+                body = b"ok"
+                self.send_response(200)
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+
+        server = web_server.BoundedThreadingHTTPServer(
+            ("127.0.0.1", 0), BlockingHandler, max_workers=4)
+        server_thread = threading.Thread(target=server.serve_forever, daemon=True)
+        server_thread.start()
+        port = server.server_address[1]
+        statuses = []
+
+        def blocking_request():
+            connection = http.client.HTTPConnection("127.0.0.1", port, timeout=5)
+            connection.request("GET", "/")
+            response = connection.getresponse()
+            statuses.append(response.status)
+            response.read()
+            connection.close()
+
+        workers = [threading.Thread(target=blocking_request) for _ in range(4)]
+        try:
+            for worker in workers:
+                worker.start()
+            self.assertTrue(all_started.wait(timeout=3))
+            connection = http.client.HTTPConnection("127.0.0.1", port, timeout=3)
+            connection.request("GET", "/")
+            response = connection.getresponse()
+            self.assertEqual(response.status, 503)
+            self.assertEqual(json.loads(response.read())["code"], "SERVER_BUSY")
+            connection.close()
+        finally:
+            release.set()
+            for worker in workers:
+                worker.join(timeout=5)
+            server.shutdown()
+            server.server_close()
+        self.assertEqual(statuses, [200, 200, 200, 200])
 
     def test_state_history_returns_all_moves_and_play_words(self):
         web_server.HOTSEAT.game.history = [
@@ -345,6 +464,10 @@ class TestWebServer(unittest.TestCase):
         before, _ = call("/api/state")
 
         web_server.HOTSEAT = web_server.HotSeat(save_path=SAVE_PATH, autoload=True)
+        session_id = next(cookie.value for cookie in COOKIE_JAR
+                          if cookie.name == web_server.HOTSEAT_SESSION_COOKIE)
+        web_server.HOTSEAT_SESSIONS.replace_for_testing(
+            session_id, web_server.HOTSEAT)
         after, _ = call("/api/state")
         self.assertEqual(after["active"], before["active"])
         self.assertEqual(after["currentIndex"], before["currentIndex"])
@@ -376,6 +499,10 @@ class TestWebServer(unittest.TestCase):
 
             web_server.HOTSEAT = web_server.HotSeat(save_path=SAVE_PATH,
                                                     autoload=True)
+            session_id = next(cookie.value for cookie in COOKIE_JAR
+                              if cookie.name == web_server.HOTSEAT_SESSION_COOKIE)
+            web_server.HOTSEAT_SESSIONS.replace_for_testing(
+                session_id, web_server.HOTSEAT)
             after, _ = call("/api/state")
             self.assertEqual(after["aiDifficulty"], "easy")
             self.assertEqual(after["aiDifficultyLabel"], "Лак")
@@ -609,6 +736,130 @@ class TestWebServer(unittest.TestCase):
         self.assertEqual(status, 403)
         self.assertEqual(res["code"], "BAD_TOKEN")
 
+    def test_online_action_requires_revision_and_idempotency_key(self):
+        created, _ = call("/api/online/new-game",
+                          {"preset": "klasik", "seed": 42})
+        game, token0 = online_parts(created["links"][0])
+        res, status = call("/api/online/pass", {
+            "game": game, "token": token0,
+        })
+        self.assertEqual(status, 400)
+        self.assertEqual(res["code"], "BAD_ACTION_REQUEST")
+
+    def test_duplicate_online_action_returns_saved_response_once(self):
+        created, _ = call("/api/online/new-game",
+                          {"preset": "klasik", "seed": 42})
+        game, token0 = online_parts(created["links"][0])
+        state, _ = call(f"/api/online/state?game={game}&token={token0}")
+        payload = {"revision": state["revision"],
+                   "requestId": "duplicate-request-0001"}
+        first, first_status = online_call(
+            "/api/online/pass", game, token0, payload)
+        second, second_status = online_call(
+            "/api/online/pass", game, token0, payload)
+        self.assertEqual(first_status, 200)
+        self.assertEqual(second_status, 200)
+        self.assertEqual(second, first)
+        row = web_server.ONLINE.con.execute(
+            "SELECT revision FROM games WHERE id = ?", (game,)).fetchone()
+        events = web_server.ONLINE.con.execute(
+            "SELECT COUNT(*) FROM game_events WHERE game_id = ?", (game,)).fetchone()
+        requests = web_server.ONLINE.con.execute(
+            "SELECT COUNT(*) FROM online_requests WHERE game_id = ?", (game,)).fetchone()
+        self.assertEqual(row[0], state["revision"] + 1)
+        self.assertEqual(events[0], 1)
+        self.assertEqual(requests[0], 1)
+
+    def test_stale_online_revision_is_rejected_without_writes(self):
+        created, _ = call("/api/online/new-game",
+                          {"preset": "klasik", "seed": 42})
+        game, token0 = online_parts(created["links"][0])
+        state, _ = call(f"/api/online/state?game={game}&token={token0}")
+        first, status = online_call(
+            "/api/online/pass", game, token0,
+            {"revision": state["revision"], "requestId": "stale-first-0001"})
+        self.assertEqual(status, 200)
+        stale, stale_status = online_call(
+            "/api/online/pass", game, token0,
+            {"revision": state["revision"], "requestId": "stale-second-0002"})
+        self.assertEqual(stale_status, 409)
+        self.assertEqual(stale["code"], "STALE_REVISION")
+        events = web_server.ONLINE.con.execute(
+            "SELECT COUNT(*) FROM game_events WHERE game_id = ?", (game,)).fetchone()
+        self.assertEqual(events[0], 1)
+        self.assertEqual(first["state"]["revision"], state["revision"] + 1)
+
+    def test_parallel_duplicate_cold_submission_commits_once(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            db = Path(tmp) / "parallel.sqlite"
+            first_store = web_server.OnlineStore(
+                db_path=db, word_status=web_server.SqliteWordStatus())
+            second_store = web_server.OnlineStore(
+                db_path=db, word_status=web_server.SqliteWordStatus())
+            created = first_store.create_game(seed=42)
+            game = created["gameId"]
+            token = created["tokens"][0]
+            barrier = threading.Barrier(2)
+            for store in (first_store, second_store):
+                original = store._execute_transaction
+
+                def synchronized(statements, execute=original):
+                    barrier.wait(timeout=5)
+                    return execute(statements)
+
+                store._execute_transaction = synchronized
+            results = []
+            errors = []
+
+            def submit(store):
+                try:
+                    results.append(store.pass_turn(
+                        game, token, 0, "parallel-duplicate-0001"))
+                except Exception as err:  # pragma: no cover - assertion below
+                    errors.append(err)
+
+            threads = [threading.Thread(target=submit, args=(store,))
+                       for store in (first_store, second_store)]
+            for thread in threads:
+                thread.start()
+            for thread in threads:
+                thread.join(timeout=10)
+            self.assertFalse(errors)
+            self.assertEqual(len(results), 2)
+            self.assertEqual(results[0], results[1])
+            row = first_store.con.execute(
+                "SELECT revision FROM games WHERE id = ?", (game,)).fetchone()
+            events = first_store.con.execute(
+                "SELECT COUNT(*) FROM game_events WHERE game_id = ?",
+                (game,)).fetchone()
+            self.assertEqual(row[0], 1)
+            self.assertEqual(events[0], 1)
+
+    def test_sqlite_action_transaction_rolls_back_at_failure_boundary(self):
+        valid = [
+            ("INSERT INTO word_reports "
+             "(word, kind, created_at) VALUES (?, ?, ?)",
+             ("ТЕСТ", "wrongly_rejected", 1.0)),
+            ("INSERT INTO word_reports "
+             "(word, kind, created_at) VALUES (?, ?, ?)",
+             ("ПРОБА", "wrongly_accepted", 2.0)),
+        ]
+        for failure_boundary in range(len(valid) + 1):
+            with self.subTest(failure_boundary=failure_boundary), \
+                    tempfile.TemporaryDirectory() as tmp:
+                store = web_server.OnlineStore(
+                    db_path=Path(tmp) / "rollback.sqlite",
+                    word_status=web_server.SqliteWordStatus())
+                statements = list(valid)
+                statements.insert(
+                    failure_boundary,
+                    ("INSERT INTO table_that_does_not_exist VALUES (1)", ()))
+                with self.assertRaises(sqlite3.OperationalError):
+                    store._execute_transaction(statements)
+                count = store.con.execute(
+                    "SELECT COUNT(*) FROM word_reports").fetchone()[0]
+                self.assertEqual(count, 0)
+
     def test_online_move_is_visible_to_other_player_and_restored(self):
         created, _ = call("/api/online/new-game",
                           {"preset": "klasik", "playerNames": ["Ана", "Бојан"]})
@@ -687,21 +938,41 @@ class TestWebServer(unittest.TestCase):
         self.assertTrue(active["ok"])
         self.assertEqual(len(active["activeGames"]), 1)
         self.assertEqual(active["activeGames"][0]["gameId"], game)
+        player_auth = active["playerAuth"]
+        self.assertGreaterEqual(len(player_auth), 32)
         self.assertNotIn("token", json.dumps(active, ensure_ascii=False).lower())
+
+        wrong_player, wrong_status = call("/api/player/active-games", {
+            "playerId": "ana-local", "playerAuth": "wrong-secret",
+            "displayName": "Бојан",
+            "games": [{"gameId": game, "token": token1}],
+        })
+        self.assertEqual(wrong_status, 200)
+        self.assertNotIn("playerAuth", wrong_player)
+
+        denied, denied_status = call(
+            "/api/player/history",
+            {"playerId": "ana-local", "playerAuth": "wrong-secret"})
+        self.assertEqual(denied_status, 403)
+        self.assertEqual(denied["code"], "BAD_PLAYER_AUTH")
 
         for token in [token0, token1] * 3:
             res, status = online_call("/api/online/pass", game, token)
             self.assertEqual(status, 200)
             self.assertTrue(res["ok"])
 
-        history, status = call("/api/player/history", {"playerId": "ana-local"})
+        history, status = call(
+            "/api/player/history",
+            {"playerId": "ana-local", "playerAuth": player_auth})
         self.assertEqual(status, 200)
         self.assertTrue(history["ok"])
         matching = [item for item in history["games"] if item["gameId"] == game]
         self.assertEqual(len(matching), 1)
         self.assertIn(matching[0]["result"], {"win", "loss", "tie"})
 
-        history_again, _ = call("/api/player/history", {"playerId": "ana-local"})
+        history_again, _ = call(
+            "/api/player/history",
+            {"playerId": "ana-local", "playerAuth": player_auth})
         matching_again = [item for item in history_again["games"] if item["gameId"] == game]
         self.assertEqual(len(matching_again), 1)
 
@@ -714,6 +985,10 @@ class TestWebServer(unittest.TestCase):
         self.assertNotIn(token1, dumped)
         self.assertNotIn("ana-local", dumped)
         self.assertNotIn("bojan-local", dumped)
+        stored_hash = web_server.ONLINE.con.execute(
+            "SELECT secret_hash FROM player_credentials WHERE player_id = ?",
+            ("ana-local",)).fetchone()[0]
+        self.assertNotEqual(stored_hash, player_auth)
 
     def test_six_scoreless_ends_game(self):
         for _ in range(6):

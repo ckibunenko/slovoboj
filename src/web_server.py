@@ -17,6 +17,9 @@ Hot-seat приватност: state враћа плочице САМО игра
 Подразумевано: 2 играча, кеса 100+2 (класик), strict фонд речи,
 casual валидација — нелегалан потез се одбија без казне.
 """
+import hashlib
+import hmac
+import ipaddress
 import json
 import logging
 import os
@@ -26,6 +29,8 @@ import sqlite3
 import sys
 import threading
 import time
+from collections import OrderedDict
+from http.cookies import CookieError, SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlencode, urlparse
@@ -39,7 +44,7 @@ from game import Game, SqliteWordStatus  # noqa: E402
 from serbian_text import CYR_UPPER, to_canonical  # noqa: E402
 from game_engine import (BLANK, BOARD_SIZE, LETTER_POINTS, PREMIUMS, MoveError,  # noqa: E402
                          Placement, validate_and_score)
-from turso_http import TursoConnection, TursoHTTPError  # noqa: E402
+from turso_http import TursoBatchError, TursoConnection, TursoHTTPError  # noqa: E402
 
 WEB_DIR = ROOT / "web"
 LOCAL_DIR = Path(os.environ.get("RECMEC_LOCAL_DIR", ROOT / ".local"))
@@ -150,6 +155,10 @@ FRIENDLY = {
     "GAME_NOT_FOUND": "Партија није пронађена.",
     "BAD_TOKEN": "Линк није исправан.",
     "NOT_YOUR_TURN": "Није твој потез.",
+    "STALE_REVISION": "Партија је у међувремену промењена. Учитај најновије стање.",
+    "IDEMPOTENCY_CONFLICT": "Овај захтев је већ употребљен за други потез.",
+    "BAD_ACTION_REQUEST": "Освежи страницу пре следећег онлајн потеза.",
+    "BAD_PLAYER_AUTH": "Профил није потврђен на овом уређају.",
     "NO_ACTIVE_GAME": "Нема активне партије. Покушај да наставиш са почетне стране.",
     "CREATE_FORBIDDEN": "Online партију може да направи само власник beta кода.",
     "AI_UNAVAILABLE": "AI тренутно нема потез.",
@@ -170,11 +179,12 @@ def friendly_error_message(err):
 
 
 def error_status(err):
-    if err.code in ("BAD_TOKEN", "CREATE_FORBIDDEN"):
+    if err.code in ("BAD_TOKEN", "CREATE_FORBIDDEN", "BAD_PLAYER_AUTH"):
         return 403
     if err.code == "GAME_NOT_FOUND":
         return 404
-    if err.code in ("NOT_YOUR_TURN", "NO_ACTIVE_GAME"):
+    if err.code in ("NOT_YOUR_TURN", "NO_ACTIVE_GAME", "STALE_REVISION",
+                    "IDEMPOTENCY_CONFLICT"):
         return 409
     if err.code == "ONLINE_STORAGE_UNAVAILABLE":
         return 503
@@ -501,7 +511,103 @@ class HotSeat:
             self.last_move = {"player": self.game.history[-1][0], "pass": True, "ai": True}
 
 
+HOTSEAT_SESSION_COOKIE = "recmec_hotseat"
+HOTSEAT_SESSION_TTL_SECONDS = 24 * 60 * 60
+HOTSEAT_SESSION_MAX = 256
+
+
+class HotSeatSessions:
+    """Bounded LRU registry; једна локална партија по browser сесији."""
+
+    def __init__(self, save_dir=None, max_sessions=HOTSEAT_SESSION_MAX,
+                 ttl_seconds=HOTSEAT_SESSION_TTL_SECONDS, initial=None):
+        self.save_dir = Path(save_dir or (LOCAL_DIR / "saves" / "sessions"))
+        self.save_dir.mkdir(parents=True, exist_ok=True)
+        self.max_sessions = max(1, int(max_sessions))
+        self.ttl_seconds = max(60, int(ttl_seconds))
+        self.initial = initial
+        self.lock = threading.Lock()
+        self.sessions = OrderedDict()
+        self._remove_expired_files()
+
+    @staticmethod
+    def _valid_id(session_id):
+        return (24 <= len(session_id or "") <= 64 and
+                all(ch.isalnum() or ch in "-_" for ch in session_id))
+
+    def _path(self, session_id):
+        return self.save_dir / f"{session_id}.json"
+
+    def _delete_snapshot(self, hotseat):
+        path = Path(hotseat.save_path)
+        if path.parent == self.save_dir:
+            try:
+                path.unlink()
+            except FileNotFoundError:
+                pass
+
+    def _remove_expired_files(self):
+        cutoff = time.time() - self.ttl_seconds
+        for path in self.save_dir.glob("*.json"):
+            try:
+                if path.stat().st_mtime < cutoff:
+                    path.unlink()
+            except FileNotFoundError:
+                pass
+
+    def _prune(self, now):
+        expired = [session_id for session_id, (seen, _, active) in self.sessions.items()
+                   if active == 0 and now - seen > self.ttl_seconds]
+        for session_id in expired:
+            _, hotseat, _ = self.sessions.pop(session_id)
+            self._delete_snapshot(hotseat)
+        while len(self.sessions) >= self.max_sessions:
+            removable = next((session_id for session_id, (_, _, active)
+                              in self.sessions.items() if active == 0), None)
+            if removable is None:
+                break
+            _, hotseat, _ = self.sessions.pop(removable)
+            self._delete_snapshot(hotseat)
+
+    def get(self, supplied_id=None):
+        now = time.time()
+        supplied_valid = self._valid_id(supplied_id)
+        session_id = supplied_id if supplied_valid else secrets.token_urlsafe(24)
+        with self.lock:
+            existing = self.sessions.pop(session_id, None)
+            if existing is not None:
+                hotseat = existing[1]
+                self.sessions[session_id] = (now, hotseat, existing[2] + 1)
+                return session_id, hotseat, False
+            self._prune(now)
+            if self.initial is not None and not self.sessions:
+                hotseat = self.initial
+                self.initial = None
+            else:
+                hotseat = HotSeat(save_path=self._path(session_id), autoload=True)
+            self.sessions[session_id] = (now, hotseat, 1)
+            return session_id, hotseat, not supplied_valid
+
+    def release(self, session_id):
+        with self.lock:
+            existing = self.sessions.get(session_id)
+            if existing is None:
+                return
+            self.sessions[session_id] = (
+                time.time(), existing[1], max(0, existing[2] - 1))
+
+    def replace_for_testing(self, session_id, hotseat):
+        """Test hook за проверу reload-а без мењања production API-ја."""
+        with self.lock:
+            existing = self.sessions.get(session_id)
+            if existing is None:
+                self.initial = hotseat
+                return
+            self.sessions[session_id] = (existing[0], hotseat, existing[2])
+
+
 HOTSEAT = HotSeat()
+HOTSEAT_SESSIONS = HotSeatSessions()
 
 
 class OnlineStore:
@@ -534,6 +640,40 @@ class OnlineStore:
                 updated_at REAL NOT NULL
             )
         """)
+        game_columns = set()
+        game_column_rows = self.con.execute("PRAGMA table_info(games)")
+        while True:
+            column = game_column_rows.fetchone()
+            if column is None:
+                break
+            game_columns.add(str(column[1]))
+        if "revision" not in game_columns:
+            self.con.execute(
+                "ALTER TABLE games ADD COLUMN revision INTEGER NOT NULL DEFAULT 0")
+        self.con.execute("""
+            CREATE TABLE IF NOT EXISTS online_requests (
+                game_id TEXT NOT NULL,
+                request_id TEXT NOT NULL,
+                player_index INTEGER NOT NULL,
+                action TEXT NOT NULL,
+                payload_hash TEXT NOT NULL,
+                base_revision INTEGER NOT NULL,
+                response TEXT NOT NULL,
+                created_at REAL NOT NULL,
+                PRIMARY KEY (game_id, request_id)
+            )
+        """)
+        self.con.execute("""
+            CREATE TRIGGER IF NOT EXISTS trg_online_requests_revision_guard
+            BEFORE INSERT ON online_requests
+            FOR EACH ROW
+            WHEN COALESCE(
+                (SELECT revision FROM games WHERE id = NEW.game_id), -1
+            ) != NEW.base_revision
+            BEGIN
+                SELECT RAISE(ABORT, 'STALE_REVISION');
+            END
+        """)
         self.con.execute("""
             CREATE TABLE IF NOT EXISTS game_players (
                 game_id TEXT NOT NULL,
@@ -542,6 +682,14 @@ class OnlineStore:
                 display_name TEXT NOT NULL,
                 updated_at REAL NOT NULL,
                 PRIMARY KEY (game_id, player_index)
+            )
+        """)
+        self.con.execute("""
+            CREATE TABLE IF NOT EXISTS player_credentials (
+                player_id TEXT PRIMARY KEY,
+                secret_hash TEXT NOT NULL,
+                created_at REAL NOT NULL,
+                updated_at REAL NOT NULL
             )
         """)
         self.con.execute("""
@@ -682,10 +830,12 @@ class OnlineStore:
         now = time.time()
         with self.lock:
             self.con.execute(
-                "INSERT INTO games VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                "INSERT INTO games "
+                "(id, token0, token1, preset, snapshot, last_move, created_at, "
+                "updated_at, revision) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
                 (game_id, token0, token1, preset,
                  json.dumps(game.snapshot(), ensure_ascii=False),
-                 json.dumps(None), now, now))
+                 json.dumps(None), now, now, 0))
             for index, player in enumerate(game.players):
                 player_id = clean_player_id(player_ids[index] if index < len(player_ids) else "")
                 display_name = clean_player_name(
@@ -697,7 +847,8 @@ class OnlineStore:
 
     def _row(self, game_id):
         row = self.con.execute(
-            "SELECT id, token0, token1, preset, snapshot, last_move, updated_at, created_at "
+            "SELECT id, token0, token1, preset, snapshot, last_move, updated_at, "
+            "created_at, revision "
             "FROM games WHERE id = ?", (game_id,)).fetchone()
         if not row:
             raise MoveError("GAME_NOT_FOUND")
@@ -711,7 +862,8 @@ class OnlineStore:
             "WHERE game_id = ? AND player_index = ?",
             (game_id, int(player_index))).fetchone()
         if current:
-            next_player_id = clean_player_id(player_id) or str(current[0] or "")
+            current_player_id = clean_player_id(current[0])
+            next_player_id = current_player_id or clean_player_id(player_id)
             self.con.execute(
                 "UPDATE game_players SET player_id = ?, display_name = ?, updated_at = ? "
                 "WHERE game_id = ? AND player_index = ?",
@@ -721,6 +873,44 @@ class OnlineStore:
                 "INSERT INTO game_players VALUES (?, ?, ?, ?, ?)",
                 (game_id, int(player_index), clean_player_id(player_id),
                  display_name, now))
+            next_player_id = clean_player_id(player_id)
+        return next_player_id
+
+    @staticmethod
+    def _player_secret_hash(secret):
+        return hashlib.sha256(str(secret or "").encode("utf-8")).hexdigest()
+
+    def _ensure_player_credential(self, player_id, supplied_secret, has_proof):
+        if not player_id:
+            return None
+        current = self.con.execute(
+            "SELECT secret_hash FROM player_credentials WHERE player_id = ?",
+            (player_id,)).fetchone()
+        supplied_hash = self._player_secret_hash(supplied_secret)
+        if current and supplied_secret and hmac.compare_digest(
+                str(current[0]), supplied_hash):
+            return None
+        if not has_proof:
+            return None
+        secret = secrets.token_urlsafe(32)
+        now = time.time()
+        self.con.execute(
+            "INSERT INTO player_credentials "
+            "(player_id, secret_hash, created_at, updated_at) VALUES (?, ?, ?, ?) "
+            "ON CONFLICT(player_id) DO UPDATE SET "
+            "secret_hash = excluded.secret_hash, updated_at = excluded.updated_at",
+            (player_id, self._player_secret_hash(secret), now, now))
+        self.con.commit()
+        return secret
+
+    def _require_player_credential(self, player_id, supplied_secret):
+        current = self.con.execute(
+            "SELECT secret_hash FROM player_credentials WHERE player_id = ?",
+            (player_id,)).fetchone()
+        supplied_hash = self._player_secret_hash(supplied_secret)
+        if (not current or not supplied_secret or not hmac.compare_digest(
+                str(current[0]), supplied_hash)):
+            raise MoveError("BAD_PLAYER_AUTH")
 
     def _game_player_meta(self, game_id, game):
         rows = {}
@@ -759,24 +949,67 @@ class OnlineStore:
         data["mode"] = mode
         return Game.from_snapshot(data, word_status=status)
 
-    def _save_game(self, game_id, game, last_move):
-        updated_at = time.time()
-        self.con.execute(
-            "UPDATE games SET snapshot = ?, last_move = ?, updated_at = ? WHERE id = ?",
-            (json.dumps(game.snapshot(), ensure_ascii=False),
-             json.dumps(last_move, ensure_ascii=False), updated_at, game_id))
-        self.con.commit()
-        return updated_at
+    @staticmethod
+    def _action_request(expected_revision, request_id):
+        if isinstance(expected_revision, bool):
+            raise MoveError("BAD_ACTION_REQUEST")
+        try:
+            revision = int(expected_revision)
+        except (TypeError, ValueError):
+            raise MoveError("BAD_ACTION_REQUEST")
+        if revision < 0 or str(expected_revision).strip() != str(revision):
+            raise MoveError("BAD_ACTION_REQUEST")
+        request_id = str(request_id or "")
+        if not 8 <= len(request_id) <= 100 or not all(
+                ch.isalnum() or ch in "-_.:" for ch in request_id):
+            raise MoveError("BAD_ACTION_REQUEST")
+        return revision, request_id
 
-    def _record_event(self, game_id, player_index, player_name, action,
-                      words=None, score=0, bingo=False):
-        self.con.execute(
+    @staticmethod
+    def _action_payload_hash(action, payload):
+        canonical = json.dumps(
+            {"action": action, "payload": payload}, ensure_ascii=False,
+            sort_keys=True, separators=(",", ":"))
+        return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+
+    def _stored_action_response(self, game_id, player_index, request_id,
+                                action, payload_hash, base_revision):
+        stored = self.con.execute(
+            "SELECT player_index, action, payload_hash, base_revision, response "
+            "FROM online_requests WHERE game_id = ? AND request_id = ?",
+            (game_id, request_id)).fetchone()
+        if stored is None:
+            return None
+        if (int(stored[0]) != int(player_index) or stored[1] != action or
+                stored[2] != payload_hash or int(stored[3]) != int(base_revision)):
+            raise MoveError("IDEMPOTENCY_CONFLICT")
+        return json.loads(stored[4])
+
+    def _execute_transaction(self, statements):
+        if isinstance(self.con, TursoConnection):
+            self.con.batch(statements, mode="immediate")
+            return
+        try:
+            self.con.execute("BEGIN IMMEDIATE")
+            for sql, params in statements:
+                self.con.execute(sql, params)
+            self.con.commit()
+        except Exception:
+            self.con.rollback()
+            raise
+
+    @staticmethod
+    def _event_statement(game_id, player_index, player_name, action,
+                         words=None, score=0, bingo=False, created_at=None):
+        return (
             "INSERT INTO game_events "
-            "(game_id, player_index, player_name, action, words, score, bingo, created_at) "
-            "VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
-            (game_id, int(player_index), clean_player_name(player_name),
-             action, json.dumps(words or [], ensure_ascii=False), int(score),
-             1 if bingo else 0, time.time()))
+            "(game_id, player_index, player_name, action, words, score, bingo, "
+            "created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+            (game_id, int(player_index), clean_player_name(player_name), action,
+             json.dumps(words or [], ensure_ascii=False), int(score),
+             1 if bingo else 0,
+             created_at if created_at is not None else time.time()),
+        )
 
     def _player_bingos(self, game_id):
         out = {}
@@ -790,47 +1023,44 @@ class OnlineStore:
             out[int(row[0])] = int(row[1] or 0)
         return out
 
-    def _update_player_stats(self, player, result, best_word, bingos):
-        existing = self.con.execute(
-            "SELECT games, wins, losses, ties, total_score, best_game_score, "
-            "best_word, best_word_score, bingos FROM player_stats WHERE player_id = ?",
-            (player["playerId"],)).fetchone()
+    @staticmethod
+    def _player_stats_statement(player, result, best_word, bingos, updated_at):
         wins = 1 if result == "win" else 0
         losses = 1 if result == "loss" else 0
         ties = 1 if result == "tie" else 0
         best_word_text = best_word["word"] if best_word else None
         best_word_score = int(best_word["score"]) if best_word else 0
-        if existing:
-            games = int(existing[0]) + 1
-            total_score = int(existing[4]) + int(player["score"])
-            best_game_score = max(int(existing[5]), int(player["score"]))
-            if int(existing[7] or 0) > best_word_score:
-                best_word_text = existing[6]
-                best_word_score = int(existing[7] or 0)
-            self.con.execute(
-                "UPDATE player_stats SET display_name = ?, games = ?, wins = ?, "
-                "losses = ?, ties = ?, total_score = ?, best_game_score = ?, "
-                "best_word = ?, best_word_score = ?, bingos = ?, updated_at = ? "
-                "WHERE player_id = ?",
-                (player["name"], games, int(existing[1]) + wins,
-                 int(existing[2]) + losses, int(existing[3]) + ties, total_score,
-                 best_game_score, best_word_text, best_word_score,
-                 int(existing[8] or 0) + int(bingos), time.time(), player["playerId"]))
-        else:
-            self.con.execute(
-                "INSERT INTO player_stats VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-                (player["playerId"], player["name"], 1, wins, losses, ties,
-                 int(player["score"]), int(player["score"]), best_word_text,
-                 best_word_score, int(bingos), time.time()))
+        return (
+            "INSERT INTO player_stats "
+            "(player_id, display_name, games, wins, losses, ties, total_score, "
+            "best_game_score, best_word, best_word_score, bingos, updated_at) "
+            "VALUES (?, ?, 1, ?, ?, ?, ?, ?, ?, ?, ?, ?) "
+            "ON CONFLICT(player_id) DO UPDATE SET "
+            "display_name = excluded.display_name, "
+            "games = player_stats.games + 1, "
+            "wins = player_stats.wins + excluded.wins, "
+            "losses = player_stats.losses + excluded.losses, "
+            "ties = player_stats.ties + excluded.ties, "
+            "total_score = player_stats.total_score + excluded.total_score, "
+            "best_game_score = MAX(player_stats.best_game_score, "
+            "excluded.best_game_score), "
+            "best_word = CASE WHEN excluded.best_word_score > "
+            "player_stats.best_word_score THEN excluded.best_word "
+            "ELSE player_stats.best_word END, "
+            "best_word_score = MAX(player_stats.best_word_score, "
+            "excluded.best_word_score), "
+            "bingos = player_stats.bingos + excluded.bingos, "
+            "updated_at = excluded.updated_at",
+            (player["playerId"], player["name"], wins, losses, ties,
+             int(player["score"]), int(player["score"]), best_word_text,
+             best_word_score, int(bingos), updated_at),
+        )
 
-    def _record_completion_if_needed(self, row, game, last_move):
+    def _completion_statements(self, row, game, last_move,
+                               event_player_index, event_bingo, completed_at):
         if not game.over:
-            return
+            return []
         game_id = row[0]
-        if self.con.execute(
-                "SELECT game_id FROM completed_games WHERE game_id = ?",
-                (game_id,)).fetchone():
-            return
         players = self._game_player_meta(game_id, game)
         standings = game.standings()
         top_score = standings[0][1] if standings else 0
@@ -841,30 +1071,78 @@ class OnlineStore:
         winner = next((p for p in players if p["name"] == winner_name), None)
         best_word = game.best_word or None
         bingos = self._player_bingos(game_id)
-        completed_at = time.time()
-        self.con.execute(
-            "INSERT INTO completed_games VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+        if event_bingo:
+            bingos[event_player_index] = bingos.get(event_player_index, 0) + 1
+        statements = [(
+            "INSERT INTO completed_games VALUES "
+            "(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
             (game_id, row[3], normalize_lexicon_mode(game.mode),
              json.dumps(players, ensure_ascii=False),
              json.dumps(standings, ensure_ascii=False),
              winner["playerId"] if winner else None, winner_name,
-             json.dumps(best_word, ensure_ascii=False),
-             len(game.history), sum(bingos.values()), score_values[0] if score_values else 0,
+             json.dumps(best_word, ensure_ascii=False), len(game.history),
+             sum(bingos.values()), score_values[0] if score_values else 0,
              score_margin, json.dumps(game.snapshot(), ensure_ascii=False),
-             json.dumps(last_move, ensure_ascii=False), row[7], completed_at))
+             json.dumps(last_move, ensure_ascii=False), row[7], completed_at),
+        )]
         for player in players:
             if len(winners) != 1:
                 result = "tie"
             else:
                 result = "win" if player["name"] == winner_name else "loss"
-            self.con.execute(
+            statements.append((
                 "INSERT INTO completed_players VALUES (?, ?, ?, ?, ?, ?)",
                 (game_id, player["index"], player["playerId"], player["name"],
-                 player["score"], result))
+                 player["score"], result)))
             player_best = best_word if best_word and best_word.get("player") == player["name"] else None
-            self._update_player_stats(player, result, player_best,
-                                      bingos.get(player["index"], 0))
-        self.con.commit()
+            statements.append(self._player_stats_statement(
+                player, result, player_best, bingos.get(player["index"], 0),
+                completed_at))
+        return statements
+
+    def _commit_action(self, row, game, player_index, player_name, action,
+                       payload_hash, base_revision, request_id, last_move,
+                       response, words=None, score=0, bingo=False):
+        game_id = row[0]
+        updated_at = time.time()
+        next_revision = base_revision + 1
+        response_json = json.dumps(response, ensure_ascii=False)
+        statements = [(
+            "INSERT INTO online_requests "
+            "(game_id, request_id, player_index, action, payload_hash, "
+            "base_revision, response, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+            (game_id, request_id, int(player_index), action, payload_hash,
+             int(base_revision), response_json, updated_at),
+        ), (
+            "UPDATE games SET snapshot = ?, last_move = ?, updated_at = ?, "
+            "revision = ? WHERE id = ? AND revision = ?",
+            (json.dumps(game.snapshot(), ensure_ascii=False),
+             json.dumps(last_move, ensure_ascii=False), updated_at,
+             next_revision, game_id, base_revision),
+        ), self._event_statement(
+            game_id, player_index, player_name, action, words, score, bingo,
+            created_at=updated_at)]
+        statements.extend(self._completion_statements(
+            row, game, last_move, player_index, bingo, updated_at))
+        statements.append((
+            "DELETE FROM online_requests WHERE game_id = ? AND request_id NOT IN "
+            "(SELECT request_id FROM online_requests WHERE game_id = ? "
+            "ORDER BY created_at DESC LIMIT 64)",
+            (game_id, game_id),
+        ))
+        try:
+            self._execute_transaction(statements)
+        except (sqlite3.IntegrityError, TursoBatchError) as err:
+            duplicate = self._stored_action_response(
+                game_id, player_index, request_id, action, payload_hash,
+                base_revision)
+            if duplicate is not None:
+                return duplicate
+            latest = self._row(game_id)
+            if int(latest[8]) != int(base_revision) or "STALE_REVISION" in str(err):
+                raise MoveError("STALE_REVISION") from err
+            raise
+        return response
 
     def active_games(self):
         with self.lock:
@@ -903,11 +1181,13 @@ class OnlineStore:
                 })
             return out
 
-    def player_active_games(self, entries, player_id="", display_name=""):
+    def player_active_games(self, entries, player_id="", display_name="",
+                            player_auth=""):
         player_id = clean_player_id(player_id)
         display_name = clean_player_name(display_name, "Играч")
         active = []
         missing = []
+        has_credential_proof = False
         with self.lock:
             for entry in entries[:50]:
                 game_id = str(entry.get("gameId") or entry.get("game") or "")
@@ -921,7 +1201,10 @@ class OnlineStore:
                     missing.append(game_id)
                     continue
                 if player_id:
-                    self._upsert_game_player(game_id, player_index, player_id, display_name)
+                    effective_player_id = self._upsert_game_player(
+                        game_id, player_index, player_id, display_name)
+                    has_credential_proof = (has_credential_proof or
+                                            effective_player_id == player_id)
                     self.con.commit()
                 game = self._load_game(row)
                 if game.over:
@@ -942,14 +1225,21 @@ class OnlineStore:
                     "createdAt": row[7],
                     "updatedAt": row[6],
                 })
-        return {"ok": True, "activeGames": active, "missingGameIds": missing}
+            issued_auth = self._ensure_player_credential(
+                player_id, player_auth, has_credential_proof)
+        response = {"ok": True, "activeGames": active,
+                    "missingGameIds": missing}
+        if issued_auth:
+            response["playerAuth"] = issued_auth
+        return response
 
-    def player_history(self, player_id):
+    def player_history(self, player_id, player_auth=""):
         player_id = clean_player_id(player_id)
         if not player_id:
             return {"ok": True, "games": []}
         games = []
         with self.lock:
+            self._require_player_credential(player_id, player_auth)
             cursor = self.con.execute(
                 "SELECT cg.game_id, cg.preset, cg.lexicon_mode, cg.players, "
                 "cg.standings, cg.winner_name, cg.best_word, cg.move_count, "
@@ -1038,7 +1328,7 @@ class OnlineStore:
     def state(self, game_id, token, since=None):
         with self.lock:
             try:
-                since_value = float(since) if since not in (None, "") else None
+                since_value = int(since) if since not in (None, "") else None
             except (TypeError, ValueError):
                 since_value = None
             if since_value is None:
@@ -1048,22 +1338,22 @@ class OnlineStore:
                 # snapshot/last_move; када се променио, исти ред већ садржи стање.
                 row = self.con.execute(
                     "SELECT id, token0, token1, preset, "
-                    "CASE WHEN updated_at = ? THEN NULL ELSE snapshot END, "
-                    "CASE WHEN updated_at = ? THEN NULL ELSE last_move END, "
-                    "updated_at, created_at FROM games WHERE id = ?",
+                    "CASE WHEN revision = ? THEN NULL ELSE snapshot END, "
+                    "CASE WHEN revision = ? THEN NULL ELSE last_move END, "
+                    "updated_at, created_at, revision FROM games WHERE id = ?",
                     (since_value, since_value, game_id)).fetchone()
                 if not row:
                     raise MoveError("GAME_NOT_FOUND")
             player_index = self._player_index(row, token)
             if since_value is not None and row[4] is None:
                 return {"active": True, "unchanged": True,
-                        "revision": row[6]}
+                        "revision": row[8]}
             game = self._load_game(row)
             last_move = json.loads(row[5]) if row[5] else None
             return public_state(game, row[3], last_move, rack_index=player_index,
                                 can_act=(game.turn_index == player_index),
                                 mode="online", player_index=player_index,
-                                revision=row[6])
+                                revision=row[8])
 
     def preview(self, game_id, token, placements):
         with self.lock:
@@ -1078,10 +1368,22 @@ class OnlineStore:
                                           for w, s in result.words],
                     "score": result.score, "bingo": result.bingo}
 
-    def move(self, game_id, token, placements):
+    def move(self, game_id, token, placements, expected_revision, request_id):
         with self.lock:
+            base_revision, request_id = self._action_request(
+                expected_revision, request_id)
             row = self._row(game_id)
             player_index = self._player_index(row, token)
+            payload = [[p.row, p.col, p.letter, bool(p.is_blank)]
+                       for p in placements]
+            payload_hash = self._action_payload_hash("play", payload)
+            duplicate = self._stored_action_response(
+                game_id, player_index, request_id, "play", payload_hash,
+                base_revision)
+            if duplicate is not None:
+                return duplicate
+            if int(row[8]) != base_revision:
+                raise MoveError("STALE_REVISION")
             game = self._load_game(row)
             if game.turn_index != player_index:
                 raise MoveError("NOT_YOUR_TURN")
@@ -1091,56 +1393,75 @@ class OnlineStore:
                          "words": [{"word": w, "score": s} for w, s in result.words],
                          "cells": [[p.row, p.col] for p in placements],
                          "score": result.score, "bingo": result.bingo}
-            self._record_event(game_id, player_index, player_name, "play",
-                               [{"word": w, "score": s} for w, s in result.words],
-                               result.score, result.bingo)
-            revision = self._save_game(game_id, game, last_move)
-            self._record_completion_if_needed(row, game, last_move)
-            return {"ok": True, "score": result.score,
-                    "words": [{"word": w, "score": s} for w, s in result.words],
-                    "bingo": result.bingo,
-                    "state": public_state(
-                        game, row[3], last_move, rack_index=player_index,
-                        can_act=(game.turn_index == player_index), mode="online",
-                        player_index=player_index, revision=revision)}
+            words = [{"word": w, "score": s} for w, s in result.words]
+            response = {
+                "ok": True, "score": result.score, "words": words,
+                "bingo": result.bingo,
+                "state": public_state(
+                    game, row[3], last_move, rack_index=player_index,
+                    can_act=(game.turn_index == player_index), mode="online",
+                    player_index=player_index, revision=base_revision + 1),
+            }
+            return self._commit_action(
+                row, game, player_index, player_name, "play", payload_hash,
+                base_revision, request_id, last_move, response, words,
+                result.score, result.bingo)
 
-    def exchange(self, game_id, token, tiles):
+    def exchange(self, game_id, token, tiles, expected_revision, request_id):
         with self.lock:
+            base_revision, request_id = self._action_request(
+                expected_revision, request_id)
             row = self._row(game_id)
             player_index = self._player_index(row, token)
+            payload_hash = self._action_payload_hash("exchange", list(tiles))
+            duplicate = self._stored_action_response(
+                game_id, player_index, request_id, "exchange", payload_hash,
+                base_revision)
+            if duplicate is not None:
+                return duplicate
+            if int(row[8]) != base_revision:
+                raise MoveError("STALE_REVISION")
             game = self._load_game(row)
             if game.turn_index != player_index:
                 raise MoveError("NOT_YOUR_TURN")
             player_name = game.current.name
             game.exchange(tiles)
             last_move = {"player": game.history[-1][0], "exchange": len(tiles)}
-            self._record_event(game_id, player_index, player_name, "exchange",
-                               [], 0, False)
-            revision = self._save_game(game_id, game, last_move)
-            self._record_completion_if_needed(row, game, last_move)
-            return {"ok": True, "state": public_state(
+            response = {"ok": True, "state": public_state(
                 game, row[3], last_move, rack_index=player_index,
                 can_act=(game.turn_index == player_index), mode="online",
-                player_index=player_index, revision=revision)}
+                player_index=player_index, revision=base_revision + 1)}
+            return self._commit_action(
+                row, game, player_index, player_name, "exchange", payload_hash,
+                base_revision, request_id, last_move, response)
 
-    def pass_turn(self, game_id, token):
+    def pass_turn(self, game_id, token, expected_revision, request_id):
         with self.lock:
+            base_revision, request_id = self._action_request(
+                expected_revision, request_id)
             row = self._row(game_id)
             player_index = self._player_index(row, token)
+            payload_hash = self._action_payload_hash("pass", {})
+            duplicate = self._stored_action_response(
+                game_id, player_index, request_id, "pass", payload_hash,
+                base_revision)
+            if duplicate is not None:
+                return duplicate
+            if int(row[8]) != base_revision:
+                raise MoveError("STALE_REVISION")
             game = self._load_game(row)
             if game.turn_index != player_index:
                 raise MoveError("NOT_YOUR_TURN")
             player_name = game.current.name
             game.pass_turn()
             last_move = {"player": game.history[-1][0], "pass": True}
-            self._record_event(game_id, player_index, player_name, "pass",
-                               [], 0, False)
-            revision = self._save_game(game_id, game, last_move)
-            self._record_completion_if_needed(row, game, last_move)
-            return {"ok": True, "state": public_state(
+            response = {"ok": True, "state": public_state(
                 game, row[3], last_move, rack_index=player_index,
                 can_act=(game.turn_index == player_index), mode="online",
-                player_index=player_index, revision=revision)}
+                player_index=player_index, revision=base_revision + 1)}
+            return self._commit_action(
+                row, game, player_index, player_name, "pass", payload_hash,
+                base_revision, request_id, last_move, response)
 
     def delete_game(self, game_id, token):
         with self.lock:
@@ -1152,6 +1473,85 @@ class OnlineStore:
 
 
 ONLINE = OnlineStore()
+
+
+class RequestRateLimiter:
+    def __init__(self, max_keys=4096, enabled=True):
+        self.max_keys = max(64, int(max_keys))
+        self.enabled = bool(enabled)
+        self.lock = threading.Lock()
+        self.buckets = OrderedDict()
+
+    def allow(self, key, per_minute, burst):
+        if not self.enabled:
+            return True
+        now = time.monotonic()
+        rate = float(per_minute) / 60.0
+        burst = float(burst)
+        with self.lock:
+            previous = self.buckets.pop(key, None)
+            if previous is None:
+                tokens = burst
+            else:
+                tokens = min(burst, previous[0] + (now - previous[1]) * rate)
+            allowed = tokens >= 1.0
+            if allowed:
+                tokens -= 1.0
+            self.buckets[key] = (tokens, now)
+            while len(self.buckets) > self.max_keys:
+                self.buckets.popitem(last=False)
+            return allowed
+
+
+RATE_LIMITER = RequestRateLimiter(
+    enabled=os.environ.get("RECMEC_RATE_LIMITING", "1") != "0")
+
+
+class BoundedThreadingHTTPServer(ThreadingHTTPServer):
+    daemon_threads = True
+
+    def __init__(self, server_address, handler_class, max_workers=None):
+        if max_workers is None:
+            try:
+                max_workers = int(os.environ.get("RECMEC_MAX_REQUESTS", "32"))
+            except ValueError:
+                max_workers = 32
+        self.max_workers = max(4, min(int(max_workers), 128))
+        self._request_slots = threading.BoundedSemaphore(self.max_workers)
+        super().__init__(server_address, handler_class)
+
+    def process_request(self, request, client_address):
+        if not self._request_slots.acquire(blocking=False):
+            body = json.dumps({
+                "ok": False,
+                "code": "SERVER_BUSY",
+                "message": "Сервер је тренутно заузет. Покушај поново.",
+            }, ensure_ascii=False).encode("utf-8")
+            response = (
+                "HTTP/1.1 503 Service Unavailable\r\n"
+                "Content-Type: application/json; charset=utf-8\r\n"
+                f"Content-Length: {len(body)}\r\n"
+                "Cache-Control: no-store\r\n"
+                "Retry-After: 1\r\n"
+                "X-Content-Type-Options: nosniff\r\n"
+                "Connection: close\r\n\r\n"
+            ).encode("ascii") + body
+            try:
+                request.sendall(response)
+            finally:
+                self.shutdown_request(request)
+            return
+        try:
+            super().process_request(request, client_address)
+        except Exception:
+            self._request_slots.release()
+            raise
+
+    def process_request_thread(self, request, client_address):
+        try:
+            super().process_request_thread(request, client_address)
+        finally:
+            self._request_slots.release()
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -1176,6 +1576,87 @@ class Handler(BaseHTTPRequestHandler):
         self._recmec_request_id = current
         return current
 
+    def _hotseat(self):
+        current = getattr(self, "_recmec_hotseat", None)
+        if current is not None:
+            return current
+        supplied_id = None
+        raw_cookie = self.headers.get("Cookie") or ""
+        if raw_cookie:
+            try:
+                cookies = SimpleCookie()
+                cookies.load(raw_cookie)
+                morsel = cookies.get(HOTSEAT_SESSION_COOKIE)
+                supplied_id = morsel.value if morsel else None
+            except CookieError:
+                supplied_id = None
+        session_id, hotseat, set_cookie = HOTSEAT_SESSIONS.get(supplied_id)
+        if set_cookie:
+            secure = (self.headers.get("X-Forwarded-Proto") == "https")
+            value = (f"{HOTSEAT_SESSION_COOKIE}={session_id}; Path=/; "
+                     f"Max-Age={HOTSEAT_SESSION_TTL_SECONDS}; HttpOnly; "
+                     "SameSite=Lax")
+            if secure:
+                value += "; Secure"
+            self._recmec_hotseat_cookie = value
+        self._recmec_hotseat_session_id = session_id
+        self._recmec_hotseat = hotseat
+        return hotseat
+
+    def _release_hotseat(self):
+        session_id = getattr(self, "_recmec_hotseat_session_id", None)
+        if session_id:
+            HOTSEAT_SESSIONS.release(session_id)
+            self._recmec_hotseat_session_id = None
+
+    def _rate_identity(self, data=None):
+        token = ""
+        parsed = urlparse(self.path)
+        if data:
+            token = str(data.get("token") or "")
+        elif parsed.path == "/api/online/state":
+            token = (parse_qs(parsed.query).get("token") or [""])[0]
+        address = str(self.client_address[0])
+        if os.environ.get("RENDER"):
+            forwarded = (self.headers.get("X-Forwarded-For") or "").split(",")[-1].strip()
+            try:
+                address = str(ipaddress.ip_address(forwarded))
+            except ValueError:
+                pass
+        identities = [f"ip:{address}"]
+        if token:
+            digest = hashlib.sha256(token.encode("utf-8")).hexdigest()[:24]
+            identities.append(f"token:{digest}")
+        return identities
+
+    def _allow_request(self, data=None):
+        path = urlparse(self.path).path
+        if path == "/api/health" or not path.startswith("/api/"):
+            return True
+        if path in ("/api/state", "/api/online/state"):
+            per_minute, burst = 600, 120
+        elif path in ("/api/preview", "/api/online/preview"):
+            per_minute, burst = 600, 120
+        elif path in ("/api/move", "/api/exchange", "/api/pass",
+                      "/api/online/move", "/api/online/exchange",
+                      "/api/online/pass", "/api/online/delete"):
+            per_minute, burst = 120, 30
+        elif path in ("/api/new-game", "/api/online/new-game"):
+            per_minute, burst = 30, 10
+        elif path == "/api/report-word":
+            per_minute, burst = 12, 4
+        else:
+            per_minute, burst = 120, 30
+        return all(RATE_LIMITER.allow((path, identity), per_minute, burst)
+                   for identity in self._rate_identity(data))
+
+    def _rate_limited(self):
+        return self._json({
+            "ok": False,
+            "code": "RATE_LIMITED",
+            "message": "Превише захтева. Покушај поново за тренутак.",
+        }, 429)
+
     def _common_headers(self, api=False):
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("X-Frame-Options", "DENY")
@@ -1184,6 +1665,9 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Security-Policy",
                          "frame-ancestors 'none'; base-uri 'self'; object-src 'none'")
         self.send_header("X-Request-ID", self._request_id())
+        session_cookie = getattr(self, "_recmec_hotseat_cookie", None)
+        if session_cookie:
+            self.send_header("Set-Cookie", session_cookie)
         if api:
             self.send_header("Cache-Control", "no-store")
 
@@ -1241,16 +1725,21 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         try:
+            if not self._allow_request():
+                return self._rate_limited()
             return self._do_GET()
         except Exception:  # noqa: BLE001 — safe recovery at HTTP boundary
             return self._internal_error()
+        finally:
+            self._release_hotseat()
 
     def _do_GET(self):
         parsed = urlparse(self.path)
         path = parsed.path
         if path == "/api/state":
-            with HOTSEAT.lock:
-                return self._json(HOTSEAT.state())
+            hotseat = self._hotseat()
+            with hotseat.lock:
+                return self._json(hotseat.state())
         if path == "/api/online/state":
             q = parse_qs(parsed.query)
             game_id = (q.get("game") or [""])[0]
@@ -1311,18 +1800,20 @@ class Handler(BaseHTTPRequestHandler):
                                "message": "захтев је превелик"}, 413)
         except (ValueError, json.JSONDecodeError, UnicodeDecodeError, RecursionError):
             return self._json({"ok": False, "message": "лош JSON"}, 400)
+        if not self._allow_request(data):
+            return self._rate_limited()
         try:
-            with HOTSEAT.lock:
-                if self.path == "/api/new-game":
-                    HOTSEAT.new_game(data.get("preset", "klasik"),
-                                     data.get("playerNames"),
-                                     seed=data.get("seed"),
+            if self.path == "/api/new-game":
+                hotseat = self._hotseat()
+                with hotseat.lock:
+                    hotseat.new_game(data.get("preset", "klasik"),
+                                     data.get("playerNames"), seed=data.get("seed"),
                                      vs_ai=bool(data.get("vsAi")),
-                                     lexicon_mode=data.get("lexiconMode",
-                                                           DEFAULT_LEXICON_MODE),
-                                     ai_difficulty=data.get("aiDifficulty",
-                                                            DEFAULT_DIFFICULTY))
-                    return self._json({"ok": True, "state": HOTSEAT.state()})
+                                     lexicon_mode=data.get(
+                                         "lexiconMode", DEFAULT_LEXICON_MODE),
+                                     ai_difficulty=data.get(
+                                         "aiDifficulty", DEFAULT_DIFFICULTY))
+                    return self._json({"ok": True, "state": hotseat.state()})
             if self.path == "/api/online/new-game":
                 require_online_create_key(data, self.headers)
                 created = ONLINE.create_game(data.get("preset", "klasik"),
@@ -1339,9 +1830,11 @@ class Handler(BaseHTTPRequestHandler):
                                                    for i, link in enumerate(links)]})
             if self.path == "/api/player/active-games":
                 return self._json(ONLINE.player_active_games(
-                    data.get("games") or [], data.get("playerId"), data.get("displayName")))
+                    data.get("games") or [], data.get("playerId"),
+                    data.get("displayName"), data.get("playerAuth")))
             if self.path == "/api/player/history":
-                return self._json(ONLINE.player_history(data.get("playerId")))
+                return self._json(ONLINE.player_history(
+                    data.get("playerId"), data.get("playerAuth")))
             if self.path == "/api/online/admin/games":
                 require_online_admin_key(data, self.headers)
                 games = []
@@ -1371,26 +1864,34 @@ class Handler(BaseHTTPRequestHandler):
                 if action == "preview":
                     return self._json(ONLINE.preview(game_id, token, self._placements(data)))
                 if action == "move":
-                    return self._json(ONLINE.move(game_id, token, self._placements(data)))
+                    return self._json(ONLINE.move(
+                        game_id, token, self._placements(data),
+                        data.get("revision"), data.get("requestId")))
                 if action == "exchange":
                     return self._json(ONLINE.exchange(game_id, token,
-                                                      [str(t) for t in data.get("tiles", [])]))
+                                                      [str(t) for t in data.get("tiles", [])],
+                                                      data.get("revision"),
+                                                      data.get("requestId")))
                 if action == "pass":
-                    return self._json(ONLINE.pass_turn(game_id, token))
+                    return self._json(ONLINE.pass_turn(
+                        game_id, token, data.get("revision"),
+                        data.get("requestId")))
                 if action == "delete":
                     return self._json(ONLINE.delete_game(game_id, token))
                 return self._json({"ok": False, "message": "непозната рута"}, 404)
-            with HOTSEAT.lock:
-                if HOTSEAT.game is None and not HOTSEAT.ensure_loaded():
-                    return self._error(MoveError("NO_ACTIVE_GAME"), 409)
-                if self.path == "/api/preview":
-                    return self._json(HOTSEAT.preview(data))
-                if self.path == "/api/move":
-                    return self._json(HOTSEAT.move(data))
-                if self.path == "/api/exchange":
-                    return self._json(HOTSEAT.exchange(data))
-                if self.path == "/api/pass":
-                    return self._json(HOTSEAT.pass_turn())
+            if self.path in {"/api/preview", "/api/move", "/api/exchange",
+                             "/api/pass"}:
+                hotseat = self._hotseat()
+                with hotseat.lock:
+                    if hotseat.game is None and not hotseat.ensure_loaded():
+                        return self._error(MoveError("NO_ACTIVE_GAME"), 409)
+                    if self.path == "/api/preview":
+                        return self._json(hotseat.preview(data))
+                    if self.path == "/api/move":
+                        return self._json(hotseat.move(data))
+                    if self.path == "/api/exchange":
+                        return self._json(hotseat.exchange(data))
+                    return self._json(hotseat.pass_turn())
             return self._json({"ok": False, "message": "непозната рута"}, 404)
         except MoveError as err:
             return self._error(err, error_status(err))
@@ -1398,6 +1899,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._error(MoveError("ONLINE_STORAGE_UNAVAILABLE"), 503)
         except Exception:  # noqa: BLE001 — сервер не сме да падне
             return self._internal_error()
+        finally:
+            self._release_hotseat()
 
 
 def warm_ai_caches():
@@ -1428,7 +1931,7 @@ def main():
     if "--port" in sys.argv:
         port = int(sys.argv[sys.argv.index("--port") + 1])
     threading.Thread(target=warm_ai_caches, daemon=True).start()
-    server = ThreadingHTTPServer((host, port), Handler)
+    server = BoundedThreadingHTTPServer((host, port), Handler)
     if hasattr(signal, "SIGTERM"):
         signal.signal(
             signal.SIGTERM,
