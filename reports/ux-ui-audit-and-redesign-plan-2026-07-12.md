@@ -1,4 +1,4 @@
-# Slovoboj — UX/UI audit i plan redizajna
+# RečMeč — UX/UI audit i plan redizajna
 
 Datum: 12. jul 2026.  
 Auditirano: desktop 1440 × 900 i mobilni prikaz približno 345 × 688.  
@@ -6,7 +6,7 @@ Rute i tokovi: `/`, `/igraj`, `/pravila`, `/botovi`, `/recnici`, `/partije`, `/i
 
 ## Izvršni rezime
 
-Slovoboj trenutno nema jedan dizajn sistem, već tri vizuelna sistema postavljena jedan preko drugog:
+RečMeč trenutno nema jedan dizajn sistem, već tri vizuelna sistema postavljena jedan preko drugog:
 
 1. `style.css` — originalni gameplay, modali i veliki deo osnovnih komponenti;
 2. `landing-v3.css` — editorial/premium početna sa serifnom tipografijom;

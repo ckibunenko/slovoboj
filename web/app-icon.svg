@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+  <title id="title">РЕЧМЕЧ</title>
+  <desc id="desc">Златни монограм РМ на тамнозеленом штиту</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#152b27"/>
+      <stop offset="1" stop-color="#081711"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f2da92"/>
+      <stop offset=".52" stop-color="#c79a45"/>
+      <stop offset="1" stop-color="#8a6429"/>
+    </linearGradient>
+    <filter id="shadow" x="-25%" y="-25%" width="150%" height="160%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#000" flood-opacity=".48"/>
+    </filter>
+  </defs>
+  <rect width="256" height="256" fill="#0b211a"/>
+  <rect x="14" y="14" width="228" height="228" rx="52" fill="url(#bg)" stroke="#ffffff" stroke-opacity=".14"/>
+  <g filter="url(#shadow)">
+    <path d="M128 39c24 20 49 29 72 34v54c0 43-26 72-72 94-46-22-72-51-72-94V73c23-5 48-14 72-34Z" fill="#10251f" stroke="url(#gold)" stroke-width="4"/>
+    <path d="M128 55v143" stroke="url(#gold)" stroke-width="4" stroke-linecap="round"/>
+    <path d="m128 42 12 18-12 13-12-13 12-18Z" fill="url(#gold)"/>
+    <path d="m112 88 16-11 16 11-16 9-16-9Z" fill="none" stroke="url(#gold)" stroke-width="3"/>
+    <text x="71" y="157" fill="url(#gold)" font-family="Georgia, 'Times New Roman', serif" font-size="67" font-weight="700">Р</text>
+    <text x="139" y="157" fill="url(#gold)" font-family="Georgia, 'Times New Roman', serif" font-size="62" font-weight="700">М</text>
+  </g>
+</svg>

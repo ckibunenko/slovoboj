@@ -202,7 +202,7 @@ HOST=0.0.0.0 PORT=8787 python3 src/web_server.py
   (`standard` када је локални индекс присутан, иначе `strict`, плус `beta`);
 - **online invite**: приватан линк по играчу, Turso/SQLite storage, polling
   обавештење када је твој ред;
-- **private beta gate**: `SLOVOBOJ_ONLINE_CREATE_KEY` ограничава ко може да
+- **private beta gate**: `RECMEC_ONLINE_CREATE_KEY` ограничава ко може да
   прави нове online партије;
 - **AI режим**: други играч је medium AI, не савршено greedy;
 - API тестови кроз прави HTTP (`tests/test_web_server.py`).

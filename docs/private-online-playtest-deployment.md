@@ -16,13 +16,13 @@ pa Turso garantuje da partija preživi restart/redeploy/spin-down.
    (ili `brew install tursodatabase/tap/turso`).
 2. `turso auth signup` (ili `turso auth login` ako već imaš nalog) — besplatno,
    bez kreditne kartice.
-3. `turso db create slovoboj-online`
-4. `turso db show slovoboj-online --url` → ovo je `TURSO_DATABASE_URL`
-   (oblika `libsql://slovoboj-online-<org>.turso.io`).
-5. `turso db tokens create slovoboj-online` → ovo je `TURSO_AUTH_TOKEN`.
+3. `turso db create recmec-online`
+4. `turso db show recmec-online --url` → ovo je `TURSO_DATABASE_URL`
+   (oblika `libsql://recmec-online-<org>.turso.io`).
+5. `turso db tokens create recmec-online` → ovo je `TURSO_AUTH_TOKEN`.
 6. (Opciono, sanity check pre unosa u Render):
    ```bash
-   curl https://slovoboj-online-<org>.turso.io/v2/pipeline \
+   curl https://recmec-online-<org>.turso.io/v2/pipeline \
      -H "Authorization: Bearer <TURSO_AUTH_TOKEN>" \
      -d '{"requests":[{"type":"execute","stmt":{"sql":"select 1"}},{"type":"close"}]}'
    ```
@@ -31,12 +31,12 @@ pa Turso garantuje da partija preživi restart/redeploy/spin-down.
 ## Render setup
 
 1. U Render dashboardu napravi novi Blueprint/Web Service iz GitHub repo-a
-   `ckibunenko/slovoboj`.
+   `ckibunenko/recmec`.
 2. Koristi branch `eksperimenti-sa-codex-ui-prototip`.
 3. Render treba da pročita `render.yaml` iz root-a repo-a (`plan: free`, bez
    persistent diska).
 4. Kada zatraži secret env vrednosti, unesi:
-   - dug tajni kod za `SLOVOBOJ_ONLINE_CREATE_KEY`
+   - dug tajni kod za `RECMEC_ONLINE_CREATE_KEY`
    - `TURSO_DATABASE_URL` i `TURSO_AUTH_TOKEN` iz koraka iznad
 5. Sačekaj prvi deploy i otvori:
    - `https://<render-service-url>/api/health`
@@ -44,7 +44,7 @@ pa Turso garantuje da partija preživi restart/redeploy/spin-down.
 Očekivani odgovor:
 
 ```json
-{"ok": true, "service": "slovoboj"}
+{"ok": true, "service": "recmec"}
 ```
 
 ## Private beta flow

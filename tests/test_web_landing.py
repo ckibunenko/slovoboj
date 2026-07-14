@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 """Структурне регресионе провере за почетни game hub."""
+import json
 import re
 import unittest
 from html.parser import HTMLParser
@@ -11,6 +12,7 @@ APP = ROOT / "web" / "app.js"
 STYLE = ROOT / "web" / "style.css"
 LANDING_STYLE = ROOT / "web" / "landing-v3.css"
 PRODUCTION_STYLE = ROOT / "web" / "production.css"
+LETTER_VALUES = ROOT / "data" / "letter-values.json"
 
 
 class IdCollector(HTMLParser):
@@ -35,6 +37,10 @@ class TestLandingHub(unittest.TestCase):
         cls.style = STYLE.read_text(encoding="utf-8")
         cls.landing_style = LANDING_STYLE.read_text(encoding="utf-8")
         cls.production_style = PRODUCTION_STYLE.read_text(encoding="utf-8")
+        letter_data = json.loads(LETTER_VALUES.read_text(encoding="utf-8"))
+        cls.letter_points = {
+            item["letter"]: item["points"] for item in letter_data["letters"]
+        }
         cls.parser = IdCollector()
         cls.parser.feed(cls.html)
 
@@ -68,9 +74,14 @@ class TestLandingHub(unittest.TestCase):
         self.assertNotIn("btn-open-new-empty", self.app)
 
     def test_public_metadata_is_product_specific(self):
-        self.assertIn("Словобој — српска игра речи на ћирилици", self.html)
+        self.assertIn("РЕЧМЕЧ — српска игра речи на ћирилици", self.html)
+        self.assertIn('<span class="brand-name">РЕЧМЕЧ</span>', self.html)
+        legacy_names = ("slovo" + "boj", "слово" + "бој")
+        for legacy_name in legacy_names:
+            self.assertNotIn(legacy_name, self.html.lower())
         self.assertRegex(self.html, r'<meta name="description" content="[^"]+">')
         self.assertIn('property="og:title"', self.html)
+        self.assertIn('href="app-icon.svg"', self.html)
         self.assertIn('href="landing-v3.css"', self.html)
         self.assertIn('rel="canonical"', self.html)
         self.assertIn('application/ld+json', self.html)
@@ -261,21 +272,63 @@ class TestLandingHub(unittest.TestCase):
 
     def test_move_preview_uses_a_stable_compact_hud(self):
         self.assertIn('class="preview-slot"', self.html)
+        self.assertLess(self.html.index('class="preview-slot"'),
+                        self.html.index('id="rack"'))
+        board_markup = self.html.split('<section id="board-wrap">', 1)[1].split(
+            "</section>", 1
+        )[0]
+        rack_markup = self.html.split('<section id="rack-area">', 1)[1].split(
+            "</section>", 1
+        )[0]
+        self.assertIn('class="preview-slot"', board_markup)
+        self.assertNotIn('class="preview-slot"', rack_markup)
         self.assertIn('"Важи"', self.app)
         self.assertNotIn('"Потез је спреман"', self.app)
         self.assertIn('body[data-view="game"] .preview {',
                       self.production_style)
         self.assertIn('body[data-view="game"] .preview-slot {',
                       self.production_style)
-        self.assertIn("height: 42px; min-height: 42px; flex-basis: 42px;",
+        self.assertIn("height: 42px; min-height: 42px; flex: 0 0 42px;",
                       self.production_style)
         self.assertIn("height: 38px; min-height: 38px;", self.production_style)
-        self.assertIn('grid-template-areas: "rack rack" "status controls";',
+        self.assertIn("width: fit-content; max-width: 100%;",
                       self.production_style)
+        self.assertIn('grid-template-areas: "rack" "controls";',
+                      self.production_style)
+        self.assertIn('body[data-view="game"] #board-wrap .preview-slot {',
+                      self.production_style)
+        self.assertNotIn("top: 72px;", self.production_style)
+        self.assertIn("flex: 0 1 auto; justify-content: center; gap: 10px;",
+                      self.production_style)
+        self.assertIn("text-align: center;", self.production_style)
+        self.assertNotIn("calc(100dvh - 390px)", self.production_style)
+        self.assertIn("calc(100dvh - 340px)", self.production_style)
         self.assertNotIn("background: linear-gradient(135deg,#183f2b,#2d6543);",
                          self.production_style)
 
+    def test_hero_tile_points_match_game_values(self):
+        hero_scene = self.html.split(
+            '<div class="hero-orbit-system"', 1
+        )[1].split("</section>", 1)[0]
+        hero_tiles = re.findall(
+            r'class="space-tile">([^<]+)<small>(\d+)</small>', hero_scene
+        )
+        self.assertEqual(len(hero_tiles), 6)
+        for letter, displayed_points in hero_tiles:
+            self.assertIn(letter, self.letter_points)
+            self.assertEqual(
+                int(displayed_points),
+                self.letter_points[letter],
+                f"Hero poeni za {letter} ne odgovaraju igri",
+            )
+
     def test_audio_graph_is_prewarmed_reused_and_disconnected(self):
+        self.assertIn("const SFX_OUTPUT_GAIN = 2;", self.app)
+        self.assertIn("function getAudioOutput(ctx)", self.app)
+        self.assertIn("ctx.createDynamicsCompressor()", self.app)
+        self.assertEqual(
+            self.app.count("master.connect(getAudioOutput(ctx));"), 2
+        )
         self.assertIn("let tileNoiseBuffer = null;", self.app)
         self.assertIn("function getTileNoiseBuffer(ctx)", self.app)
         self.assertIn("if (ctx) getTileNoiseBuffer(ctx);", self.app)
@@ -285,7 +338,12 @@ class TestLandingHub(unittest.TestCase):
 
     def test_hub_uses_orbiting_tiles_without_dictionary_showcase(self):
         self.assertIn('class="hero-orbit-system"', self.html)
-        self.assertGreaterEqual(self.html.count('class="space-orbit'), 10)
+        self.assertEqual(self.html.count('class="space-orbit'), 6)
+        self.assertRegex(
+            self.html,
+            r'Р<small>1</small>[\s\S]*Е<small>1</small>[\s\S]*Ч<small>5</small>'
+            r'[\s\S]*М<small>2</small>[\s\S]*Е<small>1</small>[\s\S]*Ч<small>5</small>',
+        )
         self.assertNotIn('class="hero-game-preview"', self.html)
         self.assertNotIn('class="mini-board"', self.html)
         self.assertNotIn('class="lexicon-landing-grid"', self.html)

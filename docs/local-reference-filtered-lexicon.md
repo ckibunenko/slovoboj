@@ -49,7 +49,7 @@ Place the private text extract at:
 or point to a local PDF:
 
 ```bash
-SLOVOBOJ_REFERENCE_LEXICON_PDF=/path/to/local.pdf rtk python3 scripts/build_local_reference_lexicon.py
+RECMEC_REFERENCE_LEXICON_PDF=/path/to/local.pdf rtk python3 scripts/build_local_reference_lexicon.py
 ```
 
 The output is:

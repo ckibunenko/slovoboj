@@ -50,7 +50,7 @@ HOST=0.0.0.0 PORT=8787 python3 src/web_server.py
 
 Online invite партије се чувају у једном од два backend-а:
 
-- **локални SQLite фајл** (`.local/online/slovoboj-online.sqlite`,
+- **локални SQLite фајл** (`.local/online/recmec-online.sqlite`,
   подразумевано) — за локални развој и тестове, без спољних зависности;
 - **Turso** (managed libSQL преко HTTPS-а) — у продукцији, кад су
   постављене `TURSO_DATABASE_URL` и `TURSO_AUTH_TOKEN`. `OnlineStore` бира
@@ -61,10 +61,10 @@ Online invite партије се чувају у једном од два backe
 
 Свака online партија има `gameId` и два приватна player token-а, па сваки
 линк види само сталак свог играча. За локални backend, путања се може
-поставити преко `SLOVOBOJ_LOCAL_DIR` или директно `SLOVOBOJ_ONLINE_DB`.
+поставити преко `RECMEC_LOCAL_DIR` или директно `RECMEC_ONLINE_DB`.
 
 За затворену beta верзију може да се постави env променљива
-`SLOVOBOJ_ONLINE_CREATE_KEY`. Када је постављена, online партију може да
+`RECMEC_ONLINE_CREATE_KEY`. Када је постављена, online партију може да
 креира само особа која зна тај creator код; играчима се шаљу само invite
 линкови са њиховим player token-ом. Исти creator код отвара admin листу
 активних online партија, па admin може поново да копира изгубљене invite
@@ -98,8 +98,8 @@ Online API:
 | `POST /api/online/pass` | прескакање online потеза |
 | `POST /api/online/admin/games` | admin листа активних online партија и оба player линка |
 
-Ако је `SLOVOBOJ_ONLINE_CREATE_KEY` активан, `POST /api/online/new-game` мора
-послати `createKey` у JSON телу или `X-Slovoboj-Create-Key` header. Остале
+Ако је `RECMEC_ONLINE_CREATE_KEY` активан, `POST /api/online/new-game` мора
+послати `createKey` у JSON телу или `X-RecMec-Create-Key` header. Остале
 online руте користе player token из invite линка. Admin рута увек захтева
 подешен и исправан creator код.
 
@@ -140,7 +140,7 @@ Deployment: **Render free tier** (компјутација) + **Turso** (тра�
 online партија, преживљава Render-ов ephemeral filesystem/spin-down) —
 детаљи испод.
 
-За приватни playtest deployment: поставити `SLOVOBOJ_ONLINE_CREATE_KEY` на
+За приватни playtest deployment: поставити `RECMEC_ONLINE_CREATE_KEY` на
 дуг, непогодив код, креирати партију са тим кодом и слати tester-има само
 њихове invite линкове. Без creator кода непознати посетиоци не могу да праве
 нове online партије.
@@ -151,11 +151,11 @@ online партија, преживљава Render-ов ephemeral filesystem/spi
 |---|---|
 | `HOST=0.0.0.0` | процес слуша јавни interface унутар hostinga |
 | `PORT` | порт који hosting додели процесу |
-| `SLOVOBOJ_ONLINE_CREATE_KEY` | приватни beta creator код |
+| `RECMEC_ONLINE_CREATE_KEY` | приватни beta creator код |
 | `TURSO_DATABASE_URL` | libSQL/Turso URL базе (продукцијски online storage) |
 | `TURSO_AUTH_TOKEN` | Turso auth token (secret) |
-| `SLOVOBOJ_LOCAL_DIR` | опционо, само за локални backend: директоријум за save/SQLite |
-| `SLOVOBOJ_ONLINE_DB` | опционо, само за локални backend: тачна путања online SQLite базе |
+| `RECMEC_LOCAL_DIR` | опционо, само за локални backend: директоријум за save/SQLite |
+| `RECMEC_ONLINE_DB` | опционо, само за локални backend: тачна путања online SQLite базе |
 
 Render Blueprint и ручни smoke test су описани у
 [private online playtest deployment](private-online-playtest-deployment.md).

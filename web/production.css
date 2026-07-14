@@ -416,13 +416,17 @@ body[data-view="game"] .site-nav-link, body[data-view="setup"] .site-nav-link { 
 @media (min-width: 1081px) {
   body[data-view="game"] #rack-area {
     display: grid;
-    grid-template-columns: minmax(260px, 1fr) auto;
-    grid-template-areas: "rack rack" "status controls";
-    column-gap: 12px; row-gap: 8px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "rack" "controls";
+    justify-items: center;
+    row-gap: 8px;
   }
   body[data-view="game"] #rack { grid-area: rack; justify-self: center; }
-  body[data-view="game"] .preview-slot { grid-area: status; min-width: 0; }
-  body[data-view="game"] #controls { grid-area: controls; flex-wrap: nowrap; }
+  body[data-view="game"] #controls {
+    grid-area: controls;
+    justify-self: center;
+    flex-wrap: nowrap;
+  }
   body[data-view="game"] #exchange-bar { grid-column: 1 / -1; }
 }
 
@@ -625,14 +629,29 @@ body[data-view="content"] .header-utilities { display: none; }
 
 /* Move feedback lives in a fixed-height HUD slot, so validation never shifts the board. */
 body[data-view="game"] .preview-slot {
-  height: 42px; min-height: 42px; flex-basis: 42px;
+  width: min(100%, 620px);
+  height: 42px; min-height: 42px; flex: 0 0 42px;
+  align-self: center;
+}
+body[data-view="game"] #board-wrap .preview-slot {
+  margin-top: 5px;
 }
 body[data-view="game"] .preview {
-  width: min(100%, 620px); max-width: 620px; height: 38px; min-height: 38px;
-  justify-content: flex-start; gap: 8px; padding: 6px 10px 6px 7px;
+  box-sizing: border-box;
+  width: fit-content; max-width: 100%; height: 38px; min-height: 38px;
+  justify-content: center; gap: 8px; padding: 6px 10px 6px 7px;
   border: 1px solid var(--preview-border); border-left: 3px solid var(--preview-tone); border-radius: 8px;
   color: #24372a; background: #f5f8f5;
   box-shadow: 0 4px 12px rgba(23,54,36,.09); overflow: hidden;
+  animation: game-toast-in .18s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes game-toast-in {
+  from { opacity: 0; transform: translateY(-6px) scale(.98); }
+}
+body[data-view="game"] .preview::after {
+  content: "";
+  width: 24px;
+  flex: 0 0 24px;
 }
 body[data-view="game"] .preview.ok {
   --preview-tone: #2f6b43; --preview-border: #b9d0bf;
@@ -653,7 +672,8 @@ body[data-view="game"] .preview-icon {
   box-shadow: none;
 }
 body[data-view="game"] .preview-copy {
-  flex: 1 1 auto; justify-content: flex-start; gap: 10px;
+  flex: 0 1 auto; justify-content: center; gap: 10px;
+  text-align: center;
   color: inherit; font-size: .84rem; line-height: 1.2; overflow: hidden;
 }
 body[data-view="game"] .preview-copy strong {
@@ -672,8 +692,11 @@ body[data-view="game"] .preview-copy span {
 @media (max-width: 560px) {
   .home-hub .hero-actions .hero-play,
   .home-hub .hero-actions .hero-link { width: 100%; min-width: 0; }
-  body[data-view="game"] .preview { width: 100%; padding: 6px 8px; align-items: center; }
-  body[data-view="game"] .preview-copy { flex-direction: row; align-items: baseline; gap: 8px; }
+  body[data-view="game"] .preview { width: fit-content; max-width: 100%; padding: 6px 8px; align-items: center; }
+  body[data-view="game"] .preview-copy {
+    flex-direction: row; align-items: baseline; gap: 7px;
+    font-size: .78rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -681,4 +704,201 @@ body[data-view="game"] .preview-copy span {
   .home-hub .hero-actions .hero-link i { transition: none; }
   .header-new:hover:not(:disabled) .header-cta-arrow,
   .home-hub .hero-actions .hero-link:hover i { transform: none; }
+}
+
+/* -------------------------------------------------------------------------
+   Editorial game-table direction
+
+   The first viewport behaves like a composed game surface: one promise,
+   one action, and a tactile word construction. The same mode components are
+   retained below, while /igraj becomes a focused route instead of an anchor
+   jump into the middle of the marketing page.
+   ------------------------------------------------------------------------- */
+.home-hub .hub-hero {
+  min-height: clamp(640px, calc(100svh - 66px), 740px);
+  grid-template-columns: minmax(0, .95fr) minmax(440px, 1.05fr);
+  gap: clamp(42px, 6vw, 92px);
+  padding-block: clamp(46px, 6vh, 68px);
+  background:
+    radial-gradient(circle at 79% 42%, rgba(213,174,94,.13), transparent 29%),
+    linear-gradient(145deg, #113326 0%, #0a251b 62%, #071c14 100%);
+}
+.home-hub .hero-copy > p { color: rgba(248,242,232,.76); }
+.home-hub .hero-facts { opacity: .9; }
+
+/* The old orbit markup becomes a structured word board. */
+.hero-orbit-system {
+  --word-tile-w: 76px;
+  --word-tile-h: 82px;
+  width: min(100%, 590px);
+  min-height: 500px;
+  overflow: hidden;
+  border: 1px solid rgba(241,216,146,.16);
+  border-radius: 34px;
+  background:
+    linear-gradient(rgba(241,216,146,.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(241,216,146,.055) 1px, transparent 1px),
+    radial-gradient(circle at 72% 22%, rgba(213,174,94,.12), transparent 24%),
+    linear-gradient(145deg, rgba(255,255,255,.035), rgba(0,0,0,.14));
+  background-size: 56px 56px, 56px 56px, auto, auto;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 32px 70px rgba(0,0,0,.24);
+  transform: rotate(-1.25deg);
+  animation: editorial-board-in .72s cubic-bezier(.2,.8,.2,1) .08s both;
+}
+.hero-orbit-system::before {
+  width: 68%;
+  opacity: .3;
+  filter: blur(18px);
+  background: radial-gradient(circle, rgba(112,180,132,.22), transparent 68%);
+}
+.hero-orbit-system::after {
+  content: "РЕЧ ПО РЕЧ  ·  ПОТЕЗ ПО ПОТЕЗ";
+  position: absolute;
+  left: 8%;
+  bottom: 7%;
+  color: rgba(248,242,232,.42);
+  font-size: .63rem;
+  font-weight: 850;
+  letter-spacing: .16em;
+}
+.hero-orbit-system .orbit-glow,
+.hero-orbit-system .space-star { display: none; }
+.hero-orbit-system .space-orbit {
+  width: var(--word-tile-w);
+  height: var(--word-tile-h);
+  left: auto;
+  top: auto;
+  opacity: 1;
+  filter: none;
+  transform: none;
+  animation: editorial-tile-in .55s cubic-bezier(.2,.8,.2,1) both;
+  will-change: transform, opacity;
+}
+.hero-orbit-system .space-tile,
+.hero-orbit-system .depth-back .space-tile,
+.hero-orbit-system .depth-front .space-tile {
+  position: relative;
+  inset: auto;
+  width: var(--word-tile-w);
+  height: var(--word-tile-h);
+  border-radius: 14px;
+  font-size: 2rem;
+  transform: none;
+  animation: none;
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.8), 0 14px 26px rgba(0,0,0,.28);
+}
+.hero-orbit-system .orbit-a { left: 19%; top: 28%; animation-delay: .14s; }
+.hero-orbit-system .orbit-b { left: 41%; top: 28%; animation-delay: .19s; }
+.hero-orbit-system .orbit-c { left: 63%; top: 28%; animation-delay: .24s; }
+.hero-orbit-system .orbit-d { left: 19%; top: 51%; animation-delay: .29s; }
+.hero-orbit-system .orbit-e { left: 41%; top: 51%; animation-delay: .34s; }
+.hero-orbit-system .orbit-f { left: 63%; top: 51%; animation-delay: .39s; }
+
+.home-hub .mode-section { padding-block: clamp(58px, 6vw, 76px); }
+.home-hub .mode-card { border-radius: 18px; box-shadow: 0 10px 28px rgba(45,35,19,.07); }
+.home-hub .mode-card:hover:not(:disabled) { transform: translateY(-3px); }
+
+/* /igraj is an operational choice screen with a stable header. */
+body[data-route="/igraj"] .home-hub .hub-hero,
+body[data-route="/igraj"] .home-hub .trust-strip,
+body[data-route="/igraj"] .home-hub .hub-continue,
+body[data-route="/igraj"] .home-hub .bot-showcase,
+body[data-route="/igraj"] .home-hub .hub-lower,
+body[data-route="/igraj"] .home-hub .hub-footer { display: none; }
+body[data-route="/igraj"] .home-hub .mode-section {
+  min-height: calc(100svh - 66px - 92px);
+  display: grid;
+  align-content: center;
+  padding-block: clamp(42px, 6vh, 68px);
+}
+body[data-route="/igraj"] .home-hub .play-path { margin-top: 0; }
+
+/* Secondary content stays editorial but reaches the decision sooner. */
+.content-screen .page-masthead { min-height: 320px; padding-block: clamp(42px, 5vw, 62px); }
+.content-screen .page-masthead::after { width: clamp(118px, 12vw, 158px); }
+
+@media (min-width: 901px) {
+  #dlg-new .new-game-card {
+    width: min(94vw, 1040px);
+    height: auto;
+    max-height: min(90dvh, 760px);
+    grid-template-columns: 300px minmax(0, 1fr);
+  }
+  #dlg-new .setup-identity { padding: 26px 28px 30px; gap: 22px; }
+  #dlg-new .setup-form { padding: 22px 28px 24px; gap: 10px; }
+}
+
+@media (max-width: 900px) {
+  .home-hub .hub-hero {
+    min-height: auto;
+    grid-template-columns: 1fr;
+    gap: 34px;
+    padding: 50px max(20px, 6vw) 48px;
+  }
+  .hero-orbit-system { width: min(100%, 540px); min-height: 390px; margin-inline: auto; }
+  body[data-route="/igraj"] .home-hub .mode-section { min-height: auto; align-content: start; }
+}
+
+@media (max-width: 560px) {
+  .home-hub .hub-hero { gap: 26px; padding: 38px 16px 32px; }
+  .home-hub .hero-copy h1 {
+    margin-top: 0;
+    font-size: clamp(3.2rem, 16.5vw, 4.25rem);
+    line-height: .89;
+  }
+  .home-hub .hero-copy > p { margin-top: 20px; font-size: .92rem; line-height: 1.55; }
+  .home-hub .hero-actions { margin-top: 22px; gap: 10px; }
+  .home-hub .hero-actions .hero-play,
+  .home-hub .hero-actions .hero-link { min-height: 52px; }
+  .home-hub .hero-facts { margin-top: 24px; padding-top: 18px; }
+  .hero-orbit-system {
+    --word-tile-w: 48px;
+    --word-tile-h: 52px;
+    width: 100%;
+    min-height: 230px;
+    margin: 0;
+    border-radius: 22px;
+    background-size: 34px 34px, 34px 34px, auto, auto;
+    transform: none;
+  }
+  .hero-orbit-system::after { left: 7%; bottom: 6%; font-size: .49rem; }
+  .hero-orbit-system .space-tile,
+  .hero-orbit-system .depth-back .space-tile,
+  .hero-orbit-system .depth-front .space-tile { border-radius: 9px; font-size: 1.25rem; }
+  .hero-orbit-system .orbit-a { left: 17%; top: 23%; }
+  .hero-orbit-system .orbit-b { left: 40%; top: 23%; }
+  .hero-orbit-system .orbit-c { left: 63%; top: 23%; }
+  .hero-orbit-system .orbit-d { left: 17%; top: 49%; }
+  .hero-orbit-system .orbit-e { left: 40%; top: 49%; }
+  .hero-orbit-system .orbit-f { left: 63%; top: 49%; }
+  .trust-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .trust-strip div {
+    min-width: 0;
+    padding: 14px 8px;
+    border-right: 1px solid rgba(255,255,255,.12);
+    border-bottom: 0;
+    text-align: center;
+  }
+  .trust-strip strong { font-size: .72rem; }
+  .trust-strip span { font-size: .58rem; line-height: 1.25; }
+  .home-hub .mode-section { padding: 48px 12px 40px; }
+  .home-hub .section-heading { margin-bottom: 22px; }
+  .home-hub .section-heading h2 { font-size: 2.15rem; }
+  .home-hub .mode-card.featured { min-height: 330px; }
+  .home-hub .mode-card:not(.featured) { min-height: 156px; }
+  body[data-route="/igraj"] .home-hub .mode-section { padding-top: 34px; }
+}
+
+@keyframes editorial-board-in {
+  from { opacity: 0; transform: rotate(-1.25deg) translateY(18px) scale(.97); }
+  to { opacity: 1; transform: rotate(-1.25deg) translateY(0) scale(1); }
+}
+@keyframes editorial-tile-in {
+  from { opacity: 0; transform: translateY(18px) rotate(3deg) scale(.9); }
+  to { opacity: 1; transform: translateY(0) rotate(0) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-orbit-system,
+  .hero-orbit-system .space-orbit { animation: none; }
 }

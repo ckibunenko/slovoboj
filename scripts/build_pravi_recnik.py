@@ -533,7 +533,7 @@ def build(pdf_path: Path, max_pages: Optional[int] = None) -> dict:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--pdf", default=os.environ.get("SLOVOBOJ_PRAVI_RECNIK_PDF", str(DEFAULT_PDF)))
+    parser.add_argument("--pdf", default=os.environ.get("RECMEC_PRAVI_RECNIK_PDF", str(DEFAULT_PDF)))
     parser.add_argument("--max-pages", type=int, default=None)
     args = parser.parse_args()
     manifest = build(Path(args.pdf), max_pages=args.max_pages)

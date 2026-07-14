@@ -93,7 +93,7 @@ class PassingAI:
 
 class TestWebServer(unittest.TestCase):
     def setUp(self):
-        self._old_create_key = os.environ.pop("SLOVOBOJ_ONLINE_CREATE_KEY", None)
+        self._old_create_key = os.environ.pop("RECMEC_ONLINE_CREATE_KEY", None)
         # свака тест-метода креће од свеже партије са фиксним seed-ом
         res, status = call("/api/new-game",
                            {"preset": "klasik", "playerNames": ["Ана", "Бојан"],
@@ -105,9 +105,9 @@ class TestWebServer(unittest.TestCase):
 
     def tearDown(self):
         if self._old_create_key is None:
-            os.environ.pop("SLOVOBOJ_ONLINE_CREATE_KEY", None)
+            os.environ.pop("RECMEC_ONLINE_CREATE_KEY", None)
         else:
-            os.environ["SLOVOBOJ_ONLINE_CREATE_KEY"] = self._old_create_key
+            os.environ["RECMEC_ONLINE_CREATE_KEY"] = self._old_create_key
 
     def test_config(self):
         res, status = call("/api/config")
@@ -136,7 +136,7 @@ class TestWebServer(unittest.TestCase):
         body, status, content_type = raw_call("/nepostojeca-stranica")
         self.assertEqual(status, 404)
         self.assertIn("text/html", content_type)
-        self.assertIn("Словобој".encode("utf-8"), body)
+        self.assertIn("РЕЧМЕЧ".encode("utf-8"), body)
 
     def test_unknown_api_route_stays_json(self):
         body, status, content_type = raw_call("/api/nepostojeca-ruta")
@@ -451,8 +451,8 @@ class TestWebServer(unittest.TestCase):
         self.assertEqual(st["lexiconMode"], "strict")
 
     def test_online_new_game_can_require_creator_key(self):
-        old_key = os.environ.get("SLOVOBOJ_ONLINE_CREATE_KEY")
-        os.environ["SLOVOBOJ_ONLINE_CREATE_KEY"] = "tajni-kod"
+        old_key = os.environ.get("RECMEC_ONLINE_CREATE_KEY")
+        os.environ["RECMEC_ONLINE_CREATE_KEY"] = "tajni-kod"
         try:
             cfg, _ = call("/api/config")
             self.assertTrue(cfg["onlineCreateProtected"])
@@ -472,24 +472,24 @@ class TestWebServer(unittest.TestCase):
             self.assertTrue(res["ok"])
         finally:
             if old_key is None:
-                os.environ.pop("SLOVOBOJ_ONLINE_CREATE_KEY", None)
+                os.environ.pop("RECMEC_ONLINE_CREATE_KEY", None)
             else:
-                os.environ["SLOVOBOJ_ONLINE_CREATE_KEY"] = old_key
+                os.environ["RECMEC_ONLINE_CREATE_KEY"] = old_key
 
     def test_online_admin_games_requires_configured_creator_key(self):
-        os.environ.pop("SLOVOBOJ_ONLINE_CREATE_KEY", None)
+        os.environ.pop("RECMEC_ONLINE_CREATE_KEY", None)
         res, status = call("/api/online/admin/games", {"createKey": "tajni-kod"})
         self.assertEqual(status, 403)
         self.assertEqual(res["code"], "CREATE_FORBIDDEN")
 
     def test_online_admin_games_requires_correct_creator_key(self):
-        os.environ["SLOVOBOJ_ONLINE_CREATE_KEY"] = "tajni-kod"
+        os.environ["RECMEC_ONLINE_CREATE_KEY"] = "tajni-kod"
         res, status = call("/api/online/admin/games", {"createKey": "pogresno"})
         self.assertEqual(status, 403)
         self.assertEqual(res["code"], "CREATE_FORBIDDEN")
 
     def test_online_admin_games_returns_active_links_only(self):
-        os.environ["SLOVOBOJ_ONLINE_CREATE_KEY"] = "tajni-kod"
+        os.environ["RECMEC_ONLINE_CREATE_KEY"] = "tajni-kod"
         active, status = call("/api/online/new-game",
                               {"preset": "klasik",
                                "playerNames": ["Ана", "Бојан"],
@@ -565,7 +565,7 @@ class TestWebServer(unittest.TestCase):
             self.assertEqual(res["code"], "BAD_WORD_REPORT", bad)
 
     def test_report_word_admin_listing_requires_key(self):
-        os.environ["SLOVOBOJ_ONLINE_CREATE_KEY"] = "tajni-kod"
+        os.environ["RECMEC_ONLINE_CREATE_KEY"] = "tajni-kod"
         res, status = call("/api/online/admin/word-reports",
                            {"createKey": "pogresno"})
         self.assertEqual(status, 403)
@@ -749,7 +749,7 @@ class TestWebServer(unittest.TestCase):
     def test_health_endpoint(self):
         res, status = call("/api/health")
         self.assertEqual(status, 200)
-        self.assertEqual(res, {"ok": True, "service": "slovoboj"})
+        self.assertEqual(res, {"ok": True, "service": "recmec"})
 
     def test_online_invite_link_uses_forwarded_proto(self):
         req = urllib.request.Request(

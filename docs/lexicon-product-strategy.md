@@ -1,6 +1,6 @@
 # Lexicon product strategy
 
-This document describes the product-level dictionary model for Slovoboj. The
+This document describes the product-level dictionary model for RečMeč. The
 low-level build policy remains documented in `docs/lexicon-policy.md`.
 
 ## Public profiles

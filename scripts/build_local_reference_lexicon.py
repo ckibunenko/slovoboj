@@ -57,18 +57,18 @@ def ensure_reference_text() -> None:
     if TEXT_PATH.exists() and TEXT_PATH.stat().st_size > 0:
         return
 
-    pdf_env = os.environ.get("SLOVOBOJ_REFERENCE_LEXICON_PDF", "")
+    pdf_env = os.environ.get("RECMEC_REFERENCE_LEXICON_PDF", "")
     if not pdf_env:
         raise SystemExit(
             "Missing .local/reference-lexicon/reference.txt. Export the local "
-            "reference text there, or set SLOVOBOJ_REFERENCE_LEXICON_PDF to a "
+            "reference text there, or set RECMEC_REFERENCE_LEXICON_PDF to a "
             "local PDF."
         )
     pdf = Path(pdf_env)
     if not pdf.exists():
         raise SystemExit(
             "Missing .local/reference-lexicon/reference.txt. Export the local "
-            "reference text there, or set SLOVOBOJ_REFERENCE_LEXICON_PDF to a "
+            "reference text there, or set RECMEC_REFERENCE_LEXICON_PDF to a "
             "local PDF."
         )
 

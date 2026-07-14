@@ -416,7 +416,7 @@ def main():
     parser.add_argument("--input", type=Path, default=INPUT)
     parser.add_argument("--decisions", type=Path, default=DECISIONS)
     parser.add_argument("--output", type=Path, default=OUT)
-    parser.add_argument("--storage-key", default="slovoboj-homograph-decisions-v1")
+    parser.add_argument("--storage-key", default="recmec-homograph-decisions-v1")
     parser.add_argument("--download-name", default="homograph-review-decisions-v1.json")
     args = parser.parse_args()
     for attr in ("input", "decisions", "output"):

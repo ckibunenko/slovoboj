@@ -6,7 +6,7 @@ PDF/текст речника се не комитује. Скрипта оче�
     .local/matica/rsj2011.txt
 
 Ако фајл не постоји, може да га направи из PDF-а када је доступан на
-стандардној локалној путањи или преко SLOVOBOJ_MATICA_PDF.
+стандардној локалној путањи или преко RECMEC_MATICA_PDF.
 """
 import json
 import os
@@ -49,10 +49,10 @@ def ensure_text_extract() -> None:
     if TEXT_PATH.exists() and TEXT_PATH.stat().st_size > 0:
         return
 
-    pdf = Path(os.environ.get("SLOVOBOJ_MATICA_PDF", DEFAULT_PDF))
+    pdf = Path(os.environ.get("RECMEC_MATICA_PDF", DEFAULT_PDF))
     if not pdf.exists():
         raise SystemExit(
-            "Недостаје .local/matica/rsj2011.txt. Постави SLOVOBOJ_MATICA_PDF "
+            "Недостаје .local/matica/rsj2011.txt. Постави RECMEC_MATICA_PDF "
             "на локални PDF Речника Матице српске или прво извези текст."
         )
 

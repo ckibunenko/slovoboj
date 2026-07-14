@@ -32,16 +32,16 @@ from turso_http import TursoConnection, TursoHTTPError  # noqa: E402
 
 REPORTS = ROOT / "reports"
 OUT = REPORTS / "word-reports-review-v1.json"
-LOCAL_DIR = Path(os.environ.get("SLOVOBOJ_LOCAL_DIR", ROOT / ".local"))
+LOCAL_DIR = Path(os.environ.get("RECMEC_LOCAL_DIR", ROOT / ".local"))
 ONLINE_DB = Path(os.environ.get(
-    "SLOVOBOJ_ONLINE_DB", LOCAL_DIR / "online" / "slovoboj-online.sqlite"))
+    "RECMEC_ONLINE_DB", LOCAL_DIR / "online" / "recmec-online.sqlite"))
 LEXICON_DBS = {
     "main": ROOT / "data" / "lexicon" / "processed" / "lexicon-v1.sqlite",
     "standard": Path(os.environ.get(
-        "SLOVOBOJ_LOCAL_REFERENCE_LEXICON_DB",
+        "RECMEC_LOCAL_REFERENCE_LEXICON_DB",
         LOCAL_DIR / "lexicon" / "local-reference-filtered-v1" / "lexicon.sqlite")),
     "pravi": Path(os.environ.get(
-        "SLOVOBOJ_PRAVI_RECNIK_DB",
+        "RECMEC_PRAVI_RECNIK_DB",
         LOCAL_DIR / "lexicon" / "pravi-recnik" / "lexicon.sqlite")),
 }
 

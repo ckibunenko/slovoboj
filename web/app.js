@@ -18,16 +18,18 @@ let pendingAction = null;
 let revealNextAiMove = false;
 let rackDrag = null;
 let suppressRackClick = false;
-let soundEnabled = localStorage.getItem("slovobojSound") !== "off";
+let soundEnabled = localStorage.getItem("recmecSound") !== "off";
 let audioCtx = null;
+let audioOutput = null;
 let tileNoiseBuffer = null;
+const SFX_OUTPUT_GAIN = 2;
 const URL_PARAMS = new URLSearchParams(window.location.search);
 const ONLINE_GAME = URL_PARAMS.get("game");
 const ONLINE_TOKEN = URL_PARAMS.get("token");
 const IS_ONLINE = Boolean(ONLINE_GAME && ONLINE_TOKEN);
-const PLAYER_ID_KEY = "slovobojPlayerId";
-const PLAYER_NAME_KEY = "slovobojPlayerName";
-const KNOWN_GAMES_KEY = "slovobojKnownOnlineGames";
+const PLAYER_ID_KEY = "recmecPlayerId";
+const PLAYER_NAME_KEY = "recmecPlayerName";
+const KNOWN_GAMES_KEY = "recmecKnownOnlineGames";
 let pollTimer = null;
 let pollInFlight = false;
 let lastRevision = null;
@@ -163,6 +165,7 @@ function closeMobileMenu() {
 function applyRoute() {
   const path = window.location.pathname;
   const route = PUBLIC_ROUTES.has(path) ? path : "404";
+  document.body.dataset.route = route;
   if (IS_ONLINE || path === "/igra") {
     // мора рендеровати таблу: in-session навигација/popstate на /igra иначе
     // показује празну/устајалу таблу (boot је раније имао компензацију, нав није)
@@ -173,7 +176,9 @@ function applyRoute() {
   else if (route === "/igraj") {
     $("content-screen").hidden = true;
     showStartScreen();
-    requestAnimationFrame(() => $("mode-title")?.scrollIntoView({behavior: "smooth", block: "start"}));
+    // /igraj је фокусирана површина за избор режима, не сидро усред
+    // почетне стране. Враћање на врх чува header и контекст на свим ширинама.
+    window.scrollTo(0, 0);
     const params = new URLSearchParams(window.location.search);
     if (params.get("rezim") === "ai") {
       openNewDialog("ai");
@@ -858,7 +863,7 @@ function continueCurrentGame() {
 
 function toggleSound() {
   soundEnabled = !soundEnabled;
-  localStorage.setItem("slovobojSound", soundEnabled ? "on" : "off");
+  localStorage.setItem("recmecSound", soundEnabled ? "on" : "off");
   if (!soundEnabled) stopTurnAlertLoop();
   syncSoundButton();
   unlockAudio();
@@ -873,6 +878,22 @@ function getAudioContext() {
   if (!audioCtx) audioCtx = new AudioContextCtor();
   if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
   return audioCtx;
+}
+
+function getAudioOutput(ctx) {
+  if (audioOutput && audioOutput.ctx === ctx) return audioOutput.input;
+  const input = ctx.createGain();
+  const limiter = ctx.createDynamicsCompressor();
+  input.gain.setValueAtTime(SFX_OUTPUT_GAIN, ctx.currentTime);
+  limiter.threshold.setValueAtTime(-6, ctx.currentTime);
+  limiter.knee.setValueAtTime(4, ctx.currentTime);
+  limiter.ratio.setValueAtTime(12, ctx.currentTime);
+  limiter.attack.setValueAtTime(0.003, ctx.currentTime);
+  limiter.release.setValueAtTime(0.18, ctx.currentTime);
+  input.connect(limiter);
+  limiter.connect(ctx.destination);
+  audioOutput = {ctx, input, limiter};
+  return input;
 }
 
 function unlockAudio() {
@@ -931,7 +952,7 @@ function playTurnBellSound() {
   master.gain.setValueAtTime(0.0001, now);
   master.gain.exponentialRampToValueAtTime(0.95, now + 0.025);
   master.gain.exponentialRampToValueAtTime(0.001, now + 1.9);
-  master.connect(ctx.destination);
+  master.connect(getAudioOutput(ctx));
   const nodes = [master];
   const bellRef = {ctx, master, nodes, cleanupTimer: null};
   activeBellGains.push(bellRef);
@@ -1033,7 +1054,7 @@ function playTilePlaceSound(delayMs = 0) {
   const master = ctx.createGain();
   master.gain.setValueAtTime(0.16, now);
   master.gain.exponentialRampToValueAtTime(0.001, now + duration);
-  master.connect(ctx.destination);
+  master.connect(getAudioOutput(ctx));
 
   const noise = ctx.createBufferSource();
   noise.buffer = getTileNoiseBuffer(ctx);

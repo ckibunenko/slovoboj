@@ -218,7 +218,7 @@ td.word {{ font-size: 1.15rem; font-weight: 900; }}
 </main>
 <script id="review-data" type="application/json">{data}</script>
 <script>
-const STORAGE_KEY = "slovoboj-length4-decisions-v1";
+const STORAGE_KEY = "recmec-length4-decisions-v1";
 const data = JSON.parse(document.getElementById("review-data").textContent);
 const original = new Map(data.items.map((item) => [item.word, item.decision]));
 let decisions = new Map(original);

@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: slovoboj
+    name: recmec
     runtime: python
     plan: free
     region: frankfurt
@@ -12,7 +12,7 @@ services:
     envVars:
       - key: HOST
         value: 0.0.0.0
-      - key: SLOVOBOJ_ONLINE_CREATE_KEY
+      - key: RECMEC_ONLINE_CREATE_KEY
         sync: false
       - key: TURSO_DATABASE_URL
         sync: false

@@ -40,16 +40,16 @@ from game_engine import (BLANK, BOARD_SIZE, LETTER_POINTS, MoveError,  # noqa: E
 from turso_http import TursoConnection, TursoHTTPError  # noqa: E402
 
 WEB_DIR = ROOT / "web"
-LOCAL_DIR = Path(os.environ.get("SLOVOBOJ_LOCAL_DIR", ROOT / ".local"))
+LOCAL_DIR = Path(os.environ.get("RECMEC_LOCAL_DIR", ROOT / ".local"))
 SAVE_PATH = LOCAL_DIR / "saves" / "hotseat-current.json"
 ONLINE_DB = Path(os.environ.get(
-    "SLOVOBOJ_ONLINE_DB",
-    LOCAL_DIR / "online" / "slovoboj-online.sqlite"))
+    "RECMEC_ONLINE_DB",
+    LOCAL_DIR / "online" / "recmec-online.sqlite"))
 LOCAL_REFERENCE_LEXICON_DB = Path(os.environ.get(
-    "SLOVOBOJ_LOCAL_REFERENCE_LEXICON_DB",
+    "RECMEC_LOCAL_REFERENCE_LEXICON_DB",
     LOCAL_DIR / "lexicon" / "local-reference-filtered-v1" / "lexicon.sqlite"))
 PRAVI_RECNIK_DB = Path(os.environ.get(
-    "SLOVOBOJ_PRAVI_RECNIK_DB",
+    "RECMEC_PRAVI_RECNIK_DB",
     LOCAL_DIR / "lexicon" / "pravi-recnik" / "lexicon.sqlite"))
 LEXICON_MANIFEST = ROOT / "data" / "lexicon" / "manifest.json"
 TURSO_DATABASE_URL = os.environ.get("TURSO_DATABASE_URL", "").strip()
@@ -174,21 +174,21 @@ def error_status(err):
 
 
 def online_create_key():
-    return os.environ.get("SLOVOBOJ_ONLINE_CREATE_KEY", "").strip()
+    return os.environ.get("RECMEC_ONLINE_CREATE_KEY", "").strip()
 
 
 def require_online_create_key(data, headers):
     expected = online_create_key()
     if not expected:
         return
-    supplied = str(data.get("createKey") or headers.get("X-Slovoboj-Create-Key") or "")
+    supplied = str(data.get("createKey") or headers.get("X-RecMec-Create-Key") or "")
     if not secrets.compare_digest(supplied, expected):
         raise MoveError("CREATE_FORBIDDEN")
 
 
 def require_online_admin_key(data, headers):
     expected = online_create_key()
-    supplied = str(data.get("createKey") or headers.get("X-Slovoboj-Create-Key") or "")
+    supplied = str(data.get("createKey") or headers.get("X-RecMec-Create-Key") or "")
     if not expected or not secrets.compare_digest(supplied, expected):
         raise MoveError("CREATE_FORBIDDEN")
 
@@ -1212,7 +1212,7 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/api/leaderboard":
             return self._json(ONLINE.leaderboard())
         if path == "/api/health":
-            return self._json({"ok": True, "service": "slovoboj"})
+            return self._json({"ok": True, "service": "recmec"})
         # Статика и frontend history fallback. Све web руте без екстензије
         # добијају SPA shell; само непознате /api руте враћају JSON.
         frontend_routes = {"/", "/igraj", "/botovi", "/pravila",
@@ -1357,7 +1357,7 @@ def main():
         port = int(sys.argv[sys.argv.index("--port") + 1])
     threading.Thread(target=warm_ai_caches, daemon=True).start()
     server = ThreadingHTTPServer((host, port), Handler)
-    print(f"Slovoboj server: http://{host}:{port}")
+    print(f"RečMeč server: http://{host}:{port}")
     print("Stop: Ctrl+C")
     try:
         server.serve_forever()

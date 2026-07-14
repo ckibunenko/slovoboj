@@ -5,7 +5,7 @@
     "name": "takmicarski-v1.5",
     "date": "2026-07-11",
     "profile": "strict",
-    "label": "Отворени такмичарски речник речи (Slovoboj)",
+    "label": "Отворени такмичарски речник речи (RečMeč)",
     "note": "Јавно име/веха за competition (strict) профил на овом снапшоту, после независне ревизије раније прихваћених хомографа. Није нови технички профил у апликацији — strict/competition остаје исти API назив. Историја издања: docs/takmicarski-recnik-changelog.md"
   },
   "built_with": "scripts/build_lexicon.py",

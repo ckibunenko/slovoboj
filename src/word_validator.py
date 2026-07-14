@@ -32,7 +32,7 @@ LEXICON_VERSION = "serbian-game-lexicon-v1"
 POLICY_VERSION = "competition-hardening-v2"
 DEFAULT_DB = Path(__file__).resolve().parent.parent / "data" / "lexicon" / "processed" / "lexicon-v1.sqlite"
 PRAVI_RECNIK_DB = Path(os.environ.get(
-    "SLOVOBOJ_PRAVI_RECNIK_DB",
+    "RECMEC_PRAVI_RECNIK_DB",
     Path(__file__).resolve().parent.parent / ".local" / "lexicon" / "pravi-recnik" / "lexicon.sqlite"))
 MIN_LEN = 2
 MODES = ("home", "competition", "standard", "strict", "beta", "pravi")

@@ -1,4 +1,4 @@
-# Отворени такмичарски речник речи (Slovoboj) — changelog
+# Отворени такмичарски речник речи (RečMeč) — changelog
 
 Јавна историја издања такмичарског профила (технички: API/UI назив остаје
 `strict`/`competition` — в. `docs/lexicon-product-strategy.md`; ово је јавно
