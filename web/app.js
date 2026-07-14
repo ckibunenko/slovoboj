@@ -373,11 +373,16 @@ function currentOnlineUrl(gameId, token) {
 
 function toast(msg, isErr = true) {
   const t = $("toast");
+  const target = isErr ? $("toast-alert") : $("toast-status");
+  $("toast-status").textContent = "";
+  $("toast-alert").textContent = "";
+  cancelAnimationFrame(t._announceFrame);
+  t._announceFrame = requestAnimationFrame(() => { target.textContent = msg; });
   t.textContent = msg;
   t.className = isErr ? "err" : "";
   t.hidden = false;
   clearTimeout(t._timer);
-  t._timer = setTimeout(() => { t.hidden = true; }, 3200);
+  t._timer = setTimeout(() => { t.hidden = true; }, isErr ? 5200 : 3600);
 }
 
 function leaveOnlineUrlForLocalGame() {
@@ -1888,6 +1893,17 @@ function onCellClick(r, c) {
   if (selectedRack !== null) placeFromRack(selectedRack, r, c);
 }
 
+function cancelBlankPicker() {
+  const rackIndex = pendingBlankCell?.rackIndex;
+  pendingBlankCell = null;
+  selectedRack = null;
+  closeModal($("dlg-blank"), {restoreFocus: false});
+  renderRack();
+  if (rackIndex !== undefined) {
+    requestAnimationFrame(() => focusRackTile(rackIndex));
+  }
+}
+
 function openBlankPicker() {
   const grid = $("blank-grid");
   grid.innerHTML = "";
@@ -1911,7 +1927,7 @@ function openBlankPicker() {
   });
   openModal($("dlg-blank"), {
     initialFocus: () => grid.querySelector("button"),
-    closeOnEscape: false,
+    onEscape: cancelBlankPicker,
   });
 }
 
@@ -2644,6 +2660,10 @@ async function init() {
   $("rules-ok").addEventListener("click", closeRules);
   $("dlg-rules").addEventListener("click", (e) => {
     if (e.target === $("dlg-rules")) closeRules();
+  });
+  $("blank-cancel").addEventListener("click", cancelBlankPicker);
+  $("dlg-blank").addEventListener("click", (e) => {
+    if (e.target === $("dlg-blank")) cancelBlankPicker();
   });
   $("btn-start").addEventListener("click", newGame);
   $("btn-ai-start").addEventListener("click", newAiGame);

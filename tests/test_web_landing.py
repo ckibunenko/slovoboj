@@ -185,13 +185,30 @@ class TestLandingHub(unittest.TestCase):
         self.assertIn('onEscape: () => closeNewDialog()', self.app)
         self.assertIn('onEscape: closeProfileDialog', self.app)
         self.assertIn('onEscape: closeRules', self.app)
-        for blocking_dialog in ("dlg-blank", "dlg-handover", "dlg-end",
-                                "dlg-deleted"):
+        for blocking_dialog in ("dlg-handover", "dlg-end", "dlg-deleted"):
             self.assertRegex(self.app, re.compile(
                 rf'openModal\(\$\("{blocking_dialog}"\), \{{.*?'
                 r'closeOnEscape: false,', re.S))
         self.assertNotRegex(self.app, re.compile(
             r'\$\("dlg-[^"]+"\)\.hidden\s*=\s*false'))
+
+    def test_toast_live_regions_and_blank_recovery_are_accessible(self):
+        self.assertIn('id="toast" aria-hidden="true" hidden', self.html)
+        self.assertIn(
+            'id="toast-status" class="sr-only" role="status" '
+            'aria-live="polite" aria-atomic="true"', self.html)
+        self.assertIn(
+            'id="toast-alert" class="sr-only" role="alert" '
+            'aria-live="assertive" aria-atomic="true"', self.html)
+        self.assertIn('isErr ? 5200 : 3600', self.app)
+        self.assertIn('target.textContent = msg', self.app)
+        self.assertIn('id="blank-cancel"', self.html)
+        self.assertIn('function cancelBlankPicker()', self.app)
+        self.assertIn('onEscape: cancelBlankPicker', self.app)
+        self.assertIn('focusRackTile(rackIndex)', self.app)
+        self.assertIn('if (e.target === $("dlg-blank")) cancelBlankPicker()',
+                      self.app)
+        self.assertIn('.blank-cancel {', self.style)
 
     def test_game_history_stays_inside_panel(self):
         self.assertIn('body[data-view="game"] .history-panel {', self.style)

@@ -761,6 +761,11 @@ body.is-fullscreen #board {
 #blank-grid .blank-choice .pts {
   position: absolute; right: 4px; bottom: 1px; font-size: .45em; font-weight: 700;
 }
+.blank-cancel {
+  min-height: 44px; margin-top: 10px; padding: 9px 18px;
+  border-color: #cfc1aa; background: transparent; color: #655b4d;
+}
+.blank-cancel:hover:not(:disabled) { background: #f4ecde; }
 #end-details table { margin: 0 auto; border-collapse: collapse; }
 #end-details td { padding: 4px 14px; font-size: 1.05rem; }
 #end-details td.sc { font-weight: 800; text-align: right; }

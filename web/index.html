@@ -353,6 +353,7 @@
     <h2 id="blank-title">Бланко — изабери слово</h2>
     <p class="system-copy">Изабери слово које ова плочица представља у потезу.</p>
     <div id="blank-grid"></div>
+    <button id="blank-cancel" class="blank-cancel" type="button">Одустани</button>
   </div>
 </div>
 
@@ -437,7 +438,9 @@
   </div>
 </div>
 
-<div id="toast" hidden></div>
+<div id="toast" aria-hidden="true" hidden></div>
+<div id="toast-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+<div id="toast-alert" class="sr-only" role="alert" aria-live="assertive" aria-atomic="true"></div>
 <script src="app.js"></script>
 </body>
 </html>
