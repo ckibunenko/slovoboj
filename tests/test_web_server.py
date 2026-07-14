@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Тестови hot-seat web сервера кроз прави HTTP (ephemeral порт)."""
 import json
+import http.client
 import os
 import sqlite3
 import sys
@@ -751,6 +752,56 @@ class TestWebServer(unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertEqual(res, {"ok": True, "service": "recmec"})
 
+    def test_api_security_headers_and_server_banner(self):
+        with urllib.request.urlopen(BASE + "/api/health") as res:
+            self.assertEqual(res.headers["Server"], "RecMec")
+            self.assertEqual(res.headers["X-Content-Type-Options"], "nosniff")
+            self.assertEqual(res.headers["X-Frame-Options"], "DENY")
+            self.assertEqual(res.headers["Referrer-Policy"], "no-referrer")
+            self.assertEqual(res.headers["Cache-Control"], "no-store")
+            self.assertTrue(res.headers["X-Request-ID"])
+
+    def test_oversized_request_is_rejected_before_json_parsing(self):
+        parsed = urlparse(BASE)
+        con = http.client.HTTPConnection(parsed.hostname, parsed.port)
+        try:
+            con.request("POST", "/api/new-game",
+                        body=b"x" * (web_server.MAX_REQUEST_BODY_BYTES + 1),
+                        headers={"Content-Type": "application/json"})
+            res = con.getresponse()
+            body = json.loads(res.read())
+        finally:
+            con.close()
+        self.assertEqual(res.status, 413)
+        self.assertEqual(body["code"], "REQUEST_TOO_LARGE")
+
+    def test_unexpected_get_error_is_safe_and_correlated(self):
+        original = web_server.ONLINE.leaderboard
+        web_server.ONLINE.leaderboard = lambda: (_ for _ in ()).throw(
+            RuntimeError("secret-internal-detail"))
+        try:
+            with self.assertLogs("recmec.backend", level="ERROR") as logs:
+                body, status = call("/api/leaderboard")
+        finally:
+            web_server.ONLINE.leaderboard = original
+        self.assertEqual(status, 500)
+        self.assertEqual(body["message"], "интерна грешка")
+        self.assertTrue(body["requestId"])
+        self.assertNotIn("secret-internal-detail", json.dumps(body))
+        self.assertIn(body["requestId"], "\n".join(logs.output))
+
+    def test_runtime_database_indexes_cover_growth_queries(self):
+        indexes = {
+            row[1] for row in web_server.ONLINE.con.execute(
+                "PRAGMA index_list(completed_players)")
+        }
+        self.assertIn("idx_completed_players_player_id", indexes)
+        event_indexes = {
+            row[1] for row in web_server.ONLINE.con.execute(
+                "PRAGMA index_list(game_events)")
+        }
+        self.assertIn("idx_game_events_game_player", event_indexes)
+
     def test_online_invite_link_uses_forwarded_proto(self):
         req = urllib.request.Request(
             BASE + "/api/online/new-game",
@@ -763,6 +814,23 @@ class TestWebServer(unittest.TestCase):
             body = json.loads(res.read())
         self.assertTrue(body["links"][0].startswith("https://"))
         self.assertIn("/igra?", body["links"][0])
+
+    def test_online_invite_prefers_configured_public_url_over_host_header(self):
+        os.environ["RECMEC_PUBLIC_BASE_URL"] = "https://canonical.example/app"
+        try:
+            req = urllib.request.Request(
+                BASE + "/api/online/new-game",
+                data=json.dumps({"preset": "klasik"}).encode("utf-8"),
+                headers={"Content-Type": "application/json",
+                         "Host": "attacker.example",
+                         "X-Forwarded-Proto": "https"},
+                method="POST")
+            with urllib.request.urlopen(req) as res:
+                body = json.loads(res.read())
+        finally:
+            os.environ.pop("RECMEC_PUBLIC_BASE_URL", None)
+        self.assertTrue(body["links"][0].startswith("https://canonical.example/"))
+        self.assertNotIn("attacker.example", body["links"][0])
 
 
 if __name__ == "__main__":

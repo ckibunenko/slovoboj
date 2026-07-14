@@ -8,9 +8,9 @@
 import gzip
 import math
 import random
+import threading
 import time
-from collections import Counter, defaultdict
-from functools import lru_cache
+from collections import Counter, OrderedDict, defaultdict
 from itertools import combinations
 from pathlib import Path
 
@@ -83,8 +83,12 @@ def premium_weight(placements):
                for p in placements)
 
 
-@lru_cache(maxsize=4)
-def load_sig_words(mode="home"):
+_SIG_WORDS_CACHE = OrderedDict()
+_SIG_WORDS_CACHE_LOCK = threading.Lock()
+_SIG_WORDS_CACHE_SIZE = 4
+
+
+def _build_sig_words(mode):
     if mode == "pravi":
         path = ROOT / ".local" / "lexicon" / "pravi-recnik" / "accepted-pravi-recnik.txt.gz"
         if path.exists():
@@ -108,6 +112,35 @@ def load_sig_words(mode="home"):
                 if 2 <= len(word) <= MAX_SPAN:
                     sig["".join(sorted(word))].append(word)
     return dict(sig)
+
+
+def load_sig_words(mode="home"):
+    """Load one immutable anagram index per mode, including concurrent misses.
+
+    functools.lru_cache protects its metadata but can execute the wrapped
+    function more than once when two threads miss the same key concurrently.
+    Building this index is memory-heavy, so the cache lock intentionally covers
+    the cold load and prevents a duplicate peak allocation during startup.
+    """
+    with _SIG_WORDS_CACHE_LOCK:
+        cached = _SIG_WORDS_CACHE.get(mode)
+        if cached is not None:
+            _SIG_WORDS_CACHE.move_to_end(mode)
+            return cached
+        value = _build_sig_words(mode)
+        _SIG_WORDS_CACHE[mode] = value
+        _SIG_WORDS_CACHE.move_to_end(mode)
+        while len(_SIG_WORDS_CACHE) > _SIG_WORDS_CACHE_SIZE:
+            _SIG_WORDS_CACHE.popitem(last=False)
+        return value
+
+
+def _clear_sig_words_cache():
+    with _SIG_WORDS_CACHE_LOCK:
+        _SIG_WORDS_CACHE.clear()
+
+
+load_sig_words.cache_clear = _clear_sig_words_cache
 
 
 class MoveGenerator:

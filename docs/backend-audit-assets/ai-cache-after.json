@@ -1,0 +1,25 @@
+{
+  "threads": 2,
+  "elapsed_ms": 2851.885,
+  "initial_peak_rss_kib": 16272,
+  "final_peak_rss_kib": 286768,
+  "peak_rss_growth_kib": 270496,
+  "tracemalloc_current_bytes": 116137261,
+  "tracemalloc_peak_bytes": 126625562,
+  "distinct_result_objects": 1,
+  "results": [
+    {
+      "elapsed_ms": 2832.155,
+      "object_id": 4535510208,
+      "signature_count": 346772,
+      "word_count": 499716
+    },
+    {
+      "elapsed_ms": 2838.351,
+      "object_id": 4535510208,
+      "signature_count": 346772,
+      "word_count": 499716
+    }
+  ],
+  "errors": []
+}

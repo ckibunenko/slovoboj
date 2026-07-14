@@ -18,8 +18,10 @@ Hot-seat приватност: state враћа плочице САМО игра
 casual валидација — нелегалан потез се одбија без казне.
 """
 import json
+import logging
 import os
 import secrets
+import signal
 import sqlite3
 import sys
 import threading
@@ -35,8 +37,8 @@ from ai_player import (AI_DIFFICULTIES, DEFAULT_DIFFICULTY, MediumAI,  # noqa: E
                        load_sig_words, normalize_difficulty)
 from game import Game, SqliteWordStatus  # noqa: E402
 from serbian_text import CYR_UPPER, to_canonical  # noqa: E402
-from game_engine import (BLANK, BOARD_SIZE, LETTER_POINTS, MoveError,  # noqa: E402
-                         Placement, load_premiums, validate_and_score)
+from game_engine import (BLANK, BOARD_SIZE, LETTER_POINTS, PREMIUMS, MoveError,  # noqa: E402
+                         Placement, validate_and_score)
 from turso_http import TursoConnection, TursoHTTPError  # noqa: E402
 
 WEB_DIR = ROOT / "web"
@@ -54,6 +56,12 @@ PRAVI_RECNIK_DB = Path(os.environ.get(
 LEXICON_MANIFEST = ROOT / "data" / "lexicon" / "manifest.json"
 TURSO_DATABASE_URL = os.environ.get("TURSO_DATABASE_URL", "").strip()
 TURSO_AUTH_TOKEN = os.environ.get("TURSO_AUTH_TOKEN", "").strip()
+MAX_REQUEST_BODY_BYTES = 64 * 1024
+LOGGER = logging.getLogger("recmec.backend")
+
+
+class RequestBodyTooLarge(Exception):
+    """Request body exceeded the small JSON API's documented safety limit."""
 
 
 def lexicon_sqlite_word_count(path):
@@ -608,6 +616,12 @@ class OnlineStore:
                 created_at REAL NOT NULL
             )
         """)
+        self.con.execute(
+            "CREATE INDEX IF NOT EXISTS idx_completed_players_player_id "
+            "ON completed_players (player_id)")
+        self.con.execute(
+            "CREATE INDEX IF NOT EXISTS idx_game_events_game_player "
+            "ON game_events (game_id, player_index)")
         self.con.commit()
 
     def add_word_report(self, word, kind, lexicon_mode="", game_id="",
@@ -1141,14 +1155,44 @@ ONLINE = OnlineStore()
 
 
 class Handler(BaseHTTPRequestHandler):
+    server_version = "RecMec"
+    sys_version = ""
+
+    def version_string(self):
+        return self.server_version
+
     def log_message(self, fmt, *args):  # тиши лог
         pass
+
+    def _request_id(self):
+        current = getattr(self, "_recmec_request_id", None)
+        if current:
+            return current
+        supplied = str(self.headers.get("X-Request-ID") or "")[:80]
+        if supplied and all(ch.isalnum() or ch in "-_." for ch in supplied):
+            current = supplied
+        else:
+            current = secrets.token_hex(8)
+        self._recmec_request_id = current
+        return current
+
+    def _common_headers(self, api=False):
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("X-Frame-Options", "DENY")
+        self.send_header("Referrer-Policy", "no-referrer")
+        self.send_header("Permissions-Policy", "camera=(), microphone=(), geolocation=()")
+        self.send_header("Content-Security-Policy",
+                         "frame-ancestors 'none'; base-uri 'self'; object-src 'none'")
+        self.send_header("X-Request-ID", self._request_id())
+        if api:
+            self.send_header("Cache-Control", "no-store")
 
     def _json(self, obj, status=200):
         body = json.dumps(obj, ensure_ascii=False).encode("utf-8")
         self.send_response(status)
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Content-Length", str(len(body)))
+        self._common_headers(api=True)
         self.end_headers()
         self.wfile.write(body)
 
@@ -1159,6 +1203,8 @@ class Handler(BaseHTTPRequestHandler):
 
     def _body(self):
         n = int(self.headers.get("Content-Length") or 0)
+        if n < 0 or n > MAX_REQUEST_BODY_BYTES:
+            raise RequestBodyTooLarge()
         return json.loads(self.rfile.read(n) or b"{}")
 
     def _placements(self, data):
@@ -1169,9 +1215,23 @@ class Handler(BaseHTTPRequestHandler):
         return out
 
     def _base_url(self):
+        configured = (os.environ.get("RECMEC_PUBLIC_BASE_URL") or
+                      os.environ.get("RENDER_EXTERNAL_URL") or "").strip()
+        if configured:
+            parsed = urlparse(configured)
+            if parsed.scheme in ("http", "https") and parsed.netloc:
+                return f"{parsed.scheme}://{parsed.netloc}"
         host = self.headers.get("Host") or "127.0.0.1"
-        proto = self.headers.get("X-Forwarded-Proto") or "http"
+        proto = "https" if self.headers.get("X-Forwarded-Proto") == "https" else "http"
         return f"{proto}://{host}"
+
+    def _internal_error(self):
+        request_id = self._request_id()
+        LOGGER.exception(
+            "unhandled_request_error request_id=%s method=%s path=%s",
+            request_id, self.command, urlparse(self.path).path)
+        return self._json({"ok": False, "message": "интерна грешка",
+                           "requestId": request_id}, 500)
 
     def _online_links(self, game_id, tokens):
         return [
@@ -1180,6 +1240,12 @@ class Handler(BaseHTTPRequestHandler):
         ]
 
     def do_GET(self):
+        try:
+            return self._do_GET()
+        except Exception:  # noqa: BLE001 — safe recovery at HTTP boundary
+            return self._internal_error()
+
+    def _do_GET(self):
         parsed = urlparse(self.path)
         path = parsed.path
         if path == "/api/state":
@@ -1197,10 +1263,9 @@ class Handler(BaseHTTPRequestHandler):
             except TursoHTTPError:
                 return self._error(MoveError("ONLINE_STORAGE_UNAVAILABLE"), 503)
         if path == "/api/config":
-            prem = load_premiums()
             return self._json({
                 "letterPoints": LETTER_POINTS,
-                "premiums": {f"{r},{c}": t for (r, c), t in prem.items()},
+                "premiums": {f"{r},{c}": t for (r, c), t in PREMIUMS.items()},
                 "presets": {k: v["label"] for k, v in PRESETS.items()},
                 "lexicons": LEXICONS,
                 "defaultLexiconMode": DEFAULT_LEXICON_MODE,
@@ -1234,13 +1299,17 @@ class Handler(BaseHTTPRequestHandler):
         self.send_response(404 if is_unknown_frontend_route else 200)
         self.send_header("Content-Type", f"{ctype}; charset=utf-8")
         self.send_header("Content-Length", str(len(body)))
+        self._common_headers()
         self.end_headers()
         self.wfile.write(body)
 
     def do_POST(self):
         try:
             data = self._body()
-        except (ValueError, json.JSONDecodeError):
+        except RequestBodyTooLarge:
+            return self._json({"ok": False, "code": "REQUEST_TOO_LARGE",
+                               "message": "захтев је превелик"}, 413)
+        except (ValueError, json.JSONDecodeError, UnicodeDecodeError, RecursionError):
             return self._json({"ok": False, "message": "лош JSON"}, 400)
         try:
             with HOTSEAT.lock:
@@ -1327,8 +1396,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._error(err, error_status(err))
         except TursoHTTPError:
             return self._error(MoveError("ONLINE_STORAGE_UNAVAILABLE"), 503)
-        except Exception as err:  # noqa: BLE001 — сервер не сме да падне
-            return self._json({"ok": False, "message": f"грешка: {err}"}, 500)
+        except Exception:  # noqa: BLE001 — сервер не сме да падне
+            return self._internal_error()
 
 
 def warm_ai_caches():
@@ -1349,6 +1418,9 @@ def warm_ai_caches():
 
 
 def main():
+    logging.basicConfig(
+        level=os.environ.get("LOG_LEVEL", "INFO").upper(),
+        format="%(asctime)s %(levelname)s %(name)s %(message)s")
     host = os.environ.get("HOST", "127.0.0.1")
     port = int(os.environ.get("PORT", "8787"))
     if "--host" in sys.argv:
@@ -1357,12 +1429,21 @@ def main():
         port = int(sys.argv[sys.argv.index("--port") + 1])
     threading.Thread(target=warm_ai_caches, daemon=True).start()
     server = ThreadingHTTPServer((host, port), Handler)
+    if hasattr(signal, "SIGTERM"):
+        signal.signal(
+            signal.SIGTERM,
+            lambda _signum, _frame: threading.Thread(
+                target=server.shutdown, daemon=True).start())
     print(f"RečMeč server: http://{host}:{port}")
     print("Stop: Ctrl+C")
+    LOGGER.info("server_started host=%s port=%s", host, port)
     try:
         server.serve_forever()
     except KeyboardInterrupt:
         pass
+    finally:
+        server.server_close()
+        LOGGER.info("server_stopped")
 
 
 if __name__ == "__main__":

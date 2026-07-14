@@ -2,14 +2,18 @@
 import inspect
 import random
 import sys
+import threading
+import time
 import unittest
 from dataclasses import dataclass
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
+import ai_player  # noqa: E402
 from ai_player import (AI_DIFFICULTIES, AI_SEARCH_LIMITS, DEFAULT_DIFFICULTY,  # noqa: E402
-                       MediumAI, MoveGenerator, leave_quality, premium_weight)
+                       MediumAI, MoveGenerator, leave_quality, load_sig_words,
+                       premium_weight)
 from game import Game  # noqa: E402
 from game_engine import BLANK, PREMIUMS, Placement  # noqa: E402
 
@@ -38,6 +42,36 @@ def fake_ai(difficulty, generator, seed):
 
 
 class TestAIPlayer(unittest.TestCase):
+    def test_concurrent_cache_miss_builds_anagram_index_once(self):
+        calls = []
+        started = threading.Barrier(2)
+
+        def fake_build(mode):
+            calls.append(mode)
+            time.sleep(0.03)
+            return {"АД": ["ДА"]}
+
+        load_sig_words.cache_clear()
+        original = ai_player._build_sig_words
+        ai_player._build_sig_words = fake_build
+        results = []
+        try:
+            def load():
+                started.wait()
+                results.append(load_sig_words("strict"))
+
+            threads = [threading.Thread(target=load) for _ in range(2)]
+            for thread in threads:
+                thread.start()
+            for thread in threads:
+                thread.join()
+        finally:
+            ai_player._build_sig_words = original
+            load_sig_words.cache_clear()
+
+        self.assertEqual(calls, ["strict"])
+        self.assertIs(results[0], results[1])
+
     def test_move_generator_returns_legal_move(self):
         game = Game(2, seed=1, mode="home", word_status=status)
         game.players[0].rack = ["Д", "А"]
