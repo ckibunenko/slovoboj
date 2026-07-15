@@ -99,6 +99,13 @@ const ACTION_ICON_SVG = {
 };
 
 const PUBLIC_ROUTES = new Set(["/", "/igraj", "/botovi", "/pravila", "/partije", "/igra"]);
+const VIEW_MAIN_TARGET = {
+  hub: "start-screen",
+  setup: "start-screen",
+  content: "content-screen",
+  game: "main",
+  system: "start-screen",
+};
 const BOT_ASSETS = {
   easy: {slug: "baka-mara", playName: "Баке Маре", tagline: "Топла и стрпљива", style: "Кратке, познате речи", alt: "Бака Мара, опуштени AI противник"},
   normal: {slug: "luka", playName: "Луке", tagline: "Радознао и уравнотежен", style: "Прилагодљива игра", alt: "Лука, уравнотежени AI противник"},
@@ -125,11 +132,26 @@ function renderBotCards(target, detailed = false) {
 }
 
 function contentMarkup(route) {
-  const masthead = (eyebrow, title, lead, meta = "") => `<header class="page-masthead"><span class="page-eyebrow">${eyebrow}</span><h1>${title}</h1><p>${lead}</p>${meta ? `<div class="page-meta">${meta}</div>` : ""}</header>`;
+  const masthead = (eyebrow, title, lead, meta = "") => `<header class="page-masthead"><span class="page-eyebrow">${eyebrow}</span><h1 id="content-title">${title}</h1><p>${lead}</p>${meta ? `<div class="page-meta">${meta}</div>` : ""}</header>`;
   if (route === "/pravila") return `<div class="product-page rules-page">${masthead("КАКО СЕ ИГРА", "Од слова до победе.", "Све што ти треба за прву партију — без ситних слова и дугог правилника.", "<span>2–4 играча</span><span>7 плочица</span><span>15 × 15 поља</span>")}<section class="rules-section"><div class="page-section-heading"><span>БРЗИ ПОЧЕТАК</span><h2>Три корака до прве речи</h2></div><div class="rules-steps"><article><b>01</b><div><h3>Постави реч</h3><p>Прва реч мора прећи преко звездице. Наредне речи се укрштају или настављају постојеће.</p></div></article><article><b>02</b><div><h3>Сабери поене</h3><p>Сабери вредности слова, па примени премије поља. Премија важи само када је први пут покријеш.</p></div></article><article><b>03</b><div><h3>Допуни сталак</h3><p>После потеза узимаш плочице до укупно седам. Игра се наставља у смеру казаљке на сату.</p></div></article></div></section><section class="score-guide"><div class="score-copy"><span class="page-section-label">ПРЕМИЈУМ ПОЉА</span><h2>Боја мења резултат.</h2><p>Премије за слово примени пре премије за целу реч. Ако једним потезом направиш више речи, бодује се свака.</p><strong>Свих 7 плочица у једном потезу: +50 поена.</strong></div><div class="score-tiles" aria-label="Врсте премијум поља"><span class="score-tile letter-two">2×<small>слово</small></span><span class="score-tile letter-three">3×<small>слово</small></span><span class="score-tile word-two">2×<small>реч</small></span><span class="score-tile word-three">3×<small>реч</small></span><span class="score-tile start-star">★<small>старт</small></span></div></section><section class="move-guide"><div class="page-section-heading"><span>НА СВОМ ПОТЕЗУ</span><h2>Изабери једну акцију</h2></div><div class="move-grid"><article><i>→</i><h3>Одиграј реч</h3><p>Постави једну или више плочица у истом реду или колони.</p></article><article><i>↻</i><h3>Замени плочице</h3><p>Врати изабране плочице у кесу и узми нове. Потез се завршава.</p></article><article><i>—</i><h3>Прескочи</h3><p>Предај потез без поена. Шест узастопних потеза без поена завршава партију.</p></article></div></section><section class="rules-details"><div class="page-section-heading"><span>ВАЖНИ ДЕТАЉИ</span><h2>Када ти затреба прецизно правило</h2></div><div class="rules-accordion"><details open><summary>Која реч је важећа?</summary><p>Важи реч дозвољена правилима игре. Имена, топоними, скраћенице и недозвољени облици се одбијају.</p></details><details><summary>Како ради бланко плочица?</summary><p>Бланко може представљати било које слово, али сама плочица вреди 0 поена. Изабрано слово остаје исто до краја партије.</p></details><details><summary>Када се партија завршава?</summary><p>Партија се завршава када се кеса испразни и играч потроши све плочице, или после шест узастопних потеза без поена. У оба случаја следи завршни обрачун плочица на сталцима.</p></details><details open><summary>Како се рачуна завршни резултат?</summary><p>Сваком играчу се од резултата одузима вредност неодиграних плочица које су му остале на сталку — не плочица на табли. Зато резултат може бити негативан: 0 поена и сталак вредан 16 дају −16. Ако је неко испразнио сталак, добија и збир вредности противничких преосталих плочица.</p></details></div></section><section class="page-cta"><div><span>СПРЕМАН ЗА ТАБЛУ?</span><h2>Најбрже се учи играјући.</h2></div><button class="content-primary" type="button" data-route="/igraj">Изабери начин игре →</button></section></div>`;
-  if (route === "/botovi") return `<div class="product-page bots-page">${masthead("AI ПРОТИВНИЦИ", "Четири стила. Твој темпо.", "Изабери личност и начин размишљања, не само ниво тежине.", "<span>4 противника</span><span>Од почетника до експерта</span>")}<div class="bot-principles"><span><b>ЛАКО</b> за прву партију</span><span><b>СРЕДЊЕ</b> за уравнотежен меч</span><span><b>ТЕШКО+</b> за тактички изазов</span></div><div id="content-bot-grid" class="bot-grid bot-grid-detailed"></div><section class="page-cta"><div><span>НЕ МОЖЕШ ДА ОДЛУЧИШ?</span><h2>Лука је најбољи почетак.</h2></div><button class="content-primary" type="button" data-route="/igraj?rezim=ai&bot=normal">Играј против Луке →</button></section></div>`;
+  if (route === "/botovi") return `<div class="product-page bots-page">${masthead("AI ПРОТИВНИЦИ", "Четири стила. Твој темпо.", "Изабери личност и начин размишљања, не само ниво тежине.", "<span>4 противника</span><span>Од почетника до експерта</span>")}<div class="bot-principles"><span><b>ЛАКО</b> за прву партију</span><span><b>СРЕДЊЕ</b> за уравнотежен меч</span><span><b>ТЕШКО+</b> за тактички изазов</span></div><section aria-labelledby="bot-list-title"><h2 id="bot-list-title" class="sr-only">Изабери AI противника</h2><div id="content-bot-grid" class="bot-grid bot-grid-detailed"></div></section><section class="page-cta"><div><span>НЕ МОЖЕШ ДА ОДЛУЧИШ?</span><h2>Лука је најбољи почетак.</h2></div><button class="content-primary" type="button" data-route="/igraj?rezim=ai&bot=normal">Играј против Луке →</button></section></div>`;
   if (route === "/partije") return `<div class="product-page games-page">${masthead("МОЈЕ ПАРТИЈЕ", "Твој простор за игру.", "Настави активан меч, прегледај историју или упореди личне рекорде — без налога и пријаве.", "<span>Локални профил</span><span>Подаци остају на уређају</span>")}<section class="embedded-profile"><div class="embedded-profile-head"><label><span>МОЈ НАДИМАК</span><input id="content-profile-name" maxlength="20"></label><button class="content-primary" type="button" data-route="/igraj">Нова партија →</button></div><div class="profile-tabs embedded-profile-tabs" role="tablist" aria-label="Моје партије"><button type="button" role="tab" aria-selected="true" class="active" data-profile-page-tab="active">Активне</button><button type="button" role="tab" aria-selected="false" data-profile-page-tab="history">Историја</button><button type="button" role="tab" aria-selected="false" data-profile-page-tab="records">Рекорди</button></div><div id="content-profile-content" class="profile-content embedded-profile-content" aria-live="polite"></div></section></div>`;
   return `<div class="product-page not-found-page">${masthead("ГРЕШКА 404", "Овде нема плочица.", "Страница коју тражиш не постоји или је премештена.")}<section class="page-cta"><div><span>НАЗАД У ИГРУ</span><h2>Почетна је један потез далеко.</h2></div><button class="content-primary" type="button" data-route="/">На почетну →</button></section></div>`;
+}
+
+function syncSkipLinkTarget(view = APP_VIEW) {
+  const skipLink = $("skip-link");
+  if (!skipLink) return;
+  skipLink.setAttribute("href", `#${VIEW_MAIN_TARGET[view] || "start-screen"}`);
+}
+
+function focusSkipTarget(event) {
+  const targetId = event.currentTarget.getAttribute("href")?.slice(1);
+  const target = targetId ? $(targetId) : null;
+  if (!target || target.hidden) return;
+  event.preventDefault();
+  target.focus({preventScroll: true});
+  target.scrollIntoView({block: "start"});
 }
 
 function showContentPage(route) {
@@ -150,6 +172,7 @@ function showContentPage(route) {
     loadEmbeddedProfileTab("active");
   }
   bindRouteLinks($("content-page"));
+  syncSkipLinkTarget();
   syncViewChrome();
   window.scrollTo(0, 0);
 }
@@ -904,6 +927,7 @@ function showStartScreen() {
   $("content-screen").hidden = true;
   $("start-screen").hidden = false;
   renderHubContinue();
+  syncSkipLinkTarget();
   syncViewChrome();
 }
 
@@ -918,6 +942,7 @@ function showGameView() {
   $("content-screen").hidden = true;
   if (!$("dlg-new").hidden) closeModal($("dlg-new"), {restoreFocus: false});
   $("main").hidden = false;
+  syncSkipLinkTarget();
   syncViewChrome();
 }
 
@@ -1011,6 +1036,7 @@ function openNewDialog(mode = null) {
   hideStartScreen();
   $("main").hidden = true;
   syncNewDialogCloseControls();
+  syncSkipLinkTarget();
   syncViewChrome();
   openModal($("dlg-new"), {
     initialFocus: "profile-name",
@@ -2108,6 +2134,7 @@ async function deleteOnlineGame() {
   APP_VIEW = "system";
   document.body.dataset.view = "system";
   $("main").hidden = true;
+  syncSkipLinkTarget();
   openModal($("dlg-deleted"), {
     initialFocus: "btn-deleted-home",
     closeOnEscape: false,
@@ -2611,6 +2638,7 @@ async function init() {
   });
   $("btn-sound").addEventListener("click", toggleSound);
   $("btn-fullscreen").addEventListener("click", toggleFullscreen);
+  $("skip-link").addEventListener("click", focusSkipTarget);
   document.addEventListener("fullscreenchange", syncFullscreenButton);
   const fullscreenQuery = window.matchMedia(DESKTOP_FULLSCREEN_QUERY);
   if (fullscreenQuery.addEventListener) fullscreenQuery.addEventListener("change", syncFullscreenButton);

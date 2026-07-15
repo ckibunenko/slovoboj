@@ -98,6 +98,43 @@ class TestLandingHub(unittest.TestCase):
         self.assertIn('[["btn-profile", "/partije"], ["btn-new", "/igraj"]]',
                       self.app)
 
+    def test_public_views_have_main_landmarks_and_skip_link(self):
+        self.assertIn(
+            '<a id="skip-link" class="skip-link" href="#start-screen">',
+            self.html,
+        )
+        self.assertIn(
+            'id="start-screen" class="start-screen home-hub" role="main" '
+            'tabindex="-1" aria-labelledby="hub-title"',
+            self.html,
+        )
+        self.assertIn(
+            'id="content-screen" class="content-screen" role="main" '
+            'tabindex="-1" aria-labelledby="content-title"',
+            self.html,
+        )
+        self.assertIn(
+            '<main id="main" tabindex="-1" aria-labelledby="game-title" hidden>',
+            self.html,
+        )
+        self.assertIn('id="game-title" class="sr-only"', self.html)
+        self.assertIn("const VIEW_MAIN_TARGET = {", self.app)
+        self.assertIn("function syncSkipLinkTarget(", self.app)
+        self.assertIn("function focusSkipTarget(", self.app)
+        self.assertIn('$("skip-link").addEventListener("click", focusSkipTarget)',
+                      self.app)
+        self.assertIn(".skip-link {", self.style)
+        self.assertIn(".skip-link:focus", self.style)
+
+    def test_content_pages_have_stable_heading_outline(self):
+        self.assertIn('<h1 id="content-title">${title}</h1>', self.app)
+        self.assertIn('aria-labelledby="bot-list-title"', self.app)
+        self.assertIn('id="bot-list-title" class="sr-only"', self.app)
+        self.assertLess(
+            self.app.index('id="bot-list-title" class="sr-only"'),
+            self.app.index('id="content-bot-grid"'),
+        )
+
     def test_active_game_links_always_open_the_game_route(self):
         self.assertRegex(self.app, re.compile(
             r"function currentOnlineUrl\(gameId, token\) \{.*?"

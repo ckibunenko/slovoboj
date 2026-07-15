@@ -21,6 +21,7 @@
 <link rel="stylesheet" href="production.css">
 </head>
 <body>
+<a id="skip-link" class="skip-link" href="#start-screen">Пређи на главни садржај</a>
 <header class="app-header">
   <div class="header-shell">
     <button id="btn-brand-home" class="brand-home" type="button" aria-label="Отвори почетну страну">
@@ -43,7 +44,7 @@
   </div>
 </header>
 
-<section id="start-screen" class="start-screen home-hub" hidden>
+<section id="start-screen" class="start-screen home-hub" role="main" tabindex="-1" aria-labelledby="hub-title" hidden>
   <div class="hub-shell">
     <section class="hub-hero" aria-labelledby="hub-title">
       <div class="hero-copy">
@@ -155,7 +156,7 @@
   </div>
 </section>
 
-<section id="content-screen" class="content-screen" hidden>
+<section id="content-screen" class="content-screen" role="main" tabindex="-1" aria-labelledby="content-title" hidden>
   <div class="content-shell">
     <a class="content-back" href="/" data-route="/">← Почетна</a>
     <div id="content-page"></div>
@@ -171,7 +172,8 @@
   </div>
 </section>
 
-<main id="main" hidden>
+<main id="main" tabindex="-1" aria-labelledby="game-title" hidden>
+  <h1 id="game-title" class="sr-only">Партија РЕЧМЕЧ</h1>
   <section id="board-wrap">
     <p id="board-instructions" class="sr-only">Табла 15 са 15. Користи стрелице за кретање кроз поља. Enter или размак поставља изабрану плочицу, или враћа привремено постављену плочицу на сталак.</p>
     <div id="board" role="grid" aria-label="Табла 15 са 15" aria-describedby="board-instructions" aria-rowcount="15" aria-colcount="15"></div>
