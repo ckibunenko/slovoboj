@@ -24,7 +24,7 @@ let soundEnabled = localStorage.getItem("recmecSound") !== "off";
 let audioCtx = null;
 let audioOutput = null;
 let tileNoiseBuffer = null;
-const SFX_OUTPUT_GAIN = 2;
+const SFX_OUTPUT_GAIN = 3;
 const URL_PARAMS = new URLSearchParams(window.location.search);
 const ONLINE_GAME = URL_PARAMS.get("game");
 const ONLINE_TOKEN = URL_PARAMS.get("token");

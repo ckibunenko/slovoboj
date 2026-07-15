@@ -430,7 +430,7 @@ class TestLandingHub(unittest.TestCase):
             )
 
     def test_audio_graph_is_prewarmed_reused_and_disconnected(self):
-        self.assertIn("const SFX_OUTPUT_GAIN = 2;", self.app)
+        self.assertIn("const SFX_OUTPUT_GAIN = 3;", self.app)
         self.assertIn("function getAudioOutput(ctx)", self.app)
         self.assertIn("ctx.createDynamicsCompressor()", self.app)
         self.assertEqual(
