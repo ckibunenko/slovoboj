@@ -564,6 +564,7 @@ function openActionDialog({
   confirmText = "У реду",
   cancelText = "Одустани",
   confirmClass = "primary",
+  initialFocus = "confirm",
   showCancel = true,
   showConfirm = true,
   options = [],
@@ -642,9 +643,11 @@ function openActionDialog({
       if (e.target === dlg) finish(false);
     };
     openModal(dlg, {
-      initialFocus: () => showConfirm
-        ? confirmBtn
-        : optionsEl.querySelector("button") || cancelBtn,
+      initialFocus: () => initialFocus === "cancel" && showCancel
+        ? cancelBtn
+        : showConfirm
+          ? confirmBtn
+          : optionsEl.querySelector("button") || cancelBtn,
       onEscape: () => finish(false),
     });
   });
@@ -2120,8 +2123,26 @@ async function doPass() {
 }
 
 async function deleteOnlineGame() {
-  if (!confirm("Сигурно желиш да обришеш партију? Ово се не може вратити — "
-              + "ни ти ни супарник нећете моћи да наставите.")) return;
+  const playerNames = (STATE?.players || [])
+    .map((player) => String(player.name || "").trim())
+    .filter(Boolean)
+    .slice(0, 2);
+  const gameLabel = playerNames.length === 2 ? playerNames.join(" — ") : "ову онлајн партију";
+  const ok = await openActionDialog({
+    title: `Обрисати ${playerNames.length === 2 ? `партију ${gameLabel}` : gameLabel}?`,
+    kicker: "Трајно брисање",
+    icon: "×",
+    tone: "danger",
+    body: "Партија ће одмах бити уклоњена са сервера.",
+    points: [
+      "Ни ти ни супарник више нећете моћи да наставите.",
+      "Ова радња не може да се поништи.",
+    ],
+    confirmText: "Обриши партију",
+    confirmClass: "danger",
+    initialFocus: "cancel",
+  });
+  if (!ok) return;
   const res = await fetch("/api/online/delete", {
     method: "POST", headers: {"Content-Type": "application/json"},
     body: JSON.stringify({game: ONLINE_GAME, token: ONLINE_TOKEN}),
@@ -2351,13 +2372,24 @@ async function newOnlineGame() {
     }
     box.hidden = false;
     box.classList.remove("admin-games-panel");
-    box.innerHTML = `<div class="share-success"><span aria-hidden="true">✓</span><div><b>Партија је спремна</b><small>Пошаљи сваком играчу његов приватни линк.</small></div></div>` +
-      res.playerLinks.map((item, i) =>
-        `<div class="share-row"><span>Играч ${i + 1}</span>` +
+    const inviteNames = names.map((name, i) => String(name || "").trim() || `Играч ${i + 1}`);
+    box.innerHTML = `<div class="share-success"><span aria-hidden="true">✓</span><div><b>Партија је спремна</b><small>Сваки играч улази преко свог приватног линка.</small></div></div>` +
+      res.playerLinks.map((item, i) => {
+        const isCreator = i === 0;
+        const label = `${inviteNames[i]} — ${isCreator ? "твој линк" : "пошаљи овај линк"}`;
+        const action = isCreator ? "Копирај свој линк" : "Копирај за слање";
+        return `<div class="share-row"><span>${escapeHtml(label)}</span>` +
         `<a href="${escapeHtml(item.url)}">${escapeHtml(item.url)}</a>` +
-        `<button type="button" data-copy="${escapeHtml(item.url)}">Копирај линк</button></div>`).join("");
+        `<button type="button" data-copy="${escapeHtml(item.url)}" data-player-index="${i}">${action}</button></div>`;
+      }).join("") +
+      `<p class="share-private-note">Приватно: сваки линк даје приступ само једном месту у партији.</p>`;
     box.querySelectorAll("button[data-copy]").forEach((btn) => {
-      btn.addEventListener("click", () => copyText(btn.dataset.copy));
+      btn.addEventListener("click", () => copyText(
+        btn.dataset.copy,
+        btn.dataset.playerIndex === "0"
+          ? "Твој приватни линк је копиран."
+          : "Линк за слање је копиран.",
+      ));
     });
   } finally {
     endStartBusy();

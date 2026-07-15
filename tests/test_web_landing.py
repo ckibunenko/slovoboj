@@ -247,6 +247,19 @@ class TestLandingHub(unittest.TestCase):
                       self.app)
         self.assertIn('.blank-cancel {', self.style)
 
+    def test_online_invites_are_named_and_delete_uses_product_dialog(self):
+        self.assertIn('`${inviteNames[i]} — ${isCreator ? "твој линк" : "пошаљи овај линк"}`',
+                      self.app)
+        self.assertIn('Копирај свој линк', self.app)
+        self.assertIn('Копирај за слање', self.app)
+        self.assertIn('Приватно: сваки линк даје приступ само једном месту у партији.',
+                      self.app)
+        self.assertIn('async function deleteOnlineGame()', self.app)
+        self.assertIn('kicker: "Трајно брисање"', self.app)
+        self.assertIn('confirmText: "Обриши партију"', self.app)
+        self.assertIn('initialFocus: "cancel"', self.app)
+        self.assertNotIn('confirm("Сигурно желиш да обришеш партију?', self.app)
+
     def test_game_history_stays_inside_panel(self):
         self.assertIn('body[data-view="game"] .history-panel {', self.style)
         self.assertIn("display: flex; flex-direction: column; overflow: hidden;",
