@@ -565,6 +565,29 @@ body[data-view="game"] #board { overscroll-behavior: contain; }
 
 /* Premium action hierarchy: utilities, navigation and the primary play CTA. */
 .header-right { align-items: center; gap: 7px; }
+.brand-cluster { min-width: 0; display: inline-flex; align-items: center; gap: 7px; }
+.beta-status { position: relative; flex: 0 0 auto; }
+.beta-status summary {
+  list-style: none; padding: 3px 6px 2px; border: 1px solid rgba(241,216,146,.38);
+  border-radius: 5px; color: #f1d892; background: rgba(241,216,146,.08);
+  font-size: .5rem; font-weight: 900; line-height: 1; letter-spacing: .12em;
+  cursor: help; user-select: none;
+}
+.beta-status summary::-webkit-details-marker { display: none; }
+.beta-status summary:hover { border-color: rgba(241,216,146,.62); background: rgba(241,216,146,.14); }
+.beta-status summary:focus-visible { outline: 2px solid #f1d892; outline-offset: 3px; }
+.beta-note {
+  position: absolute; z-index: calc(var(--layer-nav) + 1); left: 0; top: calc(100% + 10px);
+  width: min(270px, calc(100vw - 24px)); padding: 10px 12px; border: 1px solid rgba(241,216,146,.22);
+  border-radius: 10px; color: rgba(255,255,255,.84); background: #15382b;
+  box-shadow: 0 14px 34px rgba(2,13,8,.34); font-size: .72rem; font-weight: 650;
+  line-height: 1.45; letter-spacing: 0; opacity: 0; visibility: hidden;
+  transform: translateY(-3px); transition: opacity .14s ease, transform .14s ease, visibility .14s;
+  pointer-events: none;
+}
+.beta-status:hover .beta-note,
+.beta-status:focus-within .beta-note,
+.beta-status[open] .beta-note { opacity: 1; visibility: visible; transform: translateY(0); }
 .header-utilities {
   display: inline-flex; align-items: center; gap: 5px; margin-right: 2px;
   padding-right: 9px; border-right: 1px solid rgba(255,255,255,.12);
@@ -690,7 +713,16 @@ body[data-view="game"] .preview-copy span {
   .header-right .header-new { width: 100%; justify-content: space-between; min-height: 48px; }
 }
 
+@media (max-width: 420px) {
+  .brand-cluster { gap: 5px; }
+  .beta-status summary { padding-inline: 5px; font-size: .46rem; }
+}
+
 @media (max-width: 560px) {
+  .beta-note { left: 50%; transform: translate(-50%,-3px); }
+  .beta-status:hover .beta-note,
+  .beta-status:focus-within .beta-note,
+  .beta-status[open] .beta-note { transform: translate(-50%,0); }
   .home-hub .hero-actions .hero-play,
   .home-hub .hero-actions .hero-link { width: 100%; min-width: 0; }
   body[data-view="game"] .preview { width: fit-content; max-width: 100%; padding: 6px 8px; align-items: center; }
@@ -701,6 +733,7 @@ body[data-view="game"] .preview-copy span {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .beta-note,
   .header-cta-arrow,
   .home-hub .hero-actions .hero-link i { transition: none; }
   .header-new:hover:not(:disabled) .header-cta-arrow,

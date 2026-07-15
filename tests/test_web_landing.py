@@ -76,6 +76,12 @@ class TestLandingHub(unittest.TestCase):
     def test_public_metadata_is_product_specific(self):
         self.assertIn("РЕЧМЕЧ — српска игра речи на ћирилици", self.html)
         self.assertIn('<span class="brand-name">РЕЧМЕЧ</span>', self.html)
+        self.assertIn('class="brand-cluster"', self.html)
+        self.assertIn('class="beta-status"', self.html)
+        self.assertIn('aria-label="Бета верзија — више информација"', self.html)
+        self.assertIn('РЕЧМЕЧ је у јавној бета фази.', self.html)
+        self.assertIn('.beta-status:focus-within .beta-note', self.production_style)
+        self.assertIn('.beta-status[open] .beta-note', self.production_style)
         legacy_names = ("slovo" + "boj", "слово" + "бој")
         for legacy_name in legacy_names:
             self.assertNotIn(legacy_name, self.html.lower())

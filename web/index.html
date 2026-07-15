@@ -24,10 +24,16 @@
 <a id="skip-link" class="skip-link" href="#start-screen">Пређи на главни садржај</a>
 <header class="app-header">
   <div class="header-shell">
-    <button id="btn-brand-home" class="brand-home" type="button" aria-label="Отвори почетну страну">
-      <span class="brand-tile" aria-hidden="true">Р</span>
-      <span class="brand-lockup"><span class="brand-name">РЕЧМЕЧ</span><small>Српска игра речи</small></span>
-    </button>
+    <div class="brand-cluster">
+      <button id="btn-brand-home" class="brand-home" type="button" aria-label="Отвори почетну страну">
+        <span class="brand-tile" aria-hidden="true">Р</span>
+        <span class="brand-lockup"><span class="brand-name">РЕЧМЕЧ</span><small>Српска игра речи</small></span>
+      </button>
+      <details class="beta-status">
+        <summary aria-label="Бета верзија — више информација">BETA</summary>
+        <span class="beta-note">РЕЧМЕЧ је у јавној бета фази. Игра и онлајн функције се и даље унапређују.</span>
+      </details>
+    </div>
     <button id="btn-mobile-menu" class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Мени</button>
     <nav id="site-nav" class="header-right" aria-label="Главне опције">
       <a class="site-nav-link" href="/botovi" data-route="/botovi">AI противници</a>
