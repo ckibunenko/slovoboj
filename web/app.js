@@ -33,6 +33,7 @@ const PLAYER_ID_KEY = "recmecPlayerId";
 const PLAYER_AUTH_KEY = "recmecPlayerAuth";
 const PLAYER_NAME_KEY = "recmecPlayerName";
 const KNOWN_GAMES_KEY = "recmecKnownOnlineGames";
+const ANALYTICS_ROUTES = new Set(["/", "/igraj", "/botovi", "/pravila", "/partije", "/igra"]);
 let pollTimer = null;
 let pollInFlight = false;
 let lastRevision = null;
@@ -50,6 +51,9 @@ let renderedScorelessStreak = null;
 let clockTimer = null;
 let clockServerOffsetMs = 0;
 let clockStartRefreshPending = false;
+let lastTrackedRoute = null;
+let analyticsAdminKey = "";
+let analyticsRangeDays = 30;
 const renderedBoardKeys = Array(15 * 15).fill(null);
 const modalStack = [];
 const modalManagedInert = new Map();
@@ -101,7 +105,7 @@ const ACTION_ICON_SVG = {
   pass: '<svg viewBox="0 0 24 24"><path d="M5 6v4a4 4 0 0 0 4 4h10"/><path d="M15 10l4 4-4 4"/></svg>',
 };
 
-const PUBLIC_ROUTES = new Set(["/", "/igraj", "/botovi", "/pravila", "/partije", "/igra"]);
+const PUBLIC_ROUTES = new Set(["/", "/igraj", "/botovi", "/pravila", "/partije", "/igra", "/admin"]);
 const VIEW_MAIN_TARGET = {
   hub: "start-screen",
   setup: "start-screen",
@@ -134,11 +138,50 @@ function renderBotCards(target, detailed = false) {
   }));
 }
 
+function analyticsMarkup() {
+  return `<div class="product-page analytics-page">
+    <header class="analytics-masthead">
+      <div><span class="page-eyebrow">АДМИНИСТРАЦИЈА</span><h1 id="content-title">Дневна посета</h1></div>
+      <p>Анонимни дневни агрегати · Europe/Belgrade</p>
+    </header>
+    <section id="analytics-auth" class="analytics-auth" aria-labelledby="analytics-auth-title">
+      <div><span class="page-section-label">ЗАШТИЋЕН ПРИСТУП</span><h2 id="analytics-auth-title">Унеси администраторски кључ</h2><p>Кључ остаје само у меморији овог таба и не чува се у прегледачу.</p></div>
+      <form id="analytics-login-form">
+        <label for="analytics-key">Администраторски кључ</label>
+        <div class="analytics-key-row"><input id="analytics-key" type="password" autocomplete="current-password" required><button type="submit">Отвори преглед →</button></div>
+        <p id="analytics-auth-status" class="analytics-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+    <section id="analytics-dashboard" class="analytics-dashboard" aria-labelledby="analytics-dashboard-title" hidden>
+      <div class="analytics-toolbar">
+        <div><span class="page-section-label">ПРЕГЛЕД</span><h2 id="analytics-dashboard-title">Саобраћај и покренуте партије</h2><p id="analytics-freshness">Учитавање…</p></div>
+        <div class="analytics-range" role="group" aria-label="Период извештаја">
+          <button type="button" data-analytics-days="7">7 дана</button><button type="button" data-analytics-days="30" aria-pressed="true">30 дана</button><button type="button" data-analytics-days="90">90 дана</button>
+        </div>
+      </div>
+      <div id="analytics-kpis" class="analytics-kpis" aria-live="polite"></div>
+      <section class="analytics-trend-section" aria-labelledby="analytics-trend-title">
+        <div class="analytics-section-head"><div><span class="page-section-label">ТРЕНД</span><h3 id="analytics-trend-title">Посете кроз време</h3></div><div class="analytics-legend"><span><i class="views"></i>Прегледи</span><span><i class="visitors"></i>Посетиоци</span></div></div>
+        <div id="analytics-trend" class="analytics-trend"></div>
+      </section>
+      <div class="analytics-breakdowns">
+        <section aria-labelledby="analytics-routes-title"><span class="page-section-label">САДРЖАЈ</span><h3 id="analytics-routes-title">Најпосећеније руте</h3><div id="analytics-routes"></div></section>
+        <section aria-labelledby="analytics-games-title"><span class="page-section-label">КОНВЕРЗИЈА</span><h3 id="analytics-games-title">Покренуте партије</h3><div id="analytics-games"></div></section>
+      </div>
+      <section class="analytics-table-section" aria-labelledby="analytics-table-title">
+        <div class="analytics-section-head"><div><span class="page-section-label">ДНЕВНИ ПРЕГЛЕД</span><h3 id="analytics-table-title">Сви дани у периоду</h3></div><p>Јединствени посетиоци су дневни, не вишедневни идентификатори.</p></div>
+        <div class="analytics-table-scroll"><table><thead><tr><th scope="col">Датум</th><th scope="col">Посетиоци</th><th scope="col">Прегледи</th><th scope="col">Партије</th><th scope="col">Конверзија</th></tr></thead><tbody id="analytics-table-body"></tbody></table></div>
+      </section>
+    </section>
+  </div>`;
+}
+
 function contentMarkup(route) {
   const masthead = (eyebrow, title, lead, meta = "") => `<header class="page-masthead"><span class="page-eyebrow">${eyebrow}</span><h1 id="content-title">${title}</h1><p>${lead}</p>${meta ? `<div class="page-meta">${meta}</div>` : ""}</header>`;
   if (route === "/pravila") return `<div class="product-page rules-page">${masthead("КАКО СЕ ИГРА", "Од слова до победе.", "Све што ти треба за прву партију — без ситних слова и дугог правилника.", "<span>2–4 играча</span><span>7 плочица</span><span>15 × 15 поља</span>")}<section class="rules-section"><div class="page-section-heading"><span>БРЗИ ПОЧЕТАК</span><h2>Три корака до прве речи</h2></div><div class="rules-steps"><article><b>01</b><div><h3>Постави реч</h3><p>Прва реч мора прећи преко звездице. Наредне речи се укрштају или настављају постојеће.</p></div></article><article><b>02</b><div><h3>Сабери поене</h3><p>Сабери вредности слова, па примени премије поља. Премија важи само када је први пут покријеш.</p></div></article><article><b>03</b><div><h3>Допуни сталак</h3><p>После потеза узимаш плочице до укупно седам. Игра се наставља у смеру казаљке на сату.</p></div></article></div></section><section class="score-guide"><div class="score-copy"><span class="page-section-label">ПРЕМИЈУМ ПОЉА</span><h2>Боја мења резултат.</h2><p>Премије за слово примени пре премије за целу реч. Ако једним потезом направиш више речи, бодује се свака.</p><strong>Свих 7 плочица у једном потезу: +50 поена.</strong></div><div class="score-tiles" aria-label="Врсте премијум поља"><span class="score-tile letter-two">2×<small>слово</small></span><span class="score-tile letter-three">3×<small>слово</small></span><span class="score-tile word-two">2×<small>реч</small></span><span class="score-tile word-three">3×<small>реч</small></span><span class="score-tile start-star">★<small>старт</small></span></div></section><section class="move-guide"><div class="page-section-heading"><span>НА СВОМ ПОТЕЗУ</span><h2>Изабери једну акцију</h2></div><div class="move-grid"><article><i>→</i><h3>Одиграј реч</h3><p>Постави једну или више плочица у истом реду или колони.</p></article><article><i>↻</i><h3>Замени плочице</h3><p>Врати изабране плочице у кесу и узми нове. Потез се завршава.</p></article><article><i>—</i><h3>Прескочи</h3><p>Предај потез без поена. Шест узастопних потеза без поена завршава партију.</p></article></div></section><section class="rules-details"><div class="page-section-heading"><span>ВАЖНИ ДЕТАЉИ</span><h2>Када ти затреба прецизно правило</h2></div><div class="rules-accordion"><details open><summary>Која реч је важећа?</summary><p>Важи реч дозвољена правилима игре. Имена, топоними, скраћенице и недозвољени облици се одбијају.</p></details><details><summary>Како ради бланко плочица?</summary><p>Бланко може представљати било које слово, али сама плочица вреди 0 поена. Изабрано слово остаје исто до краја партије.</p></details><details><summary>Када се партија завршава?</summary><p>Партија се завршава када се кеса испразни и играч потроши све плочице, или после шест узастопних потеза без поена. У оба случаја следи завршни обрачун плочица на сталцима.</p></details><details open><summary>Како се рачуна завршни резултат?</summary><p>Сваком играчу се од резултата одузима вредност неодиграних плочица које су му остале на сталку — не плочица на табли. Зато резултат може бити негативан: 0 поена и сталак вредан 16 дају −16. Ако је неко испразнио сталак, добија и збир вредности противничких преосталих плочица.</p></details></div></section><section class="page-cta"><div><span>СПРЕМАН ЗА ТАБЛУ?</span><h2>Најбрже се учи играјући.</h2></div><button class="content-primary" type="button" data-route="/igraj">Изабери начин игре →</button></section></div>`;
   if (route === "/botovi") return `<div class="product-page bots-page">${masthead("AI ПРОТИВНИЦИ", "Четири стила. Твој темпо.", "Изабери личност и начин размишљања, не само ниво тежине.", "<span>4 противника</span><span>Од почетника до експерта</span>")}<div class="bot-principles"><span><b>ЛАКО</b> за прву партију</span><span><b>СРЕДЊЕ</b> за уравнотежен меч</span><span><b>ТЕШКО+</b> за тактички изазов</span></div><section aria-labelledby="bot-list-title"><h2 id="bot-list-title" class="sr-only">Изабери AI противника</h2><div id="content-bot-grid" class="bot-grid bot-grid-detailed"></div></section><section class="page-cta"><div><span>НЕ МОЖЕШ ДА ОДЛУЧИШ?</span><h2>Лука је најбољи почетак.</h2></div><button class="content-primary" type="button" data-route="/igraj?rezim=ai&bot=normal">Играј против Луке →</button></section></div>`;
   if (route === "/partije") return `<div class="product-page games-page">${masthead("МОЈЕ ПАРТИЈЕ", "Твој простор за игру.", "Настави активан меч, прегледај историју или упореди личне рекорде — без налога и пријаве.", "<span>Локални профил</span><span>Подаци остају на уређају</span>")}<section class="embedded-profile"><div class="embedded-profile-head"><label><span>МОЈ НАДИМАК</span><input id="content-profile-name" maxlength="20"></label><button class="content-primary" type="button" data-route="/igraj">Нова партија →</button></div><div class="profile-tabs embedded-profile-tabs" role="tablist" aria-label="Моје партије"><button type="button" role="tab" aria-selected="true" class="active" data-profile-page-tab="active">Активне</button><button type="button" role="tab" aria-selected="false" data-profile-page-tab="history">Историја</button><button type="button" role="tab" aria-selected="false" data-profile-page-tab="records">Рекорди</button></div><div id="content-profile-content" class="profile-content embedded-profile-content" aria-live="polite"></div></section></div>`;
+  if (route === "/admin") return analyticsMarkup();
   return `<div class="product-page not-found-page">${masthead("ГРЕШКА 404", "Овде нема плочица.", "Страница коју тражиш не постоји или је премештена.")}<section class="page-cta"><div><span>НАЗАД У ИГРУ</span><h2>Почетна је један потез далеко.</h2></div><button class="content-primary" type="button" data-route="/">На почетну →</button></section></div>`;
 }
 
@@ -174,10 +217,132 @@ function showContentPage(route) {
     });
     loadEmbeddedProfileTab("active");
   }
+  if (route === "/admin") bindAnalyticsPage();
   bindRouteLinks($("content-page"));
   syncSkipLinkTarget();
   syncViewChrome();
   window.scrollTo(0, 0);
+}
+
+function trackPageView(path) {
+  const route = String(path || "").split("?", 1)[0].replace(/\/$/, "") || "/";
+  if (route === lastTrackedRoute) return;
+  lastTrackedRoute = route;
+  if (!CONFIG?.analyticsEnabled || !ANALYTICS_ROUTES.has(route)) return;
+  fetch("/api/analytics/visit", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({path: route}),
+    keepalive: true,
+  }).catch(() => {});
+}
+
+function formatAnalyticsDate(value, options = {day: "2-digit", month: "short"}) {
+  const date = new Date(`${value}T12:00:00`);
+  return Number.isNaN(date.getTime()) ? String(value || "") : date.toLocaleDateString("sr-RS", options);
+}
+
+function analyticsKpis(data) {
+  const totals = data.totals || {};
+  const today = data.today || {};
+  const items = [
+    ["Дневне посете", totals.uniqueVisitors || 0, `Данас ${today.uniqueVisitors || 0}`],
+    ["Прегледи", totals.pageViews || 0, `Данас ${today.pageViews || 0}`],
+    ["Покренуте партије", totals.gameStarts || 0, `Данас ${today.gameStarts || 0}`],
+    ["Конверзија", `${Number(totals.conversionRate || 0).toFixed(1)}%`, `${data.rangeDays} дана`],
+  ];
+  return items.map(([label, value, note]) => `<div><span>${label}</span><strong>${value}</strong><small>${note}</small></div>`).join("");
+}
+
+function analyticsTrend(data) {
+  const daily = data.daily || [];
+  if (!daily.length) return `<p class="analytics-empty">Нема података за изабрани период.</p>`;
+  const width = 900;
+  const height = 240;
+  const padX = 24;
+  const padTop = 18;
+  const padBottom = 30;
+  const plotHeight = height - padTop - padBottom;
+  const maximum = Math.max(1, ...daily.flatMap((item) => [item.pageViews || 0, item.uniqueVisitors || 0]));
+  const x = (index) => padX + (daily.length === 1 ? 0 : index * (width - padX * 2) / (daily.length - 1));
+  const y = (value) => padTop + plotHeight - Number(value || 0) * plotHeight / maximum;
+  const points = (key) => daily.map((item, index) => `${x(index).toFixed(1)},${y(item[key]).toFixed(1)}`).join(" ");
+  const grids = [0, 0.25, 0.5, 0.75, 1].map((ratio) => {
+    const lineY = (padTop + plotHeight * ratio).toFixed(1);
+    return `<line x1="${padX}" y1="${lineY}" x2="${width - padX}" y2="${lineY}"/>`;
+  }).join("");
+  const middle = daily[Math.floor((daily.length - 1) / 2)];
+  const label = `Тренд за ${data.rangeDays} дана. Укупно ${data.totals.pageViews} прегледа и ${data.totals.uniqueVisitors} дневних посета.`;
+  return `<div class="analytics-chart" role="img" aria-label="${escapeHtml(label)}"><svg viewBox="0 0 ${width} ${height}" preserveAspectRatio="none" aria-hidden="true"><g class="chart-grid">${grids}</g><polyline class="chart-line chart-views" points="${points("pageViews")}"/><polyline class="chart-line chart-visitors" points="${points("uniqueVisitors")}"/></svg><div class="analytics-axis"><span>${formatAnalyticsDate(daily[0].day)}</span><span>${formatAnalyticsDate(middle.day)}</span><span>${formatAnalyticsDate(daily[daily.length - 1].day)}</span></div></div>`;
+}
+
+function analyticsBarList(items, key, labels) {
+  if (!items?.length) return `<p class="analytics-empty">Још нема података.</p>`;
+  const maximum = Math.max(1, ...items.map((item) => Number(item.count || 0)));
+  return `<div class="analytics-bars">${items.map((item) => {
+    const raw = String(item[key] || "");
+    const label = labels[raw] || raw;
+    const width = Math.max(2, Number(item.count || 0) * 100 / maximum);
+    return `<div class="analytics-bar-row"><div><span>${escapeHtml(label)}</span><strong>${Number(item.count || 0)}</strong></div><i><b style="width:${width.toFixed(1)}%"></b></i></div>`;
+  }).join("")}</div>`;
+}
+
+function renderAnalytics(data) {
+  $("analytics-kpis").innerHTML = analyticsKpis(data);
+  $("analytics-trend").innerHTML = analyticsTrend(data);
+  const routeLabels = {"/": "Почетна", "/igraj": "Избор игре", "/botovi": "AI противници", "/pravila": "Правила", "/partije": "Моје партије", "/igra": "Табла"};
+  $("analytics-routes").innerHTML = analyticsBarList(data.routes, "route", routeLabels);
+  const modeLabels = {local: "Исти уређај", ai: "Против AI", online: "Онлајн"};
+  const timeLabels = {none: "Без сата", quick60: "Брзопотезно", competitive: "Такмичарски"};
+  $("analytics-games").innerHTML = `<h4>Начин игре</h4>${analyticsBarList(data.gameModes, "mode", modeLabels)}<h4>Темпо</h4>${analyticsBarList(data.timeControls, "timeControl", timeLabels)}`;
+  $("analytics-table-body").innerHTML = [...(data.daily || [])].reverse().map((item) => `<tr><th scope="row">${formatAnalyticsDate(item.day, {day: "2-digit", month: "2-digit", year: "numeric"})}</th><td>${item.uniqueVisitors}</td><td>${item.pageViews}</td><td>${item.gameStarts}</td><td>${Number(item.conversionRate || 0).toFixed(1)}%</td></tr>`).join("");
+  const generated = new Date(Number(data.generatedAt || 0) * 1000);
+  $("analytics-freshness").textContent = `Ажурирано ${generated.toLocaleString("sr-RS", {dateStyle: "short", timeStyle: "short"})} · ${data.rangeDays} дана`;
+}
+
+async function loadAnalytics(days = analyticsRangeDays) {
+  if (!analyticsAdminKey) return false;
+  analyticsRangeDays = Number(days);
+  const dashboard = $("analytics-dashboard");
+  dashboard.setAttribute("aria-busy", "true");
+  const response = await api("/api/admin/analytics", {adminKey: analyticsAdminKey, days: analyticsRangeDays});
+  dashboard.removeAttribute("aria-busy");
+  if (!response.ok) {
+    if (response.code === "ADMIN_FORBIDDEN") analyticsAdminKey = "";
+    $("analytics-auth-status").textContent = response.message || "Није успело учитавање аналитике.";
+    $("analytics-auth").hidden = false;
+    dashboard.hidden = true;
+    $("analytics-key")?.focus();
+    return false;
+  }
+  $("analytics-auth").hidden = true;
+  dashboard.hidden = false;
+  document.querySelectorAll("[data-analytics-days]").forEach((button) => {
+    button.setAttribute("aria-pressed", String(Number(button.dataset.analyticsDays) === analyticsRangeDays));
+  });
+  renderAnalytics(response);
+  return true;
+}
+
+function bindAnalyticsPage() {
+  const form = $("analytics-login-form");
+  if (!CONFIG?.analyticsEnabled) {
+    $("analytics-auth-status").textContent = "Аналитика није укључена у овом окружењу.";
+    $("analytics-key").disabled = true;
+    form.querySelector("button").disabled = true;
+    return;
+  }
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    analyticsAdminKey = $("analytics-key").value;
+    $("analytics-auth-status").textContent = "Провера кључа…";
+    await loadAnalytics(analyticsRangeDays);
+  });
+  document.querySelectorAll("[data-analytics-days]").forEach((button) => {
+    button.addEventListener("click", () => loadAnalytics(Number(button.dataset.analyticsDays)));
+  });
+  if (analyticsAdminKey) loadAnalytics(analyticsRangeDays);
+  else requestAnimationFrame(() => $("analytics-key")?.focus());
 }
 
 function bindRouteLinks(root = document) {
@@ -201,6 +366,7 @@ function applyRoute() {
   const path = window.location.pathname;
   const route = PUBLIC_ROUTES.has(path) ? path : "404";
   document.body.dataset.route = route;
+  trackPageView(path);
   if (IS_ONLINE || path === "/igra") {
     // мора рендеровати таблу: in-session навигација/popstate на /igra иначе
     // показује празну/устајалу таблу (boot је раније имао компензацију, нав није)

@@ -1367,5 +1367,214 @@ class TestWebServer(unittest.TestCase):
         self.assertNotIn("attacker.example", body["links"][0])
 
 
+class TestTrafficAnalyticsHTTP(unittest.TestCase):
+    ENV_KEYS = ("RECMEC_ANALYTICS_ENABLED", "RECMEC_ANALYTICS_SALT",
+                "RECMEC_ADMIN_KEY", "RECMEC_ONLINE_CREATE_KEY")
+
+    def setUp(self):
+        self.old_env = {key: os.environ.get(key) for key in self.ENV_KEYS}
+        os.environ["RECMEC_ANALYTICS_ENABLED"] = "1"
+        os.environ["RECMEC_ANALYTICS_SALT"] = "test-analytics-salt"
+        os.environ["RECMEC_ADMIN_KEY"] = "test-admin-key"
+        os.environ.pop("RECMEC_ONLINE_CREATE_KEY", None)
+        with web_server.ONLINE.lock:
+            web_server.ONLINE.con.execute("DELETE FROM analytics_daily_visitors")
+            web_server.ONLINE.con.execute("DELETE FROM analytics_daily_starters")
+            web_server.ONLINE.con.execute("DELETE FROM analytics_daily_counters")
+            web_server.ONLINE.con.commit()
+            web_server.ONLINE.analytics_cleanup_day = None
+
+    def tearDown(self):
+        for key, value in self.old_env.items():
+            if value is None:
+                os.environ.pop(key, None)
+            else:
+                os.environ[key] = value
+
+    @staticmethod
+    def visit(path="/", user_agent="Mozilla/5.0 TestBrowser"):
+        req = urllib.request.Request(
+            BASE + "/api/analytics/visit",
+            data=json.dumps({"path": path}).encode("utf-8"),
+            headers={"Content-Type": "application/json", "User-Agent": user_agent},
+            method="POST")
+        with urllib.request.urlopen(req) as res:
+            return json.loads(res.read()), res.status
+
+    def report(self, days=30, key="test-admin-key"):
+        return call("/api/admin/analytics", {"adminKey": key, "days": days})
+
+    def test_config_exposes_only_enabled_state(self):
+        response, status = call("/api/config")
+        self.assertEqual(status, 200)
+        self.assertTrue(response["analyticsEnabled"])
+        serialized = json.dumps(response)
+        self.assertNotIn("test-analytics-salt", serialized)
+        self.assertNotIn("test-admin-key", serialized)
+
+    def test_admin_route_serves_shell_without_public_data(self):
+        body, status, content_type = raw_call("/admin")
+        self.assertEqual(status, 200)
+        self.assertIn("text/html", content_type)
+        self.assertIn(b"app.js", body)
+        columns = [row[1] for row in web_server.ONLINE.con.execute(
+            "PRAGMA table_info(analytics_daily_visitors)")]
+        self.assertEqual(columns, ["day", "visitor_hash", "created_at"])
+
+    def test_same_daily_visitor_counts_two_views_and_one_unique(self):
+        first, status = self.visit("/igraj")
+        second, _ = self.visit("/igraj")
+        self.assertEqual(status, 200)
+        self.assertTrue(first["tracked"])
+        self.assertTrue(second["tracked"])
+        report, status = self.report(7)
+        self.assertEqual(status, 200)
+        self.assertEqual(report["today"]["pageViews"], 2)
+        self.assertEqual(report["today"]["uniqueVisitors"], 1)
+        self.assertEqual(report["routes"], [{"route": "/igraj", "count": 2}])
+
+    def test_different_user_agents_count_as_different_daily_visitors(self):
+        self.visit("/", "Mozilla/5.0 Browser-A")
+        self.visit("/", "Mozilla/5.0 Browser-B")
+        report, _ = self.report(7)
+        self.assertEqual(report["today"]["uniqueVisitors"], 2)
+
+    def test_bots_private_and_unknown_routes_do_not_write(self):
+        bot, _ = self.visit("/", "Googlebot/2.1")
+        private, _ = self.visit("/admin")
+        unknown, _ = self.visit("/nepoznato")
+        self.assertFalse(bot["tracked"])
+        self.assertFalse(private["tracked"])
+        self.assertFalse(unknown["tracked"])
+        report, _ = self.report(7)
+        self.assertEqual(report["totals"]["pageViews"], 0)
+        self.assertEqual(report["totals"]["uniqueVisitors"], 0)
+
+    def test_disabled_analytics_is_a_noop(self):
+        os.environ["RECMEC_ANALYTICS_ENABLED"] = "0"
+        response, status = self.visit("/")
+        self.assertEqual(status, 200)
+        self.assertFalse(response["tracked"])
+        count = web_server.ONLINE.con.execute(
+            "SELECT COUNT(*) FROM analytics_daily_counters").fetchone()[0]
+        self.assertEqual(count, 0)
+
+    def test_admin_key_and_range_are_enforced(self):
+        denied, status = self.report(30, key="wrong")
+        self.assertEqual(status, 403)
+        self.assertEqual(denied["code"], "ADMIN_FORBIDDEN")
+        invalid, status = self.report(14)
+        self.assertEqual(status, 400)
+        self.assertEqual(invalid["code"], "BAD_ANALYTICS_RANGE")
+
+    def test_successful_game_starts_are_counted_by_mode_and_time_control(self):
+        local, status = call("/api/new-game", {
+            "preset": "klasik", "seed": 91, "timeControl": "none"})
+        self.assertEqual(status, 200)
+        self.assertTrue(local["ok"])
+        ai, status = call("/api/new-game", {
+            "preset": "brza", "seed": 92, "vsAi": True,
+            "timeControl": "quick60"})
+        self.assertEqual(status, 200)
+        self.assertTrue(ai["ok"])
+        online, status = call("/api/online/new-game", {
+            "preset": "blic", "seed": 93,
+            "timeControl": "competitive"})
+        self.assertEqual(status, 200)
+        self.assertTrue(online["ok"])
+        failed, status = call("/api/new-game", {"preset": "missing"})
+        self.assertEqual(status, 400)
+        self.assertFalse(failed["ok"])
+
+        report, _ = self.report(7)
+        self.assertEqual(report["totals"]["gameStarts"], 3)
+        self.assertEqual(report["totals"]["uniqueVisitors"], 1)
+        self.assertEqual(report["totals"]["uniqueStarters"], 1)
+        self.assertEqual(report["totals"]["conversionRate"], 100.0)
+        self.assertEqual(
+            {item["mode"]: item["count"] for item in report["gameModes"]},
+            {"ai": 1, "local": 1, "online": 1})
+        self.assertEqual(
+            {item["timeControl"]: item["count"]
+             for item in report["timeControls"]},
+            {"competitive": 1, "none": 1, "quick60": 1})
+
+    def test_parallel_cold_visits_create_one_unique_visitor(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            store = web_server.OnlineStore(
+                db_path=Path(tmp) / "analytics-concurrency.sqlite",
+                word_status=web_server.SqliteWordStatus())
+            errors = []
+
+            def record():
+                try:
+                    store.track_visit("2026-07-15", "same-hash", "/", 1.0)
+                except Exception as err:  # pragma: no cover - asserted below
+                    errors.append(err)
+
+            threads = [threading.Thread(target=record) for _ in range(8)]
+            for thread in threads:
+                thread.start()
+            for thread in threads:
+                thread.join(timeout=5)
+            self.assertFalse(errors)
+            visitors = store.con.execute(
+                "SELECT COUNT(*) FROM analytics_daily_visitors").fetchone()[0]
+            views = store.con.execute(
+                "SELECT count FROM analytics_daily_counters "
+                "WHERE event = 'page_view'").fetchone()[0]
+            self.assertEqual(visitors, 1)
+            self.assertEqual(views, 8)
+
+    def test_cleanup_removes_old_hashes_but_keeps_aggregates(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            store = web_server.OnlineStore(
+                db_path=Path(tmp) / "analytics-retention.sqlite",
+                word_status=web_server.SqliteWordStatus())
+            store.con.execute(
+                "INSERT INTO analytics_daily_visitors VALUES (?, ?, ?)",
+                ("2026-06-10", "old-hash", 1.0))
+            store.con.execute(
+                "INSERT INTO analytics_daily_counters VALUES (?, ?, ?, ?, ?)",
+                ("2026-06-10", "page_view", "/", 4, 1.0))
+            store.con.commit()
+            store.track_visit("2026-07-15", "new-hash", "/igra", 2.0)
+            visitor_days = [row[0] for row in store.con.execute(
+                "SELECT day FROM analytics_daily_visitors ORDER BY day")]
+            old_counter = store.con.execute(
+                "SELECT count FROM analytics_daily_counters "
+                "WHERE day = ? AND event = 'page_view'",
+                ("2026-06-10",)).fetchone()[0]
+            report = store.analytics_report(90, today="2026-07-15")
+            old_day = next(item for item in report["daily"]
+                           if item["day"] == "2026-06-10")
+            self.assertEqual(visitor_days, ["2026-07-15"])
+            self.assertEqual(old_counter, 4)
+            self.assertEqual(old_day["uniqueVisitors"], 1)
+
+    def test_turso_visit_uses_one_atomic_batch(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            store = web_server.OnlineStore(
+                db_path=Path(tmp) / "analytics-turso.sqlite",
+                word_status=web_server.SqliteWordStatus())
+            backing = store.con
+            remote = RecordingTursoConnection(backing)
+            store.con = remote
+            store.track_visit("2026-07-15", "hash", "/", 1.0)
+            self.assertEqual(len(remote.execute_calls), 0)
+            self.assertEqual(len(remote.batch_calls), 1)
+            self.assertEqual(remote.batch_calls[0][1], "immediate")
+            self.assertEqual(len(remote.batch_calls[0][0]), 4)
+
+    def test_enabled_configuration_requires_both_secrets(self):
+        os.environ.pop("RECMEC_ANALYTICS_SALT")
+        with self.assertRaises(RuntimeError):
+            web_server.validate_analytics_configuration()
+        os.environ["RECMEC_ANALYTICS_SALT"] = "test-analytics-salt"
+        os.environ.pop("RECMEC_ADMIN_KEY")
+        with self.assertRaises(RuntimeError):
+            web_server.validate_analytics_configuration()
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -30,6 +30,7 @@ import sys
 import threading
 import time
 from collections import OrderedDict
+from datetime import date, timedelta
 from http.cookies import CookieError, SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -53,6 +54,10 @@ from serbian_text import CYR_UPPER, to_canonical  # noqa: E402
 from game_engine import (BLANK, BOARD_SIZE, LETTER_POINTS, PREMIUMS, MoveError,  # noqa: E402
                          Placement, validate_and_score)
 from turso_http import TursoBatchError, TursoConnection, TursoHTTPError  # noqa: E402
+from traffic_analytics import (ANALYTICS_RETENTION_DAYS, ANALYTICS_TIMEZONE,
+                               belgrade_day, clean_range_days,
+                               daily_visitor_hash, is_probable_bot,
+                               normalize_public_route, retention_cutoff)  # noqa: E402
 
 WEB_DIR = ROOT / "web"
 LOCAL_DIR = Path(os.environ.get("RECMEC_LOCAL_DIR", ROOT / ".local"))
@@ -79,6 +84,35 @@ def now_ms():
 
 def timed_games_enabled():
     return os.environ.get("RECMEC_TIMED_GAMES", "1") != "0"
+
+
+def analytics_requested():
+    return os.environ.get("RECMEC_ANALYTICS_ENABLED", "0") == "1"
+
+
+def analytics_salt():
+    return os.environ.get("RECMEC_ANALYTICS_SALT", "").strip()
+
+
+def analytics_admin_key():
+    return os.environ.get("RECMEC_ADMIN_KEY", "").strip()
+
+
+def analytics_enabled():
+    return bool(analytics_requested() and analytics_salt() and analytics_admin_key())
+
+
+def validate_analytics_configuration():
+    if not analytics_requested():
+        return
+    missing = []
+    if not analytics_salt():
+        missing.append("RECMEC_ANALYTICS_SALT")
+    if not analytics_admin_key():
+        missing.append("RECMEC_ADMIN_KEY")
+    if missing:
+        raise RuntimeError(
+            "Analytics je uključen, ali nedostaje: " + ", ".join(missing))
 
 
 def clean_time_control(value):
@@ -188,6 +222,8 @@ FRIENDLY = {
     "BAD_TIME_CONTROL": "Изабрани временски режим није доступан.",
     "GAME_NOT_STARTED": "Партија још није почела. Потврди да си спреман/на.",
     "TURN_TIMED_OUT": "Време је истекло — потез је аутоматски прескочен.",
+    "ADMIN_FORBIDDEN": "Администраторски кључ није исправан.",
+    "BAD_ANALYTICS_RANGE": "Изабери период од 7, 30 или 90 дана.",
     "ONLINE_STORAGE_UNAVAILABLE": "Онлајн партија тренутно није доступна "
                                   "(мрежни проблем). Покушај поново за тренутак.",
     "BAD_WORD_REPORT": "Пријава речи није исправна.",
@@ -205,7 +241,8 @@ def friendly_error_message(err):
 
 
 def error_status(err):
-    if err.code in ("BAD_TOKEN", "CREATE_FORBIDDEN", "BAD_PLAYER_AUTH"):
+    if err.code in ("BAD_TOKEN", "CREATE_FORBIDDEN", "BAD_PLAYER_AUTH",
+                    "ADMIN_FORBIDDEN"):
         return 403
     if err.code == "GAME_NOT_FOUND":
         return 404
@@ -236,6 +273,25 @@ def require_online_admin_key(data, headers):
     supplied = str(data.get("createKey") or headers.get("X-RecMec-Create-Key") or "")
     if not expected or not secrets.compare_digest(supplied, expected):
         raise MoveError("CREATE_FORBIDDEN")
+
+
+def require_analytics_admin_key(data):
+    expected = analytics_admin_key()
+    supplied = str((data or {}).get("adminKey") or "")
+    if not expected or not secrets.compare_digest(supplied, expected):
+        raise MoveError("ADMIN_FORBIDDEN")
+
+
+def record_game_start(visitor_hash, mode, time_control, day=None):
+    if not analytics_enabled() or not visitor_hash:
+        return
+    try:
+        day = day or belgrade_day()
+        ONLINE.track_game_start(
+            day, visitor_hash, mode, time_control, created_at=time.time())
+    except Exception:  # analytics must never block game creation
+        LOGGER.warning("analytics_write_failed event=game_start mode=%s",
+                       mode, exc_info=True)
 
 
 WORD_REPORT_KINDS = ("wrongly_rejected", "wrongly_accepted")
@@ -747,6 +803,7 @@ class OnlineStore:
                 "постављени заједно.")
         self.word_status = word_status
         self.lock = threading.RLock()
+        self.analytics_cleanup_day = None
         if turso_url and turso_token:
             self.db_path = None
             self.con = TursoConnection(turso_url, turso_token)
@@ -913,12 +970,67 @@ class OnlineStore:
                 created_at REAL NOT NULL
             )
         """)
+        self.con.execute("""
+            CREATE TABLE IF NOT EXISTS analytics_daily_counters (
+                day TEXT NOT NULL,
+                event TEXT NOT NULL,
+                dimension TEXT NOT NULL,
+                count INTEGER NOT NULL DEFAULT 0,
+                updated_at REAL NOT NULL,
+                PRIMARY KEY (day, event, dimension)
+            )
+        """)
+        self.con.execute("""
+            CREATE TABLE IF NOT EXISTS analytics_daily_visitors (
+                day TEXT NOT NULL,
+                visitor_hash TEXT NOT NULL,
+                created_at REAL NOT NULL,
+                PRIMARY KEY (day, visitor_hash)
+            )
+        """)
+        self.con.execute("""
+            CREATE TABLE IF NOT EXISTS analytics_daily_starters (
+                day TEXT NOT NULL,
+                visitor_hash TEXT NOT NULL,
+                created_at REAL NOT NULL,
+                PRIMARY KEY (day, visitor_hash)
+            )
+        """)
+        self.con.execute("""
+            CREATE TRIGGER IF NOT EXISTS trg_analytics_unique_visitor
+            AFTER INSERT ON analytics_daily_visitors
+            FOR EACH ROW
+            BEGIN
+                INSERT INTO analytics_daily_counters
+                    (day, event, dimension, count, updated_at)
+                VALUES (NEW.day, 'unique_visitor', 'all', 1, NEW.created_at)
+                ON CONFLICT(day, event, dimension) DO UPDATE SET
+                    count = analytics_daily_counters.count + 1,
+                    updated_at = excluded.updated_at;
+            END
+        """)
+        self.con.execute("""
+            CREATE TRIGGER IF NOT EXISTS trg_analytics_unique_starter
+            AFTER INSERT ON analytics_daily_starters
+            FOR EACH ROW
+            BEGIN
+                INSERT INTO analytics_daily_counters
+                    (day, event, dimension, count, updated_at)
+                VALUES (NEW.day, 'unique_starter', 'all', 1, NEW.created_at)
+                ON CONFLICT(day, event, dimension) DO UPDATE SET
+                    count = analytics_daily_counters.count + 1,
+                    updated_at = excluded.updated_at;
+            END
+        """)
         self.con.execute(
             "CREATE INDEX IF NOT EXISTS idx_completed_players_player_id "
             "ON completed_players (player_id)")
         self.con.execute(
             "CREATE INDEX IF NOT EXISTS idx_game_events_game_player "
             "ON game_events (game_id, player_index)")
+        self.con.execute(
+            "CREATE INDEX IF NOT EXISTS idx_analytics_visitors_created "
+            "ON analytics_daily_visitors (created_at)")
         self.con.commit()
 
     def add_word_report(self, word, kind, lexicon_mode="", game_id="",
@@ -957,6 +1069,163 @@ class OnlineStore:
                     "createdAt": row[6],
                 })
             return out
+
+    @staticmethod
+    def _analytics_counter_statement(day, event, dimension, created_at):
+        return (
+            "INSERT INTO analytics_daily_counters "
+            "(day, event, dimension, count, updated_at) VALUES (?, ?, ?, 1, ?) "
+            "ON CONFLICT(day, event, dimension) DO UPDATE SET "
+            "count = analytics_daily_counters.count + 1, "
+            "updated_at = excluded.updated_at",
+            (day, event, dimension, created_at),
+        )
+
+    def _analytics_cleanup_statements(self, day):
+        if self.analytics_cleanup_day == day:
+            return []
+        cutoff = retention_cutoff(day)
+        return [
+            ("DELETE FROM analytics_daily_visitors WHERE day < ?", (cutoff,)),
+            ("DELETE FROM analytics_daily_starters WHERE day < ?", (cutoff,)),
+        ]
+
+    def track_visit(self, day, visitor_hash, route, created_at=None):
+        created_at = time.time() if created_at is None else float(created_at)
+        with self.lock:
+            cleanup = self._analytics_cleanup_statements(day)
+            statements = cleanup + [
+                (
+                    "INSERT OR IGNORE INTO analytics_daily_visitors "
+                    "(day, visitor_hash, created_at) VALUES (?, ?, ?)",
+                    (day, visitor_hash, created_at),
+                ),
+                self._analytics_counter_statement(
+                    day, "page_view", route, created_at),
+            ]
+            self._execute_transaction(statements)
+            if cleanup:
+                self.analytics_cleanup_day = day
+
+    def track_game_start(self, day, visitor_hash, mode, time_control,
+                         created_at=None):
+        created_at = time.time() if created_at is None else float(created_at)
+        mode = mode if mode in ("local", "ai", "online") else "local"
+        time_control = str(time_control or TIME_CONTROL_NONE)
+        with self.lock:
+            cleanup = self._analytics_cleanup_statements(day)
+            statements = cleanup + [
+                (
+                    "INSERT OR IGNORE INTO analytics_daily_visitors "
+                    "(day, visitor_hash, created_at) VALUES (?, ?, ?)",
+                    (day, visitor_hash, created_at),
+                ),
+                (
+                    "INSERT OR IGNORE INTO analytics_daily_starters "
+                    "(day, visitor_hash, created_at) VALUES (?, ?, ?)",
+                    (day, visitor_hash, created_at),
+                ),
+                self._analytics_counter_statement(
+                    day, "game_start", mode, created_at),
+                self._analytics_counter_statement(
+                    day, "game_start_time_control", time_control, created_at),
+            ]
+            self._execute_transaction(statements)
+            if cleanup:
+                self.analytics_cleanup_day = day
+
+    def analytics_report(self, days=30, today=None):
+        days = clean_range_days(days)
+        today = str(today or belgrade_day())
+        first_day = (date.fromisoformat(today) - timedelta(days=days - 1)).isoformat()
+        with self.lock:
+            counters = self.con.execute(
+                "SELECT day, event, dimension, count "
+                "FROM analytics_daily_counters "
+                "WHERE day >= ? AND day <= ? ORDER BY day ASC",
+                (first_day, today))
+            counter_rows = []
+            while True:
+                row = counters.fetchone()
+                if row is None:
+                    break
+                counter_rows.append(row)
+
+        by_day = {}
+        routes = {}
+        modes = {}
+        time_controls = {}
+        for row in counter_rows:
+            day, event, dimension, count = (
+                str(row[0]), str(row[1]), str(row[2]), int(row[3] or 0))
+            bucket = by_day.setdefault(day, {"pageViews": 0, "gameStarts": 0})
+            if event == "page_view":
+                bucket["pageViews"] += count
+                routes[dimension] = routes.get(dimension, 0) + count
+            elif event == "unique_visitor":
+                bucket["uniqueVisitors"] = count
+            elif event == "unique_starter":
+                bucket["uniqueStarters"] = count
+            elif event == "game_start":
+                bucket["gameStarts"] += count
+                modes[dimension] = modes.get(dimension, 0) + count
+            elif event == "game_start_time_control":
+                time_controls[dimension] = time_controls.get(dimension, 0) + count
+
+        daily = []
+        current = date.fromisoformat(first_day)
+        end = date.fromisoformat(today)
+        while current <= end:
+            day = current.isoformat()
+            bucket = by_day.get(day, {})
+            unique = int(bucket.get("uniqueVisitors", 0))
+            unique_starters = int(bucket.get("uniqueStarters", 0))
+            game_starts = int(bucket.get("gameStarts", 0))
+            daily.append({
+                "day": day,
+                "pageViews": int(bucket.get("pageViews", 0)),
+                "uniqueVisitors": unique,
+                "uniqueStarters": unique_starters,
+                "gameStarts": game_starts,
+                "conversionRate": round(unique_starters * 100 / unique, 1)
+                                  if unique else 0.0,
+            })
+            current += timedelta(days=1)
+
+        def summary(rows):
+            page_views = sum(item["pageViews"] for item in rows)
+            unique = sum(item["uniqueVisitors"] for item in rows)
+            unique_starters = sum(item["uniqueStarters"] for item in rows)
+            game_starts = sum(item["gameStarts"] for item in rows)
+            return {
+                "pageViews": page_views,
+                "uniqueVisitors": unique,
+                "uniqueStarters": unique_starters,
+                "gameStarts": game_starts,
+                "conversionRate": round(unique_starters * 100 / unique, 1)
+                                  if unique else 0.0,
+            }
+
+        return {
+            "ok": True,
+            "timezone": str(ANALYTICS_TIMEZONE),
+            "retentionDays": ANALYTICS_RETENTION_DAYS,
+            "rangeDays": days,
+            "generatedAt": time.time(),
+            "today": daily[-1],
+            "totals": summary(daily),
+            "daily": daily,
+            "routes": [{"route": key, "count": value}
+                       for key, value in sorted(
+                           routes.items(), key=lambda item: (-item[1], item[0]))],
+            "gameModes": [{"mode": key, "count": value}
+                          for key, value in sorted(
+                              modes.items(), key=lambda item: (-item[1], item[0]))],
+            "timeControls": [{"timeControl": key, "count": value}
+                             for key, value in sorted(
+                                 time_controls.items(),
+                                 key=lambda item: (-item[1], item[0]))],
+        }
 
     def create_game(self, preset="klasik", names=None, seed=None,
                     lexicon_mode=DEFAULT_LEXICON_MODE, player_ids=None,
@@ -1006,7 +1275,8 @@ class OnlineStore:
                     (game_id, index, player_id, display_name, now),
                 ))
             self._execute_transaction(statements)
-        return {"gameId": game_id, "tokens": [token0, token1]}
+        return {"gameId": game_id, "tokens": [token0, token1],
+                "timeControl": time_control}
 
     def _row(self, game_id):
         row = self.con.execute(
@@ -2028,6 +2298,14 @@ class Handler(BaseHTTPRequestHandler):
             token = str(data.get("token") or "")
         elif parsed.path == "/api/online/state":
             token = (parse_qs(parsed.query).get("token") or [""])[0]
+        address = self._client_ip()
+        identities = [f"ip:{address}"]
+        if token:
+            digest = hashlib.sha256(token.encode("utf-8")).hexdigest()[:24]
+            identities.append(f"token:{digest}")
+        return identities
+
+    def _client_ip(self):
         address = str(self.client_address[0])
         if os.environ.get("RENDER"):
             forwarded = (self.headers.get("X-Forwarded-For") or "").split(",")[-1].strip()
@@ -2035,11 +2313,16 @@ class Handler(BaseHTTPRequestHandler):
                 address = str(ipaddress.ip_address(forwarded))
             except ValueError:
                 pass
-        identities = [f"ip:{address}"]
-        if token:
-            digest = hashlib.sha256(token.encode("utf-8")).hexdigest()[:24]
-            identities.append(f"token:{digest}")
-        return identities
+        return address
+
+    def _analytics_visitor_hash(self, day):
+        if not analytics_enabled():
+            return None
+        user_agent = self.headers.get("User-Agent") or ""
+        if is_probable_bot(user_agent):
+            return None
+        return daily_visitor_hash(
+            analytics_salt(), day, self._client_ip(), user_agent)
 
     def _allow_request(self, data=None):
         path = urlparse(self.path).path
@@ -2058,6 +2341,10 @@ class Handler(BaseHTTPRequestHandler):
             per_minute, burst = 30, 10
         elif path == "/api/report-word":
             per_minute, burst = 12, 4
+        elif path == "/api/analytics/visit":
+            per_minute, burst = 60, 20
+        elif path == "/api/admin/analytics":
+            per_minute, burst = 20, 5
         else:
             per_minute, burst = 120, 30
         return all(RATE_LIMITER.allow((path, identity), per_minute, burst)
@@ -2174,6 +2461,7 @@ class Handler(BaseHTTPRequestHandler):
                 "aiDifficulties": AI_DIFFICULTY_OPTIONS,
                 "defaultAiDifficulty": DEFAULT_DIFFICULTY,
                 "onlineCreateProtected": bool(online_create_key()),
+                "analyticsEnabled": analytics_enabled(),
                 "timedGamesEnabled": timed_games_enabled(),
                 "timeControls": {
                     "none": {"label": TIME_CONTROL_LABELS[TIME_CONTROL_NONE]},
@@ -2198,7 +2486,7 @@ class Handler(BaseHTTPRequestHandler):
         # Статика и frontend history fallback. Све web руте без екстензије
         # добијају SPA shell; само непознате /api руте враћају JSON.
         frontend_routes = {"/", "/igraj", "/botovi", "/pravila",
-                           "/partije", "/igra"}
+                           "/partije", "/igra", "/admin"}
         is_unknown_frontend_route = (
             path not in frontend_routes and
             not path.startswith("/api/") and not Path(path).suffix
@@ -2231,6 +2519,38 @@ class Handler(BaseHTTPRequestHandler):
         if not self._allow_request(data):
             return self._rate_limited()
         try:
+            if self.path == "/api/analytics/visit":
+                if not analytics_enabled():
+                    return self._json({"ok": True, "tracked": False})
+                route = normalize_public_route(data.get("path"))
+                user_agent = self.headers.get("User-Agent") or ""
+                if route is None or is_probable_bot(user_agent):
+                    return self._json({"ok": True, "tracked": False})
+                day = belgrade_day()
+                visitor_hash = self._analytics_visitor_hash(day)
+                try:
+                    ONLINE.track_visit(
+                        day, visitor_hash, route, created_at=time.time())
+                except Exception:
+                    LOGGER.warning("analytics_write_failed event=page_view route=%s",
+                                   route, exc_info=True)
+                    return self._json({"ok": True, "tracked": False})
+                return self._json({"ok": True, "tracked": True})
+            if self.path == "/api/admin/analytics":
+                require_analytics_admin_key(data)
+                try:
+                    days = clean_range_days(data.get("days", 30))
+                except ValueError as err:
+                    raise MoveError("BAD_ANALYTICS_RANGE", str(err)) from err
+                try:
+                    return self._json(ONLINE.analytics_report(days=days))
+                except Exception:
+                    LOGGER.warning("analytics_read_failed", exc_info=True)
+                    return self._json({
+                        "ok": False,
+                        "code": "ANALYTICS_UNAVAILABLE",
+                        "message": "Аналитика тренутно није доступна.",
+                    }, 503)
             if self.path == "/api/new-game":
                 hotseat = self._hotseat()
                 with hotseat.lock:
@@ -2243,6 +2563,12 @@ class Handler(BaseHTTPRequestHandler):
                                          "aiDifficulty", DEFAULT_DIFFICULTY),
                                      time_control=data.get(
                                          "timeControl", TIME_CONTROL_NONE))
+                    day = belgrade_day()
+                    record_game_start(
+                        self._analytics_visitor_hash(day),
+                        "ai" if bool(data.get("vsAi")) else "local",
+                        hotseat.clock["control"] if hotseat.clock else TIME_CONTROL_NONE,
+                        day=day)
                     return self._json({"ok": True, "state": hotseat.state()})
             if self.path == "/api/clock/ready":
                 hotseat = self._hotseat()
@@ -2259,6 +2585,9 @@ class Handler(BaseHTTPRequestHandler):
                                              display_names=data.get("displayNames"),
                                              time_control=data.get(
                                                  "timeControl", TIME_CONTROL_NONE))
+                day = belgrade_day()
+                record_game_start(self._analytics_visitor_hash(day), "online",
+                                  created["timeControl"], day=day)
                 links = self._online_links(created["gameId"], created["tokens"])
                 return self._json({"ok": True, "gameId": created["gameId"],
                                    "links": links,
@@ -2362,6 +2691,7 @@ def main():
     logging.basicConfig(
         level=os.environ.get("LOG_LEVEL", "INFO").upper(),
         format="%(asctime)s %(levelname)s %(name)s %(message)s")
+    validate_analytics_configuration()
     host = os.environ.get("HOST", "127.0.0.1")
     port = int(os.environ.get("PORT", "8787"))
     if "--host" in sys.argv:

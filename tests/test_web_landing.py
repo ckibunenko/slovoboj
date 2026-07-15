@@ -208,6 +208,34 @@ class TestLandingHub(unittest.TestCase):
         self.assertIn('prefers-reduced-motion: no-preference', self.style)
         self.assertIn('timeControl: selectedTimeControl()', self.app)
 
+    def test_private_analytics_route_and_tracking_contract(self):
+        self.assertIn('"/admin"]);', self.app)
+        self.assertNotIn('data-route="/admin"', self.html)
+        self.assertIn('fetch("/api/analytics/visit"', self.app)
+        self.assertIn('body: JSON.stringify({path: route})', self.app)
+        self.assertIn('keepalive: true', self.app)
+        self.assertIn('route === lastTrackedRoute', self.app)
+        self.assertIn('trackPageView(path)', self.app)
+
+    def test_analytics_dashboard_accessibility_and_secret_handling(self):
+        for identifier in (
+            "analytics-login-form", "analytics-key", "analytics-auth-status",
+            "analytics-dashboard", "analytics-kpis", "analytics-trend",
+            "analytics-table-body",
+        ):
+            self.assertIn(f'id="{identifier}"', self.app)
+        self.assertIn('type="password" autocomplete="current-password"', self.app)
+        self.assertIn('role="status" aria-live="polite"', self.app)
+        self.assertIn('role="group" aria-label="Период извештаја"', self.app)
+        self.assertIn('role="img" aria-label=', self.app)
+        self.assertIn('scope="col"', self.app)
+        self.assertIn('let analyticsAdminKey = ""', self.app)
+        self.assertNotRegex(self.app, re.compile(
+            r"localStorage\.setItem\([^\n]*analytics", re.I))
+        self.assertIn(".analytics-kpis", self.production_style)
+        self.assertIn(".analytics-table-scroll", self.production_style)
+        self.assertIn("@media (max-width: 560px)", self.production_style)
+
     def test_board_and_rack_have_keyboard_accessibility_contract(self):
         self.assertIn('id="board" role="grid"', self.html)
         self.assertIn('aria-rowcount="15" aria-colcount="15"', self.html)

@@ -18,6 +18,12 @@ services:
         value: 1
       - key: RECMEC_TIMED_GAMES
         value: 1
+      - key: RECMEC_ANALYTICS_ENABLED
+        value: 1
+      - key: RECMEC_ANALYTICS_SALT
+        sync: false
+      - key: RECMEC_ADMIN_KEY
+        sync: false
       - key: RECMEC_ONLINE_CREATE_KEY
         sync: false
       - key: TURSO_DATABASE_URL
