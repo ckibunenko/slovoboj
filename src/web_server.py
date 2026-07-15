@@ -41,6 +41,14 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from ai_player import (AI_DIFFICULTIES, DEFAULT_DIFFICULTY, MediumAI,  # noqa: E402
                        load_sig_words, normalize_difficulty)
 from game import Game, SqliteWordStatus  # noqa: E402
+from game_clock import (COMPETITIVE_MINUTES, COUNTDOWN_MS, OVERTIME_FORFEIT_MS,
+                        OVERTIME_PENALTY, QUICK_FORFEIT_COUNT, QUICK_TURN_MS,
+                        TIME_CONTROL_COMPETITIVE, TIME_CONTROL_LABELS,
+                        TIME_CONTROL_NONE, clock_summary, complete_turn,
+                        effective_scores, finalize_penalties, mark_ready,
+                        needs_resolution, new_clock, normalize_time_control,
+                        public_clock, resolve_expirations, restore_clock,
+                        resume_handover, start_countdown)  # noqa: E402
 from serbian_text import CYR_UPPER, to_canonical  # noqa: E402
 from game_engine import (BLANK, BOARD_SIZE, LETTER_POINTS, PREMIUMS, MoveError,  # noqa: E402
                          Placement, validate_and_score)
@@ -63,6 +71,21 @@ TURSO_DATABASE_URL = os.environ.get("TURSO_DATABASE_URL", "").strip()
 TURSO_AUTH_TOKEN = os.environ.get("TURSO_AUTH_TOKEN", "").strip()
 MAX_REQUEST_BODY_BYTES = 64 * 1024
 LOGGER = logging.getLogger("recmec.backend")
+
+
+def now_ms():
+    return int(time.time() * 1000)
+
+
+def timed_games_enabled():
+    return os.environ.get("RECMEC_TIMED_GAMES", "1") != "0"
+
+
+def clean_time_control(value):
+    try:
+        return normalize_time_control(value, enabled=timed_games_enabled())
+    except ValueError as err:
+        raise MoveError("BAD_TIME_CONTROL", str(err)) from err
 
 
 class RequestBodyTooLarge(Exception):
@@ -162,6 +185,9 @@ FRIENDLY = {
     "NO_ACTIVE_GAME": "Нема активне партије. Покушај да наставиш са почетне стране.",
     "CREATE_FORBIDDEN": "Online партију може да направи само власник beta кода.",
     "AI_UNAVAILABLE": "AI тренутно нема потез.",
+    "BAD_TIME_CONTROL": "Изабрани временски режим није доступан.",
+    "GAME_NOT_STARTED": "Партија још није почела. Потврди да си спреман/на.",
+    "TURN_TIMED_OUT": "Време је истекло — потез је аутоматски прескочен.",
     "ONLINE_STORAGE_UNAVAILABLE": "Онлајн партија тренутно није доступна "
                                   "(мрежни проблем). Покушај поново за тренутак.",
     "BAD_WORD_REPORT": "Пријава речи није исправна.",
@@ -184,7 +210,8 @@ def error_status(err):
     if err.code == "GAME_NOT_FOUND":
         return 404
     if err.code in ("NOT_YOUR_TURN", "NO_ACTIVE_GAME", "STALE_REVISION",
-                    "IDEMPOTENCY_CONFLICT"):
+                    "IDEMPOTENCY_CONFLICT", "GAME_NOT_STARTED",
+                    "TURN_TIMED_OUT"):
         return 409
     if err.code == "ONLINE_STORAGE_UNAVAILABLE":
         return 503
@@ -280,9 +307,12 @@ def board_state(game):
 
 def public_state(game, preset, last_move, rack_index=None, can_act=True,
                  mode="hotseat", player_index=None, revision=None,
-                 ai_difficulty=None):
+                 ai_difficulty=None, clock=None, current_time_ms=None):
     if game is None:
         return {"active": False}
+    current_time_ms = now_ms() if current_time_ms is None else int(current_time_ms)
+    clock_view = public_clock(clock, current_time_ms)
+    clock_running = clock_view is None or clock_view["phase"] == "running"
     rack_owner = game.turn_index if rack_index is None else rack_index
     lexicon_mode = normalize_lexicon_mode(game.mode)
     lexicon = LEXICONS[lexicon_mode]
@@ -293,6 +323,7 @@ def public_state(game, preset, last_move, rack_index=None, can_act=True,
             item["words"] = [w.strip() for w in str(h[2]).split(",") if w.strip()]
         return item
 
+    scores = effective_scores(game, clock, current_time_ms)
     state = {
         "active": True,
         "mode": mode,
@@ -312,22 +343,31 @@ def public_state(game, preset, last_move, rack_index=None, can_act=True,
         "preset": preset,
         "presetLabel": PRESETS[preset]["label"],
         "board": board_state(game),
-        "players": [{"name": p.name, "score": p.score,
-                     "rackCount": len(p.rack)} for p in game.players],
+        "players": [{"name": p.name, "score": scores[index],
+                     "rackCount": len(p.rack)}
+                    for index, p in enumerate(game.players)],
         "currentIndex": game.turn_index,
         "yourIndex": player_index if player_index is not None else rack_owner,
-        "rack": list(game.players[rack_owner].rack) if not game.over else [],
+        "rack": (list(game.players[rack_owner].rack)
+                 if not game.over and clock_running else []),
         "bagCount": len(game.bag),
         "over": game.over,
         "finisher": game.finisher.name if game.finisher else None,
+        "endReason": game.end_reason,
+        "winnerIndex": game.winner_index,
         "standings": game.standings() if game.over else None,
         "scorelessStreak": game.scoreless_streak,
-        "canExchange": len(game.bag) >= 7 and not game.over and can_act,
-        "canAct": bool(can_act and not game.over),
+        "canExchange": (len(game.bag) >= 7 and not game.over and can_act and
+                        clock_running),
+        "canAct": bool(can_act and not game.over and clock_running),
         "lastMove": last_move,
         "bestWord": game.best_word,
         "history": [history_item(h) for h in game.history],
         "revision": revision if revision is not None else len(game.history),
+        "timeControl": clock["control"] if clock else TIME_CONTROL_NONE,
+        "timeControlLabel": TIME_CONTROL_LABELS[
+            clock["control"] if clock else TIME_CONTROL_NONE],
+        "clock": clock_view,
     }
     return state
 
@@ -336,7 +376,7 @@ class HotSeat:
     """Једна активна hot-seat партија (по процесу)."""
 
     def __init__(self, save_path=SAVE_PATH, autoload=True):
-        self.lock = threading.Lock()
+        self.lock = threading.RLock()
         self.game = None
         self.save_path = Path(save_path)
         self.preset = "klasik"
@@ -345,6 +385,7 @@ class HotSeat:
         self.ai_enabled = False
         self.ai = None
         self.ai_difficulty = DEFAULT_DIFFICULTY
+        self.clock = None
         if autoload:
             self.load()
 
@@ -359,6 +400,7 @@ class HotSeat:
             "lastMove": self.last_move,
             "aiEnabled": self.ai_enabled,
             "aiDifficulty": self.ai_difficulty,
+            "clock": self.clock,
             "game": self.game.snapshot(),
         }
 
@@ -382,6 +424,7 @@ class HotSeat:
             self.last_move = data.get("lastMove")
             self.ai_enabled = bool(data.get("aiEnabled", False))
             self.ai_difficulty = normalize_difficulty(data.get("aiDifficulty"))
+            self.clock = restore_clock(data.get("clock"))
             mode = normalize_lexicon_mode(data["game"].get("mode", DEFAULT_LEXICON_MODE))
             status = word_status_for_mode(mode)
             data["game"]["mode"] = mode
@@ -398,6 +441,7 @@ class HotSeat:
             self.ai_enabled = False
             self.ai = None
             self.ai_difficulty = DEFAULT_DIFFICULTY
+            self.clock = None
             return False
 
     def ensure_loaded(self):
@@ -406,9 +450,11 @@ class HotSeat:
         return self.load()
 
     def new_game(self, preset="klasik", names=None, seed=None, vs_ai=False,
-                 lexicon_mode=DEFAULT_LEXICON_MODE, ai_difficulty=DEFAULT_DIFFICULTY):
+                 lexicon_mode=DEFAULT_LEXICON_MODE, ai_difficulty=DEFAULT_DIFFICULTY,
+                 time_control=TIME_CONTROL_NONE):
         if preset not in PRESETS:
             raise MoveError("BAD_PRESET", "непознат пресет")
+        time_control = clean_time_control(time_control)
         lexicon_mode = normalize_lexicon_mode(lexicon_mode)
         status = word_status_for_mode(lexicon_mode)
         tiles = PRESETS[preset]["tiles"]
@@ -422,6 +468,8 @@ class HotSeat:
         self.ai = (MediumAI(status, mode=lexicon_mode,
                             difficulty=self.ai_difficulty)
                    if self.ai_enabled else None)
+        self.clock = new_clock(time_control, preset,
+                               timed_players=(0,) if self.ai_enabled else (0, 1))
         if self.ai_enabled and len(self.names) > 1 and self.names[1] in ("Играч 2", "AI"):
             self.names[1] = AI_DIFFICULTIES[self.ai_difficulty]["name"]
         for p, n in zip(self.game.players, self.names):
@@ -431,11 +479,62 @@ class HotSeat:
 
     def state(self):
         self.ensure_loaded()
+        self._sync_clock(now_ms())
         mode = "ai" if self.ai_enabled else "hotseat"
         return public_state(self.game, self.preset, self.last_move,
                             rack_index=self.game.turn_index if self.game else 0,
                             can_act=True, mode=mode,
-                            ai_difficulty=self.ai_difficulty)
+                            ai_difficulty=self.ai_difficulty,
+                            clock=self.clock)
+
+    def ready(self):
+        if self.game is None:
+            raise MoveError("NO_ACTIVE_GAME")
+        if self.clock is None:
+            return {"ok": True, "state": self.state()}
+        current = now_ms()
+        changed = False
+        if self.clock["phase"] == "waiting":
+            start_countdown(self.clock, current)
+            changed = True
+        elif self.clock["phase"] == "handover":
+            changed = resume_handover(self.clock, current, self.game.turn_index)
+        if changed:
+            self.save()
+        return {"ok": True, "state": self.state()}
+
+    def _sync_clock(self, current_time_ms):
+        if self.game is None or self.clock is None or self.game.over:
+            return []
+        events = resolve_expirations(
+            self.game, self.clock, current_time_ms,
+            max_quick_timeouts=1 if not self.ai_enabled else 20)
+        if not events:
+            return []
+        last = events[-1]
+        player = self.game.players[last["playerIndex"]].name
+        self.last_move = {"player": player, "timeout": True,
+                          "forfeit": bool(last["forfeit"])}
+        if not self.game.over and not self.ai_enabled:
+            self.clock["phase"] = "handover"
+            self.clock["turnStartedAtMs"] = None
+        if self.ai_enabled and not self.game.over:
+            self._maybe_ai_turn()
+        if self.game.over:
+            finalize_penalties(self.game, self.clock, current_time_ms)
+        self.save()
+        return events
+
+    def _require_clock_action(self):
+        if self.clock is None:
+            return
+        current = now_ms()
+        if self.clock["phase"] in ("waiting", "countdown", "handover"):
+            # countdown је активан тек након заједничког startsAtMs.
+            if public_clock(self.clock, current)["phase"] != "running":
+                raise MoveError("GAME_NOT_STARTED")
+        if self._sync_clock(current):
+            raise MoveError("TURN_TIMED_OUT")
 
     def _placements(self, data):
         out = []
@@ -445,6 +544,7 @@ class HotSeat:
         return out
 
     def preview(self, data):
+        self._require_clock_action()
         g = self.game
         placements = self._placements(data)
         # као validate_and_score, али без промене стања и без сталка
@@ -455,6 +555,8 @@ class HotSeat:
                 "score": result.score, "bingo": result.bingo}
 
     def move(self, data):
+        self._require_clock_action()
+        actor_index = self.game.turn_index
         placements = self._placements(data)
         result = self.game.play_move(placements)
         self.last_move = {"player": self.game.history[-1][0],
@@ -462,24 +564,43 @@ class HotSeat:
                                     for w, s in result.words],
                           "cells": [[p.row, p.col] for p in placements],
                           "score": result.score, "bingo": result.bingo}
+        complete_turn(self.clock, actor_index, self.game.turn_index, now_ms(),
+                      pause_for_handover=not self.ai_enabled,
+                      game_over=self.game.over)
         self._maybe_ai_turn()
+        if self.game.over:
+            finalize_penalties(self.game, self.clock, now_ms())
         self.save()
         return {"ok": True, "score": result.score,
                 "words": [{"word": w, "score": s} for w, s in result.words],
                 "bingo": result.bingo, "state": self.state()}
 
     def exchange(self, data):
+        self._require_clock_action()
+        actor_index = self.game.turn_index
         self.game.exchange([str(t) for t in data.get("tiles", [])])
         self.last_move = {"player": self.game.history[-1][0],
                           "exchange": len(data.get("tiles", []))}
+        complete_turn(self.clock, actor_index, self.game.turn_index, now_ms(),
+                      pause_for_handover=not self.ai_enabled,
+                      game_over=self.game.over)
         self._maybe_ai_turn()
+        if self.game.over:
+            finalize_penalties(self.game, self.clock, now_ms())
         self.save()
         return {"ok": True, "state": self.state()}
 
     def pass_turn(self):
+        self._require_clock_action()
+        actor_index = self.game.turn_index
         self.game.pass_turn()
         self.last_move = {"player": self.game.history[-1][0], "pass": True}
+        complete_turn(self.clock, actor_index, self.game.turn_index, now_ms(),
+                      pause_for_handover=not self.ai_enabled,
+                      game_over=self.game.over)
         self._maybe_ai_turn()
+        if self.game.over:
+            finalize_penalties(self.game, self.clock, now_ms())
         self.save()
         return {"ok": True, "state": self.state()}
 
@@ -488,6 +609,7 @@ class HotSeat:
             return
         if self.game.turn_index != 1:
             return
+        actor_index = self.game.turn_index
         choice = self.ai.choose(self.game)
         if choice["action"] == "move":
             result = self.game.play_move(choice["placements"])
@@ -509,6 +631,10 @@ class HotSeat:
         else:
             self.game.pass_turn()
             self.last_move = {"player": self.game.history[-1][0], "pass": True, "ai": True}
+        complete_turn(self.clock, actor_index, self.game.turn_index, now_ms(),
+                      game_over=self.game.over)
+        if self.game.over:
+            finalize_penalties(self.game, self.clock, now_ms())
 
 
 HOTSEAT_SESSION_COOKIE = "recmec_hotseat"
@@ -620,7 +746,7 @@ class OnlineStore:
                 "TURSO_DATABASE_URL и TURSO_AUTH_TOKEN морају бити "
                 "постављени заједно.")
         self.word_status = word_status
-        self.lock = threading.Lock()
+        self.lock = threading.RLock()
         if turso_url and turso_token:
             self.db_path = None
             self.con = TursoConnection(turso_url, turso_token)
@@ -650,6 +776,13 @@ class OnlineStore:
         if "revision" not in game_columns:
             self.con.execute(
                 "ALTER TABLE games ADD COLUMN revision INTEGER NOT NULL DEFAULT 0")
+        self.con.execute("""
+            CREATE TABLE IF NOT EXISTS game_clocks (
+                game_id TEXT PRIMARY KEY,
+                state TEXT NOT NULL,
+                updated_at_ms INTEGER NOT NULL
+            )
+        """)
         self.con.execute("""
             CREATE TABLE IF NOT EXISTS online_requests (
                 game_id TEXT NOT NULL,
@@ -725,6 +858,22 @@ class OnlineStore:
                 completed_at REAL NOT NULL
             )
         """)
+        completed_columns = set()
+        completed_column_rows = self.con.execute("PRAGMA table_info(completed_games)")
+        while True:
+            column = completed_column_rows.fetchone()
+            if column is None:
+                break
+            completed_columns.add(str(column[1]))
+        if "time_control" not in completed_columns:
+            self.con.execute(
+                "ALTER TABLE completed_games ADD COLUMN time_control TEXT NOT NULL DEFAULT 'none'")
+        if "clock_summary" not in completed_columns:
+            self.con.execute(
+                "ALTER TABLE completed_games ADD COLUMN clock_summary TEXT")
+        if "end_reason" not in completed_columns:
+            self.con.execute(
+                "ALTER TABLE completed_games ADD COLUMN end_reason TEXT")
         self.con.execute("""
             CREATE TABLE IF NOT EXISTS completed_players (
                 game_id TEXT NOT NULL,
@@ -811,9 +960,10 @@ class OnlineStore:
 
     def create_game(self, preset="klasik", names=None, seed=None,
                     lexicon_mode=DEFAULT_LEXICON_MODE, player_ids=None,
-                    display_names=None):
+                    display_names=None, time_control=TIME_CONTROL_NONE):
         if preset not in PRESETS:
             raise MoveError("BAD_PRESET", "непознат пресет")
+        time_control = clean_time_control(time_control)
         lexicon_mode = normalize_lexicon_mode(lexicon_mode)
         status = self.word_status or word_status_for_mode(lexicon_mode)
         tiles = PRESETS[preset]["tiles"]
@@ -828,6 +978,7 @@ class OnlineStore:
         token0 = secrets.token_urlsafe(18)
         token1 = secrets.token_urlsafe(18)
         now = time.time()
+        clock = new_clock(time_control, preset)
         with self.lock:
             statements = [(
                 "INSERT INTO games "
@@ -837,6 +988,12 @@ class OnlineStore:
                  json.dumps(game.snapshot(), ensure_ascii=False),
                  json.dumps(None), now, now, 0),
             )]
+            if clock is not None:
+                statements.append((
+                    "INSERT INTO game_clocks (game_id, state, updated_at_ms) "
+                    "VALUES (?, ?, ?)",
+                    (game_id, json.dumps(clock, ensure_ascii=False), now_ms()),
+                ))
             for index, player in enumerate(game.players):
                 player_id = clean_player_id(player_ids[index] if index < len(player_ids) else "")
                 display_name = clean_player_name(
@@ -853,9 +1010,10 @@ class OnlineStore:
 
     def _row(self, game_id):
         row = self.con.execute(
-            "SELECT id, token0, token1, preset, snapshot, last_move, updated_at, "
-            "created_at, revision "
-            "FROM games WHERE id = ?", (game_id,)).fetchone()
+            "SELECT g.id, g.token0, g.token1, g.preset, g.snapshot, g.last_move, g.updated_at, "
+            "created_at, revision, c.state "
+            "FROM games g LEFT JOIN game_clocks c ON c.game_id = g.id "
+            "WHERE g.id = ?", (game_id,)).fetchone()
         if not row:
             raise MoveError("GAME_NOT_FOUND")
         return row
@@ -956,6 +1114,12 @@ class OnlineStore:
         return Game.from_snapshot(data, word_status=status)
 
     @staticmethod
+    def _load_clock(row):
+        if len(row) <= 9 or not row[9]:
+            return None
+        return restore_clock(json.loads(row[9]))
+
+    @staticmethod
     def _action_request(expected_revision, request_id):
         if isinstance(expected_revision, bool):
             raise MoveError("BAD_ACTION_REQUEST")
@@ -968,6 +1132,8 @@ class OnlineStore:
         request_id = str(request_id or "")
         if not 8 <= len(request_id) <= 100 or not all(
                 ch.isalnum() or ch in "-_.:" for ch in request_id):
+            raise MoveError("BAD_ACTION_REQUEST")
+        if request_id.startswith(("clock:", "ready:")):
             raise MoveError("BAD_ACTION_REQUEST")
         return revision, request_id
 
@@ -1001,14 +1167,16 @@ class OnlineStore:
         joined = self.con.execute(
             "SELECT g.id, g.token0, g.token1, g.preset, g.snapshot, "
             "g.last_move, g.updated_at, g.created_at, g.revision, "
+            "c.state, "
             "r.player_index, r.action, r.payload_hash, r.base_revision, r.response "
-            "FROM games g LEFT JOIN online_requests r "
+            "FROM games g LEFT JOIN game_clocks c ON c.game_id = g.id "
+            "LEFT JOIN online_requests r "
             "ON r.game_id = g.id AND r.request_id = ? WHERE g.id = ?",
             (request_id, game_id)).fetchone()
         if joined is None:
             raise MoveError("GAME_NOT_FOUND")
-        row = tuple(joined[:9])
-        stored = tuple(joined[9:]) if joined[9] is not None else None
+        row = tuple(joined[:10])
+        stored = tuple(joined[10:]) if joined[10] is not None else None
         return row, stored
 
     def _execute_transaction(self, statements):
@@ -1036,6 +1204,108 @@ class OnlineStore:
              1 if bingo else 0,
              created_at if created_at is not None else time.time()),
         )
+
+    def _commit_clock_resolution(self, row, game, clock, events, last_move,
+                                 current_time_ms):
+        if not events:
+            return True
+        game_id = row[0]
+        base_revision = int(row[8])
+        request_id = f"clock:{base_revision}"
+        created_at = current_time_ms / 1000.0
+        payload_hash = self._action_payload_hash("timeout", {
+            "events": [[event["playerIndex"], event["forfeit"]]
+                       for event in events]})
+        statements = [(
+            "INSERT INTO online_requests "
+            "(game_id, request_id, player_index, action, payload_hash, "
+            "base_revision, response, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+            (game_id, request_id, int(events[0]["playerIndex"]), "timeout",
+             payload_hash, base_revision, "{}", created_at),
+        ), (
+            "UPDATE games SET snapshot = ?, last_move = ?, updated_at = ?, "
+            "revision = ? WHERE id = ? AND revision = ?",
+            (json.dumps(game.snapshot(), ensure_ascii=False),
+             json.dumps(last_move, ensure_ascii=False), created_at,
+             base_revision + 1, game_id, base_revision),
+        ), (
+            "UPDATE game_clocks SET state = ?, updated_at_ms = ? WHERE game_id = ?",
+            (json.dumps(clock, ensure_ascii=False), current_time_ms, game_id),
+        )]
+        for event in events:
+            player_index = int(event["playerIndex"])
+            statements.append(self._event_statement(
+                game_id, player_index, game.players[player_index].name,
+                "timeout", created_at=created_at))
+        statements.extend(self._completion_statements(
+            row, game, last_move, int(events[-1]["playerIndex"]), False,
+            created_at, clock=clock))
+        try:
+            self._execute_transaction(statements)
+            return True
+        except (sqlite3.IntegrityError, TursoBatchError) as err:
+            latest = self._row(game_id)
+            if int(latest[8]) != base_revision or "STALE_REVISION" in str(err):
+                return False
+            raise
+
+    def _resolve_online_clock(self, row, current_time_ms):
+        clock = self._load_clock(row)
+        game = self._load_game(row)
+        if clock is None or not needs_resolution(clock, current_time_ms):
+            return row, game, clock, []
+        events = resolve_expirations(game, clock, current_time_ms)
+        if not events:
+            return row, game, clock, []
+        last = events[-1]
+        player = game.players[last["playerIndex"]].name
+        last_move = {"player": player, "timeout": True,
+                     "forfeit": bool(last["forfeit"])}
+        if game.over:
+            finalize_penalties(game, clock, current_time_ms)
+        if not self._commit_clock_resolution(
+                row, game, clock, events, last_move, current_time_ms):
+            latest = self._row(row[0])
+            return latest, self._load_game(latest), self._load_clock(latest), []
+        latest = self._row(row[0])
+        return latest, self._load_game(latest), self._load_clock(latest), events
+
+    def ready(self, game_id, token):
+        with self.lock:
+            for _ in range(3):
+                row = self._row(game_id)
+                player_index = self._player_index(row, token)
+                clock = self._load_clock(row)
+                if clock is None:
+                    return {"ok": True, "state": self.state(game_id, token)}
+                current = now_ms()
+                if not mark_ready(clock, player_index, current):
+                    return {"ok": True, "state": self.state(game_id, token)}
+                base_revision = int(row[8])
+                request_id = f"ready:{player_index}:{base_revision}"
+                statements = [(
+                    "INSERT INTO online_requests "
+                    "(game_id, request_id, player_index, action, payload_hash, "
+                    "base_revision, response, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                    (game_id, request_id, player_index, "ready", "ready",
+                     base_revision, "{}", current / 1000.0),
+                ), (
+                    "UPDATE game_clocks SET state = ?, updated_at_ms = ? "
+                    "WHERE game_id = ?",
+                    (json.dumps(clock, ensure_ascii=False), current, game_id),
+                ), (
+                    "UPDATE games SET revision = ?, updated_at = ? "
+                    "WHERE id = ? AND revision = ?",
+                    (base_revision + 1, current / 1000.0, game_id, base_revision),
+                )]
+                try:
+                    self._execute_transaction(statements)
+                    return {"ok": True, "state": self.state(game_id, token)}
+                except (sqlite3.IntegrityError, TursoBatchError) as err:
+                    latest = self._row(game_id)
+                    if int(latest[8]) == base_revision and "STALE_REVISION" not in str(err):
+                        raise
+            raise MoveError("STALE_REVISION")
 
     def _player_bingos(self, game_id):
         out = {}
@@ -1083,16 +1353,22 @@ class OnlineStore:
         )
 
     def _completion_statements(self, row, game, last_move,
-                               event_player_index, event_bingo, completed_at):
+                               event_player_index, event_bingo, completed_at,
+                               clock=None):
         if not game.over:
             return []
         game_id = row[0]
         players = self._game_player_meta(game_id, game)
         standings = game.standings()
-        top_score = standings[0][1] if standings else 0
-        winners = [name for name, score in standings if score == top_score]
+        if game.winner_index is not None:
+            winners = [game.players[game.winner_index].name]
+        else:
+            top_score = standings[0][1] if standings else 0
+            winners = [name for name, score in standings if score == top_score]
         score_values = sorted((p["score"] for p in players), reverse=True)
-        score_margin = score_values[0] - score_values[1] if len(score_values) > 1 else 0
+        score_margin = (0 if game.winner_index is not None else
+                        score_values[0] - score_values[1]
+                        if len(score_values) > 1 else 0)
         winner_name = winners[0] if len(winners) == 1 else ""
         winner = next((p for p in players if p["name"] == winner_name), None)
         best_word = game.best_word or None
@@ -1100,8 +1376,12 @@ class OnlineStore:
         if event_bingo:
             bingos[event_player_index] = bingos.get(event_player_index, 0) + 1
         statements = [(
-            "INSERT INTO completed_games VALUES "
-            "(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            "INSERT INTO completed_games "
+            "(game_id, preset, lexicon_mode, players, standings, winner_player_id, "
+            "winner_name, best_word, move_count, bingo_count, highest_score, "
+            "score_margin, snapshot, last_move, created_at, completed_at, "
+            "time_control, clock_summary, end_reason) VALUES "
+            "(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
             (game_id, row[3], normalize_lexicon_mode(game.mode),
              json.dumps(players, ensure_ascii=False),
              json.dumps(standings, ensure_ascii=False),
@@ -1109,7 +1389,10 @@ class OnlineStore:
              json.dumps(best_word, ensure_ascii=False), len(game.history),
              sum(bingos.values()), score_values[0] if score_values else 0,
              score_margin, json.dumps(game.snapshot(), ensure_ascii=False),
-             json.dumps(last_move, ensure_ascii=False), row[7], completed_at),
+             json.dumps(last_move, ensure_ascii=False), row[7], completed_at,
+             clock["control"] if clock else TIME_CONTROL_NONE,
+             json.dumps(clock_summary(clock), ensure_ascii=False),
+             game.end_reason),
         )]
         for player in players:
             if len(winners) != 1:
@@ -1128,7 +1411,7 @@ class OnlineStore:
 
     def _commit_action(self, row, game, player_index, player_name, action,
                        payload_hash, base_revision, request_id, last_move,
-                       response, words=None, score=0, bingo=False):
+                       response, words=None, score=0, bingo=False, clock=None):
         game_id = row[0]
         updated_at = time.time()
         next_revision = base_revision + 1
@@ -1148,8 +1431,15 @@ class OnlineStore:
         ), self._event_statement(
             game_id, player_index, player_name, action, words, score, bingo,
             created_at=updated_at)]
+        if clock is not None:
+            statements.append((
+                "UPDATE game_clocks SET state = ?, updated_at_ms = ? "
+                "WHERE game_id = ?",
+                (json.dumps(clock, ensure_ascii=False), int(updated_at * 1000),
+                 game_id),
+            ))
         statements.extend(self._completion_statements(
-            row, game, last_move, player_index, bingo, updated_at))
+            row, game, last_move, player_index, bingo, updated_at, clock=clock))
         statements.append((
             "DELETE FROM online_requests WHERE game_id = ? AND request_id NOT IN "
             "(SELECT request_id FROM online_requests WHERE game_id = ? "
@@ -1173,8 +1463,10 @@ class OnlineStore:
     def active_games(self):
         with self.lock:
             cursor = self.con.execute(
-                "SELECT id, token0, token1, preset, snapshot, created_at, updated_at "
-                "FROM games ORDER BY updated_at DESC")
+                "SELECT g.id, g.token0, g.token1, g.preset, g.snapshot, "
+                "g.created_at, g.updated_at, c.state "
+                "FROM games g LEFT JOIN game_clocks c ON c.game_id = g.id "
+                "ORDER BY g.updated_at DESC")
             out = []
             while True:
                 row = cursor.fetchone()
@@ -1186,6 +1478,7 @@ class OnlineStore:
                 preset = row[3] if row[3] in PRESETS else "klasik"
                 lexicon_mode = normalize_lexicon_mode(
                     snapshot.get("mode", DEFAULT_LEXICON_MODE))
+                clock = restore_clock(json.loads(row[7])) if row[7] else None
                 players = []
                 for index, player in enumerate(snapshot.get("players", [])[:2]):
                     players.append({
@@ -1202,6 +1495,9 @@ class OnlineStore:
                     "players": players,
                     "currentIndex": int(snapshot.get("turnIndex") or 0),
                     "over": False,
+                    "timeControl": clock["control"] if clock else TIME_CONTROL_NONE,
+                    "timeControlLabel": TIME_CONTROL_LABELS[
+                        clock["control"] if clock else TIME_CONTROL_NONE],
                     "createdAt": row[5],
                     "updatedAt": row[6],
                 })
@@ -1233,9 +1529,14 @@ class OnlineStore:
                                             effective_player_id == player_id)
                     self.con.commit()
                 game = self._load_game(row)
+                clock = self._load_clock(row)
                 if game.over:
                     continue
                 last_move = json.loads(row[5]) if row[5] else None
+                current_time_ms = now_ms()
+                scores = effective_scores(game, clock, current_time_ms)
+                clock_running = (clock is None or
+                                 public_clock(clock, current_time_ms)["phase"] == "running")
                 active.append({
                     "gameId": game_id,
                     "playerIndex": player_index,
@@ -1243,11 +1544,14 @@ class OnlineStore:
                     "presetLabel": PRESETS.get(row[3], PRESETS["klasik"])["label"],
                     "lexiconMode": normalize_lexicon_mode(game.mode),
                     "lexicon": LEXICONS[normalize_lexicon_mode(game.mode)]["label"],
-                    "players": [{"name": p.name, "score": p.score}
-                                for p in game.players],
+                    "players": [{"name": p.name, "score": scores[index]}
+                                for index, p in enumerate(game.players)],
                     "currentIndex": game.turn_index,
-                    "canAct": game.turn_index == player_index,
+                    "canAct": game.turn_index == player_index and clock_running,
                     "lastMove": last_move,
+                    "timeControl": clock["control"] if clock else TIME_CONTROL_NONE,
+                    "timeControlLabel": TIME_CONTROL_LABELS[
+                        clock["control"] if clock else TIME_CONTROL_NONE],
                     "createdAt": row[7],
                     "updatedAt": row[6],
                 })
@@ -1270,7 +1574,7 @@ class OnlineStore:
                 "SELECT cg.game_id, cg.preset, cg.lexicon_mode, cg.players, "
                 "cg.standings, cg.winner_name, cg.best_word, cg.move_count, "
                 "cg.bingo_count, cg.highest_score, cg.score_margin, cg.completed_at, "
-                "cp.result, cp.score "
+                "cp.result, cp.score, cg.time_control, cg.clock_summary, cg.end_reason "
                 "FROM completed_games cg JOIN completed_players cp ON cg.game_id = cp.game_id "
                 "WHERE cp.player_id = ? ORDER BY cg.completed_at DESC LIMIT 50",
                 (player_id,))
@@ -1294,6 +1598,11 @@ class OnlineStore:
                     "completedAt": row[11],
                     "result": row[12],
                     "myScore": int(row[13]),
+                    "timeControl": row[14] or TIME_CONTROL_NONE,
+                    "timeControlLabel": TIME_CONTROL_LABELS.get(
+                        row[14] or TIME_CONTROL_NONE, TIME_CONTROL_LABELS[TIME_CONTROL_NONE]),
+                    "clockSummary": json.loads(row[15]) if row[15] else None,
+                    "endReason": row[16],
                 })
         return {"ok": True, "games": games}
 
@@ -1363,29 +1672,69 @@ class OnlineStore:
                 # Један лаган упит: када је rev исти, Turso не враћа велики
                 # snapshot/last_move; када се променио, исти ред већ садржи стање.
                 row = self.con.execute(
-                    "SELECT id, token0, token1, preset, "
+                    "SELECT g.id, g.token0, g.token1, g.preset, "
                     "CASE WHEN revision = ? THEN NULL ELSE snapshot END, "
                     "CASE WHEN revision = ? THEN NULL ELSE last_move END, "
-                    "updated_at, created_at, revision FROM games WHERE id = ?",
+                    "g.updated_at, g.created_at, g.revision, c.state "
+                    "FROM games g LEFT JOIN game_clocks c ON c.game_id = g.id "
+                    "WHERE g.id = ?",
                     (since_value, since_value, game_id)).fetchone()
                 if not row:
                     raise MoveError("GAME_NOT_FOUND")
             player_index = self._player_index(row, token)
             if since_value is not None and row[4] is None:
+                clock = self._load_clock(row)
+                current = now_ms()
+                clock_view = public_clock(clock, current)
+                if (clock is not None and clock["phase"] == "countdown" and
+                        clock_view["phase"] == "running"):
+                    clock["phase"] = "running"
+                    clock["turnStartedAtMs"] = int(clock["startsAtMs"])
+                    self.con.execute(
+                        "UPDATE game_clocks SET state = ?, updated_at_ms = ? "
+                        "WHERE game_id = ?",
+                        (json.dumps(clock, ensure_ascii=False), current, game_id))
+                    self.con.commit()
+                    row = self._row(game_id)
+                    game = self._load_game(row)
+                    last_move = json.loads(row[5]) if row[5] else None
+                    return public_state(
+                        game, row[3], last_move, rack_index=player_index,
+                        can_act=(game.turn_index == player_index), mode="online",
+                        player_index=player_index, revision=row[8], clock=clock,
+                        current_time_ms=current)
+                if clock is not None and needs_resolution(clock, current):
+                    row = self._row(game_id)
+                    row, game, clock, _ = self._resolve_online_clock(row, current)
+                    last_move = json.loads(row[5]) if row[5] else None
+                    return public_state(
+                        game, row[3], last_move, rack_index=player_index,
+                        can_act=(game.turn_index == player_index), mode="online",
+                        player_index=player_index, revision=row[8], clock=clock,
+                        current_time_ms=current)
                 return {"active": True, "unchanged": True,
-                        "revision": row[8]}
-            game = self._load_game(row)
+                        "revision": row[8],
+                        "clock": clock_view,
+                        "timeControl": clock["control"] if clock else TIME_CONTROL_NONE}
+            current = now_ms()
+            row, game, clock, _ = self._resolve_online_clock(row, current)
             last_move = json.loads(row[5]) if row[5] else None
             return public_state(game, row[3], last_move, rack_index=player_index,
                                 can_act=(game.turn_index == player_index),
                                 mode="online", player_index=player_index,
-                                revision=row[8])
+                                revision=row[8], clock=clock,
+                                current_time_ms=current)
 
     def preview(self, game_id, token, placements):
         with self.lock:
             row = self._row(game_id)
             player_index = self._player_index(row, token)
-            game = self._load_game(row)
+            current = now_ms()
+            row, game, clock, events = self._resolve_online_clock(row, current)
+            if events:
+                raise MoveError("TURN_TIMED_OUT")
+            if clock is not None and public_clock(clock, current)["phase"] != "running":
+                raise MoveError("GAME_NOT_STARTED")
             if game.turn_index != player_index:
                 raise MoveError("NOT_YOUR_TURN")
             result = validate_and_score(game.board, placements, game.word_status,
@@ -1409,28 +1758,41 @@ class OnlineStore:
                 return duplicate
             if int(row[8]) != base_revision:
                 raise MoveError("STALE_REVISION")
-            game = self._load_game(row)
+            current = now_ms()
+            row, game, clock, events = self._resolve_online_clock(row, current)
+            if events:
+                raise MoveError("TURN_TIMED_OUT")
+            if int(row[8]) != base_revision:
+                raise MoveError("STALE_REVISION")
+            if clock is not None and public_clock(clock, current)["phase"] != "running":
+                raise MoveError("GAME_NOT_STARTED")
             if game.turn_index != player_index:
                 raise MoveError("NOT_YOUR_TURN")
             player_name = game.current.name
+            actor_index = game.turn_index
             result = game.play_move(placements)
             last_move = {"player": game.history[-1][0],
                          "words": [{"word": w, "score": s} for w, s in result.words],
                          "cells": [[p.row, p.col] for p in placements],
                          "score": result.score, "bingo": result.bingo}
             words = [{"word": w, "score": s} for w, s in result.words]
+            complete_turn(clock, actor_index, game.turn_index, now_ms(),
+                          game_over=game.over)
+            if game.over:
+                finalize_penalties(game, clock, now_ms())
             response = {
                 "ok": True, "score": result.score, "words": words,
                 "bingo": result.bingo,
                 "state": public_state(
                     game, row[3], last_move, rack_index=player_index,
                     can_act=(game.turn_index == player_index), mode="online",
-                    player_index=player_index, revision=base_revision + 1),
+                    player_index=player_index, revision=base_revision + 1,
+                    clock=clock),
             }
             return self._commit_action(
                 row, game, player_index, player_name, "play", payload_hash,
                 base_revision, request_id, last_move, response, words,
-                result.score, result.bingo)
+                result.score, result.bingo, clock=clock)
 
     def exchange(self, game_id, token, tiles, expected_revision, request_id):
         with self.lock:
@@ -1445,19 +1807,32 @@ class OnlineStore:
                 return duplicate
             if int(row[8]) != base_revision:
                 raise MoveError("STALE_REVISION")
-            game = self._load_game(row)
+            current = now_ms()
+            row, game, clock, events = self._resolve_online_clock(row, current)
+            if events:
+                raise MoveError("TURN_TIMED_OUT")
+            if int(row[8]) != base_revision:
+                raise MoveError("STALE_REVISION")
+            if clock is not None and public_clock(clock, current)["phase"] != "running":
+                raise MoveError("GAME_NOT_STARTED")
             if game.turn_index != player_index:
                 raise MoveError("NOT_YOUR_TURN")
             player_name = game.current.name
+            actor_index = game.turn_index
             game.exchange(tiles)
             last_move = {"player": game.history[-1][0], "exchange": len(tiles)}
+            complete_turn(clock, actor_index, game.turn_index, now_ms(),
+                          game_over=game.over)
+            if game.over:
+                finalize_penalties(game, clock, now_ms())
             response = {"ok": True, "state": public_state(
                 game, row[3], last_move, rack_index=player_index,
                 can_act=(game.turn_index == player_index), mode="online",
-                player_index=player_index, revision=base_revision + 1)}
+                player_index=player_index, revision=base_revision + 1,
+                clock=clock)}
             return self._commit_action(
                 row, game, player_index, player_name, "exchange", payload_hash,
-                base_revision, request_id, last_move, response)
+                base_revision, request_id, last_move, response, clock=clock)
 
     def pass_turn(self, game_id, token, expected_revision, request_id):
         with self.lock:
@@ -1472,24 +1847,38 @@ class OnlineStore:
                 return duplicate
             if int(row[8]) != base_revision:
                 raise MoveError("STALE_REVISION")
-            game = self._load_game(row)
+            current = now_ms()
+            row, game, clock, events = self._resolve_online_clock(row, current)
+            if events:
+                raise MoveError("TURN_TIMED_OUT")
+            if int(row[8]) != base_revision:
+                raise MoveError("STALE_REVISION")
+            if clock is not None and public_clock(clock, current)["phase"] != "running":
+                raise MoveError("GAME_NOT_STARTED")
             if game.turn_index != player_index:
                 raise MoveError("NOT_YOUR_TURN")
             player_name = game.current.name
+            actor_index = game.turn_index
             game.pass_turn()
             last_move = {"player": game.history[-1][0], "pass": True}
+            complete_turn(clock, actor_index, game.turn_index, now_ms(),
+                          game_over=game.over)
+            if game.over:
+                finalize_penalties(game, clock, now_ms())
             response = {"ok": True, "state": public_state(
                 game, row[3], last_move, rack_index=player_index,
                 can_act=(game.turn_index == player_index), mode="online",
-                player_index=player_index, revision=base_revision + 1)}
+                player_index=player_index, revision=base_revision + 1,
+                clock=clock)}
             return self._commit_action(
                 row, game, player_index, player_name, "pass", payload_hash,
-                base_revision, request_id, last_move, response)
+                base_revision, request_id, last_move, response, clock=clock)
 
     def delete_game(self, game_id, token):
         with self.lock:
             row = self._row(game_id)
             self._player_index(row, token)  # само провера да токен важи
+            self.con.execute("DELETE FROM game_clocks WHERE game_id = ?", (game_id,))
             self.con.execute("DELETE FROM games WHERE id = ?", (game_id,))
             self.con.commit()
             return {"ok": True}
@@ -1662,7 +2051,8 @@ class Handler(BaseHTTPRequestHandler):
             per_minute, burst = 600, 120
         elif path in ("/api/move", "/api/exchange", "/api/pass",
                       "/api/online/move", "/api/online/exchange",
-                      "/api/online/pass", "/api/online/delete"):
+                      "/api/online/pass", "/api/online/delete",
+                      "/api/clock/ready", "/api/online/ready"):
             per_minute, burst = 120, 30
         elif path in ("/api/new-game", "/api/online/new-game"):
             per_minute, burst = 30, 10
@@ -1784,6 +2174,21 @@ class Handler(BaseHTTPRequestHandler):
                 "aiDifficulties": AI_DIFFICULTY_OPTIONS,
                 "defaultAiDifficulty": DEFAULT_DIFFICULTY,
                 "onlineCreateProtected": bool(online_create_key()),
+                "timedGamesEnabled": timed_games_enabled(),
+                "timeControls": {
+                    "none": {"label": TIME_CONTROL_LABELS[TIME_CONTROL_NONE]},
+                    "quick60": {
+                        "label": TIME_CONTROL_LABELS["quick60"],
+                        "turnSeconds": QUICK_TURN_MS // 1000,
+                        "timeoutForfeitCount": QUICK_FORFEIT_COUNT,
+                    },
+                    "competitive": {
+                        "label": TIME_CONTROL_LABELS[TIME_CONTROL_COMPETITIVE],
+                        "minutesByPreset": COMPETITIVE_MINUTES,
+                        "overtimePenaltyPerStartedMinute": OVERTIME_PENALTY,
+                        "forfeitOvertimeSeconds": OVERTIME_FORFEIT_MS // 1000,
+                    },
+                },
                 "blank": BLANK,
             })
         if path == "/api/leaderboard":
@@ -1835,8 +2240,14 @@ class Handler(BaseHTTPRequestHandler):
                                      lexicon_mode=data.get(
                                          "lexiconMode", DEFAULT_LEXICON_MODE),
                                      ai_difficulty=data.get(
-                                         "aiDifficulty", DEFAULT_DIFFICULTY))
+                                         "aiDifficulty", DEFAULT_DIFFICULTY),
+                                     time_control=data.get(
+                                         "timeControl", TIME_CONTROL_NONE))
                     return self._json({"ok": True, "state": hotseat.state()})
+            if self.path == "/api/clock/ready":
+                hotseat = self._hotseat()
+                with hotseat.lock:
+                    return self._json(hotseat.ready())
             if self.path == "/api/online/new-game":
                 require_online_create_key(data, self.headers)
                 created = ONLINE.create_game(data.get("preset", "klasik"),
@@ -1845,7 +2256,9 @@ class Handler(BaseHTTPRequestHandler):
                                              lexicon_mode=data.get("lexiconMode",
                                                                    DEFAULT_LEXICON_MODE),
                                              player_ids=data.get("playerIds"),
-                                             display_names=data.get("displayNames"))
+                                             display_names=data.get("displayNames"),
+                                             time_control=data.get(
+                                                 "timeControl", TIME_CONTROL_NONE))
                 links = self._online_links(created["gameId"], created["tokens"])
                 return self._json({"ok": True, "gameId": created["gameId"],
                                    "links": links,
@@ -1901,6 +2314,8 @@ class Handler(BaseHTTPRequestHandler):
                         data.get("requestId")))
                 if action == "delete":
                     return self._json(ONLINE.delete_game(game_id, token))
+                if action == "ready":
+                    return self._json(ONLINE.ready(game_id, token))
                 return self._json({"ok": False, "message": "непозната рута"}, 404)
             if self.path in {"/api/preview", "/api/move", "/api/exchange",
                              "/api/pass"}:

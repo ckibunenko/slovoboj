@@ -47,6 +47,9 @@ let SETUP_STEP = 1;
 let stateRefreshSeq = 0;
 let renderedSideSignature = "";
 let renderedScorelessStreak = null;
+let clockTimer = null;
+let clockServerOffsetMs = 0;
+let clockStartRefreshPending = false;
 const renderedBoardKeys = Array(15 * 15).fill(null);
 const modalStack = [];
 const modalManagedInert = new Map();
@@ -1003,14 +1006,33 @@ function configureSetupMode(mode) {
     $(`setup-benefit-${index + 1}`).textContent = benefit;
   });
   $("online-links").hidden = true;
+  $("time-control-choice").hidden = !CONFIG?.timedGamesEnabled;
+  if (!CONFIG?.timedGamesEnabled) {
+    const noClock = document.querySelector('input[name="time-control"][value="none"]');
+    if (noClock) noClock.checked = true;
+  }
+  syncCompetitiveTimeCopy();
 }
 
 function setupSelectionSummary() {
   const preset = document.querySelector('input[name="preset"]:checked')?.closest("label")?.querySelector("b")?.textContent || "Класик";
+  const tempo = document.querySelector('input[name="time-control"]:checked')?.closest("label")?.querySelector("b")?.textContent || "Без сата";
   const opponent = SETUP_MODE === "ai"
     ? document.querySelector('input[name="ai-difficulty"]:checked')?.closest("label")?.querySelector("b")?.textContent || "AI противник"
     : (SETUP_MODE === "online" ? "Онлајн са пријатељем" : "Двоје на истом уређају");
-  return `${opponent} · ${preset}`;
+  return `${opponent} · ${preset} · ${tempo}`;
+}
+
+function selectedTimeControl() {
+  if (!CONFIG?.timedGamesEnabled) return "none";
+  return document.querySelector('input[name="time-control"]:checked')?.value || "none";
+}
+
+function syncCompetitiveTimeCopy() {
+  const preset = document.querySelector('input[name="preset"]:checked')?.value || "klasik";
+  const minutes = CONFIG?.timeControls?.competitive?.minutesByPreset?.[preset] ||
+    ({klasik: 20, brza: 15, blic: 10}[preset] || 20);
+  $("competitive-time-copy").textContent = `${minutes} минута по играчу`;
 }
 
 function syncSetupStep(step = SETUP_STEP) {
@@ -1742,6 +1764,7 @@ function renderSide() {
     aiDifficultyLabel: STATE.aiDifficultyLabel, presetLabel: STATE.presetLabel,
     bagCount: STATE.bagCount, scorelessStreak: STATE.scorelessStreak,
     bestWord: STATE.bestWord, lastMove: STATE.lastMove, history: STATE.history,
+    timeControl: STATE.timeControl,
   });
   if (signature === renderedSideSignature) return;
   renderedSideSignature = signature;
@@ -1750,9 +1773,10 @@ function renderSide() {
   STATE.players.forEach((p, i) => {
     const div = document.createElement("div");
     div.className = "player" + (i === STATE.currentIndex && !STATE.over ? " current" : "");
-    div.innerHTML = `<div><div>${escapeHtml(p.name)}</div>
+    const clock = STATE.clock ? `<div class="player-clock" data-player-clock="${i}" aria-label="Сат за ${escapeHtml(p.name)}">--:--</div>` : "";
+    div.innerHTML = `<div class="player-main"><div>${escapeHtml(p.name)}</div>
       ${i === STATE.currentIndex && !STATE.over ? '<div class="turnmark">НА ПОТЕЗУ</div>' : ""}</div>
-      <div class="score">${p.score}</div>`;
+      <div class="player-score-block">${clock}<div class="score" data-player-score="${i}">${p.score}</div></div>`;
     wrap.appendChild(div);
   });
   const aiLabel = STATE.aiBotName
@@ -1763,7 +1787,7 @@ function renderSide() {
     : "На истом уређају";
   $("game-info").innerHTML =
     `<h3>Партија</h3><div class="game-preset">${escapeHtml(STATE.presetLabel)}</div>` +
-    `<div class="game-mode">${modeLabel}</div>`;
+    `<div class="game-mode">${modeLabel} · ${escapeHtml(STATE.timeControlLabel || "Без сата")}</div>`;
   $("bag-info").innerHTML =
     `<h3>Кеса</h3><div class="bag-count"><span class="bag-icon" aria-hidden="true"><span></span></span>` +
     `<div class="bag-copy"><span class="bag-number">${STATE.bagCount}</span>` +
@@ -1782,6 +1806,10 @@ function renderSide() {
     lm.innerHTML = `<h3>Последњи потез</h3>${escapeHtml(STATE.lastMove.player)}: ` +
       STATE.lastMove.words.map((w) => `${w.word} (${w.score})`).join(", ") +
       ` — <b>${STATE.lastMove.score}</b>${STATE.lastMove.bingo ? " · БИНГО +50!" : ""}`;
+  } else if (STATE.lastMove?.timeout) {
+    lm.hidden = false;
+    lm.innerHTML = `<h3>Последњи потез</h3>${escapeHtml(STATE.lastMove.player)}: ` +
+      (STATE.lastMove.forfeit ? "пораз на време" : "време је истекло — потез је прескочен");
   } else lm.hidden = true;
   const hist = $("history");
   hist.innerHTML = "";
@@ -1797,11 +1825,110 @@ function renderSide() {
         `<span class="pts">+${h.score}</span>`;
     } else {
       const what = h.action === "exchange" ? `замена (${h.detail})`
-        : h.action === "pass" ? "прескочен потез" : h.detail;
+        : h.action === "pass" ? "прескочен потез"
+        : h.action === "timeout" ? "време је истекло" : h.detail;
       li.innerHTML = `<span class="move-text">${escapeHtml(h.player)}: ${escapeHtml(what)}</span><span></span>`;
     }
     hist.appendChild(li);
   });
+  renderClockTick();
+}
+
+function formatClockMs(ms, overtime = false) {
+  const totalSeconds = Math.max(0, Math.ceil(Number(ms || 0) / 1000));
+  const minutes = Math.floor(totalSeconds / 60);
+  const seconds = totalSeconds % 60;
+  return `${overtime ? "+" : ""}${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+}
+
+function estimatedServerNow() {
+  return Date.now() + clockServerOffsetMs;
+}
+
+function clockPlayerView(index) {
+  const clock = STATE?.clock;
+  if (!clock) return null;
+  const base = Object.assign({}, clock.players?.[index] || {});
+  const now = estimatedServerNow();
+  if (clock.phase === "running" && index === clock.activePlayerIndex) {
+    if (clock.control === "quick60" && clock.deadlineAtMs) {
+      base.remainingMs = Math.max(0, clock.deadlineAtMs - now);
+    } else if (clock.control === "competitive" && clock.deadlineAtMs) {
+      if (now <= clock.deadlineAtMs) {
+        base.remainingMs = clock.deadlineAtMs - now;
+        base.overtimeMs = 0;
+        base.penaltyPoints = 0;
+      } else {
+        base.remainingMs = 0;
+        base.overtimeMs = now - clock.deadlineAtMs;
+        base.penaltyPoints = 10 * Math.ceil(base.overtimeMs / 60000);
+      }
+    }
+  }
+  return base;
+}
+
+function renderClockTick() {
+  if (!STATE?.clock) return;
+  const clock = STATE.clock;
+  document.querySelectorAll("[data-player-clock]").forEach((el) => {
+    const index = Number(el.dataset.playerClock);
+    const player = clockPlayerView(index);
+    if (!player) return;
+    const active = clock.phase === "running" && index === clock.activePlayerIndex;
+    const overtime = Number(player.overtimeMs) > 0;
+    const value = overtime
+      ? formatClockMs(player.overtimeMs, true)
+      : formatClockMs(player.remainingMs);
+    const seconds = Number(player.remainingMs || 0) / 1000;
+    const warning = clock.control === "quick60" ? seconds <= 15 : seconds <= 180;
+    const danger = overtime || (clock.control === "quick60" ? seconds <= 5 : seconds <= 60);
+    const meta = clock.control === "quick60" && player.timeouts
+      ? `${player.timeouts}/${CONFIG?.timeControls?.quick60?.timeoutForfeitCount || 3} истека`
+      : overtime ? `−${player.penaltyPoints} поена` : "";
+    el.innerHTML = `${value}${meta ? `<small>${escapeHtml(meta)}</small>` : ""}`;
+    el.classList.toggle("is-active", active);
+    el.classList.toggle("is-warning", active && warning);
+    el.classList.toggle("is-danger", active && danger);
+    el.setAttribute("aria-label", `${STATE.players[index].name}: ${value}${meta ? `, ${meta}` : ""}`);
+    if (clock.control === "competitive") {
+      const score = document.querySelector(`[data-player-score="${index}"]`);
+      const syncedPenalty = Number(clock.players?.[index]?.penaltyPoints || 0);
+      if (score) score.textContent = String(
+        Number(STATE.players[index].score) + syncedPenalty - Number(player.penaltyPoints || 0));
+    }
+  });
+  const now = estimatedServerNow();
+  const active = clockPlayerView(Number(clock.activePlayerIndex));
+  const deadlineReached = clock.phase === "running" && active && (
+    (clock.control === "quick60" && Number(active.remainingMs || 0) <= 0) ||
+    (clock.control === "competitive" && clock.forfeitAtMs && now >= clock.forfeitAtMs)
+  );
+  if (deadlineReached && !clockStartRefreshPending) {
+    clockStartRefreshPending = true;
+    refreshState().finally(() => { clockStartRefreshPending = false; });
+  }
+  syncClockDialog();
+}
+
+function stopClockTicker() {
+  if (clockTimer) clearInterval(clockTimer);
+  clockTimer = null;
+}
+
+function syncClockState() {
+  if (!STATE?.clock) {
+    stopClockTicker();
+    return;
+  }
+  clockServerOffsetMs = Number(STATE.clock.serverNowMs || Date.now()) - Date.now();
+  if (STATE.clock.phase === "finished") {
+    renderClockTick();
+    stopClockTicker();
+    return;
+  }
+  if (!clockTimer) clockTimer = setInterval(renderClockTick, 250);
+  renderClockTick();
 }
 function escapeHtml(s) {
   return String(s).replace(/[&<>"]/g, (ch) =>
@@ -1981,6 +2108,15 @@ function setPreviewMessage(box, tone, title, message, icon) {
   box.append(iconEl, copy);
 }
 
+async function handleClockActionError(result) {
+  if (!result || !["TURN_TIMED_OUT", "GAME_NOT_STARTED", "STALE_REVISION"].includes(result.code)) {
+    return false;
+  }
+  toast(result.message || "Сат је променио стање партије.");
+  await refreshState();
+  return true;
+}
+
 function refreshPreview() {
   const box = $("preview");
   clearTimeout(previewTimer);
@@ -2006,6 +2142,7 @@ function refreshPreview() {
         previewValid = true;
         setPreviewMessage(box, "ok", "Важи", moveSummary(res.words, res.score, res.bingo), "✓");
       } else {
+        if (await handleClockActionError(res)) return;
         previewValid = false;
         setPreviewMessage(box, "err", "Исправи", res.message, "!");
       }
@@ -2035,6 +2172,7 @@ async function submitMove() {
     const res = await api("/api/move", {placements});
     if (!res.ok) {
       if (await handleNoActiveGame(res)) return;
+      if (await handleClockActionError(res)) return;
       toast(`Потез није одигран: ${res.message}`);
       return;
     }   // casual: без казне, исправи потез
@@ -2077,6 +2215,7 @@ async function doExchange() {
     const res = await api("/api/exchange", {tiles});
     if (!res.ok) {
       if (await handleNoActiveGame(res)) return;
+      if (await handleClockActionError(res)) return;
       toast(res.message);
       return;
     }
@@ -2111,6 +2250,7 @@ async function doPass() {
     const res = await api("/api/pass", {});
     if (!res.ok) {
       if (await handleNoActiveGame(res)) return;
+      if (await handleClockActionError(res)) return;
       toast(res.message);
       return;
     }
@@ -2178,7 +2318,14 @@ async function refreshState(providedState) {
     throw new Error("state refresh failed");
   }
   if (refreshSeq !== stateRefreshSeq) return;
-  if (nextState?.unchanged) return;
+  if (nextState?.unchanged) {
+    if (STATE?.active && nextState.clock) {
+      STATE.clock = nextState.clock;
+      STATE.timeControl = nextState.timeControl || STATE.timeControl;
+      syncClockState();
+    }
+    return;
+  }
   if (nextState?.ok === false && nextState.active === undefined) {
     if (STATE?.active) {
       toast(nextState.message || "Не могу да освежим партију.");
@@ -2188,8 +2335,10 @@ async function refreshState(providedState) {
     return;
   }
   STATE = nextState;
+  syncClockState();
   if (STATE.active === false) {
     stopTurnAlertLoop();
+    stopClockTicker();
     showStartScreen();
     return;
   }
@@ -2229,6 +2378,7 @@ async function refreshState(providedState) {
   }
   knownPlayerIndex = STATE.currentIndex;
   renderAll();
+  syncClockDialog();
 }
 
 function scheduleOnlinePoll(delay) {
@@ -2269,8 +2419,9 @@ function wakeOnlinePolling() {
 function showHandover() {
   const next = STATE.players[STATE.currentIndex].name;
   $("handover-title").textContent = `Предај уређај: ${next}`;
-  $("handover-sub").textContent =
-    "Плочице су сакривене док следећи играч не потврди да је спреман.";
+  $("handover-sub").textContent = STATE.clock
+    ? "Сат је паузиран, а плочице су сакривене док следећи играч не потврди спремност."
+    : "Плочице су сакривене док следећи играч не потврди да је спреман.";
   $("main").style.visibility = "hidden";
   openModal($("dlg-handover"), {
     initialFocus: "btn-ready",
@@ -2278,14 +2429,88 @@ function showHandover() {
   });
 }
 
+function syncClockDialog() {
+  const dialog = $("dlg-clock-ready");
+  const clock = STATE?.clock;
+  if (clock?.phase === "handover") {
+    if (!dialog.hidden) closeModal(dialog, {restoreFocus: false});
+    if (!IS_ONLINE && STATE.mode !== "ai" && $("dlg-handover").hidden) showHandover();
+    return;
+  }
+  if (!clock || clock.phase === "running" || clock.phase === "finished") {
+    if (!dialog.hidden) closeModal(dialog, {restoreFocus: false});
+    if (clock?.phase === "running" || !clock) $("main").style.visibility = "visible";
+    return;
+  }
+  const now = estimatedServerNow();
+  if (clock.phase === "countdown" && now >= Number(clock.startsAtMs || 0)) {
+    if (!clockStartRefreshPending) {
+      clockStartRefreshPending = true;
+      refreshState().finally(() => { clockStartRefreshPending = false; });
+    }
+    return;
+  }
+  $("main").style.visibility = "hidden";
+  const players = $("clock-ready-players");
+  players.innerHTML = STATE.players.map((player, index) => {
+    const ready = Boolean(clock.ready?.[index]);
+    return `<div class="clock-ready-player ${ready ? "is-ready" : ""}">` +
+      `<strong>${escapeHtml(player.name)}</strong><span>${ready ? "Спреман/на ✓" : "Чека потврду"}</span></div>`;
+  }).join("");
+  const countdown = $("clock-countdown");
+  const button = $("btn-clock-ready");
+  if (clock.phase === "countdown") {
+    const seconds = Math.max(1, Math.ceil((Number(clock.startsAtMs) - now) / 1000));
+    $("clock-ready-title").textContent = "Партија почиње";
+    $("clock-ready-copy").textContent = "Припреми се — сат креће заједно за оба играча.";
+    countdown.hidden = false;
+    countdown.textContent = String(seconds);
+    button.hidden = true;
+  } else {
+    $("clock-ready-title").textContent = IS_ONLINE ? "Потврди да си спреман/на" : "Спремни за партију?";
+    $("clock-ready-copy").textContent = IS_ONLINE
+      ? "Када оба играча потврде, почиње заједничко одбројавање."
+      : "Време почиње после кратког одбројавања.";
+    countdown.hidden = true;
+    button.hidden = false;
+    const yourIndex = IS_ONLINE ? Number(STATE.yourIndex) : 0;
+    const alreadyReady = Boolean(clock.ready?.[yourIndex]);
+    button.disabled = alreadyReady;
+    button.textContent = alreadyReady ? "Чека се други играч…" : "Спреман сам";
+  }
+  if (dialog.hidden) {
+    openModal(dialog, {initialFocus: clock.phase === "waiting" ? "btn-clock-ready" : null,
+                       closeOnEscape: false});
+  }
+}
+
+async function readyClock() {
+  const path = IS_ONLINE ? "/api/online/ready" : "/api/clock/ready";
+  const body = IS_ONLINE ? {game: ONLINE_GAME, token: ONLINE_TOKEN} : {};
+  const result = await requestJson(path, {
+    method: "POST", headers: {"Content-Type": "application/json", Accept: "application/json"},
+    body: JSON.stringify(body),
+  });
+  if (!result.ok) {
+    toast(result.message || "Није успела потврда спремности.");
+    return false;
+  }
+  await refreshState(result.state);
+  return true;
+}
+
 function showEnd() {
   const s = STATE.standings;
-  const tie = s[0][1] === s[1][1];
+  const tie = STATE.winnerIndex == null && s[0][1] === s[1][1];
   $("end-title").textContent = tie ? "Нерешено" : "Крај партије";
-  const reason = STATE.finisher
-    ? `${escapeHtml(STATE.finisher)} је изашао/ла и покупио/ла туђе преостале поене.`
-    : "Партија је завршена после 6 потеза без поена. " +
-      "Сваком играчу је одузета вредност неодиграних плочица на сталку.";
+  const reason = STATE.endReason === "quick_timeout_forfeit"
+    ? "Партија је завршена после трећег истека времена."
+    : STATE.endReason === "competitive_overtime_forfeit"
+      ? "Партија је завршена после 10 минута прекорачења времена."
+      : STATE.finisher
+        ? `${escapeHtml(STATE.finisher)} је изашао/ла и покупио/ла туђе преостале поене.`
+        : "Партија је завршена после 6 потеза без поена. " +
+          "Сваком играчу је одузета вредност неодиграних плочица на сталку.";
   $("end-details").innerHTML =
     `<div class="end-winner"><span>${tie ? "Нерешено" : "Победник"}</span>` +
     `<strong>${escapeHtml(tie ? "без победника" : s[0][0])}</strong></div>` +
@@ -2306,7 +2531,9 @@ async function newGame() {
   try {
     const preset = document.querySelector('input[name="preset"]:checked').value;
     const names = [setPlayerName($("profile-name").value || $("name1").value), $("name2").value];
-    const res = await api("/api/new-game", {preset, playerNames: names});
+    const res = await api("/api/new-game", {
+      preset, playerNames: names, timeControl: selectedTimeControl(),
+    });
     if (!res.ok) { toast(res.message); return; }
     APP_VIEW = "game";
     closeNewDialog(true);
@@ -2329,6 +2556,7 @@ async function newAiGame() {
     const names = [setPlayerName($("profile-name").value || $("name1").value), botName];
     const res = await api("/api/new-game", {
       preset, playerNames: names, vsAi: true, aiDifficulty,
+      timeControl: selectedTimeControl(),
     });
     if (!res.ok) { toast(res.message); return; }
     APP_VIEW = "game";
@@ -2352,6 +2580,7 @@ async function newOnlineGame() {
     const createKey = $("online-key") ? $("online-key").value : "";
     const res = await api("/api/online/new-game", {
       preset, playerNames: names, createKey,
+      timeControl: selectedTimeControl(),
       playerIds: [getPlayerId(), ""],
       displayNames: [myName, names[1]],
     });
@@ -2432,7 +2661,7 @@ function renderAdminGames(games) {
     return `<section class="admin-game">` +
       `<div class="admin-game-head">` +
       `<strong>${escapeHtml(game.players.map((player) => player.name).join(" против "))}</strong>` +
-      `<span>${escapeHtml(game.presetLabel || game.preset)}</span>` +
+      `<span>${escapeHtml(game.presetLabel || game.preset)} · ${escapeHtml(game.timeControlLabel || "Без сата")}</span>` +
       `</div>` +
       `<p>${score}</p>` +
       `<p>На потезу: <b>${escapeHtml(current ? current.name : "непознато")}</b>` +
@@ -2497,7 +2726,7 @@ function renderActiveGames(games) {
           : "Још нема потеза";
     return `<article class="profile-game ${statusClass}">` +
       `<div><span class="profile-pill">${status}</span><h3>${escapeHtml(me.name || "Ти")} против ${escapeHtml(opponent.name || "Противник")}</h3>` +
-      `<p>${score}</p><small>${escapeHtml(last)}${game.updatedAt ? " · " + escapeHtml(formatProfileTime(game.updatedAt)) : ""}</small></div>` +
+      `<p>${score}</p><small>${escapeHtml(game.timeControlLabel || "Без сата")} · ${escapeHtml(last)}${game.updatedAt ? " · " + escapeHtml(formatProfileTime(game.updatedAt)) : ""}</small></div>` +
       `<a class="profile-continue" href="${escapeHtml(currentOnlineUrl(game.gameId, local.token || ""))}">Настави</a>` +
       `</article>`;
   }).join("");
@@ -2508,7 +2737,8 @@ function renderHistoryGames(games) {
     return profileEmpty("Историја је празна", "Завршене онлајн партије ће овде добити свој кратак преглед.");
   }
   return games.map((game) => {
-    const resultLabel = game.result === "win" ? "Победа" : game.result === "loss" ? "Пораз" : "Нерешено";
+    const timeVictory = ["quick_timeout_forfeit", "competitive_overtime_forfeit"].includes(game.endReason);
+    const resultLabel = game.result === "win" ? (timeVictory ? "Победа на време" : "Победа") : game.result === "loss" ? "Пораз" : "Нерешено";
     const score = game.standings.map(([name, sc]) => `${escapeHtml(name)} ${sc}`).join(" · ");
     const best = game.bestWord
       ? `<span class="profile-badge">Најјача реч: ${escapeHtml(game.bestWord.word)} +${game.bestWord.score}</span>`
@@ -2516,7 +2746,7 @@ function renderHistoryGames(games) {
     const bingo = game.bingoCount ? `<span class="profile-badge">БИНГО ×${game.bingoCount}</span>` : "";
     return `<article class="profile-game history-${game.result}">` +
       `<div><span class="profile-pill">${resultLabel}</span><h3>${score}</h3>` +
-      `<p>${escapeHtml(game.presetLabel)} · ${game.moveCount} потеза · разлика ${game.scoreMargin}</p>` +
+      `<p>${escapeHtml(game.presetLabel)} · ${escapeHtml(game.timeControlLabel || "Без сата")} · ${game.moveCount} потеза${timeVictory ? "" : ` · разлика ${game.scoreMargin}`}</p>` +
       `<div class="profile-badges">${best}${bingo}</div>` +
       `<small>${escapeHtml(formatProfileTime(game.completedAt))}</small></div>` +
       `</article>`;
@@ -2679,16 +2909,19 @@ async function init() {
   document.addEventListener("visibilitychange", () => {
     syncTurnAlertLoop();
     wakeOnlinePolling();
+    if (!document.hidden && STATE?.clock) refreshState().catch(() => {});
   });
   window.addEventListener("focus", () => {
     syncTurnAlertLoop();
     wakeOnlinePolling();
+    if (STATE?.clock) refreshState().catch(() => {});
   });
   window.addEventListener("blur", syncTurnAlertLoop);
   window.addEventListener("online", wakeOnlinePolling);
   window.addEventListener("pagehide", () => {
     if (pollTimer) clearTimeout(pollTimer);
     pollTimer = null;
+    stopClockTicker();
   });
   $("btn-brand-home").addEventListener("click", () => navigateRoute("/"));
   $("btn-deleted-home").addEventListener("click", () => {
@@ -2748,6 +2981,7 @@ async function init() {
   $("btn-setup-next").addEventListener("click", () => syncSetupStep(SETUP_STEP + 1));
   document.querySelectorAll('#dlg-new input[type="radio"]').forEach((input) => {
     input.addEventListener("change", () => {
+      syncCompetitiveTimeCopy();
       if (SETUP_STEP === 3) $("setup-review-copy").textContent = setupSelectionSummary();
     });
   });
@@ -2784,12 +3018,15 @@ async function init() {
   $("btn-exchange-cancel").addEventListener("click", () => {
     exchangeMode = false; exchangePicks.clear(); renderAll();
   });
-  $("btn-ready").addEventListener("click", () => {
+  $("btn-clock-ready").addEventListener("click", readyClock);
+  $("btn-ready").addEventListener("click", async () => {
+    if (STATE?.clock?.phase === "handover" && !(await readyClock())) return;
     closeModal($("dlg-handover"), {restoreFocus: false});
     $("main").style.visibility = "visible";
     requestAnimationFrame(() => setBoardFocus(boardFocusIndex, true));
   });
   STATE = await api("/api/state");
+  syncClockState();
   if (STATE.active) {
     if (IS_ONLINE) {
       lastRevision = STATE.revision;
@@ -2814,12 +3051,14 @@ async function init() {
       showGameView();
       closeNewDialog(true);
       renderAll();
+      syncClockDialog();
       if (STATE.over) showEnd();
       startOnlinePolling();
       if (STATE.canAct) startTurnAlertLoop();
     } else {
       stopTurnAlertLoop();
       applyRoute();  // /igra грана сада сама рендерује
+      syncClockDialog();
       if (APP_VIEW === "game" && STATE.over) showEnd();
     }
   } else {

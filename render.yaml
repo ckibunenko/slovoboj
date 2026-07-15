@@ -16,6 +16,8 @@ services:
         value: 32
       - key: RECMEC_RATE_LIMITING
         value: 1
+      - key: RECMEC_TIMED_GAMES
+        value: 1
       - key: RECMEC_ONLINE_CREATE_KEY
         sync: false
       - key: TURSO_DATABASE_URL

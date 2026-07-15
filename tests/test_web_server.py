@@ -183,6 +183,33 @@ class TestWebServer(unittest.TestCase):
         self.assertEqual(res["aiDifficulties"]["normal"]["name"], "Лука")
         self.assertEqual(res["lexicons"]["strict"]["wordCount"],
                          web_server.STRICT_WORD_COUNT)
+        self.assertTrue(res["timedGamesEnabled"])
+        self.assertEqual(res["timeControls"]["quick60"]["turnSeconds"], 60)
+        self.assertEqual(
+            res["timeControls"]["competitive"]["minutesByPreset"],
+            {"klasik": 20, "brza": 15, "blic": 10})
+
+    def test_invalid_time_control_is_rejected(self):
+        res, status = call("/api/new-game", {
+            "preset": "klasik", "timeControl": "turbo30",
+        })
+        self.assertEqual(status, 400)
+        self.assertEqual(res["code"], "BAD_TIME_CONTROL")
+
+    def test_local_timed_game_waits_for_ready(self):
+        created, status = call("/api/new-game", {
+            "preset": "brza", "timeControl": "quick60", "seed": 7,
+        })
+        self.assertEqual(status, 200)
+        self.assertEqual(created["state"]["clock"]["phase"], "waiting")
+        self.assertFalse(created["state"]["canAct"])
+        self.assertEqual(created["state"]["rack"], [])
+        blocked, blocked_status = call("/api/pass", {})
+        self.assertEqual(blocked_status, 409)
+        self.assertEqual(blocked["code"], "GAME_NOT_STARTED")
+        ready, ready_status = call("/api/clock/ready", {})
+        self.assertEqual(ready_status, 200)
+        self.assertEqual(ready["state"]["clock"]["phase"], "countdown")
 
     def test_unknown_frontend_route_returns_spa_404_shell(self):
         body, status, content_type = raw_call("/nepostojeca-stranica")
@@ -757,13 +784,103 @@ class TestWebServer(unittest.TestCase):
             f"/api/online/state?game={game}&token={token0}&since={st0['revision']}")
         self.assertEqual(unchanged_status, 200)
         self.assertTrue(unchanged["unchanged"])
-        self.assertEqual(set(unchanged), {"active", "unchanged", "revision"})
+        self.assertEqual(set(unchanged), {
+            "active", "unchanged", "revision", "clock", "timeControl",
+        })
+        self.assertIsNone(unchanged["clock"])
         res, status = online_call("/api/online/pass", game, token1)
         self.assertEqual(status, 409)
         self.assertEqual(res["code"], "NOT_YOUR_TURN")
         res, status = online_call("/api/online/pass", game, "bad-token")
         self.assertEqual(status, 403)
         self.assertEqual(res["code"], "BAD_TOKEN")
+
+    def test_online_quick_clock_ready_and_timeout(self):
+        created, status = call("/api/online/new-game", {
+            "preset": "klasik", "playerNames": ["Ана", "Бојан"],
+            "timeControl": "quick60", "seed": 42,
+        })
+        self.assertEqual(status, 200)
+        game, token0 = online_parts(created["links"][0])
+        _, token1 = online_parts(created["links"][1])
+        initial, _ = call(f"/api/online/state?game={game}&token={token0}")
+        self.assertEqual(initial["clock"]["phase"], "waiting")
+        self.assertEqual(initial["rack"], [])
+        first, _ = online_call("/api/online/ready", game, token0)
+        self.assertEqual(first["state"]["clock"]["ready"], [True, False])
+        second, _ = online_call("/api/online/ready", game, token1)
+        self.assertEqual(second["state"]["clock"]["phase"], "countdown")
+        stored = web_server.ONLINE.con.execute(
+            "SELECT state FROM game_clocks WHERE game_id = ?", (game,)).fetchone()
+        clock = json.loads(stored[0])
+        clock["startsAtMs"] = web_server.now_ms() - 1
+        web_server.ONLINE.con.execute(
+            "UPDATE game_clocks SET state = ? WHERE game_id = ?",
+            (json.dumps(clock), game))
+        web_server.ONLINE.con.commit()
+        started, _ = call(
+            f"/api/online/state?game={game}&token={token0}&since={second['state']['revision']}")
+        self.assertNotIn("unchanged", started)
+        self.assertEqual(started["clock"]["phase"], "running")
+        self.assertTrue(started["canAct"])
+        self.assertEqual(len(started["rack"]), 7)
+        stored = web_server.ONLINE.con.execute(
+            "SELECT state FROM game_clocks WHERE game_id = ?", (game,)).fetchone()
+        clock = json.loads(stored[0])
+        clock["phase"] = "running"
+        clock["activePlayerIndex"] = 0
+        clock["turnStartedAtMs"] = web_server.now_ms() - 60_001
+        web_server.ONLINE.con.execute(
+            "UPDATE game_clocks SET state = ? WHERE game_id = ?",
+            (json.dumps(clock), game))
+        web_server.ONLINE.con.commit()
+        after, after_status = call(
+            f"/api/online/state?game={game}&token={token0}")
+        self.assertEqual(after_status, 200)
+        self.assertEqual(after["currentIndex"], 1)
+        self.assertEqual(after["clock"]["players"][0]["timeouts"], 1)
+        self.assertEqual(after["history"][-1]["action"], "timeout")
+        self.assertTrue(after["lastMove"]["timeout"])
+
+    def test_online_action_before_countdown_is_blocked(self):
+        created, _ = call("/api/online/new-game", {
+            "preset": "klasik", "timeControl": "competitive", "seed": 2,
+        })
+        game, token0 = online_parts(created["links"][0])
+        blocked, status = online_call("/api/online/pass", game, token0)
+        self.assertEqual(status, 409)
+        self.assertEqual(blocked["code"], "GAME_NOT_STARTED")
+
+    def test_online_third_timeout_records_forced_winner(self):
+        created, _ = call("/api/online/new-game", {
+            "preset": "klasik", "playerNames": ["Ана", "Бојан"],
+            "timeControl": "quick60", "seed": 8,
+        })
+        game, token0 = online_parts(created["links"][0])
+        stored = web_server.ONLINE.con.execute(
+            "SELECT state FROM game_clocks WHERE game_id = ?", (game,)).fetchone()
+        clock = json.loads(stored[0])
+        clock.update({
+            "phase": "running", "ready": [True, True],
+            "activePlayerIndex": 0,
+            "turnStartedAtMs": web_server.now_ms() - 60_001,
+            "timeouts": [2, 0],
+        })
+        web_server.ONLINE.con.execute(
+            "UPDATE game_clocks SET state = ? WHERE game_id = ?",
+            (json.dumps(clock), game))
+        web_server.ONLINE.con.commit()
+        ended, status = call(
+            f"/api/online/state?game={game}&token={token0}")
+        self.assertEqual(status, 200)
+        self.assertTrue(ended["over"])
+        self.assertEqual(ended["winnerIndex"], 1)
+        self.assertEqual(ended["endReason"], "quick_timeout_forfeit")
+        completed = web_server.ONLINE.con.execute(
+            "SELECT winner_name, time_control, end_reason FROM completed_games "
+            "WHERE game_id = ?", (game,)).fetchone()
+        self.assertEqual(completed, (
+            "Бојан", "quick60", "quick_timeout_forfeit"))
 
     def test_online_action_requires_revision_and_idempotency_key(self):
         created, _ = call("/api/online/new-game",
@@ -862,6 +979,64 @@ class TestWebServer(unittest.TestCase):
                 "SELECT COUNT(*) FROM game_events WHERE game_id = ?",
                 (game,)).fetchone()
             self.assertEqual(row[0], 1)
+            self.assertEqual(events[0], 1)
+
+    def test_parallel_cold_timeout_resolution_commits_once(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            db = Path(tmp) / "parallel-clock.sqlite"
+            first_store = web_server.OnlineStore(
+                db_path=db, word_status=web_server.SqliteWordStatus())
+            second_store = web_server.OnlineStore(
+                db_path=db, word_status=web_server.SqliteWordStatus())
+            created = first_store.create_game(seed=42, time_control="quick60")
+            game = created["gameId"]
+            token = created["tokens"][0]
+            stored = first_store.con.execute(
+                "SELECT state FROM game_clocks WHERE game_id = ?", (game,)).fetchone()
+            clock = json.loads(stored[0])
+            clock.update({
+                "phase": "running",
+                "ready": [True, True],
+                "activePlayerIndex": 0,
+                "turnStartedAtMs": web_server.now_ms() - 60_001,
+            })
+            first_store.con.execute(
+                "UPDATE game_clocks SET state = ? WHERE game_id = ?",
+                (json.dumps(clock), game))
+            first_store.con.commit()
+            barrier = threading.Barrier(2)
+            for store in (first_store, second_store):
+                original = store._execute_transaction
+
+                def synchronized(statements, execute=original):
+                    barrier.wait(timeout=5)
+                    return execute(statements)
+
+                store._execute_transaction = synchronized
+            results = []
+            errors = []
+
+            def resolve(store):
+                try:
+                    results.append(store.state(game, token))
+                except Exception as err:  # pragma: no cover - assertion below
+                    errors.append(err)
+
+            threads = [threading.Thread(target=resolve, args=(store,))
+                       for store in (first_store, second_store)]
+            for thread in threads:
+                thread.start()
+            for thread in threads:
+                thread.join(timeout=10)
+            self.assertFalse(errors)
+            self.assertEqual(len(results), 2)
+            row = first_store.con.execute(
+                "SELECT revision, snapshot FROM games WHERE id = ?", (game,)).fetchone()
+            events = first_store.con.execute(
+                "SELECT COUNT(*) FROM game_events WHERE game_id = ? AND action = 'timeout'",
+                (game,)).fetchone()
+            self.assertEqual(row[0], 1)
+            self.assertEqual(json.loads(row[1])["turnIndex"], 1)
             self.assertEqual(events[0], 1)
 
     def test_sqlite_action_transaction_rolls_back_at_failure_boundary(self):

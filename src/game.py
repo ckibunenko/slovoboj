@@ -105,6 +105,8 @@ class Game:
         self.scoreless_streak = 0
         self.over = False
         self.finisher = None      # играч који је „изашао”
+        self.end_reason = None
+        self.winner_index = None
         self.history = []
         self.best_word = None
 
@@ -138,6 +140,7 @@ class Game:
     def _finish(self, finisher):
         self.over = True
         self.finisher = finisher
+        self.end_reason = "tile_out" if finisher is not None else "scoreless"
         leftovers = sum(p.rack_points() for p in self.players)
         for p in self.players:
             p.score -= p.rack_points()
@@ -205,10 +208,32 @@ class Game:
         self.history.append((self.current.name, "pass", "", 0))
         self._advance(scored=False)
 
+    def timeout_turn(self, forfeit=False, reason="quick_timeout"):
+        """Бележи серверски истек времена као посебан потез."""
+        self._require_active()
+        player_index = self.turn_index
+        self.history.append((self.current.name, "timeout", "", 0))
+        if forfeit:
+            self.finish_by_time(player_index, reason)
+        else:
+            self._advance(scored=False)
+
+    def finish_by_time(self, loser_index, reason):
+        """Завршава меч на време без rack одбитака; победник је експлицитан."""
+        self.over = True
+        self.finisher = None
+        self.end_reason = str(reason)
+        self.winner_index = (int(loser_index) + 1) % len(self.players)
+
     # ------------------------------------------------------------------ results
     def standings(self):
-        return sorted(((p.name, p.score) for p in self.players),
-                      key=lambda x: -x[1])
+        indexed = list(enumerate(self.players))
+        if self.winner_index is not None:
+            indexed.sort(key=lambda item: (item[0] != self.winner_index,
+                                           -item[1].score))
+        else:
+            indexed.sort(key=lambda item: -item[1].score)
+        return [(player.name, player.score) for _, player in indexed]
 
     def snapshot(self):
         finisher_index = None
@@ -234,6 +259,8 @@ class Game:
             "scorelessStreak": self.scoreless_streak,
             "over": self.over,
             "finisherIndex": finisher_index,
+            "endReason": self.end_reason,
+            "winnerIndex": self.winner_index,
             "history": [list(h) for h in self.history],
             "bestWord": self.best_word,
         }
@@ -262,6 +289,9 @@ class Game:
         game.over = bool(data.get("over", False))
         finisher_index = data.get("finisherIndex")
         game.finisher = None if finisher_index is None else game.players[int(finisher_index)]
+        game.end_reason = data.get("endReason")
+        winner_index = data.get("winnerIndex")
+        game.winner_index = None if winner_index is None else int(winner_index)
         game.history = [tuple(h) for h in data.get("history", [])]
         game.best_word = data.get("bestWord")
         return game

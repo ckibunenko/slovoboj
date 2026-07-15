@@ -286,6 +286,12 @@
         <label><input type="radio" name="preset" value="brza"><span><b>Брза</b><small>80+2 плочице</small></span></label>
         <label><input type="radio" name="preset" value="blic"><span><b>Блиц</b><small>60+2 плочице</small></span></label>
       </fieldset>
+      <fieldset id="time-control-choice" class="time-control-choice" data-setup-panel="2">
+        <legend>Темпо</legend>
+        <label><input type="radio" name="time-control" value="none" checked><span><b>Без сата</b><small>Играјте својим ритмом</small></span></label>
+        <label><input type="radio" name="time-control" value="quick60"><span><b>Брзопотезно</b><small>60 секунди по потезу</small></span></label>
+        <label><input type="radio" name="time-control" value="competitive"><span><b>Такмичарски</b><small id="competitive-time-copy">20 минута по играчу</small></span></label>
+      </fieldset>
       <fieldset id="ai-difficulty-wrap" class="ai-difficulty-choice" data-setup-panel="1">
         <legend>AI противник</legend>
       </fieldset>
@@ -340,6 +346,19 @@
       </div>
       <div id="profile-content" class="profile-content"></div>
     </div>
+  </div>
+</div>
+
+<!-- припрема и заједничко одбројавање -->
+<div id="dlg-clock-ready" class="overlay" hidden>
+  <div class="card center system-card clock-ready-card" role="dialog" aria-modal="true" aria-labelledby="clock-ready-title">
+    <span class="system-symbol clock-symbol" aria-hidden="true">◷</span>
+    <span id="clock-ready-kicker" class="system-kicker">ПАРТИЈА СА САТОМ</span>
+    <h2 id="clock-ready-title">Потврди да си спреман/на</h2>
+    <p id="clock-ready-copy">Време почиње после заједничког одбројавања.</p>
+    <div id="clock-ready-players" class="clock-ready-players" aria-label="Спремност играча"></div>
+    <div id="clock-countdown" class="clock-countdown" role="timer" aria-live="polite" hidden></div>
+    <button id="btn-clock-ready" class="primary big" type="button">Спреман сам</button>
   </div>
 </div>
 

@@ -436,6 +436,23 @@ body.is-fullscreen #board {
 .player.current { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
 .player .score { font-size: 1.5rem; font-weight: 800; }
 .player .turnmark { font-size: .7rem; color: var(--accent); font-weight: 700; }
+.player-main { min-width: 0; }
+.player-score-block { display: flex; align-items: center; gap: 13px; }
+.player-clock {
+  min-width: 5.4ch; text-align: right; color: #5f584c;
+  font: 850 .92rem/1.15 ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums; letter-spacing: -.02em;
+}
+.player-clock small {
+  display: block; margin-top: 3px; color: #8a7350;
+  font-size: .63rem; font-weight: 800; line-height: 1.1;
+}
+.player-clock.is-warning { color: #a15c10; }
+.player-clock.is-danger { color: #b02c23; }
+.player-clock.is-active { transform: translateY(-1px); }
+.player.current .player-clock,
+.player.current .player-clock small { color: #fff1c9; }
+.player.current .player-clock.is-danger { color: #ffd1cb; }
 .game-preset { font-size: 1rem; color: var(--ink); font-weight: 800; }
 .game-mode { margin-top: 2px; color: #6d675a; font-size: .84rem; }
 .bag-count {
@@ -1374,26 +1391,50 @@ body.is-dragging-tile .cell-label { transition: none; }
 }
 .setup-form .preset-choice { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .setup-form .preset-choice legend { grid-column: 1 / -1; }
+.setup-form .time-control-choice { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.setup-form .time-control-choice legend { grid-column: 1 / -1; }
 .preset-choice label,
+.time-control-choice label,
 .setup-form .ai-difficulty-choice label {
   min-width: 0; display: flex; align-items: flex-start; gap: 8px;
   padding: 9px 10px; border: 1px solid #ded5c5; border-radius: 12px;
   background: rgba(255,255,255,.72); cursor: pointer;
   transition: border-color .12s ease, box-shadow .12s ease, background .12s ease;
 }
-.preset-choice label { align-items: center; }
+.preset-choice label,
+.time-control-choice label { align-items: center; }
 .preset-choice label span,
+.time-control-choice label span,
 .setup-form .ai-difficulty-choice label span { min-width: 0; display: grid; gap: 3px; }
 .preset-choice label b,
+.time-control-choice label b,
 .setup-form fieldset label b { color: #293b2e; font-size: .86rem; }
 .preset-choice label small,
+.time-control-choice label small,
 .setup-form fieldset label small { color: #756b5c; font-size: .71rem; line-height: 1.28; }
 .preset-choice label:has(input:checked),
+.time-control-choice label:has(input:checked),
 .setup-form .ai-difficulty-choice label:has(input:checked) {
   border-color: #b88b38; background: #fffaf0;
   box-shadow: 0 0 0 2px rgba(210,165,76,.18), 0 5px 12px rgba(69,52,25,.06);
 }
 .setup-form input[type="radio"] { margin-top: 2px; accent-color: #315c3e; flex: 0 0 auto; }
+.clock-ready-card { gap: 12px; }
+.clock-ready-card .clock-symbol { border-radius: 50%; }
+.clock-ready-card > p { max-width: 34ch; color: #6d6456; line-height: 1.5; }
+.clock-ready-players { width: 100%; display: grid; gap: 7px; margin: 4px 0; }
+.clock-ready-player {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  padding: 9px 12px; border-bottom: 1px solid #e8dfd0; color: #3f493f;
+}
+.clock-ready-player strong { font-size: .9rem; }
+.clock-ready-player span { color: #8b7350; font-size: .76rem; font-weight: 850; }
+.clock-ready-player.is-ready span { color: #315d3e; }
+.clock-countdown {
+  min-height: 86px; display: grid; place-items: center; color: #315d3e;
+  font: 900 4.2rem/1 Georgia, serif; font-variant-numeric: tabular-nums;
+}
+.clock-countdown[hidden] { display: none; }
 .setup-form .ai-difficulty-choice { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .setup-form .ai-difficulty-choice legend { grid-column: 1 / -1; }
 .setup-note {
@@ -1535,12 +1576,18 @@ body.is-dragging-tile .cell-label { transition: none; }
   .setup-name-grid { grid-template-columns: 1fr; }
   .setup-form .ai-difficulty-choice { grid-template-columns: repeat(2, minmax(0,1fr)); }
   .setup-form .preset-choice { gap: 6px; }
+  .setup-form .time-control-choice { grid-template-columns: 1fr; gap: 6px; }
   .preset-choice label { padding: 9px 7px; }
   .preset-choice label input { display: none; }
   .setup-note { grid-template-columns: 24px minmax(0,1fr); }
   .setup-note .link-button { grid-column: 2; justify-self: start; }
   .profile-summary { grid-template-columns: 1fr; }
   .profile-summary span { justify-self: start; padding: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .player-clock.is-danger.is-active { animation: clock-urgent 850ms ease-in-out infinite alternate; }
+  @keyframes clock-urgent { to { opacity: .62; } }
 }
 
 /* -------------------------------------------------------------------------

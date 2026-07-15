@@ -110,12 +110,14 @@ body[data-view="content"] #btn-profile { min-height: var(--control-height); bord
 
 #dlg-new .setup-form { padding-bottom: 28px; }
 #dlg-new .setup-form .preset-choice label,
+#dlg-new .setup-form .time-control-choice label,
 #dlg-new .setup-form .ai-difficulty-choice label {
   position: relative;
   padding-right: 42px;
 }
 #dlg-new .setup-form .ai-difficulty-choice { gap: 10px; }
 #dlg-new .setup-form .preset-choice input[type="radio"],
+#dlg-new .setup-form .time-control-choice input[type="radio"],
 #dlg-new .setup-form .ai-difficulty-choice input[type="radio"] {
   position: absolute;
   width: 1px;
@@ -124,6 +126,7 @@ body[data-view="content"] #btn-profile { min-height: var(--control-height); bord
   opacity: 0;
 }
 #dlg-new .setup-form .preset-choice label:has(input:checked)::after,
+#dlg-new .setup-form .time-control-choice label:has(input:checked)::after,
 #dlg-new .setup-form .ai-difficulty-choice label:has(input:checked)::after {
   content: "✓";
   position: absolute;
@@ -141,6 +144,7 @@ body[data-view="content"] #btn-profile { min-height: var(--control-height); bord
   box-shadow: 0 4px 10px rgba(49,93,62,.18);
 }
 #dlg-new .setup-form .preset-choice label:has(input:focus-visible),
+#dlg-new .setup-form .time-control-choice label:has(input:focus-visible),
 #dlg-new .setup-form .ai-difficulty-choice label:has(input:focus-visible) {
   outline: 3px solid rgba(220,185,103,.3);
   outline-offset: 2px;

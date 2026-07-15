@@ -186,7 +186,8 @@ class TestLandingHub(unittest.TestCase):
         self.assertIn("let pollInFlight = false", self.app)
         self.assertIn("STATE.revision === oldRevision", self.app)
         self.assertIn('q.set("since", String(lastRevision))', self.app)
-        self.assertIn("if (nextState?.unchanged) return", self.app)
+        self.assertIn("if (nextState?.unchanged)", self.app)
+        self.assertIn("STATE.clock = nextState.clock", self.app)
         self.assertIn("await refreshState(res.state)", self.app)
         self.assertIn("new AbortController()", self.app)
         self.assertNotRegex(self.app, re.compile(
@@ -195,6 +196,17 @@ class TestLandingHub(unittest.TestCase):
         self.assertIn("grid-template-columns: minmax(0,1fr)",
                       self.production_style)
         self.assertIn(".preview.thinking", self.production_style)
+
+    def test_timed_game_setup_and_accessibility_contract(self):
+        for value in ("none", "quick60", "competitive"):
+            self.assertIn(f'name="time-control" value="{value}"', self.html)
+        self.assertIn('id="dlg-clock-ready"', self.html)
+        self.assertIn('id="clock-countdown"', self.html)
+        self.assertIn('role="timer" aria-live="polite"', self.html)
+        self.assertIn('data-player-clock', self.app)
+        self.assertIn('setInterval(renderClockTick, 250)', self.app)
+        self.assertIn('prefers-reduced-motion: no-preference', self.style)
+        self.assertIn('timeControl: selectedTimeControl()', self.app)
 
     def test_board_and_rack_have_keyboard_accessibility_contract(self):
         self.assertIn('id="board" role="grid"', self.html)
