@@ -205,7 +205,12 @@ HOST=0.0.0.0 PORT=8787 python3 src/web_server.py
 - **private beta gate**: `RECMEC_ONLINE_CREATE_KEY` ограничава ко може да
   прави нове online партије;
 - **AI режим**: други играч је medium AI, не савршено greedy;
-- API тестови кроз прави HTTP (`tests/test_web_server.py`).
+- API тестови кроз прави HTTP (`tests/test_web_server.py`);
+- **e2e smoke тестови у правом Chromium-у** (`tests/test_e2e_gameplay.py`):
+  фокусно увећање табле на уским екранима, мобилни HUD, бланко бирач,
+  hot-seat приватност, тастатурно полагање, сатови, online reconnect.
+  Аутоматски се прескачу без browser окружења; локално их укључује
+  `pip install playwright && playwright install chromium`.
 
 За приватно online тестирање преко интернета види
 [private online playtest deployment](docs/private-online-playtest-deployment.md).
