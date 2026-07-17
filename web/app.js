@@ -20,6 +20,10 @@ let rackDrag = null;
 let suppressRackClick = false;
 let boardFocusIndex = 7 * 15 + 7;
 let rackFocusIndex = 0;
+let boardZoomed = false;
+let onlineConnectionLost = false;
+const BOARD_ZOOM_MEDIA = "(max-width: 560px)";
+const REDUCED_MOTION_MEDIA = "(prefers-reduced-motion: reduce)";
 let soundEnabled = localStorage.getItem("recmecSound") !== "off";
 let audioCtx = null;
 let audioOutput = null;
@@ -1530,6 +1534,63 @@ function setBoardFocus(index, moveFocus = false) {
   if (moveFocus) cells[boardFocusIndex].focus();
 }
 
+/* Фокусно увећање за уске екране: први тап нишани и увећава таблу на
+   поља од ~44 px у квадратном прозору са померањем, други тап прецизно
+   полаже или враћа плочицу. Десктоп табла остаје нетакнута. */
+function boardZoomAvailable() {
+  return window.matchMedia(BOARD_ZOOM_MEDIA).matches;
+}
+
+function prefersReducedMotion() {
+  return window.matchMedia(REDUCED_MOTION_MEDIA).matches;
+}
+
+function centerBoardCell(row, col) {
+  const viewport = $("board-viewport");
+  const cell = cellAt(row, col);
+  if (!viewport || !cell) return;
+  viewport.scrollTo({
+    left: cell.offsetLeft - (viewport.clientWidth - cell.offsetWidth) / 2,
+    top: cell.offsetTop - (viewport.clientHeight - cell.offsetHeight) / 2,
+    behavior: "auto",
+  });
+}
+
+function syncBoardZoomUi() {
+  const viewport = $("board-viewport");
+  if (!viewport) return;
+  const zoomed = boardZoomed && boardZoomAvailable();
+  viewport.classList.toggle("is-zoomed", zoomed);
+  const toggle = $("btn-board-zoom");
+  toggle.setAttribute("aria-pressed", zoomed ? "true" : "false");
+  toggle.setAttribute("aria-label", zoomed
+    ? "Прикажи целу таблу"
+    : "Увећај таблу за прецизно полагање");
+  toggle.querySelector("[aria-hidden]").textContent = zoomed ? "⤡" : "⤢";
+  $("btn-board-zoom-text").textContent = zoomed ? "Цела табла" : "Увећај";
+  $("board-zoom-hint").hidden = zoomed || !boardZoomAvailable() ||
+    selectedRack === null || exchangeMode || Boolean(STATE?.over);
+}
+
+function setBoardZoom(zoomed, focusIndex = null) {
+  boardZoomed = zoomed && boardZoomAvailable();
+  syncBoardZoomUi();
+  if (!boardZoomed) return;
+  const index = focusIndex === null ? boardFocusIndex : focusIndex;
+  requestAnimationFrame(() => centerBoardCell(Math.floor(index / 15), index % 15));
+}
+
+function boardZoomAimIntercept(row, col) {
+  if (!boardZoomAvailable() || boardZoomed) return false;
+  setBoardZoom(true, row * 15 + col);
+  const cell = cellAt(row, col);
+  if (cell && !prefersReducedMotion()) {
+    cell.classList.add("zoom-aim");
+    setTimeout(() => cell.classList.remove("zoom-aim"), 700);
+  }
+  return true;
+}
+
 function buildBoard() {
   const board = $("board");
   board.innerHTML = "";
@@ -1557,6 +1618,7 @@ function buildBoard() {
     const row = Number(cell.dataset.row);
     const col = Number(cell.dataset.col);
     setBoardFocus(row * 15 + col);
+    if (boardZoomAimIntercept(row, col)) return;
     onCellClick(row, col);
   });
   board.addEventListener("focusin", (event) => {
@@ -1868,6 +1930,7 @@ function renderRack() {
     }
     rack.appendChild(el);
   });
+  syncBoardZoomUi();
 }
 
 function focusRackTile(index) {
@@ -1997,7 +2060,47 @@ function renderSide() {
     }
     hist.appendChild(li);
   });
+  renderMobileHud();
   renderClockTick();
+}
+
+/* Компактан HUD за уске екране: играчи, скор и сат остају видљиви изнад
+   табле док се игра. aria-hidden — исте информације чита #players панел. */
+function renderMobileHud() {
+  const wrap = $("hud-players");
+  if (!wrap || !STATE?.players) return;
+  wrap.innerHTML = STATE.players.map((p, i) => {
+    const active = i === STATE.currentIndex && !STATE.over;
+    const clock = STATE.clock
+      ? `<span class="player-clock hud-clock" data-player-clock="${i}">--:--</span>`
+      : "";
+    return `<div class="hud-player${active ? " is-active" : ""}">` +
+      `<span class="hud-name">${escapeHtml(p.name)}</span>` +
+      (active ? '<span class="hud-turn">на потезу</span>' : '<span class="hud-turn hud-turn-idle">чека</span>') +
+      `<span class="hud-nums"><strong class="hud-score" data-player-score="${i}">${p.score}</strong>${clock}</span>` +
+      `</div>`;
+  }).join("");
+  syncHudStatus();
+}
+
+function syncHudStatus() {
+  const status = $("hud-status");
+  if (!status) return;
+  let message = "";
+  if (STATE?.active && !STATE.over) {
+    if (onlineConnectionLost) message = "Веза је прекинута — покушавам поново…";
+    else if (!IS_ONLINE && STATE.mode === "ai" && pendingAction) message = "AI размишља…";
+    else if (IS_ONLINE && STATE.canAct === false) message = "Чека се потез противника…";
+  }
+  status.textContent = message;
+  status.hidden = !message;
+}
+
+function setOnlineConnectionLost(lost) {
+  if (onlineConnectionLost === lost) return;
+  onlineConnectionLost = lost;
+  syncHudStatus();
+  if (!lost) toast("Веза је поново успостављена.", false);
 }
 
 function formatClockMs(ms, overtime = false) {
@@ -2058,10 +2161,12 @@ function renderClockTick() {
     el.classList.toggle("is-danger", active && danger);
     el.setAttribute("aria-label", `${STATE.players[index].name}: ${value}${meta ? `, ${meta}` : ""}`);
     if (clock.control === "competitive") {
-      const score = document.querySelector(`[data-player-score="${index}"]`);
       const syncedPenalty = Number(clock.players?.[index]?.penaltyPoints || 0);
-      if (score) score.textContent = String(
+      const liveScore = String(
         Number(STATE.players[index].score) + syncedPenalty - Number(player.penaltyPoints || 0));
+      document.querySelectorAll(`[data-player-score="${index}"]`).forEach((score) => {
+        score.textContent = liveScore;
+      });
     }
   });
   const now = estimatedServerNow();
@@ -2133,6 +2238,7 @@ function renderControls() {
   $("btn-exchange-ok").setAttribute("aria-busy", pendingAction === "exchange" ? "true" : "false");
   $("exchange-bar").hidden = !exchangeMode;
   $("controls").style.display = exchangeMode ? "none" : "";
+  syncHudStatus();
 }
 
 function renderScorelessStatus(overrideCount = null) {
@@ -2485,6 +2591,7 @@ async function refreshState(providedState) {
   }
   if (refreshSeq !== stateRefreshSeq) return;
   if (nextState?.unchanged) {
+    setOnlineConnectionLost(false);
     if (STATE?.active && nextState.clock) {
       STATE.clock = nextState.clock;
       STATE.timeControl = nextState.timeControl || STATE.timeControl;
@@ -2494,13 +2601,22 @@ async function refreshState(providedState) {
   }
   if (nextState?.ok === false && nextState.active === undefined) {
     if (STATE?.active) {
-      toast(nextState.message || "Не могу да освежим партију.");
+      const connectionIssue = IS_ONLINE &&
+        ["NETWORK_ERROR", "BAD_RESPONSE"].includes(nextState.code);
+      if (!connectionIssue || !onlineConnectionLost) {
+        toast(nextState.message || "Не могу да освежим партију.");
+      }
+      if (connectionIssue) {
+        onlineConnectionLost = true;
+        syncHudStatus();
+      }
       return;
     }
     showStartScreen();
     return;
   }
   STATE = nextState;
+  setOnlineConnectionLost(false);
   syncClockState();
   if (STATE.active === false) {
     stopTurnAlertLoop();
@@ -2532,6 +2648,7 @@ async function refreshState(providedState) {
   showGameView();
   if (!sameTileMultiset(rackOrder, STATE.rack)) rackOrder = [...STATE.rack];
   temp = []; selectedRack = null; previewValid = false;
+  if (boardZoomed) setBoardZoom(false);
   $("preview").hidden = true;
   if (STATE.over) {
     stopTurnAlertLoop();
@@ -2605,7 +2722,11 @@ function syncClockDialog() {
   }
   if (!clock || clock.phase === "running" || clock.phase === "finished") {
     if (!dialog.hidden) closeModal(dialog, {restoreFocus: false});
-    if (clock?.phase === "running" || !clock) $("main").style.visibility = "visible";
+    // Не откривај таблу док је екран за предају уређаја активан (hot-seat
+    // приватност): showHandover ју је наменски сакрио.
+    if ((clock?.phase === "running" || !clock) && $("dlg-handover").hidden) {
+      $("main").style.visibility = "visible";
+    }
     return;
   }
   const now = estimatedServerNow();
@@ -3066,6 +3187,14 @@ async function init() {
   });
   $("btn-sound").addEventListener("click", toggleSound);
   $("btn-fullscreen").addEventListener("click", toggleFullscreen);
+  $("btn-board-zoom").addEventListener("click", () => setBoardZoom(!boardZoomed));
+  const zoomQuery = window.matchMedia(BOARD_ZOOM_MEDIA);
+  const onZoomMediaChange = () => {
+    if (!zoomQuery.matches) boardZoomed = false;
+    syncBoardZoomUi();
+  };
+  if (zoomQuery.addEventListener) zoomQuery.addEventListener("change", onZoomMediaChange);
+  else if (zoomQuery.addListener) zoomQuery.addListener(onZoomMediaChange);
   $("skip-link").addEventListener("click", focusSkipTarget);
   document.addEventListener("fullscreenchange", syncFullscreenButton);
   const fullscreenQuery = window.matchMedia(DESKTOP_FULLSCREEN_QUERY);

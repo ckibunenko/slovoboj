@@ -545,5 +545,88 @@ class TestLandingHub(unittest.TestCase):
         self.assertIn(".content-footer", self.production_style)
 
 
+class TestNarrowMobileGameplay(unittest.TestCase):
+    """Фокусно увећање табле и HUD за уске екране (320–430 px)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.html = INDEX.read_text(encoding="utf-8")
+        cls.app = APP.read_text(encoding="utf-8")
+        cls.production_style = PRODUCTION_STYLE.read_text(encoding="utf-8")
+
+    def test_board_has_zoom_stage_and_controls(self):
+        self.assertIn('id="board-stage"', self.html)
+        self.assertIn('id="board-viewport"', self.html)
+        self.assertIn('id="btn-board-zoom"', self.html)
+        self.assertIn('id="board-zoom-hint"', self.html)
+        # тогл није двосмислена икона: носи текстуални label и aria-pressed
+        self.assertIn('id="btn-board-zoom-text"', self.html)
+        self.assertRegex(self.html, re.compile(
+            r'id="btn-board-zoom"[^>]*aria-pressed="false"'))
+
+    def test_focus_zoom_interaction_is_wired(self):
+        self.assertIn("function boardZoomAimIntercept", self.app)
+        self.assertIn("function setBoardZoom", self.app)
+        self.assertIn("function centerBoardCell", self.app)
+        self.assertIn("if (boardZoomAimIntercept(row, col)) return;", self.app)
+        # зум се гаси када стигне ново стање партије
+        self.assertIn("if (boardZoomed) setBoardZoom(false);", self.app)
+
+    def test_zoom_layout_keeps_desktop_board_intact(self):
+        # wrapper-и се на десктопу колабирају и не мењају layout табле
+        self.assertIn(".board-stage, .board-viewport { display: contents; }",
+                      self.production_style)
+        # увећана табла даје поља од ~44 px унутар квадратног прозора
+        self.assertRegex(self.production_style, re.compile(
+            r'\.board-viewport\.is-zoomed #board \{[^}]*width: 700px',
+            re.S))
+        self.assertRegex(self.production_style, re.compile(
+            r'\.board-viewport\.is-zoomed \{[^}]*overflow: auto', re.S))
+        # зум правила живе само испод 560 px: унутар namespaced секције,
+        # media query долази пре првог is-zoomed правила
+        section_start = self.production_style.index("Narrow-mobile gameplay")
+        section = self.production_style[section_start:]
+        self.assertLess(section.index("@media (max-width: 560px)"),
+                        section.index(".board-viewport.is-zoomed"))
+
+    def test_mobile_hud_shows_players_score_and_clock(self):
+        self.assertIn('id="mobile-hud"', self.html)
+        self.assertIn('id="hud-players"', self.html)
+        self.assertIn('id="hud-status"', self.html)
+        # HUD је aria-hidden: исте податке чита #players панел
+        self.assertRegex(self.html, re.compile(
+            r'id="mobile-hud"[^>]*aria-hidden="true"'))
+        self.assertIn("function renderMobileHud", self.app)
+        self.assertIn("function syncHudStatus", self.app)
+        # сат у HUD-у користи исти renderClockTick циклус
+        self.assertIn('class="player-clock hud-clock" data-player-clock=',
+                      self.app)
+        # competitive скор се освежава на свим местима, не само првом
+        self.assertIn('document.querySelectorAll(`[data-player-score="${index}"]`)',
+                      self.app)
+
+    def test_hud_status_covers_thinking_waiting_and_connection(self):
+        self.assertIn('"AI размишља…"', self.app)
+        self.assertIn('"Чека се потез противника…"', self.app)
+        self.assertIn('"Веза је прекинута — покушавам поново…"', self.app)
+        self.assertIn("function setOnlineConnectionLost", self.app)
+
+    def test_blank_picker_fits_narrow_screens(self):
+        self.assertRegex(self.production_style, re.compile(
+            r'#blank-grid \{[^}]*repeat\(5, minmax\(44px, 1fr\)\)', re.S))
+
+    def test_handover_privacy_survives_clock_dialog_sync(self):
+        self.assertRegex(self.app, re.compile(
+            r'\$\("dlg-handover"\)\.hidden\) \{\s*'
+            r'\$\("main"\)\.style\.visibility = "visible";', re.S))
+
+    def test_reduced_motion_disables_zoom_hint_and_aim(self):
+        self.assertRegex(self.production_style, re.compile(
+            r'@media \(prefers-reduced-motion: reduce\) \{[^}]*'
+            r'\.board-zoom-hint:not\(\[hidden\]\) \{ animation: none; \}',
+            re.S))
+        self.assertIn("!prefersReducedMotion()", self.app)
+
+
 if __name__ == "__main__":
     unittest.main()

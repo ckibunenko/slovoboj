@@ -1052,3 +1052,124 @@ body[data-route="/igraj"] .home-hub .play-path { margin-top: 0; }
   .hero-orbit-system,
   .hero-orbit-system .space-orbit { animation: none; }
 }
+
+/* -------------------------------------------------------------------------
+   Narrow-mobile gameplay: focus zoom placement + sticky match HUD
+
+   On 320–430 px the 15×15 grid cannot be both fully visible and precisely
+   tappable. First tap aims and magnifies the board to ~44 px cells inside a
+   square pannable window; the second tap places or returns a tile. Desktop
+   and tablet keep the existing board untouched (wrappers collapse via
+   display: contents).
+   ------------------------------------------------------------------------- */
+.board-stage, .board-viewport { display: contents; }
+.board-zoom-toggle, .board-zoom-hint { display: none; }
+#mobile-hud { display: none; }
+
+@media (max-width: 560px) {
+  body[data-view="game"] main {
+    grid-template-areas: "hud" "board" "rack" "side";
+  }
+  body[data-view="game"] #mobile-hud {
+    grid-area: hud;
+    display: block; position: sticky; top: 70px; z-index: 11;
+    padding: 6px; border: 1px solid #d8cdb9; border-radius: 14px;
+    background: rgba(255,252,246,.97);
+    box-shadow: 0 8px 22px rgba(18,35,23,.12);
+  }
+  .hud-players { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 6px; }
+  .hud-player {
+    min-width: 0; display: grid; align-content: center;
+    grid-template-columns: minmax(0,1fr) auto; grid-template-rows: auto auto;
+    column-gap: 10px; row-gap: 1px; min-height: 48px; padding: 6px 10px;
+    border: 1px solid transparent; border-radius: 10px;
+    color: var(--brand-ink); background: #f3ecde;
+  }
+  .hud-player.is-active {
+    color: #fff; border-color: #315d3e;
+    background: linear-gradient(135deg, #244b32, #3b6a48);
+    box-shadow: 0 6px 14px rgba(34,75,49,.22);
+  }
+  .hud-name {
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    font-size: .82rem; font-weight: 800; line-height: 1.25;
+  }
+  .hud-turn {
+    grid-column: 1; color: #a4906a; font-size: .55rem; font-weight: 900;
+    letter-spacing: .11em; line-height: 1.2; text-transform: uppercase;
+  }
+  .hud-player.is-active .hud-turn { color: #f1d383; }
+  .hud-nums {
+    grid-column: 2; grid-row: 1 / span 2; align-self: center;
+    display: grid; justify-items: end; row-gap: 1px;
+  }
+  .hud-score { font: 800 1.28rem/1 Georgia, "Times New Roman", serif; }
+  .hud-clock.player-clock { min-width: 0; font-size: .72rem; text-align: right; }
+  .hud-clock.player-clock small { display: block; margin: 1px 0 0; font-size: .56rem; }
+  .hud-player.is-active .hud-clock,
+  .hud-player.is-active .hud-clock small { color: #fff1c9; }
+  .hud-player.is-active .hud-clock.is-danger { color: #ffd1cb; }
+  .hud-status {
+    margin: 6px 4px 1px; color: #6d675a;
+    font-size: .72rem; font-weight: 700; line-height: 1.3; text-align: center;
+  }
+
+  /* Бланко бирач стаје у картицу: 5 флексибилних колона уместо 6×48 px. */
+  .blank-card { width: min(94vw, 430px); padding: 18px 14px 16px; }
+  #blank-grid {
+    grid-template-columns: repeat(5, minmax(44px, 1fr));
+    justify-content: stretch; gap: 7px; width: 100%;
+  }
+  #blank-grid .blank-choice { width: 100%; min-height: 52px; }
+
+  /* Легенда се прелама у два реда уместо скривеног хоризонталног скрола. */
+  body[data-view="game"] #legend {
+    flex-wrap: wrap; justify-content: center; gap: 4px 12px; overflow: visible;
+  }
+
+  body[data-view="game"] .board-stage { display: block; position: relative; }
+  body[data-view="game"] .board-viewport {
+    display: block; overflow: hidden; border-radius: 12px;
+  }
+  body[data-view="game"] .board-viewport.is-zoomed {
+    overflow: auto; aspect-ratio: 1; max-height: 58dvh;
+    -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+  body[data-view="game"] .board-viewport.is-zoomed #board {
+    width: 700px; max-width: none;
+  }
+  body[data-view="game"] .board-viewport.is-zoomed .cell { font-size: .6rem; }
+  body[data-view="game"] .board-viewport.is-zoomed .cell.star { font-size: 1.3rem; }
+  body[data-view="game"] .board-viewport.is-zoomed .tile { font-size: 1.28rem; }
+  body[data-view="game"] .cell.zoom-aim {
+    outline: 3px solid #e8a33d; outline-offset: -3px; z-index: 2;
+  }
+  body[data-view="game"] .board-zoom-toggle {
+    position: absolute; right: 7px; bottom: 7px; z-index: 6;
+    display: inline-flex; align-items: center; gap: 6px;
+    min-height: 40px; padding: 8px 13px; border: 1px solid rgba(241,216,146,.36);
+    border-radius: 999px; color: #f6e7bd; background: rgba(13,38,28,.9);
+    font-size: .73rem; font-weight: 850; letter-spacing: .01em;
+    box-shadow: 0 6px 16px rgba(8,24,15,.32);
+  }
+  body[data-view="game"] .board-zoom-toggle span[aria-hidden] {
+    font-size: .95rem; line-height: 1; color: var(--brand-gold-light);
+  }
+  body[data-view="game"] .board-zoom-hint:not([hidden]) {
+    position: absolute; left: 50%; bottom: 56px; z-index: 6;
+    display: inline-block; max-width: calc(100% - 20px); padding: 7px 12px;
+    border-radius: 999px; color: #fff; background: rgba(13,38,28,.86);
+    font-size: .7rem; font-weight: 750; white-space: nowrap;
+    overflow: hidden; text-overflow: ellipsis;
+    transform: translateX(-50%); pointer-events: none;
+    animation: zoom-hint-in .18s ease-out both;
+  }
+  @keyframes zoom-hint-in {
+    from { opacity: 0; transform: translateX(-50%) translateY(4px); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-view="game"] .board-zoom-hint:not([hidden]) { animation: none; }
+}

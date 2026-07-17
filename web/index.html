@@ -180,9 +180,19 @@
 
 <main id="main" tabindex="-1" aria-labelledby="game-title" hidden>
   <h1 id="game-title" class="sr-only">Партија РЕЧМЕЧ</h1>
+  <div id="mobile-hud" class="mobile-hud" aria-hidden="true">
+    <div id="hud-players" class="hud-players"></div>
+    <p id="hud-status" class="hud-status" hidden></p>
+  </div>
   <section id="board-wrap">
     <p id="board-instructions" class="sr-only">Табла 15 са 15. Користи стрелице за кретање кроз поља. Enter или размак поставља изабрану плочицу, или враћа привремено постављену плочицу на сталак.</p>
-    <div id="board" role="grid" aria-label="Табла 15 са 15" aria-describedby="board-instructions" aria-rowcount="15" aria-colcount="15"></div>
+    <div id="board-stage" class="board-stage">
+      <div id="board-viewport" class="board-viewport">
+        <div id="board" role="grid" aria-label="Табла 15 са 15" aria-describedby="board-instructions" aria-rowcount="15" aria-colcount="15"></div>
+      </div>
+      <button id="btn-board-zoom" class="board-zoom-toggle" type="button" aria-pressed="false" aria-label="Увећај таблу за прецизно полагање"><span aria-hidden="true">⤢</span><span id="btn-board-zoom-text">Увећај</span></button>
+      <span id="board-zoom-hint" class="board-zoom-hint" aria-hidden="true" hidden>Тапни поље — табла ће се увећати</span>
+    </div>
     <div id="legend">
       <span><i class="sw tw"></i>3×реч</span>
       <span><i class="sw dw"></i>2×реч</span>
