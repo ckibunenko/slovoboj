@@ -221,7 +221,9 @@ class TestLandingHub(unittest.TestCase):
         for identifier in (
             "analytics-login-form", "analytics-key", "analytics-auth-status",
             "analytics-dashboard", "analytics-kpis", "analytics-trend",
-            "analytics-table-body",
+            "analytics-table-body", "analytics-network-toggle",
+            "analytics-filter-status", "analytics-locations",
+            "analytics-visitors", "analytics-privacy-note",
         ):
             self.assertIn(f'id="{identifier}"', self.app)
         self.assertIn('type="password" autocomplete="current-password"', self.app)
@@ -233,7 +235,10 @@ class TestLandingHub(unittest.TestCase):
         self.assertNotRegex(self.app, re.compile(
             r"localStorage\.setItem\([^\n]*analytics", re.I))
         self.assertIn(".analytics-kpis", self.production_style)
+        self.assertIn(".analytics-self-filter", self.production_style)
+        self.assertIn(".analytics-audience-grid", self.production_style)
         self.assertIn(".analytics-table-scroll", self.production_style)
+        self.assertIn('api("/api/admin/analytics/exclusion"', self.app)
         self.assertIn("@media (max-width: 560px)", self.production_style)
 
     def test_board_and_rack_have_keyboard_accessibility_contract(self):

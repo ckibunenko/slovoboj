@@ -56,8 +56,11 @@ from game_engine import (BLANK, BOARD_SIZE, LETTER_POINTS, PREMIUMS, MoveError, 
 from turso_http import TursoBatchError, TursoConnection, TursoHTTPError  # noqa: E402
 from traffic_analytics import (ANALYTICS_RETENTION_DAYS, ANALYTICS_TIMEZONE,
                                belgrade_day, clean_range_days,
-                               daily_visitor_hash, is_probable_bot,
-                               normalize_public_route, retention_cutoff)  # noqa: E402
+                               daily_hash_for_visitor, daily_visitor_hash,
+                               is_probable_bot, network_visitor_hash,
+                               normalize_public_route, retention_cutoff,
+                               stable_visitor_hash, visitor_client,
+                               visitor_label, visitor_location)  # noqa: E402
 
 WEB_DIR = ROOT / "web"
 LOCAL_DIR = Path(os.environ.get("RECMEC_LOCAL_DIR", ROOT / ".local"))
@@ -76,6 +79,11 @@ TURSO_DATABASE_URL = os.environ.get("TURSO_DATABASE_URL", "").strip()
 TURSO_AUTH_TOKEN = os.environ.get("TURSO_AUTH_TOKEN", "").strip()
 MAX_REQUEST_BODY_BYTES = 64 * 1024
 LOGGER = logging.getLogger("recmec.backend")
+ANALYTICS_VISITOR_COOKIE = "recmec_visitor"
+ANALYTICS_EXCLUDED_COOKIE = "recmec_analytics_excluded"
+ANALYTICS_VISITOR_TTL_SECONDS = 180 * 24 * 60 * 60
+ANALYTICS_EXCLUSION_TTL_SECONDS = 365 * 24 * 60 * 60
+ANALYTICS_NETWORK_EXCLUSION_DAYS = 90
 
 
 def now_ms():
@@ -100,6 +108,15 @@ def analytics_admin_key():
 
 def analytics_enabled():
     return bool(analytics_requested() and analytics_salt() and analytics_admin_key())
+
+
+def analytics_exclusion_token():
+    """Signed marker used by an admin browser to opt out of collection."""
+    secret = analytics_salt().encode("utf-8")
+    message = ("browser-exclusion\0" + analytics_admin_key()).encode("utf-8")
+    if not secret or not analytics_admin_key():
+        return ""
+    return hmac.new(secret, message, hashlib.sha256).hexdigest()
 
 
 def validate_analytics_configuration():
@@ -282,13 +299,15 @@ def require_analytics_admin_key(data):
         raise MoveError("ADMIN_FORBIDDEN")
 
 
-def record_game_start(visitor_hash, mode, time_control, day=None):
-    if not analytics_enabled() or not visitor_hash:
+def record_game_start(context, mode, time_control, day=None):
+    if not analytics_enabled() or not context or context.get("excluded"):
         return
     try:
         day = day or belgrade_day()
         ONLINE.track_game_start(
-            day, visitor_hash, mode, time_control, created_at=time.time())
+            day, context["dailyHash"], mode, time_control,
+            visitor_key=context["visitorKey"], metadata=context["metadata"],
+            created_at=time.time())
     except Exception:  # analytics must never block game creation
         LOGGER.warning("analytics_write_failed event=game_start mode=%s",
                        mode, exc_info=True)
@@ -804,6 +823,7 @@ class OnlineStore:
         self.word_status = word_status
         self.lock = threading.RLock()
         self.analytics_cleanup_day = None
+        self.analytics_network_cache = (0.0, set())
         if turso_url and turso_token:
             self.db_path = None
             self.con = TursoConnection(turso_url, turso_token)
@@ -997,6 +1017,41 @@ class OnlineStore:
             )
         """)
         self.con.execute("""
+            CREATE TABLE IF NOT EXISTS analytics_daily_profiles (
+                day TEXT NOT NULL,
+                visitor_key TEXT NOT NULL,
+                first_seen REAL NOT NULL,
+                last_seen REAL NOT NULL,
+                page_views INTEGER NOT NULL DEFAULT 0,
+                game_starts INTEGER NOT NULL DEFAULT 0,
+                last_route TEXT,
+                country_code TEXT,
+                region TEXT,
+                city TEXT,
+                device_type TEXT,
+                browser_family TEXT,
+                PRIMARY KEY (day, visitor_key)
+            )
+        """)
+        self.con.execute("""
+            CREATE TABLE IF NOT EXISTS analytics_daily_visitor_events (
+                day TEXT NOT NULL,
+                visitor_key TEXT NOT NULL,
+                event TEXT NOT NULL,
+                dimension TEXT NOT NULL,
+                count INTEGER NOT NULL DEFAULT 0,
+                updated_at REAL NOT NULL,
+                PRIMARY KEY (day, visitor_key, event, dimension)
+            )
+        """)
+        self.con.execute("""
+            CREATE TABLE IF NOT EXISTS analytics_excluded_networks (
+                network_hash TEXT PRIMARY KEY,
+                created_at REAL NOT NULL,
+                expires_at REAL NOT NULL
+            )
+        """)
+        self.con.execute("""
             CREATE TRIGGER IF NOT EXISTS trg_analytics_unique_visitor
             AFTER INSERT ON analytics_daily_visitors
             FOR EACH ROW
@@ -1031,6 +1086,12 @@ class OnlineStore:
         self.con.execute(
             "CREATE INDEX IF NOT EXISTS idx_analytics_visitors_created "
             "ON analytics_daily_visitors (created_at)")
+        self.con.execute(
+            "CREATE INDEX IF NOT EXISTS idx_analytics_profiles_last_seen "
+            "ON analytics_daily_profiles (last_seen)")
+        self.con.execute(
+            "CREATE INDEX IF NOT EXISTS idx_analytics_events_visitor "
+            "ON analytics_daily_visitor_events (visitor_key, day)")
         self.con.commit()
 
     def add_word_report(self, word, kind, lexicon_mode="", game_id="",
@@ -1081,6 +1142,55 @@ class OnlineStore:
             (day, event, dimension, created_at),
         )
 
+    @staticmethod
+    def _analytics_visitor_event_statement(
+            day, visitor_key, event, dimension, created_at):
+        return (
+            "INSERT INTO analytics_daily_visitor_events "
+            "(day, visitor_key, event, dimension, count, updated_at) "
+            "VALUES (?, ?, ?, ?, 1, ?) "
+            "ON CONFLICT(day, visitor_key, event, dimension) DO UPDATE SET "
+            "count = analytics_daily_visitor_events.count + 1, "
+            "updated_at = excluded.updated_at",
+            (day, visitor_key, event, dimension, created_at),
+        )
+
+    @staticmethod
+    def _analytics_profile_statement(day, visitor_key, metadata, created_at,
+                                     page_views=0, game_starts=0, route=""):
+        metadata = metadata or {}
+        location = metadata.get("location") or {}
+        client = metadata.get("client") or {}
+        return (
+            "INSERT INTO analytics_daily_profiles "
+            "(day, visitor_key, first_seen, last_seen, page_views, game_starts, "
+            "last_route, country_code, region, city, device_type, browser_family) "
+            "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) "
+            "ON CONFLICT(day, visitor_key) DO UPDATE SET "
+            "last_seen = excluded.last_seen, "
+            "page_views = analytics_daily_profiles.page_views + excluded.page_views, "
+            "game_starts = analytics_daily_profiles.game_starts + excluded.game_starts, "
+            "last_route = COALESCE(NULLIF(excluded.last_route, ''), "
+            "analytics_daily_profiles.last_route), "
+            "country_code = COALESCE(NULLIF(excluded.country_code, ''), "
+            "analytics_daily_profiles.country_code), "
+            "region = COALESCE(NULLIF(excluded.region, ''), "
+            "analytics_daily_profiles.region), "
+            "city = COALESCE(NULLIF(excluded.city, ''), "
+            "analytics_daily_profiles.city), "
+            "device_type = COALESCE(NULLIF(excluded.device_type, ''), "
+            "analytics_daily_profiles.device_type), "
+            "browser_family = COALESCE(NULLIF(excluded.browser_family, ''), "
+            "analytics_daily_profiles.browser_family)",
+            (day, visitor_key, created_at, created_at, int(page_views),
+             int(game_starts), str(route or ""),
+             str(location.get("countryCode") or "")[:2],
+             str(location.get("region") or "")[:80],
+             str(location.get("city") or "")[:80],
+             str(client.get("deviceType") or "")[:20],
+             str(client.get("browserFamily") or "")[:20]),
+        )
+
     def _analytics_cleanup_statements(self, day):
         if self.analytics_cleanup_day == day:
             return []
@@ -1088,9 +1198,14 @@ class OnlineStore:
         return [
             ("DELETE FROM analytics_daily_visitors WHERE day < ?", (cutoff,)),
             ("DELETE FROM analytics_daily_starters WHERE day < ?", (cutoff,)),
+            ("DELETE FROM analytics_daily_profiles WHERE day < ?", (cutoff,)),
+            ("DELETE FROM analytics_daily_visitor_events WHERE day < ?", (cutoff,)),
+            ("DELETE FROM analytics_excluded_networks WHERE expires_at <= ?",
+             (time.time(),)),
         ]
 
-    def track_visit(self, day, visitor_hash, route, created_at=None):
+    def track_visit(self, day, visitor_hash, route, created_at=None,
+                    visitor_key=None, metadata=None):
         created_at = time.time() if created_at is None else float(created_at)
         with self.lock:
             cleanup = self._analytics_cleanup_statements(day)
@@ -1103,12 +1218,20 @@ class OnlineStore:
                 self._analytics_counter_statement(
                     day, "page_view", route, created_at),
             ]
+            if visitor_key:
+                statements.extend([
+                    self._analytics_profile_statement(
+                        day, visitor_key, metadata, created_at,
+                        page_views=1, route=route),
+                    self._analytics_visitor_event_statement(
+                        day, visitor_key, "page_view", route, created_at),
+                ])
             self._execute_transaction(statements)
             if cleanup:
                 self.analytics_cleanup_day = day
 
     def track_game_start(self, day, visitor_hash, mode, time_control,
-                         created_at=None):
+                         created_at=None, visitor_key=None, metadata=None):
         created_at = time.time() if created_at is None else float(created_at)
         mode = mode if mode in ("local", "ai", "online") else "local"
         time_control = str(time_control or TIME_CONTROL_NONE)
@@ -1130,9 +1253,138 @@ class OnlineStore:
                 self._analytics_counter_statement(
                     day, "game_start_time_control", time_control, created_at),
             ]
+            if visitor_key:
+                statements.extend([
+                    self._analytics_profile_statement(
+                        day, visitor_key, metadata, created_at, game_starts=1),
+                    self._analytics_visitor_event_statement(
+                        day, visitor_key, "game_start", mode, created_at),
+                    self._analytics_visitor_event_statement(
+                        day, visitor_key, "game_start_time_control",
+                        time_control, created_at),
+                ])
             self._execute_transaction(statements)
             if cleanup:
                 self.analytics_cleanup_day = day
+
+    def is_network_excluded(self, network_hash, current_time=None):
+        if not network_hash:
+            return False
+        current_time = time.time() if current_time is None else float(current_time)
+        cached_at, cached = self.analytics_network_cache
+        if current_time - cached_at > 60:
+            with self.lock:
+                cursor = self.con.execute(
+                    "SELECT network_hash FROM analytics_excluded_networks "
+                    "WHERE expires_at > ?", (current_time,))
+                active = set()
+                while True:
+                    row = cursor.fetchone()
+                    if row is None:
+                        break
+                    active.add(str(row[0]))
+                self.analytics_network_cache = (current_time, active)
+                cached = active
+        return network_hash in cached
+
+    def set_network_excluded(self, network_hash, excluded=True,
+                             current_time=None):
+        current_time = time.time() if current_time is None else float(current_time)
+        with self.lock:
+            if excluded:
+                expires_at = current_time + ANALYTICS_NETWORK_EXCLUSION_DAYS * 86400
+                self.con.execute(
+                    "INSERT INTO analytics_excluded_networks "
+                    "(network_hash, created_at, expires_at) VALUES (?, ?, ?) "
+                    "ON CONFLICT(network_hash) DO UPDATE SET "
+                    "created_at = excluded.created_at, expires_at = excluded.expires_at",
+                    (network_hash, current_time, expires_at))
+            else:
+                self.con.execute(
+                    "DELETE FROM analytics_excluded_networks WHERE network_hash = ?",
+                    (network_hash,))
+            self.con.commit()
+            self.analytics_network_cache = (0.0, set())
+
+    def exclude_visitor(self, visitor_key, legacy_daily_hashes=None):
+        """Remove attributable retained events before opting an admin out."""
+        visitor_key = str(visitor_key or "")
+        legacy_daily_hashes = legacy_daily_hashes or {}
+        if not visitor_key and not legacy_daily_hashes:
+            return
+        with self.lock:
+            event_rows = []
+            if visitor_key:
+                cursor = self.con.execute(
+                    "SELECT day, event, dimension, count "
+                    "FROM analytics_daily_visitor_events WHERE visitor_key = ?",
+                    (visitor_key,))
+                while True:
+                    row = cursor.fetchone()
+                    if row is None:
+                        break
+                    event_rows.append(row)
+                day_cursor = self.con.execute(
+                    "SELECT day FROM analytics_daily_profiles "
+                    "WHERE visitor_key = ?", (visitor_key,))
+                days = []
+                while True:
+                    row = day_cursor.fetchone()
+                    if row is None:
+                        break
+                    days.append(str(row[0]))
+            else:
+                days = []
+            hashes_by_day = {
+                day: {daily_hash_for_visitor(
+                    analytics_salt(), day, visitor_key)}
+                for day in days
+            }
+            for day, values in legacy_daily_hashes.items():
+                hashes_by_day.setdefault(str(day), set()).update(
+                    str(value) for value in values if value)
+            statements = []
+            for day, event, dimension, count in event_rows:
+                statements.append((
+                    "UPDATE analytics_daily_counters SET count = MAX(0, count - ?) "
+                    "WHERE day = ? AND event = ? AND dimension = ?",
+                    (int(count or 0), str(day), str(event), str(dimension)),
+                ))
+            for day, hashes in hashes_by_day.items():
+                for visitor_hash in hashes:
+                    statements.extend([
+                        (
+                            "UPDATE analytics_daily_counters SET count = MAX(0, count - 1) "
+                            "WHERE day = ? AND event = 'unique_visitor' "
+                            "AND dimension = 'all' AND EXISTS ("
+                            "SELECT 1 FROM analytics_daily_visitors "
+                            "WHERE day = ? AND visitor_hash = ?)",
+                            (day, day, visitor_hash),
+                        ),
+                        (
+                            "UPDATE analytics_daily_counters SET count = MAX(0, count - 1) "
+                            "WHERE day = ? AND event = 'unique_starter' "
+                            "AND dimension = 'all' AND EXISTS ("
+                            "SELECT 1 FROM analytics_daily_starters "
+                            "WHERE day = ? AND visitor_hash = ?)",
+                            (day, day, visitor_hash),
+                        ),
+                        ("DELETE FROM analytics_daily_visitors "
+                         "WHERE day = ? AND visitor_hash = ?",
+                         (day, visitor_hash)),
+                        ("DELETE FROM analytics_daily_starters "
+                         "WHERE day = ? AND visitor_hash = ?",
+                         (day, visitor_hash)),
+                    ])
+            if visitor_key:
+                statements.extend([
+                    ("DELETE FROM analytics_daily_visitor_events "
+                     "WHERE visitor_key = ?", (visitor_key,)),
+                    ("DELETE FROM analytics_daily_profiles "
+                     "WHERE visitor_key = ?", (visitor_key,)),
+                ])
+            if statements:
+                self._execute_transaction(statements)
 
     def analytics_report(self, days=30, today=None):
         days = clean_range_days(days)
@@ -1150,6 +1402,18 @@ class OnlineStore:
                 if row is None:
                     break
                 counter_rows.append(row)
+            profile_cursor = self.con.execute(
+                "SELECT day, visitor_key, first_seen, last_seen, page_views, "
+                "game_starts, last_route, country_code, region, city, "
+                "device_type, browser_family FROM analytics_daily_profiles "
+                "WHERE day >= ? AND day <= ? ORDER BY last_seen DESC LIMIT 2000",
+                (first_day, today))
+            profile_rows = []
+            while True:
+                row = profile_cursor.fetchone()
+                if row is None:
+                    break
+                profile_rows.append(row)
 
         by_day = {}
         routes = {}
@@ -1206,6 +1470,61 @@ class OnlineStore:
                                   if unique else 0.0,
             }
 
+        visitors = {}
+        locations = {}
+        for row in profile_rows:
+            (profile_day, visitor_key, first_seen, last_seen, page_views,
+             game_starts, last_route, country_code, region, city,
+             device_type, browser_family) = row
+            visitor_key = str(visitor_key)
+            visitor = visitors.get(visitor_key)
+            if visitor is None:
+                visitor = {
+                    "id": visitor_label(visitor_key),
+                    "firstSeen": float(first_seen),
+                    "lastSeen": float(last_seen),
+                    "pageViews": 0,
+                    "gameStarts": 0,
+                    "lastRoute": str(last_route or ""),
+                    "countryCode": str(country_code or ""),
+                    "region": str(region or ""),
+                    "city": str(city or ""),
+                    "deviceType": str(device_type or "other"),
+                    "browserFamily": str(browser_family or "other"),
+                    "daysActive": 0,
+                    "_days": set(),
+                }
+                visitors[visitor_key] = visitor
+            visitor["firstSeen"] = min(visitor["firstSeen"], float(first_seen))
+            visitor["lastSeen"] = max(visitor["lastSeen"], float(last_seen))
+            visitor["pageViews"] += int(page_views or 0)
+            visitor["gameStarts"] += int(game_starts or 0)
+            visitor["_days"].add(str(profile_day))
+
+            location_key = (str(country_code or ""), str(region or ""),
+                            str(city or ""))
+            if any(location_key):
+                location = locations.setdefault(location_key, {
+                    "countryCode": location_key[0], "region": location_key[1],
+                    "city": location_key[2], "pageViews": 0,
+                    "gameStarts": 0, "_visitors": set(),
+                })
+                location["pageViews"] += int(page_views or 0)
+                location["gameStarts"] += int(game_starts or 0)
+                location["_visitors"].add(visitor_key)
+
+        recent_visitors = sorted(
+            visitors.values(), key=lambda item: -item["lastSeen"])
+        for item in recent_visitors:
+            item["daysActive"] = len(item.pop("_days"))
+        location_rows = []
+        for item in locations.values():
+            item["visitors"] = len(item.pop("_visitors"))
+            location_rows.append(item)
+        location_rows.sort(
+            key=lambda item: (-item["visitors"], -item["pageViews"],
+                              item["countryCode"], item["city"]))
+
         return {
             "ok": True,
             "timezone": str(ANALYTICS_TIMEZONE),
@@ -1225,6 +1544,9 @@ class OnlineStore:
                              for key, value in sorted(
                                  time_controls.items(),
                                  key=lambda item: (-item[1], item[0]))],
+            "recentVisitors": recent_visitors[:50],
+            "locations": location_rows[:20],
+            "visitorProfileRetentionDays": ANALYTICS_RETENTION_DAYS,
         }
 
     def create_game(self, preset="klasik", names=None, seed=None,
@@ -2263,15 +2585,9 @@ class Handler(BaseHTTPRequestHandler):
         if current is not None:
             return current
         supplied_id = None
-        raw_cookie = self.headers.get("Cookie") or ""
-        if raw_cookie:
-            try:
-                cookies = SimpleCookie()
-                cookies.load(raw_cookie)
-                morsel = cookies.get(HOTSEAT_SESSION_COOKIE)
-                supplied_id = morsel.value if morsel else None
-            except CookieError:
-                supplied_id = None
+        cookies = self._cookies()
+        morsel = cookies.get(HOTSEAT_SESSION_COOKIE)
+        supplied_id = morsel.value if morsel else None
         session_id, hotseat, set_cookie = HOTSEAT_SESSIONS.get(supplied_id)
         if set_cookie:
             secure = (self.headers.get("X-Forwarded-Proto") == "https")
@@ -2284,6 +2600,120 @@ class Handler(BaseHTTPRequestHandler):
         self._recmec_hotseat_session_id = session_id
         self._recmec_hotseat = hotseat
         return hotseat
+
+    def _cookies(self):
+        current = getattr(self, "_recmec_cookies", None)
+        if current is not None:
+            return current
+        current = SimpleCookie()
+        try:
+            current.load(self.headers.get("Cookie") or "")
+        except CookieError:
+            current = SimpleCookie()
+        self._recmec_cookies = current
+        return current
+
+    def _secure_request(self):
+        return (self.headers.get("X-Forwarded-Proto") == "https" or
+                bool(os.environ.get("RENDER")))
+
+    def _queue_cookie(self, name, value, max_age):
+        cookie = (f"{name}={value}; Path=/; Max-Age={int(max_age)}; "
+                  "HttpOnly; SameSite=Lax")
+        if self._secure_request():
+            cookie += "; Secure"
+        pending = getattr(self, "_recmec_response_cookies", None)
+        if pending is None:
+            pending = []
+            self._recmec_response_cookies = pending
+        pending.append(cookie)
+
+    def _analytics_visitor_id(self):
+        morsel = self._cookies().get(ANALYTICS_VISITOR_COOKIE)
+        visitor_id = morsel.value if morsel else ""
+        valid = (24 <= len(visitor_id) <= 64 and
+                 all(ch.isalnum() or ch in "-_" for ch in visitor_id))
+        if not valid:
+            visitor_id = secrets.token_urlsafe(24)
+            self._queue_cookie(
+                ANALYTICS_VISITOR_COOKIE, visitor_id,
+                ANALYTICS_VISITOR_TTL_SECONDS)
+        return visitor_id
+
+    def _analytics_browser_excluded(self):
+        morsel = self._cookies().get(ANALYTICS_EXCLUDED_COOKIE)
+        supplied = morsel.value if morsel else ""
+        expected = analytics_exclusion_token()
+        return bool(expected and supplied and
+                    secrets.compare_digest(supplied, expected))
+
+    def _exclude_analytics_browser(self):
+        token = analytics_exclusion_token()
+        if token:
+            self._queue_cookie(
+                ANALYTICS_EXCLUDED_COOKIE, token,
+                ANALYTICS_EXCLUSION_TTL_SECONDS)
+
+    def _analytics_context(self, day=None, include_legacy_history=False):
+        if not analytics_enabled():
+            return None
+        user_agent = self.headers.get("User-Agent") or ""
+        if is_probable_bot(user_agent):
+            return None
+        day = day or belgrade_day()
+        address = self._client_ip()
+        visitor_key = stable_visitor_hash(
+            analytics_salt(), self._analytics_visitor_id())
+        network_hash = network_visitor_hash(analytics_salt(), address)
+        browser_excluded = self._analytics_browser_excluded()
+        network_excluded = (False if browser_excluded else
+                            ONLINE.is_network_excluded(network_hash))
+        trusted_geo = (bool(os.environ.get("RENDER")) or
+                       os.environ.get("RECMEC_TRUST_GEO_HEADERS") == "1")
+        context = {
+            "day": day,
+            "visitorKey": visitor_key,
+            "dailyHash": daily_hash_for_visitor(
+                analytics_salt(), day, visitor_key),
+            "legacyDailyHash": daily_visitor_hash(
+                analytics_salt(), day, address, user_agent),
+            "networkHash": network_hash,
+            "browserExcluded": browser_excluded,
+            "networkExcluded": network_excluded,
+            "excluded": browser_excluded or network_excluded,
+            "metadata": {
+                "location": visitor_location(
+                    self.headers, trusted=trusted_geo),
+                "client": visitor_client(user_agent),
+            },
+        }
+        if include_legacy_history:
+            current_day = date.fromisoformat(day)
+            context["legacyDailyHashes"] = {
+                candidate.isoformat(): {
+                    daily_visitor_hash(
+                        analytics_salt(), candidate.isoformat(),
+                        address, user_agent)
+                }
+                for offset in range(ANALYTICS_RETENTION_DAYS)
+                for candidate in [current_day - timedelta(days=offset)]
+            }
+        return context
+
+    def _admin_analytics_filter(self, context):
+        if context is None:
+            return {"browserExcluded": False, "networkExcluded": False}
+        self._exclude_analytics_browser()
+        ONLINE.exclude_visitor(
+            context["visitorKey"],
+            context.get("legacyDailyHashes") or {context["day"]: {
+                context["dailyHash"], context["legacyDailyHash"]}})
+        return {
+            "browserExcluded": True,
+            "networkExcluded": ONLINE.is_network_excluded(
+                context["networkHash"]),
+            "networkExclusionDays": ANALYTICS_NETWORK_EXCLUSION_DAYS,
+        }
 
     def _release_hotseat(self):
         session_id = getattr(self, "_recmec_hotseat_session_id", None)
@@ -2308,21 +2738,12 @@ class Handler(BaseHTTPRequestHandler):
     def _client_ip(self):
         address = str(self.client_address[0])
         if os.environ.get("RENDER"):
-            forwarded = (self.headers.get("X-Forwarded-For") or "").split(",")[-1].strip()
+            forwarded = (self.headers.get("X-Forwarded-For") or "").split(",")[0].strip()
             try:
                 address = str(ipaddress.ip_address(forwarded))
             except ValueError:
                 pass
         return address
-
-    def _analytics_visitor_hash(self, day):
-        if not analytics_enabled():
-            return None
-        user_agent = self.headers.get("User-Agent") or ""
-        if is_probable_bot(user_agent):
-            return None
-        return daily_visitor_hash(
-            analytics_salt(), day, self._client_ip(), user_agent)
 
     def _allow_request(self, data=None):
         path = urlparse(self.path).path
@@ -2343,7 +2764,8 @@ class Handler(BaseHTTPRequestHandler):
             per_minute, burst = 12, 4
         elif path == "/api/analytics/visit":
             per_minute, burst = 60, 20
-        elif path == "/api/admin/analytics":
+        elif path in ("/api/admin/analytics",
+                      "/api/admin/analytics/exclusion"):
             per_minute, burst = 20, 5
         else:
             per_minute, burst = 120, 30
@@ -2368,6 +2790,8 @@ class Handler(BaseHTTPRequestHandler):
         session_cookie = getattr(self, "_recmec_hotseat_cookie", None)
         if session_cookie:
             self.send_header("Set-Cookie", session_cookie)
+        for cookie in getattr(self, "_recmec_response_cookies", []):
+            self.send_header("Set-Cookie", cookie)
         if api:
             self.send_header("Cache-Control", "no-store")
 
@@ -2527,10 +2951,17 @@ class Handler(BaseHTTPRequestHandler):
                 if route is None or is_probable_bot(user_agent):
                     return self._json({"ok": True, "tracked": False})
                 day = belgrade_day()
-                visitor_hash = self._analytics_visitor_hash(day)
+                context = self._analytics_context(day)
+                if context is None or context["excluded"]:
+                    return self._json({
+                        "ok": True, "tracked": False,
+                        "excluded": bool(context and context["excluded"]),
+                    })
                 try:
                     ONLINE.track_visit(
-                        day, visitor_hash, route, created_at=time.time())
+                        day, context["dailyHash"], route,
+                        visitor_key=context["visitorKey"],
+                        metadata=context["metadata"], created_at=time.time())
                 except Exception:
                     LOGGER.warning("analytics_write_failed event=page_view route=%s",
                                    route, exc_info=True)
@@ -2543,7 +2974,11 @@ class Handler(BaseHTTPRequestHandler):
                 except ValueError as err:
                     raise MoveError("BAD_ANALYTICS_RANGE", str(err)) from err
                 try:
-                    return self._json(ONLINE.analytics_report(days=days))
+                    context = self._analytics_context(include_legacy_history=True)
+                    self_filter = self._admin_analytics_filter(context)
+                    report = ONLINE.analytics_report(days=days)
+                    report["selfFilter"] = self_filter
+                    return self._json(report)
                 except Exception:
                     LOGGER.warning("analytics_read_failed", exc_info=True)
                     return self._json({
@@ -2551,6 +2986,26 @@ class Handler(BaseHTTPRequestHandler):
                         "code": "ANALYTICS_UNAVAILABLE",
                         "message": "Аналитика тренутно није доступна.",
                     }, 503)
+            if self.path == "/api/admin/analytics/exclusion":
+                require_analytics_admin_key(data)
+                context = self._analytics_context(include_legacy_history=True)
+                if context is None:
+                    return self._json({
+                        "ok": False, "code": "ANALYTICS_UNAVAILABLE",
+                        "message": "Није могуће утврдити тренутну мрежу.",
+                    }, 503)
+                self._admin_analytics_filter(context)
+                network_excluded = bool(data.get("networkExcluded"))
+                ONLINE.set_network_excluded(
+                    context["networkHash"], network_excluded)
+                return self._json({
+                    "ok": True,
+                    "selfFilter": {
+                        "browserExcluded": True,
+                        "networkExcluded": network_excluded,
+                        "networkExclusionDays": ANALYTICS_NETWORK_EXCLUSION_DAYS,
+                    },
+                })
             if self.path == "/api/new-game":
                 hotseat = self._hotseat()
                 with hotseat.lock:
@@ -2565,7 +3020,7 @@ class Handler(BaseHTTPRequestHandler):
                                          "timeControl", TIME_CONTROL_NONE))
                     day = belgrade_day()
                     record_game_start(
-                        self._analytics_visitor_hash(day),
+                        self._analytics_context(day),
                         "ai" if bool(data.get("vsAi")) else "local",
                         hotseat.clock["control"] if hotseat.clock else TIME_CONTROL_NONE,
                         day=day)
@@ -2586,7 +3041,7 @@ class Handler(BaseHTTPRequestHandler):
                                              time_control=data.get(
                                                  "timeControl", TIME_CONTROL_NONE))
                 day = belgrade_day()
-                record_game_start(self._analytics_visitor_hash(day), "online",
+                record_game_start(self._analytics_context(day), "online",
                                   created["timeControl"], day=day)
                 links = self._online_links(created["gameId"], created["tokens"])
                 return self._json({"ok": True, "gameId": created["gameId"],

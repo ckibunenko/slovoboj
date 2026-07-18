@@ -1369,7 +1369,8 @@ class TestWebServer(unittest.TestCase):
 
 class TestTrafficAnalyticsHTTP(unittest.TestCase):
     ENV_KEYS = ("RECMEC_ANALYTICS_ENABLED", "RECMEC_ANALYTICS_SALT",
-                "RECMEC_ADMIN_KEY", "RECMEC_ONLINE_CREATE_KEY")
+                "RECMEC_ADMIN_KEY", "RECMEC_ONLINE_CREATE_KEY",
+                "RECMEC_TRUST_GEO_HEADERS")
 
     def setUp(self):
         self.old_env = {key: os.environ.get(key) for key in self.ENV_KEYS}
@@ -1377,12 +1378,22 @@ class TestTrafficAnalyticsHTTP(unittest.TestCase):
         os.environ["RECMEC_ANALYTICS_SALT"] = "test-analytics-salt"
         os.environ["RECMEC_ADMIN_KEY"] = "test-admin-key"
         os.environ.pop("RECMEC_ONLINE_CREATE_KEY", None)
+        os.environ.pop("RECMEC_TRUST_GEO_HEADERS", None)
+        self.visitor_opener = urllib.request.build_opener(
+            urllib.request.HTTPCookieProcessor(CookieJar()))
+        self.admin_opener = urllib.request.build_opener(
+            urllib.request.HTTPCookieProcessor(CookieJar()))
         with web_server.ONLINE.lock:
             web_server.ONLINE.con.execute("DELETE FROM analytics_daily_visitors")
             web_server.ONLINE.con.execute("DELETE FROM analytics_daily_starters")
             web_server.ONLINE.con.execute("DELETE FROM analytics_daily_counters")
+            web_server.ONLINE.con.execute("DELETE FROM analytics_daily_profiles")
+            web_server.ONLINE.con.execute(
+                "DELETE FROM analytics_daily_visitor_events")
+            web_server.ONLINE.con.execute("DELETE FROM analytics_excluded_networks")
             web_server.ONLINE.con.commit()
             web_server.ONLINE.analytics_cleanup_day = None
+            web_server.ONLINE.analytics_network_cache = (0.0, set())
 
     def tearDown(self):
         for key, value in self.old_env.items():
@@ -1391,18 +1402,23 @@ class TestTrafficAnalyticsHTTP(unittest.TestCase):
             else:
                 os.environ[key] = value
 
-    @staticmethod
-    def visit(path="/", user_agent="Mozilla/5.0 TestBrowser"):
+    def visit(self, path="/", user_agent="Mozilla/5.0 TestBrowser",
+              opener=None, headers=None):
+        request_headers = {
+            "Content-Type": "application/json", "User-Agent": user_agent}
+        request_headers.update(headers or {})
         req = urllib.request.Request(
             BASE + "/api/analytics/visit",
             data=json.dumps({"path": path}).encode("utf-8"),
-            headers={"Content-Type": "application/json", "User-Agent": user_agent},
+            headers=request_headers,
             method="POST")
-        with urllib.request.urlopen(req) as res:
+        with (opener or self.visitor_opener).open(req) as res:
             return json.loads(res.read()), res.status
 
     def report(self, days=30, key="test-admin-key"):
-        return call("/api/admin/analytics", {"adminKey": key, "days": days})
+        return client_call(
+            self.admin_opener, "/api/admin/analytics",
+            {"adminKey": key, "days": days})
 
     def test_config_exposes_only_enabled_state(self):
         response, status = call("/api/config")
@@ -1433,11 +1449,75 @@ class TestTrafficAnalyticsHTTP(unittest.TestCase):
         self.assertEqual(report["today"]["uniqueVisitors"], 1)
         self.assertEqual(report["routes"], [{"route": "/igraj", "count": 2}])
 
-    def test_different_user_agents_count_as_different_daily_visitors(self):
+    def test_different_browser_cookies_count_as_different_daily_visitors(self):
+        other_opener = urllib.request.build_opener(
+            urllib.request.HTTPCookieProcessor(CookieJar()))
         self.visit("/", "Mozilla/5.0 Browser-A")
-        self.visit("/", "Mozilla/5.0 Browser-B")
+        self.visit("/", "Mozilla/5.0 Browser-B", opener=other_opener)
         report, _ = self.report(7)
         self.assertEqual(report["today"]["uniqueVisitors"], 2)
+
+    def test_report_identifies_recent_visitor_without_ip_or_raw_user_agent(self):
+        os.environ["RECMEC_TRUST_GEO_HEADERS"] = "1"
+        self.visit("/igraj", "Mozilla/5.0 Mobile Chrome/126.0", headers={
+            "CF-IPCountry": "RS",
+            "CF-Region": "Grad Beograd",
+            "CF-IPCity": "Beograd",
+        })
+        self.visit("/pravila", "Mozilla/5.0 Mobile Chrome/126.0", headers={
+            "CF-IPCountry": "RS",
+            "CF-Region": "Grad Beograd",
+            "CF-IPCity": "Beograd",
+        })
+        report, status = self.report(7)
+        self.assertEqual(status, 200)
+        visitor = report["recentVisitors"][0]
+        self.assertRegex(visitor["id"], r"^V-[A-F0-9]{8}$")
+        self.assertEqual(visitor["pageViews"], 2)
+        self.assertEqual(visitor["lastRoute"], "/pravila")
+        self.assertEqual(visitor["countryCode"], "RS")
+        self.assertEqual(visitor["city"], "Beograd")
+        self.assertEqual(visitor["deviceType"], "mobile")
+        self.assertEqual(visitor["browserFamily"], "chrome")
+        self.assertEqual(report["locations"][0]["visitors"], 1)
+        dumped = json.dumps(report)
+        self.assertNotIn("127.0.0.1", dumped)
+        self.assertNotIn("Mozilla/5.0", dumped)
+
+    def test_successful_admin_login_removes_and_excludes_own_browser(self):
+        self.visit("/", opener=self.admin_opener)
+        before = web_server.ONLINE.con.execute(
+            "SELECT count FROM analytics_daily_counters "
+            "WHERE event = 'page_view' AND dimension = '/' ").fetchone()[0]
+        self.assertEqual(before, 1)
+        report, status = self.report(7)
+        self.assertEqual(status, 200)
+        self.assertTrue(report["selfFilter"]["browserExcluded"])
+        self.assertEqual(report["today"]["pageViews"], 0)
+        response, status = self.visit("/", opener=self.admin_opener)
+        self.assertEqual(status, 200)
+        self.assertFalse(response["tracked"])
+        self.assertTrue(response["excluded"])
+
+    def test_admin_can_toggle_current_network_exclusion(self):
+        enabled, status = client_call(
+            self.admin_opener, "/api/admin/analytics/exclusion", {
+                "adminKey": "test-admin-key", "networkExcluded": True})
+        self.assertEqual(status, 200)
+        self.assertTrue(enabled["selfFilter"]["networkExcluded"])
+        other_opener = urllib.request.build_opener(
+            urllib.request.HTTPCookieProcessor(CookieJar()))
+        excluded, _ = self.visit("/", opener=other_opener)
+        self.assertFalse(excluded["tracked"])
+        self.assertTrue(excluded["excluded"])
+
+        disabled, status = client_call(
+            self.admin_opener, "/api/admin/analytics/exclusion", {
+                "adminKey": "test-admin-key", "networkExcluded": False})
+        self.assertEqual(status, 200)
+        self.assertFalse(disabled["selfFilter"]["networkExcluded"])
+        tracked, _ = self.visit("/", opener=other_opener)
+        self.assertTrue(tracked["tracked"])
 
     def test_bots_private_and_unknown_routes_do_not_write(self):
         bot, _ = self.visit("/", "Googlebot/2.1")
@@ -1564,7 +1644,7 @@ class TestTrafficAnalyticsHTTP(unittest.TestCase):
             self.assertEqual(len(remote.execute_calls), 0)
             self.assertEqual(len(remote.batch_calls), 1)
             self.assertEqual(remote.batch_calls[0][1], "immediate")
-            self.assertEqual(len(remote.batch_calls[0][0]), 4)
+            self.assertEqual(len(remote.batch_calls[0][0]), 7)
 
     def test_enabled_configuration_requires_both_secrets(self):
         os.environ.pop("RECMEC_ANALYTICS_SALT")

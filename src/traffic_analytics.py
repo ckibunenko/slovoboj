@@ -24,6 +24,7 @@ _BOT_PATTERN = re.compile(
     r"uptimerobot|monitoring|pingdom|curl|wget",
     re.IGNORECASE,
 )
+_SAFE_LOCATION_PATTERN = re.compile(r"[^\w\s.'’\-/()]", re.UNICODE)
 
 
 def belgrade_day(now_timestamp=None):
@@ -65,6 +66,92 @@ def daily_visitor_hash(salt, day, address, user_agent):
         str(user_agent or "")[:500],
     )).encode("utf-8")
     return hmac.new(secret, message, hashlib.sha256).hexdigest()
+
+
+def stable_visitor_hash(salt, visitor_id):
+    """Return a stable pseudonymous key without persisting the cookie value."""
+    secret = str(salt or "").encode("utf-8")
+    visitor_id = str(visitor_id or "")
+    if not secret or not visitor_id:
+        raise ValueError("analytics salt and visitor id are required")
+    return hmac.new(
+        secret, ("visitor\0" + visitor_id).encode("utf-8"),
+        hashlib.sha256).hexdigest()
+
+
+def daily_hash_for_visitor(salt, day, visitor_key):
+    """Rotate a stable pseudonymous visitor key at the local day boundary."""
+    secret = str(salt or "").encode("utf-8")
+    visitor_key = str(visitor_key or "")
+    if not secret or not visitor_key:
+        raise ValueError("analytics salt and visitor key are required")
+    return hmac.new(
+        secret, ("day\0" + str(day) + "\0" + visitor_key).encode("utf-8"),
+        hashlib.sha256).hexdigest()
+
+
+def network_visitor_hash(salt, address):
+    """Return a non-reversible key used only for admin network exclusions."""
+    secret = str(salt or "").encode("utf-8")
+    address = str(address or "")
+    if not secret or not address:
+        raise ValueError("analytics salt and address are required")
+    return hmac.new(
+        secret, ("network\0" + address).encode("utf-8"),
+        hashlib.sha256).hexdigest()
+
+
+def visitor_label(visitor_key):
+    """Short admin-facing pseudonym; never exposes the full stable key."""
+    value = str(visitor_key or "").upper()
+    return "V-" + (value[:8] if value else "UNKNOWN")
+
+
+def _clean_location(value, limit=80):
+    value = " ".join(str(value or "").strip().split())[:limit]
+    return _SAFE_LOCATION_PATTERN.sub("", value)
+
+
+def visitor_location(headers, trusted=False):
+    """Read coarse Cloudflare location headers when the proxy is trusted.
+
+    Exact coordinates, postal codes and the source IP are deliberately omitted.
+    """
+    if not trusted:
+        return {"countryCode": "", "region": "", "city": ""}
+    country = str(headers.get("CF-IPCountry") or "").strip().upper()
+    if not re.fullmatch(r"[A-Z0-9]{2}", country):
+        country = ""
+    return {
+        "countryCode": country,
+        "region": _clean_location(headers.get("CF-Region")),
+        "city": _clean_location(headers.get("CF-IPCity")),
+    }
+
+
+def visitor_client(user_agent):
+    """Return coarse device/browser labels without storing the raw UA string."""
+    ua = str(user_agent or "")[:500]
+    lower = ua.lower()
+    if "ipad" in lower or "tablet" in lower:
+        device = "tablet"
+    elif any(token in lower for token in ("mobile", "android", "iphone")):
+        device = "mobile"
+    else:
+        device = "desktop"
+    if "edg/" in lower or "edgios/" in lower:
+        browser = "edge"
+    elif "opr/" in lower or "opera" in lower:
+        browser = "opera"
+    elif "firefox/" in lower or "fxios/" in lower:
+        browser = "firefox"
+    elif "chrome/" in lower or "crios/" in lower:
+        browser = "chrome"
+    elif "safari/" in lower:
+        browser = "safari"
+    else:
+        browser = "other"
+    return {"deviceType": device, "browserFamily": browser}
 
 
 def clean_range_days(value):

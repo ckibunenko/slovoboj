@@ -10,8 +10,11 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
 from traffic_analytics import (belgrade_day, clean_range_days,  # noqa: E402
-                               daily_visitor_hash, is_probable_bot,
-                               normalize_public_route, retention_cutoff)
+                               daily_hash_for_visitor, daily_visitor_hash,
+                               is_probable_bot, network_visitor_hash,
+                               normalize_public_route, retention_cutoff,
+                               stable_visitor_hash, visitor_client,
+                               visitor_label, visitor_location)
 
 
 class TestTrafficAnalyticsHelpers(unittest.TestCase):
@@ -33,6 +36,45 @@ class TestTrafficAnalyticsHelpers(unittest.TestCase):
         self.assertNotIn("203.0.113.17", first)
         self.assertNotIn("Mozilla", first)
         self.assertEqual(len(first), 64)
+
+    def test_first_party_visitor_key_is_stable_but_daily_key_rotates(self):
+        stable = stable_visitor_hash("private-salt", "cookie-secret")
+        self.assertEqual(
+            stable, stable_visitor_hash("private-salt", "cookie-secret"))
+        self.assertNotEqual(
+            daily_hash_for_visitor("private-salt", "2026-07-15", stable),
+            daily_hash_for_visitor("private-salt", "2026-07-16", stable))
+        self.assertEqual(visitor_label(stable), f"V-{stable[:8].upper()}")
+        self.assertNotIn("cookie-secret", stable)
+
+    def test_network_exclusion_key_does_not_retain_address(self):
+        value = network_visitor_hash("private-salt", "203.0.113.17")
+        self.assertEqual(len(value), 64)
+        self.assertNotIn("203.0.113.17", value)
+
+    def test_coarse_location_requires_trusted_proxy_headers(self):
+        headers = {
+            "CF-IPCountry": "rs",
+            "CF-Region": "  Grad  Beograd ",
+            "CF-IPCity": "Beograd<script>",
+        }
+        self.assertEqual(visitor_location(headers), {
+            "countryCode": "", "region": "", "city": ""})
+        self.assertEqual(visitor_location(headers, trusted=True), {
+            "countryCode": "RS",
+            "region": "Grad Beograd",
+            "city": "Beogradscript",
+        })
+
+    def test_client_profile_is_coarse_and_omits_raw_user_agent(self):
+        mobile = visitor_client(
+            "Mozilla/5.0 (iPhone) AppleWebKit/605.1.15 Version/18 Safari/605")
+        desktop = visitor_client(
+            "Mozilla/5.0 (Macintosh) Chrome/126.0 Safari/537.36")
+        self.assertEqual(mobile, {
+            "deviceType": "mobile", "browserFamily": "safari"})
+        self.assertEqual(desktop, {
+            "deviceType": "desktop", "browserFamily": "chrome"})
 
     def test_only_known_public_routes_are_tracked(self):
         self.assertEqual(normalize_public_route("/igraj?rezim=ai"), "/igraj")

@@ -159,6 +159,11 @@ function analyticsMarkup() {
           <button type="button" data-analytics-days="7">7 дана</button><button type="button" data-analytics-days="30" aria-pressed="true">30 дана</button><button type="button" data-analytics-days="90">90 дана</button>
         </div>
       </div>
+      <section class="analytics-self-filter" aria-labelledby="analytics-self-filter-title">
+        <div><span class="analytics-filter-state" aria-hidden="true">✓</span><div><h3 id="analytics-self-filter-title">Сопствене посете су филтриране</h3><p id="analytics-filter-copy">Овај прегледач се не рачуна у статистику након успешне admin пријаве.</p></div></div>
+        <button id="analytics-network-toggle" type="button">Искључи и ову мрежу</button>
+        <p id="analytics-filter-status" class="sr-only" role="status" aria-live="polite"></p>
+      </section>
       <div id="analytics-kpis" class="analytics-kpis" aria-live="polite"></div>
       <section class="analytics-trend-section" aria-labelledby="analytics-trend-title">
         <div class="analytics-section-head"><div><span class="page-section-label">ТРЕНД</span><h3 id="analytics-trend-title">Посете кроз време</h3></div><div class="analytics-legend"><span><i class="views"></i>Прегледи</span><span><i class="visitors"></i>Посетиоци</span></div></div>
@@ -168,6 +173,13 @@ function analyticsMarkup() {
         <section aria-labelledby="analytics-routes-title"><span class="page-section-label">САДРЖАЈ</span><h3 id="analytics-routes-title">Најпосећеније руте</h3><div id="analytics-routes"></div></section>
         <section aria-labelledby="analytics-games-title"><span class="page-section-label">КОНВЕРЗИЈА</span><h3 id="analytics-games-title">Покренуте партије</h3><div id="analytics-games"></div></section>
       </div>
+      <section class="analytics-audience" aria-labelledby="analytics-audience-title">
+        <div class="analytics-section-head"><div><span class="page-section-label">ПУБЛИКА</span><h3 id="analytics-audience-title">Посетиоци и локације</h3></div><p id="analytics-privacy-note">Псеудонимни профили, без чувања IP адресе.</p></div>
+        <div class="analytics-audience-grid">
+          <section aria-labelledby="analytics-locations-title"><h4 id="analytics-locations-title">Локације</h4><div id="analytics-locations"></div></section>
+          <section aria-labelledby="analytics-visitors-title"><h4 id="analytics-visitors-title">Недавни посетиоци</h4><div id="analytics-visitors"></div></section>
+        </div>
+      </section>
       <section class="analytics-table-section" aria-labelledby="analytics-table-title">
         <div class="analytics-section-head"><div><span class="page-section-label">ДНЕВНИ ПРЕГЛЕД</span><h3 id="analytics-table-title">Сви дани у периоду</h3></div><p>Јединствени посетиоци су дневни, не вишедневни идентификатори.</p></div>
         <div class="analytics-table-scroll"><table><thead><tr><th scope="col">Датум</th><th scope="col">Посетиоци</th><th scope="col">Прегледи</th><th scope="col">Партије</th><th scope="col">Конверзија</th></tr></thead><tbody id="analytics-table-body"></tbody></table></div>
@@ -287,6 +299,64 @@ function analyticsBarList(items, key, labels) {
   }).join("")}</div>`;
 }
 
+function analyticsCountryName(code) {
+  const value = String(code || "").toUpperCase();
+  if (!value) return "Непозната локација";
+  if (value === "XX") return "Непозната држава";
+  if (value === "T1") return "Tor мрежа";
+  try {
+    return new Intl.DisplayNames(["sr-Cyrl"], {type: "region"}).of(value) || value;
+  } catch (_error) {
+    return value;
+  }
+}
+
+function analyticsLocationLabel(item) {
+  const parts = [item?.city, item?.region, analyticsCountryName(item?.countryCode)].filter(Boolean);
+  return parts.join(", ");
+}
+
+function analyticsClientLabel(visitor) {
+  const devices = {desktop: "рачунар", mobile: "телефон", tablet: "таблет", other: "уређај"};
+  const browsers = {chrome: "Chrome", safari: "Safari", firefox: "Firefox", edge: "Edge", opera: "Opera", other: "други прегледач"};
+  return `${devices[visitor?.deviceType] || devices.other} · ${browsers[visitor?.browserFamily] || browsers.other}`;
+}
+
+function analyticsTimestamp(value) {
+  const parsed = new Date(Number(value || 0) * 1000);
+  if (Number.isNaN(parsed.getTime())) return "—";
+  return parsed.toLocaleString("sr-RS", {dateStyle: "short", timeStyle: "short"});
+}
+
+function analyticsLocations(items) {
+  if (!items?.length) return `<p class="analytics-empty">Локација још није доступна.</p>`;
+  const maximum = Math.max(1, ...items.map((item) => Number(item.visitors || 0)));
+  return `<div class="analytics-location-list">${items.map((item) => {
+    const visitors = Number(item.visitors || 0);
+    const width = Math.max(3, visitors * 100 / maximum);
+    return `<div class="analytics-location-row"><div><strong>${escapeHtml(analyticsLocationLabel(item))}</strong><span>${visitors} посетилаца · ${Number(item.pageViews || 0)} прегледа</span></div><i><b style="width:${width.toFixed(1)}%"></b></i></div>`;
+  }).join("")}</div>`;
+}
+
+function analyticsVisitors(items) {
+  if (!items?.length) return `<p class="analytics-empty">Још нема профила посетилаца.</p>`;
+  return `<div class="analytics-visitors-scroll"><table><thead><tr><th scope="col">Посетилац</th><th scope="col">Локација и уређај</th><th scope="col">Последња посета</th><th scope="col">Прегледи</th><th scope="col">Партије</th></tr></thead><tbody>${items.map((visitor) => `<tr><th scope="row"><strong>${escapeHtml(visitor.id || "V-UNKNOWN")}</strong><small>${Number(visitor.daysActive || 0)} активних дана</small></th><td><span>${escapeHtml(analyticsLocationLabel(visitor))}</span><small>${escapeHtml(analyticsClientLabel(visitor))}</small></td><td>${escapeHtml(analyticsTimestamp(visitor.lastSeen))}</td><td>${Number(visitor.pageViews || 0)}</td><td>${Number(visitor.gameStarts || 0)}</td></tr>`).join("")}</tbody></table></div>`;
+}
+
+function renderAnalyticsSelfFilter(selfFilter = {}) {
+  const networkExcluded = Boolean(selfFilter.networkExcluded);
+  const days = Number(selfFilter.networkExclusionDays || 90);
+  const section = document.querySelector(".analytics-self-filter");
+  const toggle = $("analytics-network-toggle");
+  section.dataset.networkExcluded = String(networkExcluded);
+  toggle.dataset.networkExcluded = String(networkExcluded);
+  toggle.setAttribute("aria-pressed", String(networkExcluded));
+  toggle.textContent = networkExcluded ? "Укључи ову мрежу" : "Искључи и ову мрежу";
+  $("analytics-filter-copy").textContent = networkExcluded
+    ? `Овај прегледач и тренутна јавна мрежа не улазе у статистику. Мрежно правило важи ${days} дана.`
+    : "Овај прегледач се више не рачуна. По потреби можеш искључити и целу тренутну јавну мрежу.";
+}
+
 function renderAnalytics(data) {
   $("analytics-kpis").innerHTML = analyticsKpis(data);
   $("analytics-trend").innerHTML = analyticsTrend(data);
@@ -295,6 +365,10 @@ function renderAnalytics(data) {
   const modeLabels = {local: "Исти уређај", ai: "Против AI", online: "Онлајн"};
   const timeLabels = {none: "Без сата", quick60: "Брзопотезно", competitive: "Такмичарски"};
   $("analytics-games").innerHTML = `<h4>Начин игре</h4>${analyticsBarList(data.gameModes, "mode", modeLabels)}<h4>Темпо</h4>${analyticsBarList(data.timeControls, "timeControl", timeLabels)}`;
+  $("analytics-locations").innerHTML = analyticsLocations(data.locations);
+  $("analytics-visitors").innerHTML = analyticsVisitors(data.recentVisitors);
+  $("analytics-privacy-note").textContent = `Псеудонимни профили се чувају ${Number(data.visitorProfileRetentionDays || data.retentionDays || 35)} дана; без IP адресе и прецизних координата.`;
+  renderAnalyticsSelfFilter(data.selfFilter);
   $("analytics-table-body").innerHTML = [...(data.daily || [])].reverse().map((item) => `<tr><th scope="row">${formatAnalyticsDate(item.day, {day: "2-digit", month: "2-digit", year: "numeric"})}</th><td>${item.uniqueVisitors}</td><td>${item.pageViews}</td><td>${item.gameStarts}</td><td>${Number(item.conversionRate || 0).toFixed(1)}%</td></tr>`).join("");
   const generated = new Date(Number(data.generatedAt || 0) * 1000);
   $("analytics-freshness").textContent = `Ажурирано ${generated.toLocaleString("sr-RS", {dateStyle: "short", timeStyle: "short"})} · ${data.rangeDays} дана`;
@@ -324,6 +398,30 @@ async function loadAnalytics(days = analyticsRangeDays) {
   return true;
 }
 
+async function updateAnalyticsNetworkExclusion(networkExcluded) {
+  const toggle = $("analytics-network-toggle");
+  const status = $("analytics-filter-status");
+  toggle.disabled = true;
+  toggle.setAttribute("aria-busy", "true");
+  status.textContent = networkExcluded ? "Искључујем тренутну мрежу…" : "Уклањам мрежно правило…";
+  try {
+    const response = await api("/api/admin/analytics/exclusion", {
+      adminKey: analyticsAdminKey,
+      networkExcluded,
+    });
+    if (!response.ok) {
+      status.textContent = response.message || "Промена филтера није успела.";
+      return;
+    }
+    renderAnalyticsSelfFilter(response.selfFilter);
+    status.textContent = networkExcluded ? "Тренутна мрежа је искључена." : "Тренутна мрежа је поново укључена.";
+    await loadAnalytics(analyticsRangeDays);
+  } finally {
+    toggle.disabled = false;
+    toggle.removeAttribute("aria-busy");
+  }
+}
+
 function bindAnalyticsPage() {
   const form = $("analytics-login-form");
   if (!CONFIG?.analyticsEnabled) {
@@ -340,6 +438,10 @@ function bindAnalyticsPage() {
   });
   document.querySelectorAll("[data-analytics-days]").forEach((button) => {
     button.addEventListener("click", () => loadAnalytics(Number(button.dataset.analyticsDays)));
+  });
+  $("analytics-network-toggle").addEventListener("click", () => {
+    const currentlyExcluded = $("analytics-network-toggle").dataset.networkExcluded === "true";
+    updateAnalyticsNetworkExclusion(!currentlyExcluded);
   });
   if (analyticsAdminKey) loadAnalytics(analyticsRangeDays);
   else requestAnimationFrame(() => $("analytics-key")?.focus());
