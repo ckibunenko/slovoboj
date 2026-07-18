@@ -1632,6 +1632,51 @@ class TestTrafficAnalyticsHTTP(unittest.TestCase):
             self.assertEqual(old_counter, 4)
             self.assertEqual(old_day["uniqueVisitors"], 1)
 
+    def test_requested_reset_runs_once_and_preserves_exclusion_rules(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "analytics-reset.sqlite"
+            store = web_server.OnlineStore(
+                db_path=path, word_status=web_server.SqliteWordStatus())
+            store.con.execute(
+                "DELETE FROM analytics_migrations WHERE name = ?",
+                (web_server.ANALYTICS_RESET_MIGRATION,))
+            store.con.commit()
+            store.track_visit(
+                "2026-07-18", "old-daily-hash", "/", created_at=1.0,
+                visitor_key="old-visitor", metadata={})
+            store.set_network_excluded(
+                "admin-network", excluded=True, current_time=1.0)
+            store.con.close()
+
+            reset_store = web_server.OnlineStore(
+                db_path=path, word_status=web_server.SqliteWordStatus())
+            for table in (
+                    "analytics_daily_counters", "analytics_daily_visitors",
+                    "analytics_daily_starters", "analytics_daily_profiles",
+                    "analytics_daily_visitor_events"):
+                count = reset_store.con.execute(
+                    f"SELECT COUNT(*) FROM {table}").fetchone()[0]
+                self.assertEqual(count, 0, table)
+            exclusions = reset_store.con.execute(
+                "SELECT COUNT(*) FROM analytics_excluded_networks").fetchone()[0]
+            self.assertEqual(exclusions, 1)
+            reset_store.track_visit(
+                "2026-07-18", "new-daily-hash", "/igraj", created_at=2.0,
+                visitor_key="new-visitor", metadata={})
+            reset_store.con.close()
+
+            reopened = web_server.OnlineStore(
+                db_path=path, word_status=web_server.SqliteWordStatus())
+            page_views = reopened.con.execute(
+                "SELECT count FROM analytics_daily_counters "
+                "WHERE event = 'page_view'").fetchone()[0]
+            marker_count = reopened.con.execute(
+                "SELECT COUNT(*) FROM analytics_migrations WHERE name = ?",
+                (web_server.ANALYTICS_RESET_MIGRATION,)).fetchone()[0]
+            self.assertEqual(page_views, 1)
+            self.assertEqual(marker_count, 1)
+            reopened.con.close()
+
     def test_turso_visit_uses_one_atomic_batch(self):
         with tempfile.TemporaryDirectory() as tmp:
             store = web_server.OnlineStore(

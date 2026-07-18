@@ -14,6 +14,9 @@ uključuje samo kada su istovremeno postavljeni `RECMEC_ANALYTICS_ENABLED=1`,
   pseudonimnog posetioca. Kod starih zbirnih podataka mogu se ukloniti dnevni
   jedinstveni identifikatori, ali se istorijski zbir pregleda ne može pouzdano
   razdvojiti po posetiocu.
+- Produkcijski podaci su jednokratno vraćeni na nulu migracijom
+  `reset-analytics-2026-07-18-v1`. Marker ostaje u bazi kako restart ili naredni
+  deploy ne bi ponovo obrisao nove posete; mrežna opt-out pravila se ne brišu.
 
 ## Identitet i lokacija
 

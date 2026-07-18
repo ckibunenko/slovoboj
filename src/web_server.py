@@ -84,6 +84,7 @@ ANALYTICS_EXCLUDED_COOKIE = "recmec_analytics_excluded"
 ANALYTICS_VISITOR_TTL_SECONDS = 180 * 24 * 60 * 60
 ANALYTICS_EXCLUSION_TTL_SECONDS = 365 * 24 * 60 * 60
 ANALYTICS_NETWORK_EXCLUSION_DAYS = 90
+ANALYTICS_RESET_MIGRATION = "reset-analytics-2026-07-18-v1"
 
 
 def now_ms():
@@ -1052,6 +1053,12 @@ class OnlineStore:
             )
         """)
         self.con.execute("""
+            CREATE TABLE IF NOT EXISTS analytics_migrations (
+                name TEXT PRIMARY KEY,
+                applied_at REAL NOT NULL
+            )
+        """)
+        self.con.execute("""
             CREATE TRIGGER IF NOT EXISTS trg_analytics_unique_visitor
             AFTER INSERT ON analytics_daily_visitors
             FOR EACH ROW
@@ -1093,6 +1100,32 @@ class OnlineStore:
             "CREATE INDEX IF NOT EXISTS idx_analytics_events_visitor "
             "ON analytics_daily_visitor_events (visitor_key, day)")
         self.con.commit()
+        self._reset_analytics_once()
+
+    def _reset_analytics_once(self):
+        """Apply the explicitly requested analytics reset exactly once."""
+        marker = ANALYTICS_RESET_MIGRATION
+        pending = (
+            "WHERE NOT EXISTS (SELECT 1 FROM analytics_migrations "
+            "WHERE name = ?)"
+        )
+        statements = [
+            (f"DELETE FROM {table} {pending}", (marker,))
+            for table in (
+                "analytics_daily_visitor_events",
+                "analytics_daily_profiles",
+                "analytics_daily_starters",
+                "analytics_daily_visitors",
+                "analytics_daily_counters",
+            )
+        ]
+        statements.append((
+            "INSERT OR IGNORE INTO analytics_migrations (name, applied_at) "
+            "VALUES (?, ?)",
+            (marker, time.time()),
+        ))
+        self._execute_transaction(statements)
+        self.analytics_cleanup_day = None
 
     def add_word_report(self, word, kind, lexicon_mode="", game_id="",
                         player_name="", note=""):
