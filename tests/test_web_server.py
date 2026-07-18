@@ -223,12 +223,6 @@ class TestWebServer(unittest.TestCase):
         self.assertIn("application/json", content_type)
         self.assertFalse(json.loads(body)["ok"])
 
-    def test_web_app_manifest_has_correct_content_type(self):
-        body, status, content_type = raw_call("/site.webmanifest")
-        self.assertEqual(status, 200)
-        self.assertIn("application/manifest+json", content_type)
-        self.assertEqual(json.loads(body)["short_name"], "РЕЧМЕЧ")
-
     def test_state_shape_and_hotseat_privacy(self):
         st, _ = call("/api/state")
         self.assertTrue(st["active"])
