@@ -831,6 +831,16 @@ body.is-fullscreen #board {
 }
 .end-row .name { min-width: 0; overflow-wrap: anywhere; font-weight: 700; text-align: left; }
 .end-row .score { font-size: 1.18rem; font-weight: 900; }
+.end-actions {
+  width: 100%; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
+}
+.end-actions button { flex: 1 1 200px; }
+.profile-share {
+  align-self: center; flex-shrink: 0; min-height: 42px; padding: 8px 12px;
+  border-radius: 8px; background: #fff; border: 1px solid var(--cell-border);
+  font-weight: 800; color: var(--accent); cursor: pointer;
+}
+.profile-share:hover { background: #f3f8f1; border-color: #98b99b; }
 
 #toast {
   position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);

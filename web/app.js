@@ -2767,6 +2767,47 @@ async function readyClock() {
   return true;
 }
 
+/* Најјачи потез играча у текућој партији; без имена — најбољи потез уопште. */
+function bestPlayScore(name) {
+  return (STATE.history || []).reduce((best, h) =>
+    h.action === "play" && (!name || h.player === name) && h.score > best
+      ? h.score : best, 0);
+}
+
+/* Спойлер-фри текст резултата: без одиграних речи, само поени. */
+function shareResultFromEnd() {
+  const s = STATE.standings;
+  if (!s || s.length < 2) return;
+  const tie = STATE.winnerIndex == null && s[0][1] === s[1][1];
+  const bestScore = bestPlayScore(tie ? null : s[0][0]);
+  const url = shareUrlWithUtm(`${window.location.origin}/`, "result");
+  let lines;
+  if (STATE.mode === "ai") {
+    const me = STATE.players[0].name;
+    const bot = STATE.aiBotName || STATE.players[1].name;
+    const diff = STATE.aiDifficultyLabel || "";
+    const myScore = (s.find(([n]) => n === me) || [me, 0])[1];
+    const botScore = (s.find(([n]) => n !== me) || [bot, 0])[1];
+    const won = !tie && s[0][0] === me;
+    const emoji = tie ? "🟨" : won ? "🟩" : "🟥";
+    const versus = tie
+      ? `Нерешено против бота ${bot} (${diff}) ${myScore} : ${botScore}`
+      : won
+        ? `Победио сам бота ${bot} (${diff}) ${myScore} : ${botScore}`
+        : `Изгубио сам од бота ${bot} (${diff}) ${myScore} : ${botScore} 😤`;
+    lines = [`РЕЧМЕЧ ${emoji}`, versus,
+             `Најбоља реч: ${bestScore} поена`,
+             won || tie ? "⚔ Пробај да ме престигнеш:" : "Освети ме:"];
+  } else {
+    const myName = IS_ONLINE ? STATE.players[Number(STATE.yourIndex)]?.name : null;
+    const emoji = tie ? "🟨" : !myName || s[0][0] === myName ? "🟩" : "🟥";
+    lines = [`РЕЧМЕЧ ${emoji}`,
+             `${s[0][0]} ${s[0][1]} : ${s[1][1]} ${s[1][0]}`,
+             `Најбоља реч: ${bestScore} поена`];
+  }
+  shareText(lines.join("\n"), url);
+}
+
 function showEnd() {
   const s = STATE.standings;
   const tie = STATE.winnerIndex == null && s[0][1] === s[1][1];
@@ -3000,7 +3041,27 @@ function renderActiveGames(games) {
   }).join("");
 }
 
+const historyShareGames = new Map();
+
+/* Дељење из историје: исти спойлер-фри формат као на екрану краја. */
+function shareHistoryGame(game) {
+  const s = game.standings || [];
+  if (s.length < 2) return;
+  const tie = game.result === "tie" || (s[0][1] === s[1][1] && !game.winnerName);
+  const emoji = game.result === "win" ? "🟩" : game.result === "loss" ? "🟥" : "🟨";
+  const bestScore = Number(game.bestMoveScore) > 0
+    ? Number(game.bestMoveScore)
+    : game.bestWord && (tie || game.bestWord.player === game.winnerName)
+      ? Number(game.bestWord.score) : 0;
+  const lines = [`РЕЧМЕЧ ${emoji}`,
+                 `${s[0][0]} ${s[0][1]} : ${s[1][1]} ${s[1][0]}`];
+  if (bestScore > 0) lines.push(`Најбоља реч: ${bestScore} поена`);
+  shareText(lines.join("\n"), shareUrlWithUtm(`${window.location.origin}/`, "result"));
+}
+
 function renderHistoryGames(games) {
+  historyShareGames.clear();
+  games.forEach((game) => historyShareGames.set(String(game.gameId), game));
   if (!games.length) {
     return profileEmpty("Историја је празна", "Завршене онлајн партије ће овде добити свој кратак преглед.");
   }
@@ -3017,6 +3078,7 @@ function renderHistoryGames(games) {
       `<p>${escapeHtml(game.presetLabel)} · ${escapeHtml(game.timeControlLabel || "Без сата")} · ${game.moveCount} потеза${timeVictory ? "" : ` · разлика ${game.scoreMargin}`}</p>` +
       `<div class="profile-badges">${best}${bingo}</div>` +
       `<small>${escapeHtml(formatProfileTime(game.completedAt))}</small></div>` +
+      `<button type="button" class="profile-share" data-share-history="${escapeHtml(String(game.gameId))}">Подели резултат</button>` +
       `</article>`;
   }).join("");
 }
@@ -3239,6 +3301,13 @@ async function init() {
     closeModal($("dlg-end"), {restoreFocus: false});
     showStartScreen();
     requestAnimationFrame(() => document.querySelector(".hero-play")?.focus());
+  });
+  $("btn-share-result").addEventListener("click", shareResultFromEnd);
+  document.addEventListener("click", (event) => {
+    const btn = event.target.closest("[data-share-history]");
+    if (!btn) return;
+    const game = historyShareGames.get(btn.dataset.shareHistory);
+    if (game) shareHistoryGame(game);
   });
   $("btn-new").addEventListener("click", () => navigateRoute("/igraj"));
   $("btn-mobile-menu").addEventListener("click", () => {

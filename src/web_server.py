@@ -952,6 +952,10 @@ class OnlineStore:
         if "end_reason" not in completed_columns:
             self.con.execute(
                 "ALTER TABLE completed_games ADD COLUMN end_reason TEXT")
+        if "best_move_score" not in completed_columns:
+            self.con.execute(
+                "ALTER TABLE completed_games ADD COLUMN "
+                "best_move_score INTEGER NOT NULL DEFAULT 0")
         self.con.execute("""
             CREATE TABLE IF NOT EXISTS completed_players (
                 game_id TEXT NOT NULL,
@@ -1997,6 +2001,10 @@ class OnlineStore:
         winner_name = winners[0] if len(winners) == 1 else ""
         winner = next((p for p in players if p["name"] == winner_name), None)
         best_word = game.best_word or None
+        best_move_score = max(
+            (int(h[3]) for h in game.history
+             if h[1] == "play" and (not winner_name or h[0] == winner_name)),
+            default=0)
         bingos = self._player_bingos(game_id)
         if event_bingo:
             bingos[event_player_index] = bingos.get(event_player_index, 0) + 1
@@ -2005,8 +2013,8 @@ class OnlineStore:
             "(game_id, preset, lexicon_mode, players, standings, winner_player_id, "
             "winner_name, best_word, move_count, bingo_count, highest_score, "
             "score_margin, snapshot, last_move, created_at, completed_at, "
-            "time_control, clock_summary, end_reason) VALUES "
-            "(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            "time_control, clock_summary, end_reason, best_move_score) VALUES "
+            "(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
             (game_id, row[3], normalize_lexicon_mode(game.mode),
              json.dumps(players, ensure_ascii=False),
              json.dumps(standings, ensure_ascii=False),
@@ -2017,7 +2025,7 @@ class OnlineStore:
              json.dumps(last_move, ensure_ascii=False), row[7], completed_at,
              clock["control"] if clock else TIME_CONTROL_NONE,
              json.dumps(clock_summary(clock), ensure_ascii=False),
-             game.end_reason),
+             game.end_reason, best_move_score),
         )]
         for player in players:
             if len(winners) != 1:
@@ -2199,7 +2207,8 @@ class OnlineStore:
                 "SELECT cg.game_id, cg.preset, cg.lexicon_mode, cg.players, "
                 "cg.standings, cg.winner_name, cg.best_word, cg.move_count, "
                 "cg.bingo_count, cg.highest_score, cg.score_margin, cg.completed_at, "
-                "cp.result, cp.score, cg.time_control, cg.clock_summary, cg.end_reason "
+                "cp.result, cp.score, cg.time_control, cg.clock_summary, cg.end_reason, "
+                "cg.best_move_score "
                 "FROM completed_games cg JOIN completed_players cp ON cg.game_id = cp.game_id "
                 "WHERE cp.player_id = ? ORDER BY cg.completed_at DESC LIMIT 50",
                 (player_id,))
@@ -2228,6 +2237,7 @@ class OnlineStore:
                         row[14] or TIME_CONTROL_NONE, TIME_CONTROL_LABELS[TIME_CONTROL_NONE]),
                     "clockSummary": json.loads(row[15]) if row[15] else None,
                     "endReason": row[16],
+                    "bestMoveScore": int(row[17] or 0),
                 })
         return {"ok": True, "games": games}
 
