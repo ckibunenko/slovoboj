@@ -2955,7 +2955,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._json({"ok": False, "message": "не постоји"}, 404)
         ctype = {"html": "text/html", "js": "text/javascript",
                  "css": "text/css", "svg": "image/svg+xml",
-                 "png": "image/png", "webp": "image/webp"}.get(
+                 "png": "image/png", "webp": "image/webp",
+                 "webmanifest": "application/manifest+json"}.get(
             file.suffix.lstrip("."), "application/octet-stream")
         body = file.read_bytes()
         self.send_response(404 if is_unknown_frontend_route else 200)
