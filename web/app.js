@@ -558,7 +558,8 @@ async function api(path, body, {signal} = {}) {
   let onlineRequestStorageKey = null;
   if (IS_ONLINE) {
     if (path === "/api/state") {
-      const q = new URLSearchParams({game: ONLINE_GAME, token: ONLINE_TOKEN});
+      const q = new URLSearchParams({game: ONLINE_GAME, token: ONLINE_TOKEN,
+                                     player: getPlayerId()});
       if (lastRevision !== null) q.set("since", String(lastRevision));
       return requestJson(`/api/online/state?${q}`, {
         cache: "no-store", headers: {Accept: "application/json"}, signal,
@@ -2698,6 +2699,8 @@ function showHandover() {
 }
 
 function syncClockDialog() {
+  // Док траје прихватање изазова, сат не сме да отвори свој дијалог преко њега.
+  if (!$("dlg-accept").hidden || !$("dlg-challenge-taken").hidden) return;
   const dialog = $("dlg-clock-ready");
   const clock = STATE?.clock;
   if (clock?.phase === "handover") {
@@ -2808,6 +2811,131 @@ function shareResultFromEnd() {
   shareText(lines.join("\n"), url);
 }
 
+/* Изазов после партије: нова онлајн партија са истим подешавањима + share sheet. */
+async function challengeFriendFromEnd() {
+  const btn = $("btn-challenge-friend");
+  btn.disabled = true;
+  try {
+    const myName = getPlayerName();
+    const res = await api("/api/online/new-game", {
+      preset: STATE.preset || "klasik",
+      timeControl: STATE.timeControl || "none",
+      lexiconMode: STATE.lexiconMode,
+      playerNames: [myName, "Играч 2"],
+      playerIds: [getPlayerId(), ""],
+      displayNames: [myName, "Играч 2"],
+    });
+    if (!res.ok) {
+      toast(res.message || "Прављење изазова није успело.");
+      if (res.code === "CREATE_FORBIDDEN") {
+        closeModal($("dlg-end"), {restoreFocus: false});
+        openNewDialog("online");
+      }
+      return;
+    }
+    const myUrl = new URL(res.playerLinks[0].url, window.location.origin);
+    rememberOnlineGame({
+      gameId: res.gameId,
+      token: myUrl.searchParams.get("token"),
+      playerIndex: 0,
+      playerName: myName,
+    });
+    const inviteUrl = shareUrlWithUtm(
+      new URL(res.playerLinks[1].url, window.location.origin).toString(), "challenge");
+    await shareText(
+      "Изазивам те на РЕЧМЕЧ! 🎯\nСрпска игра речи на ћирилици — без налога, играш одмах.",
+      inviteUrl);
+    window.location.href = myUrl.toString();
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+async function rematchFromEnd() {
+  const btn = $("btn-rematch");
+  btn.disabled = true;
+  try {
+    const res = await api("/api/online/rematch", {game: ONLINE_GAME, token: ONLINE_TOKEN});
+    if (!res.ok || !res.rematch?.token) {
+      toast(res.message || "Реванш није успео.");
+      return;
+    }
+    rememberOnlineGame({
+      gameId: res.rematch.gameId, token: res.rematch.token,
+      playerIndex: Number(STATE.yourIndex), playerName: getPlayerName(),
+    });
+    window.location.href = currentOnlineUrl(res.rematch.gameId, res.rematch.token);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+/* Понуда реванша у дијалогу краја: обе стране је виде кроз poll стања. */
+function renderRematchOffer() {
+  const box = $("end-rematch-offer");
+  const offer = IS_ONLINE ? STATE.rematch : null;
+  if (!offer || !offer.token) {
+    box.hidden = true;
+    box.innerHTML = "";
+    return;
+  }
+  const mine = Number(offer.by) === Number(STATE.yourIndex);
+  const opponent = STATE.players[1 - Number(STATE.yourIndex)]?.name || "Противник";
+  box.hidden = false;
+  box.innerHTML = (mine
+    ? `<b>Реванш је спреман — чека се противник.</b>`
+    : `<b>${escapeHtml(opponent)} те изазива на реванш!</b>`) +
+    `<button type="button" id="btn-rematch-go" class="primary">` +
+    `${mine ? "Уђи у реванш" : "Прихвати реванш"}</button>`;
+  $("btn-rematch-go").addEventListener("click", () => {
+    rememberOnlineGame({
+      gameId: offer.gameId, token: offer.token,
+      playerIndex: Number(STATE.yourIndex), playerName: getPlayerName(),
+    });
+    window.location.href = currentOnlineUrl(offer.gameId, offer.token);
+  });
+}
+
+/* Улазни ток изазваног играча (R1.2). */
+function showAcceptChallenge() {
+  const challenger = STATE.players[0]?.name || "Пријатељ";
+  $("accept-title").textContent = `${challenger} те изазива на РЕЧМЕЧ`;
+  $("accept-copy").textContent =
+    `${STATE.presetLabel} · ${STATE.timeControlLabel || "Без сата"}`;
+  $("accept-name").value =
+    localStorage.getItem(PLAYER_NAME_KEY) || STATE.players[1]?.name || "";
+  openModal($("dlg-accept"), {initialFocus: "accept-name", closeOnEscape: false});
+}
+
+async function acceptChallenge() {
+  const btn = $("btn-accept-play");
+  btn.disabled = true;
+  try {
+    const name = setPlayerName($("accept-name").value);
+    const res = await api("/api/online/join", {
+      game: ONLINE_GAME, token: ONLINE_TOKEN, name, playerId: getPlayerId(),
+    });
+    if (!res.ok) {
+      toast(res.message || "Улазак у партију није успео.");
+      return;
+    }
+    rememberOnlineGame({
+      gameId: ONLINE_GAME, token: ONLINE_TOKEN,
+      playerIndex: Number(STATE.yourIndex), playerName: name,
+    });
+    closeModal($("dlg-accept"), {restoreFocus: false});
+    await refreshState(res.state);
+    syncClockDialog();
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+function showChallengeTaken() {
+  openModal($("dlg-challenge-taken"),
+            {initialFocus: "btn-make-challenge", closeOnEscape: false});
+}
+
 function showEnd() {
   const s = STATE.standings;
   const tie = STATE.winnerIndex == null && s[0][1] === s[1][1];
@@ -2828,6 +2956,8 @@ function showEnd() {
       `<span class="rank">${i + 1}</span><span class="name">${escapeHtml(n)}</span>` +
       `<span class="score">${sc}</span></div>`).join("") + `</div>` +
     `<p class="hint">${reason}</p>`;
+  $("btn-rematch").hidden = !IS_ONLINE || Boolean(STATE.rematch);
+  renderRematchOffer();
   openModal($("dlg-end"), {
     initialFocus: "btn-again",
     closeOnEscape: false,
@@ -3303,6 +3433,19 @@ async function init() {
     requestAnimationFrame(() => document.querySelector(".hero-play")?.focus());
   });
   $("btn-share-result").addEventListener("click", shareResultFromEnd);
+  $("btn-challenge-friend").addEventListener("click", challengeFriendFromEnd);
+  $("btn-rematch").addEventListener("click", rematchFromEnd);
+  $("btn-accept-play").addEventListener("click", acceptChallenge);
+  $("accept-name").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") acceptChallenge();
+  });
+  $("btn-make-challenge").addEventListener("click", () => {
+    window.location.href = "/igraj";
+  });
+  $("btn-enter-anyway").addEventListener("click", () => {
+    closeModal($("dlg-challenge-taken"), {restoreFocus: false});
+    syncClockDialog();
+  });
   document.addEventListener("click", (event) => {
     const btn = event.target.closest("[data-share-history]");
     if (!btn) return;
@@ -3364,6 +3507,8 @@ async function init() {
   });
   STATE = await api("/api/state");
   syncClockState();
+  const wasKnownOnlineGame = IS_ONLINE &&
+    knownOnlineGames().some((g) => g.gameId === ONLINE_GAME);
   if (STATE.active) {
     if (IS_ONLINE) {
       lastRevision = STATE.revision;
@@ -3392,6 +3537,10 @@ async function init() {
       if (STATE.over) showEnd();
       startOnlinePolling();
       if (STATE.canAct) startTurnAlertLoop();
+      if (!wasKnownOnlineGame && Number(STATE.yourIndex) === 1) {
+        if (STATE.over || STATE.yourSeatClaimed) showChallengeTaken();
+        else showAcceptChallenge();
+      }
     } else {
       stopTurnAlertLoop();
       applyRoute();  // /igra грана сада сама рендерује

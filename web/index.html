@@ -113,7 +113,7 @@
         <button class="mode-card" type="button" data-game-mode="online">
           <span class="mode-index" aria-hidden="true">02</span>
           <span class="mode-card-top"><span class="mode-mark online-mark">↗</span><span class="mode-tag subtle">Приватни линк</span></span>
-          <span class="mode-copy"><b>Онлајн са пријатељем</b><small>Направи партију и пошаљи супарнику приватни позив.</small></span>
+          <span class="mode-copy"><b>Онлајн са пријатељем</b><small>Пошаљи линк — противнику не треба налог.</small></span>
           <span class="mode-meta"><span>приватни линк</span><span>аутоматско чување</span></span>
           <span class="mode-cta">Направи позив <i aria-hidden="true">→</i></span>
         </button>
@@ -391,10 +391,35 @@
     <span class="system-kicker">РЕЗУЛТАТ ПАРТИЈЕ</span>
     <h2 id="end-title"></h2>
     <div id="end-details"></div>
+    <div id="end-rematch-offer" class="end-rematch-offer" hidden></div>
     <div class="end-actions">
+      <button id="btn-challenge-friend" class="primary big" type="button">⚔ Изазови пријатеља</button>
+      <button id="btn-rematch" class="big" type="button" hidden>Реванш</button>
       <button id="btn-share-result" class="big" type="button">Подели резултат</button>
     </div>
-    <button id="btn-again" class="primary big" type="button">Нова партија</button>
+    <button id="btn-again" class="big" type="button">Нова партија</button>
+  </div>
+</div>
+
+<div id="dlg-accept" class="overlay" hidden>
+  <div class="card center system-card accept-card" role="dialog" aria-modal="true" aria-labelledby="accept-title">
+    <span class="system-symbol" aria-hidden="true">⚔</span>
+    <span class="system-kicker">ИЗАЗОВ</span>
+    <h2 id="accept-title"></h2>
+    <p id="accept-copy" class="hint"></p>
+    <label class="accept-name-label"><span>Твој надимак</span>
+      <input id="accept-name" maxlength="20" autocomplete="nickname"></label>
+    <button id="btn-accept-play" class="primary big" type="button">Прихвати и играј</button>
+  </div>
+</div>
+
+<div id="dlg-challenge-taken" class="overlay" hidden>
+  <div class="card center system-card accept-card" role="dialog" aria-modal="true" aria-labelledby="challenge-taken-title">
+    <span class="system-kicker">ИЗАЗОВ</span>
+    <h2 id="challenge-taken-title">Овај изазов је већ прихваћен</h2>
+    <p class="hint">Линк изазова важи за једно место у партији.</p>
+    <button id="btn-make-challenge" class="primary big" type="button">Направи свој изазов</button>
+    <button id="btn-enter-anyway" class="big" type="button">Уђи у партију</button>
   </div>
 </div>
 

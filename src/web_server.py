@@ -854,6 +854,8 @@ class OnlineStore:
         if "revision" not in game_columns:
             self.con.execute(
                 "ALTER TABLE games ADD COLUMN revision INTEGER NOT NULL DEFAULT 0")
+        if "rematch" not in game_columns:
+            self.con.execute("ALTER TABLE games ADD COLUMN rematch TEXT")
         self.con.execute("""
             CREATE TABLE IF NOT EXISTS game_clocks (
                 game_id TEXT PRIMARY KEY,
@@ -1936,6 +1938,75 @@ class OnlineStore:
                         raise
             raise MoveError("STALE_REVISION")
 
+    def join_game(self, game_id, token, name="", player_id=""):
+        """Изазвани играч потврђује улазак: свој надимак може да постави
+        само док партија нема одигране потезе (историја је кључана по имену)."""
+        with self.lock:
+            row = self._row(game_id)
+            player_index = self._player_index(row, token)
+            game = self._load_game(row)
+            clean_name = clean_player_name(name, game.players[player_index].name)
+            if not game.over and not game.history:
+                game.players[player_index].name = clean_name
+                now = time.time()
+                base_revision = int(row[8])
+                self.con.execute(
+                    "UPDATE games SET snapshot = ?, updated_at = ?, revision = ? "
+                    "WHERE id = ? AND revision = ?",
+                    (json.dumps(game.snapshot(), ensure_ascii=False), now,
+                     base_revision + 1, game_id, base_revision))
+                self._upsert_game_player(game_id, player_index,
+                                         clean_player_id(player_id), clean_name, now)
+                self.con.commit()
+            return {"ok": True,
+                    "state": self.state(game_id, token, player_id=player_id)}
+
+    @staticmethod
+    def _rematch_view(info, player_index):
+        tokens = info.get("tokens") or []
+        return {"by": int(info.get("by", 0)), "gameId": info.get("gameId"),
+                "token": tokens[player_index] if player_index < len(tokens) else ""}
+
+    def rematch(self, game_id, token):
+        """Реванш: нова партија са истим подешавањима и истим седиштима.
+        Идемпотентно — други позив враћа већ направљену понуду."""
+        with self.lock:
+            row = self._row(game_id)
+            player_index = self._player_index(row, token)
+            game = self._load_game(row)
+            if not game.over:
+                raise MoveError("GAME_NOT_OVER", "партија још траје")
+            stored = self.con.execute(
+                "SELECT rematch FROM games WHERE id = ?", (game_id,)).fetchone()
+            info = json.loads(stored[0]) if stored and stored[0] else None
+            if info is None:
+                clock = self._load_clock(row)
+                meta = self._game_player_meta(game_id, game)
+                names = [p["name"] for p in meta]
+                player_ids = [p["playerId"] if not p["playerId"].startswith("game:")
+                              else "" for p in meta]
+                created = self.create_game(
+                    row[3], names, lexicon_mode=normalize_lexicon_mode(game.mode),
+                    player_ids=player_ids, display_names=names,
+                    time_control=clock["control"] if clock else TIME_CONTROL_NONE)
+                now = time.time()
+                info = {"gameId": created["gameId"], "tokens": created["tokens"],
+                        "by": player_index, "createdAt": now}
+                self.con.execute(
+                    "UPDATE games SET rematch = ?, updated_at = ?, "
+                    "revision = revision + 1 WHERE id = ?",
+                    (json.dumps(info, ensure_ascii=False), now, game_id))
+                self.con.commit()
+            return {"ok": True, "rematch": self._rematch_view(info, player_index)}
+
+    def challenger_name(self, game_id):
+        """Надимак ствараоца партије — за OG тагове линка изазова."""
+        with self.lock:
+            row = self.con.execute(
+                "SELECT display_name FROM game_players "
+                "WHERE game_id = ? AND player_index = 0", (game_id,)).fetchone()
+            return clean_player_name(row[0], "") if row else ""
+
     def _player_bingos(self, game_id):
         out = {}
         cursor = self.con.execute(
@@ -2295,7 +2366,7 @@ class OnlineStore:
             "biggestMargin": biggest_margins,
         }}
 
-    def state(self, game_id, token, since=None):
+    def state(self, game_id, token, since=None, player_id=""):
         with self.lock:
             try:
                 since_value = int(since) if since not in (None, "") else None
@@ -2354,11 +2425,25 @@ class OnlineStore:
             current = now_ms()
             row, game, clock, _ = self._resolve_online_clock(row, current)
             last_move = json.loads(row[5]) if row[5] else None
-            return public_state(game, row[3], last_move, rack_index=player_index,
-                                can_act=(game.turn_index == player_index),
-                                mode="online", player_index=player_index,
-                                revision=row[8], clock=clock,
-                                current_time_ms=current)
+            state = public_state(game, row[3], last_move, rack_index=player_index,
+                                 can_act=(game.turn_index == player_index),
+                                 mode="online", player_index=player_index,
+                                 revision=row[8], clock=clock,
+                                 current_time_ms=current)
+            if game.over:
+                stored = self.con.execute(
+                    "SELECT rematch FROM games WHERE id = ?", (game_id,)).fetchone()
+                if stored and stored[0]:
+                    state["rematch"] = self._rematch_view(
+                        json.loads(stored[0]), player_index)
+            claimed = self.con.execute(
+                "SELECT player_id FROM game_players "
+                "WHERE game_id = ? AND player_index = ?",
+                (game_id, player_index)).fetchone()
+            claimed_id = clean_player_id(claimed[0]) if claimed else ""
+            state["yourSeatClaimed"] = bool(
+                claimed_id and claimed_id != clean_player_id(player_id))
+            return state
 
     def preview(self, game_id, token, placements):
         with self.lock:
@@ -2520,6 +2605,30 @@ class OnlineStore:
 
 
 ONLINE = OnlineStore()
+
+
+def challenge_og_body(body, query):
+    """За /igra?game=... линкове мења OG тагове у позивницу изазова,
+    да WhatsApp/Viber/Telegram preview прикаже ко изазива."""
+    game_id = str((query.get("game") or [""])[0])
+    if not game_id:
+        return body
+    try:
+        name = ONLINE.challenger_name(game_id)
+    except Exception:  # noqa: BLE001 — preview никад не сме да сруши страницу
+        return body
+    if not name:
+        return body
+    safe = (name.replace("&", "&amp;").replace("<", "&lt;")
+            .replace(">", "&gt;").replace('"', "&quot;"))
+    html = body.decode("utf-8")
+    html = html.replace(
+        '<meta property="og:title" content="РЕЧМЕЧ — српска игра речи на ћирилици">',
+        f'<meta property="og:title" content="{safe} те изазива на РЕЧМЕЧ">')
+    html = html.replace(
+        '<meta property="og:description" content="Састављај речи, освајај поене и играј против AI или пријатеља.">',
+        '<meta property="og:description" content="Српска игра речи на ћирилици — без налога, играш одмах.">')
+    return html.encode("utf-8")
 
 
 class RequestRateLimiter:
@@ -2912,8 +3021,10 @@ class Handler(BaseHTTPRequestHandler):
             game_id = (q.get("game") or [""])[0]
             token = (q.get("token") or [""])[0]
             since = (q.get("since") or [None])[0]
+            player_id = (q.get("player") or [""])[0]
             try:
-                return self._json(ONLINE.state(game_id, token, since=since))
+                return self._json(ONLINE.state(game_id, token, since=since,
+                                               player_id=player_id))
             except MoveError as err:
                 return self._error(err, error_status(err))
             except TursoHTTPError:
@@ -2968,6 +3079,8 @@ class Handler(BaseHTTPRequestHandler):
                  "png": "image/png", "webp": "image/webp"}.get(
             file.suffix.lstrip("."), "application/octet-stream")
         body = file.read_bytes()
+        if rel == "index.html" and path == "/igra":
+            body = challenge_og_body(body, parse_qs(parsed.query))
         self.send_response(404 if is_unknown_frontend_route else 200)
         self.send_header("Content-Type", f"{ctype}; charset=utf-8")
         self.send_header("Content-Length", str(len(body)))
@@ -3143,6 +3256,11 @@ class Handler(BaseHTTPRequestHandler):
                     return self._json(ONLINE.delete_game(game_id, token))
                 if action == "ready":
                     return self._json(ONLINE.ready(game_id, token))
+                if action == "join":
+                    return self._json(ONLINE.join_game(
+                        game_id, token, data.get("name"), data.get("playerId")))
+                if action == "rematch":
+                    return self._json(ONLINE.rematch(game_id, token))
                 return self._json({"ok": False, "message": "непозната рута"}, 404)
             if self.path in {"/api/preview", "/api/move", "/api/exchange",
                              "/api/pass"}:
