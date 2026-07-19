@@ -3210,6 +3210,56 @@ function endTileHtml(letter) {
     (pts ? `<i>${pts}</i>` : "") + `</span>`;
 }
 
+/* Велика резултатска линија: играчи у распореду табле, победник истакнут. */
+function endScorelineHtml(tie, winnerName) {
+  const totals = new Map(STATE.standings);
+  return `<div class="end-scoreline">` + STATE.players.map((p) => {
+    const win = !tie && p.name === winnerName;
+    return `<div class="end-side ${win ? "win" : ""}">` +
+      `<b>${totals.get(p.name) ?? p.score}</b>` +
+      `<span>${win ? `<i class="end-crown" aria-hidden="true">👑</i>` : ""}` +
+      `${escapeHtml(p.name)}</span></div>`;
+  }).join(`<div class="end-colon" aria-hidden="true">:</div>`) + `</div>`;
+}
+
+/* Ток целе партије: сваки потез са поенима и кумулативним скором играча. */
+function endMovesHtml() {
+  const hist = STATE.history || [];
+  if (!hist.length) return "";
+  const running = {};
+  const items = hist.map((h, i) => {
+    let label = "";
+    let quiet = false;
+    if (h.action === "play") {
+      label = (h.words && h.words.length ? h.words : [h.detail]).join(", ");
+    } else if (h.action === "exchange") {
+      label = `замена (${h.detail} пл.)`; quiet = true;
+    } else if (h.action === "pass") {
+      label = "прескочен потез"; quiet = true;
+    } else if (h.action === "timeout") {
+      label = "истекло време"; quiet = true;
+    } else if (h.action === "invalid") {
+      label = "неважећи потез"; quiet = true;
+    } else {
+      label = String(h.action); quiet = true;
+    }
+    const score = Number(h.score) || 0;
+    running[h.player] = (running[h.player] || 0) + score;
+    return `<li class="${quiet ? "quiet" : ""}">` +
+      `<span class="mv-n">${i + 1}</span>` +
+      `<span class="mv-p">${escapeHtml(h.player)}</span>` +
+      `<span class="mv-w">${escapeHtml(label)}</span>` +
+      `<span class="mv-s">${score ? `+${score}` : "·"}</span>` +
+      `<span class="mv-t">${running[h.player]}</span></li>`;
+  });
+  return `<details class="end-moves">` +
+    `<summary>Сви потези партије <span class="end-moves-count">${items.length}</span></summary>` +
+    `<div class="end-moves-scroll">` +
+    `<div class="end-moves-head" aria-hidden="true">` +
+    `<span>#</span><span>играч</span><span>потез</span><span>поени</span><span>укупно</span></div>` +
+    `<ol aria-label="Сви потези партије, редом">${items.join("")}</ol></div></details>`;
+}
+
 /* Рашчламба завршног резултата: потези − плочице + излазак − време = укупно. */
 function renderEndBreakdown() {
   const b = STATE.scoreBreakdown;
@@ -3260,16 +3310,19 @@ function showEnd() {
   const lost = !tie && perspectiveName != null && s[0][0] !== perspectiveName;
   $("end-title").textContent = tie ? "Нерешено"
     : won ? "Победа!" : lost ? "Пораз" : "Крај партије";
+  const winnerName = tie ? null : s[0][0];
+  const best = STATE.bestWord;
   const breakdown = renderEndBreakdown();
   $("end-details").innerHTML =
-    `<div class="end-winner ${won ? "won" : ""} ${lost ? "lost" : ""}">` +
-    `<span>${tie ? "Без победника" : "Победник"}</span>` +
-    `<strong>${escapeHtml(tie ? "нерешен резултат" : s[0][0])}</strong></div>` +
-    (breakdown ||
-      `<div class="end-standings">` + s.map(([n, sc], i) =>
-        `<div class="end-row ${i === 0 && !tie ? "winner" : ""}">` +
-        `<span class="rank">${i + 1}</span><span class="name">${escapeHtml(n)}</span>` +
-        `<span class="score">${sc}</span></div>`).join("") + `</div>`) +
+    endScorelineHtml(tie, winnerName) +
+    (best
+      ? `<p class="end-best">Најјача реч партије: <b>${escapeHtml(best.word)}</b>` +
+        ` (${best.score} поена) — ${escapeHtml(best.player)}</p>`
+      : "") +
+    (breakdown
+      ? `<span class="end-section-kicker">КАКО ЈЕ НАСТАО РЕЗУЛТАТ</span>` + breakdown
+      : "") +
+    endMovesHtml() +
     `<p class="hint end-reason">${endReasonText()}</p>`;
   const freshDaily = maybeRecordDailyFinish();
   if (freshDaily) lastDailyEndRecord = freshDaily;

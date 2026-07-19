@@ -282,6 +282,10 @@ class TestLandingHub(unittest.TestCase):
         self.assertIn('id="btn-end-close"', self.html)
         self.assertIn('id="btn-show-result"', self.html)
         self.assertIn('function closeEndToBoard()', self.app)
+        # пост-game извештај: рашчламба, резултатска линија и ток потеза
+        for function_name in ("renderEndBreakdown", "endScorelineHtml",
+                              "endMovesHtml", "playAgainSameSettings"):
+            self.assertIn(f"function {function_name}(", self.app)
         self.assertNotRegex(self.app, re.compile(
             r'\$\("dlg-[^"]+"\)\.hidden\s*=\s*false'))
 

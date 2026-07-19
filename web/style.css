@@ -805,32 +805,36 @@ body.is-fullscreen #board {
   background: #fffaf2; border: 1px solid #d9cbb0;
 }
 .end-card h2 { font-size: 1.65rem; }
-.end-winner {
-  width: 100%; padding: 14px 16px; border-radius: 10px;
-  background: #edf4ed; border: 1px solid #c7d9c7;
-  display: flex; flex-direction: column; gap: 2px; align-items: center;
+/* велика резултатска линија */
+.end-scoreline {
+  width: 100%; display: flex; align-items: stretch; justify-content: center;
+  gap: 14px; padding: 16px 10px 13px; border-radius: 14px;
+  background: #f8f2e5; border: 1px solid #e4d7bc;
 }
-.end-winner span {
-  color: #6d675a; font-size: .72rem; text-transform: uppercase; letter-spacing: .08em;
-  font-weight: 800;
+.end-side {
+  flex: 1 1 0; min-width: 0; display: flex; flex-direction: column;
+  align-items: center; gap: 3px;
 }
-.end-winner strong { font-size: 1.65rem; color: var(--accent); }
-.end-standings {
-  width: 100%; display: flex; flex-direction: column; gap: 7px;
+.end-side b {
+  font-size: 2.2rem; line-height: 1; font-weight: 900;
+  font-variant-numeric: tabular-nums; color: #5c5344;
 }
-.end-row {
-  display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: center;
-  gap: 10px; padding: 10px 12px; border-radius: 8px; background: #fff;
-  border: 1px solid #eadfcb;
+.end-side.win b { color: var(--accent); }
+.end-side span {
+  font-size: .85rem; font-weight: 700; color: #746b5e;
+  overflow-wrap: anywhere;
 }
-.end-row.winner { border-color: #b9d0b9; background: #f3f8f1; }
-.end-row .rank {
-  width: 26px; height: 26px; border-radius: 999px; background: #f0e4cd;
-  display: inline-flex; align-items: center; justify-content: center; font-weight: 800;
-  color: #7a5524;
+.end-side.win span { color: #23632f; }
+.end-side .end-crown { font-style: normal; margin-right: 4px; font-size: .9em; }
+.end-colon {
+  align-self: center; font-size: 1.5rem; font-weight: 900; color: #b7ad9b;
 }
-.end-row .name { min-width: 0; overflow-wrap: anywhere; font-weight: 700; text-align: left; }
-.end-row .score { font-size: 1.18rem; font-weight: 900; }
+.end-best { font-size: .9rem; color: #746b5e; margin: 0; }
+.end-best b { color: #4c3a1c; }
+.end-section-kicker {
+  color: #a17b32; font-size: .66rem; font-weight: 900; letter-spacing: .14em;
+  margin-top: 4px;
+}
 .end-actions {
   width: 100%; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
 }
@@ -856,10 +860,54 @@ body.is-fullscreen #board {
   text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
 }
 .text-btn:hover:not(:disabled) { filter: none; color: #4c3d22; }
-.end-winner.won { background: #eaf5e6; border-color: #a9cba0; }
-.end-winner.lost { background: #f7ecea; border-color: #d9b6b0; }
-.end-winner.lost strong { color: #9e3028; }
 .end-reason { max-width: 400px; }
+/* ток свих потеза (склопиво) */
+.end-moves { width: 100%; text-align: left; }
+.end-moves summary {
+  cursor: pointer; padding: 10px 14px; border-radius: 10px;
+  background: #f8f2e5; border: 1px solid #e4d7bc;
+  font-weight: 800; font-size: .9rem; color: #4c4437;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  list-style: none;
+}
+.end-moves summary::-webkit-details-marker { display: none; }
+.end-moves summary::after { content: "▾"; color: #a17b32; transition: transform .2s; }
+.end-moves[open] summary::after { transform: rotate(180deg); }
+.end-moves summary:hover { background: #f3ead6; }
+.end-moves-count {
+  min-width: 26px; padding: 2px 8px; border-radius: 999px; text-align: center;
+  background: #eadfc4; color: #7a5524; font-size: .8rem;
+}
+.end-moves-scroll {
+  margin-top: 6px; max-height: 232px; overflow-y: auto;
+  border: 1px solid #eee3cd; border-radius: 10px; background: #fffdf8;
+}
+.end-moves-head, .end-moves li {
+  display: grid; grid-template-columns: 26px minmax(52px, .6fr) minmax(0, 1fr) 48px 52px;
+  gap: 6px; align-items: baseline; padding: 6px 10px;
+}
+.end-moves-head {
+  position: sticky; top: 0; background: #f8f2e5; z-index: 1;
+  font-size: .66rem; font-weight: 800; letter-spacing: .06em;
+  text-transform: uppercase; color: #a1937a;
+}
+.end-moves ol { list-style: none; margin: 0; padding: 0; font-size: .88rem; }
+.end-moves li:nth-child(even) { background: #faf6ec; }
+.end-moves li.quiet { color: #a1937a; }
+.end-moves .mv-n { color: #b7ad9b; font-size: .74rem; }
+.end-moves .mv-p { font-weight: 700; overflow-wrap: anywhere; }
+.end-moves li.quiet .mv-p { font-weight: 600; }
+.end-moves .mv-w { overflow-wrap: anywhere; }
+.end-moves li.quiet .mv-w { font-style: italic; }
+.end-moves .mv-s {
+  text-align: right; font-weight: 800; color: #23632f;
+  font-variant-numeric: tabular-nums;
+}
+.end-moves li.quiet .mv-s { color: #b7ad9b; font-weight: 400; }
+.end-moves .mv-t {
+  text-align: right; font-weight: 700; color: #746b5e;
+  font-variant-numeric: tabular-nums;
+}
 /* рашчламба завршног резултата */
 .end-breakdown { width: 100%; overflow-x: auto; }
 .end-breakdown table {
@@ -1931,9 +1979,7 @@ body[data-view="game"] #legend { margin-top: 10px; color: #746b5d; }
 .trophy-symbol { color: #fff8df; background: linear-gradient(145deg,#b9862e,#7e5920); }
 .blank-card { padding-top: 27px; border-radius: 22px; box-shadow: var(--shadow-lg); }
 .blank-card .system-copy { max-width: 330px; font-size: .84rem; }
-.end-card { width: min(92vw, 540px); }
-.end-winner { border-radius: 14px; }
-.end-row { border-radius: 11px; padding-block: 12px; }
+.end-card { width: min(92vw, 560px); max-height: min(92vh, 860px); overflow-y: auto; }
 
 #toast {
   min-width: min(340px,calc(100vw - 28px)); padding: 12px 16px 12px 46px;
