@@ -448,6 +448,22 @@ class TestLandingHub(unittest.TestCase):
         self.assertIn("flex: 1 0 auto", declarations)
         self.assertNotIn("gradient", declarations)
 
+    def test_bot_difficulty_guide_is_optically_centered(self):
+        principle_rule = re.search(
+            r"\.bot-principles span\s*\{(?P<body>[^}]*)\}",
+            self.production_style,
+        )
+        self.assertIsNotNone(principle_rule)
+        declarations = principle_rule.group("body")
+        for declaration in (
+            "display: flex",
+            "align-items: center",
+            "justify-content: center",
+            "flex-direction: column",
+            "text-align: center",
+        ):
+            self.assertIn(declaration, declarations)
+
     def test_hub_exposes_fast_start_and_three_step_path(self):
         self.assertIn('class="hero-play"', self.html)
         self.assertIn('class="play-path"', self.html)

@@ -292,8 +292,8 @@ body[data-view="content"] #btn-profile { min-height: var(--control-height); bord
 .content-secondary { border: 1px solid rgba(255,255,255,.2); background: transparent; color: #fff; }.content-secondary:hover { border-color: rgba(213,174,94,.62); background: rgba(213,174,94,.08); }
 .bots-page .bot-grid { margin-top: 22px; }
 .bot-principles { display: grid; grid-template-columns: repeat(3, 1fr); margin-bottom: 42px; border-block: 1px solid var(--page-line); }
-.bot-principles span { padding: 22px 18px; color: rgba(255,255,255,.6); text-align: center; }
-.bot-principles b { color: var(--brand-gold-light); }
+.bot-principles span { display: flex; min-height: 78px; align-items: center; justify-content: center; flex-direction: column; gap: 4px; padding: 16px 18px; color: rgba(255,255,255,.6); text-align: center; }
+.bot-principles b { display: block; color: var(--brand-gold-light); }
 .profile-access p { max-width: 650px; margin: 9px 0 0; color: rgba(255,255,255,.64); line-height: 1.6; }
 .profile-feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .profile-feature-grid span { display: block; color: var(--brand-gold); font-size: .75rem; font-weight: 800; letter-spacing: .12em; }
