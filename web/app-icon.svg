@@ -1,28 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
   <title id="title">РЕЧМЕЧ</title>
-  <desc id="desc">Златни монограм РМ на тамнозеленом штиту</desc>
+  <desc id="desc">Плочица са словом Р на зеленој табли — икона игре РЕЧМЕЧ</desc>
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#152b27"/>
-      <stop offset="1" stop-color="#081711"/>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2e5339"/>
+      <stop offset="1" stop-color="#213e2a"/>
     </linearGradient>
-    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#f2da92"/>
-      <stop offset=".52" stop-color="#c79a45"/>
-      <stop offset="1" stop-color="#8a6429"/>
+    <linearGradient id="face" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fcf2d8"/>
+      <stop offset="1" stop-color="#f7e8c5"/>
     </linearGradient>
-    <filter id="shadow" x="-25%" y="-25%" width="150%" height="160%">
-      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#000" flood-opacity=".48"/>
-    </filter>
   </defs>
-  <rect width="256" height="256" fill="#0b211a"/>
-  <rect x="14" y="14" width="228" height="228" rx="52" fill="url(#bg)" stroke="#ffffff" stroke-opacity=".14"/>
-  <g filter="url(#shadow)">
-    <path d="M128 39c24 20 49 29 72 34v54c0 43-26 72-72 94-46-22-72-51-72-94V73c23-5 48-14 72-34Z" fill="#10251f" stroke="url(#gold)" stroke-width="4"/>
-    <path d="M128 55v143" stroke="url(#gold)" stroke-width="4" stroke-linecap="round"/>
-    <path d="m128 42 12 18-12 13-12-13 12-18Z" fill="url(#gold)"/>
-    <path d="m112 88 16-11 16 11-16 9-16-9Z" fill="none" stroke="url(#gold)" stroke-width="3"/>
-    <text x="71" y="157" fill="url(#gold)" font-family="Georgia, 'Times New Roman', serif" font-size="67" font-weight="700">Р</text>
-    <text x="139" y="157" fill="url(#gold)" font-family="Georgia, 'Times New Roman', serif" font-size="62" font-weight="700">М</text>
+  <rect width="256" height="256" rx="52" fill="url(#bg)"/>
+  <g transform="rotate(-4 128 128)">
+    <rect x="52" y="59" width="152" height="152" rx="20" fill="#1a2f20" opacity=".45"/>
+    <rect x="49" y="49" width="158" height="158" rx="22" fill="url(#face)"
+          stroke="#d9c188" stroke-width="5"/>
+    <path d="M60 182h136v3a22 22 0 0 1-22 22H82a22 22 0 0 1-22-22Z"
+          fill="#d9c188" opacity=".55"/>
+    <text x="122" y="166" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif"
+          font-weight="700" font-size="118" fill="#3a2d13">Р</text>
+    <text x="186" y="196" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif"
+          font-weight="700" font-size="34" fill="#3a2d13">1</text>
   </g>
 </svg>
