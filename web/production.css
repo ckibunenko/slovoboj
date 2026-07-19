@@ -195,7 +195,29 @@ body[data-view="content"] #btn-profile { min-height: var(--control-height); bord
   box-shadow: none;
 }
 .content-screen .page-masthead::after { position: absolute; right: clamp(40px, 8vw, 120px); top: 50%; display: grid; place-items: center; width: clamp(126px, 14vw, 178px); aspect-ratio: 1; border: 1px solid rgba(255,255,255,.48); border-radius: 28px; color: #193126; background: linear-gradient(145deg, #fff2cf, #d5ae5e); box-shadow: inset 0 -9px rgba(93,57,25,.14), 0 28px 70px rgba(0,0,0,.25); font-family: Georgia, serif; font-size: clamp(4rem, 7vw, 6.2rem); font-weight: 900; line-height: 1; text-shadow: 0 2px rgba(255,255,255,.4); transform: translateY(-50%) rotate(5deg); }
-.rules-page .page-masthead::after { content: "★"; }.bots-page .page-masthead::after { content: "AI"; font-family: inherit; font-size: clamp(2.8rem,5vw,4.2rem); transform: translateY(-50%) rotate(-5deg); }.games-page .page-masthead::after { content: "7"; transform: translateY(-50%) rotate(-4deg); }.not-found-page .page-masthead::after { content: "?"; }
+.rules-page .page-masthead::after { content: "★"; }.bots-page .page-masthead::after { content: "AI"; font-family: inherit; font-size: clamp(2.8rem,5vw,4.2rem); transform: translateY(-50%) rotate(-5deg); }.not-found-page .page-masthead::after { content: "?"; }
+.games-page .page-masthead::after { content: none; }
+.games-page .page-masthead { padding-right: min(36vw, 420px); }
+.masthead-tiles {
+  position: absolute; right: clamp(24px, 5vw, 90px); top: 50%;
+  display: flex; gap: clamp(4px, .6vw, 8px); transform: translateY(-50%) rotate(-4deg);
+}
+.masthead-tiles span {
+  position: relative; display: grid; place-items: center;
+  width: clamp(34px, 3.6vw, 52px); aspect-ratio: 1;
+  border: 1px solid rgba(255,255,255,.48); border-radius: 22%;
+  color: #193126; background: linear-gradient(145deg, #fff2cf, #d5ae5e);
+  box-shadow: inset 0 -4px rgba(93,57,25,.14), 0 14px 34px rgba(0,0,0,.25);
+  font-family: Georgia, serif; font-size: clamp(1.15rem, 1.9vw, 1.85rem);
+  font-weight: 900; line-height: 1; text-shadow: 0 1px rgba(255,255,255,.4);
+}
+.masthead-tiles span:nth-child(odd) { transform: rotate(3deg) translateY(-3px); }
+.masthead-tiles span:nth-child(even) { transform: rotate(-2deg) translateY(3px); }
+.masthead-tiles span i {
+  position: absolute; right: 8%; bottom: 4%; font-style: normal;
+  font-size: .34em; font-weight: 700; opacity: .75;
+}
+@media (max-width: 960px) { .masthead-tiles { display: none; } .games-page .page-masthead { padding-right: 0; } }
 .page-eyebrow, .page-section-label, .page-section-heading > span, .page-cta span, .profile-access > div > span {
   display: block; width: max-content; color: var(--brand-gold-light); font-size: .75rem; font-weight: 850; letter-spacing: .16em; line-height: 1.2; text-transform: uppercase; writing-mode: horizontal-tb;
 }
@@ -250,9 +272,7 @@ body[data-view="content"] #btn-profile { min-height: var(--control-height); bord
 .profile-access-icon { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 20px; background: var(--brand-gold); color: var(--brand-ink); font-size: 2rem; font-weight: 900; box-shadow: inset 0 -5px rgba(0,0,0,.1); }
 .profile-actions { display: flex; flex-direction: column; gap: 10px; }
 .embedded-profile { overflow: hidden; margin-top: 42px; border: 1px solid rgba(255,255,255,.14); border-radius: var(--radius-xl); background: #f8f3e9; color: var(--brand-ink); box-shadow: var(--brand-shadow); }
-.embedded-profile-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; padding: 28px 30px; border-bottom: 1px solid #ddd3c2; background: #fffaf1; }
-.embedded-profile-head label { display: grid; gap: 8px; color: #80662e; font-size: .68rem; font-weight: 900; letter-spacing: .12em; }
-.embedded-profile-head input { width: min(360px,70vw); min-height: 46px; padding: 10px 13px; border: 1px solid #d3c8b5; border-radius: var(--radius-md); background: #fff; color: #26352b; font: inherit; font-weight: 700; }
+.embedded-profile-head { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 28px 30px; border-bottom: 1px solid #ddd3c2; background: #fffaf1; }
 .embedded-profile-tabs { margin: 0; padding: 14px 30px 0; background: #fffaf1; }
 .embedded-profile-tabs button { min-height: 44px; }
 .embedded-profile-content { min-height: 260px; padding: 26px 30px 34px; }
@@ -343,8 +363,9 @@ body[data-view="game"] .site-nav-link, body[data-view="setup"] .site-nav-link { 
   .profile-actions { grid-column: 1 / -1; margin-top: 8px; }
   .embedded-profile { margin-top: 26px; border-radius: var(--radius-lg); }
   .embedded-profile-head { align-items: stretch; flex-direction: column; padding: 22px 18px; }
-  .embedded-profile-head input { width: 100%; }
   .embedded-profile-head .content-primary { width: 100%; }
+  .profile-identity { justify-content: flex-start; }
+  .profile-identity .identity-edit { margin-left: auto; }
   .embedded-profile-tabs { padding: 12px 14px 0; }
   .embedded-profile-content { padding: 18px 14px 24px; }
   .bot-principles { grid-template-columns: 1fr; }

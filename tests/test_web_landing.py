@@ -329,6 +329,20 @@ class TestLandingHub(unittest.TestCase):
         self.assertIn("max-height: none; overflow: visible; padding-right: 0;",
                       self.production_style)
 
+    def test_partije_page_identity_and_records(self):
+        # надимак: једном изабран, приказан као бедж; без отвореног input-а
+        self.assertIn('id="dlg-nickname"', self.html)
+        for function_name in ("renderProfileIdentity", "openNicknameDialog",
+                              "hasChosenPlayerName", "renderMyRecords"):
+            self.assertIn(f"function {function_name}(", self.app)
+        self.assertNotIn("content-profile-name", self.app)
+        # херо плочице уместо статичног броја 7
+        self.assertIn("masthead-tiles", self.app)
+        self.assertIn('tileWord("РЕКОРДИ")', self.app)
+        self.assertIn(".masthead-tiles", self.production_style)
+        self.assertNotIn('.games-page .page-masthead::after { content: "7"',
+                         self.production_style)
+
     def test_final_rack_penalty_is_explicit_in_rules(self):
         self.assertIn("Зато завршни резултат може бити негативан.", self.html)
         self.assertIn("не плочица на табли", self.html)
