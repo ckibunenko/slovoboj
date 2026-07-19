@@ -273,10 +273,15 @@ class TestLandingHub(unittest.TestCase):
         self.assertIn('onEscape: () => closeNewDialog()', self.app)
         self.assertIn('onEscape: closeProfileDialog', self.app)
         self.assertIn('onEscape: closeRules', self.app)
-        for blocking_dialog in ("dlg-handover", "dlg-end", "dlg-deleted"):
+        for blocking_dialog in ("dlg-handover", "dlg-deleted"):
             self.assertRegex(self.app, re.compile(
                 rf'openModal\(\$\("{blocking_dialog}"\), \{{.*?'
                 r'closeOnEscape: false,', re.S))
+        # dlg-end сме да се затвори (Escape/✕) јер постоји пут назад:
+        # чип „Резултат партије” поново отвара модал над завршеном таблом.
+        self.assertIn('id="btn-end-close"', self.html)
+        self.assertIn('id="btn-show-result"', self.html)
+        self.assertIn('function closeEndToBoard()', self.app)
         self.assertNotRegex(self.app, re.compile(
             r'\$\("dlg-[^"]+"\)\.hidden\s*=\s*false'))
 

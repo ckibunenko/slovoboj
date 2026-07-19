@@ -258,7 +258,9 @@
       <button id="btn-exchange-ok" class="primary warn-action" type="button">Замени изабране</button>
       <button id="btn-exchange-cancel" type="button">Одустани</button>
     </div>
+    <button id="btn-show-result" class="show-result-chip" type="button" hidden>★ Резултат партије</button>
   </section>
+  <div id="end-banner" class="end-banner" hidden aria-hidden="true"><span>Крај партије</span></div>
 </main>
 
 <!-- нова партија -->
@@ -400,17 +402,22 @@
 <!-- крај партије -->
 <div id="dlg-end" class="overlay" hidden>
   <div class="card center end-card system-card" role="dialog" aria-modal="true" aria-labelledby="end-title">
+    <button id="btn-end-close" class="dialog-close end-close" type="button" aria-label="Затвори и погледај таблу">×</button>
     <span class="system-symbol trophy-symbol" aria-hidden="true">★</span>
     <span class="system-kicker">РЕЗУЛТАТ ПАРТИЈЕ</span>
     <h2 id="end-title"></h2>
     <div id="end-details"></div>
     <div id="end-rematch-offer" class="end-rematch-offer" hidden></div>
     <div class="end-actions">
-      <button id="btn-challenge-friend" class="primary big" type="button">⚔ Изазови пријатеља</button>
+      <button id="btn-again" class="primary big" type="button">Играј поново</button>
       <button id="btn-rematch" class="big" type="button" hidden>Реванш</button>
+      <button id="btn-challenge-friend" class="big" type="button">⚔ Изазови пријатеља</button>
       <button id="btn-share-result" class="big" type="button">Подели резултат</button>
     </div>
-    <button id="btn-again" class="big" type="button">Нова партија</button>
+    <div class="end-secondary">
+      <button id="btn-end-board" class="text-btn" type="button">Погледај таблу</button>
+      <button id="btn-change-setup" class="text-btn" type="button">Промени подешавања</button>
+    </div>
   </div>
 </div>
 

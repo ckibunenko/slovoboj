@@ -2270,6 +2270,7 @@ function renderScorelessStatus(overrideCount = null) {
 function renderAll() {
   renderBoard(); renderRack(); renderSide(); renderScorelessStatus(); renderControls();
   renderTurnNotice();
+  $("btn-show-result").hidden = !(STATE?.active && STATE.over);
 }
 
 function renderTurnNotice() {
@@ -2612,6 +2613,7 @@ async function refreshState(providedState) {
     showStartScreen();
     return;
   }
+  const wasLiveGame = Boolean(STATE?.active && !STATE.over);
   STATE = nextState;
   syncClockState();
   if (STATE.active === false) {
@@ -2647,9 +2649,14 @@ async function refreshState(providedState) {
   $("preview").hidden = true;
   if (STATE.over) {
     stopTurnAlertLoop();
-    renderAll(); showEnd();
+    renderAll();
+    revealEnd(wasLiveGame);
     return;
   }
+  currentEndIsDaily = false;
+  lastDailyEndRecord = null;
+  clearTimeout(endRevealTimer);
+  $("end-banner").hidden = true;
   if (!IS_ONLINE && STATE.mode !== "ai" &&
       knownPlayerIndex !== null && knownPlayerIndex !== STATE.currentIndex) {
     showHandover();
@@ -2955,6 +2962,8 @@ const DAILY_STREAK_KEY = "recmec.daily.streak";
 const DAILY_ACTIVE_KEY = "recmec.daily.activeDate";
 let DAILY_INFO = null;
 let currentEndIsDaily = false;
+let lastDailyEndRecord = null;
+let endRevealTimer = null;
 let dailyCountdownTimer = null;
 
 async function fetchDailyInfo() {
@@ -3180,27 +3189,91 @@ function maybeRecordDailyFinish() {
   return record;
 }
 
+function endReasonText() {
+  if (STATE.endReason === "quick_timeout_forfeit") {
+    return "Партија је завршена после трећег истека времена.";
+  }
+  if (STATE.endReason === "competitive_overtime_forfeit") {
+    return "Партија је завршена после 10 минута прекорачења времена.";
+  }
+  if (STATE.finisher) {
+    return `${escapeHtml(STATE.finisher)} је одиграо/ла све своје плочице и изашао/ла из партије.`;
+  }
+  return "Партија је завршена после 6 узастопних потеза без поена. " +
+    "Сваком играчу је одузета вредност неодиграних плочица на сталку.";
+}
+
+function endTileHtml(letter) {
+  if (letter === "?") return `<span class="end-tile blank" title="бланко"></span>`;
+  const pts = CONFIG?.letterPoints?.[letter];
+  return `<span class="end-tile">${escapeHtml(letter)}` +
+    (pts ? `<i>${pts}</i>` : "") + `</span>`;
+}
+
+/* Рашчламба завршног резултата: потези − плочице + излазак − време = укупно. */
+function renderEndBreakdown() {
+  const b = STATE.scoreBreakdown;
+  if (!Array.isArray(b) || b.length < 2) return "";
+  const tie = STATE.winnerIndex == null &&
+    STATE.standings[0][1] === STATE.standings[1][1];
+  const winnerName = tie ? null : STATE.standings[0][0];
+  const showRack = b.some((p) => p.rackPenalty > 0 || p.rackTiles.length);
+  const showBonus = b.some((p) => p.leftoverBonus > 0);
+  const showTime = b.some((p) => p.timePenalty > 0);
+  const cell = (p, html) =>
+    `<td class="num ${p.name === winnerName ? "win-col" : ""}">${html}</td>`;
+  const dash = (p) => cell(p, `<span class="zero">—</span>`);
+  const row = (label, render, cls = "") =>
+    `<tr class="${cls}"><th scope="row">${label}</th>` +
+    b.map((p) => render(p)).join("") + `</tr>`;
+  const head = `<tr><td></td>` + b.map((p) =>
+    `<th scope="col" class="${p.name === winnerName ? "win-col" : ""}">` +
+    `${p.name === winnerName ? `<span class="end-crown" aria-hidden="true">👑</span>` : ""}` +
+    `${escapeHtml(p.name)}</th>`).join("") + `</tr>`;
+  const rows = [
+    row("Поени из потеза", (p) => cell(p, String(p.movePoints))),
+    showRack ? row("Неодигране плочице", (p) =>
+      p.rackPenalty > 0 || p.rackTiles.length
+        ? cell(p, `<span class="penalty">−${p.rackPenalty}</span>` +
+            `<span class="end-tiles">${p.rackTiles.map(endTileHtml).join("")}</span>`)
+        : dash(p)) : "",
+    showBonus ? row("Бонус за излазак", (p) =>
+      p.leftoverBonus > 0
+        ? cell(p, `<span class="bonus">+${p.leftoverBonus}</span>`) : dash(p)) : "",
+    showTime ? row("Прекорачење времена", (p) =>
+      p.timePenalty > 0
+        ? cell(p, `<span class="penalty">−${p.timePenalty}</span>`) : dash(p)) : "",
+    row("Укупно", (p) => cell(p, `<b>${p.total}</b>`), "total-row"),
+  ].join("");
+  return `<div class="end-breakdown">` +
+    `<table aria-label="Рашчламба завршног резултата">` +
+    `<thead>${head}</thead><tbody>${rows}</tbody></table></div>`;
+}
+
 function showEnd() {
   const s = STATE.standings;
   const tie = STATE.winnerIndex == null && s[0][1] === s[1][1];
-  $("end-title").textContent = tie ? "Нерешено" : "Крај партије";
-  const reason = STATE.endReason === "quick_timeout_forfeit"
-    ? "Партија је завршена после трећег истека времена."
-    : STATE.endReason === "competitive_overtime_forfeit"
-      ? "Партија је завршена после 10 минута прекорачења времена."
-      : STATE.finisher
-        ? `${escapeHtml(STATE.finisher)} је изашао/ла и покупио/ла туђе преостале поене.`
-        : "Партија је завршена после 6 потеза без поена. " +
-          "Сваком играчу је одузета вредност неодиграних плочица на сталку.";
+  const isAi = STATE.mode === "ai" && !IS_ONLINE;
+  const myOnlineName = IS_ONLINE ? STATE.players[Number(STATE.yourIndex)]?.name : null;
+  const perspectiveName = isAi ? STATE.players[0].name : myOnlineName;
+  const won = !tie && perspectiveName != null && s[0][0] === perspectiveName;
+  const lost = !tie && perspectiveName != null && s[0][0] !== perspectiveName;
+  $("end-title").textContent = tie ? "Нерешено"
+    : won ? "Победа!" : lost ? "Пораз" : "Крај партије";
+  const breakdown = renderEndBreakdown();
   $("end-details").innerHTML =
-    `<div class="end-winner"><span>${tie ? "Нерешено" : "Победник"}</span>` +
-    `<strong>${escapeHtml(tie ? "без победника" : s[0][0])}</strong></div>` +
-    `<div class="end-standings">` + s.map(([n, sc], i) =>
-      `<div class="end-row ${i === 0 && !tie ? "winner" : ""}">` +
-      `<span class="rank">${i + 1}</span><span class="name">${escapeHtml(n)}</span>` +
-      `<span class="score">${sc}</span></div>`).join("") + `</div>` +
-    `<p class="hint">${reason}</p>`;
-  const dailyRec = maybeRecordDailyFinish();
+    `<div class="end-winner ${won ? "won" : ""} ${lost ? "lost" : ""}">` +
+    `<span>${tie ? "Без победника" : "Победник"}</span>` +
+    `<strong>${escapeHtml(tie ? "нерешен резултат" : s[0][0])}</strong></div>` +
+    (breakdown ||
+      `<div class="end-standings">` + s.map(([n, sc], i) =>
+        `<div class="end-row ${i === 0 && !tie ? "winner" : ""}">` +
+        `<span class="rank">${i + 1}</span><span class="name">${escapeHtml(n)}</span>` +
+        `<span class="score">${sc}</span></div>`).join("") + `</div>`) +
+    `<p class="hint end-reason">${endReasonText()}</p>`;
+  const freshDaily = maybeRecordDailyFinish();
+  if (freshDaily) lastDailyEndRecord = freshDaily;
+  const dailyRec = freshDaily || (currentEndIsDaily ? lastDailyEndRecord : null);
   currentEndIsDaily = Boolean(dailyRec);
   if (dailyRec) {
     const streak = dailyStreak();
@@ -3212,13 +3285,73 @@ function showEnd() {
     startDailyCountdown();
     syncDailyCard();
   }
+  $("btn-again").textContent = currentEndIsDaily ? "На почетну"
+    : IS_ONLINE ? "Нова партија" : "Играј поново";
   $("btn-challenge-friend").hidden = currentEndIsDaily;
   $("btn-rematch").hidden = !IS_ONLINE || Boolean(STATE.rematch) || currentEndIsDaily;
   renderRematchOffer();
   openModal($("dlg-end"), {
     initialFocus: "btn-again",
-    closeOnEscape: false,
+    closeOnEscape: true,
   });
+}
+
+/* Одложено приказивање резултата: кратак банер, па модал — да се последњи
+   потез и табла стигну видети. Одмах при повратку у већ завршену партију. */
+function revealEnd(delayed) {
+  clearTimeout(endRevealTimer);
+  if (!delayed) { showEnd(); return; }
+  const banner = $("end-banner");
+  banner.hidden = false;
+  banner.classList.remove("show");
+  requestAnimationFrame(() => banner.classList.add("show"));
+  endRevealTimer = setTimeout(() => {
+    banner.hidden = true;
+    banner.classList.remove("show");
+    if (STATE?.over) showEnd();
+  }, 1700);
+}
+
+function closeEndToBoard() {
+  clearTimeout(endRevealTimer);
+  closeModal($("dlg-end"), {restoreFocus: false});
+  $("btn-show-result")?.focus({preventScroll: true});
+}
+
+/* „Играј поново” — иста подешавања, без одласка на почетни екран. */
+async function playAgainSameSettings() {
+  if (currentEndIsDaily) {
+    closeModal($("dlg-end"), {restoreFocus: false});
+    stopDailyCountdown();
+    navigateRoute("/");
+    return;
+  }
+  if (IS_ONLINE) {
+    closeModal($("dlg-end"), {restoreFocus: false});
+    navigateRoute("/igraj");
+    return;
+  }
+  if (!beginStartBusy()) return;
+  try {
+    const names = STATE.players.map((p) => p.name);
+    const body = {
+      preset: STATE.preset || "klasik",
+      playerNames: names,
+      timeControl: STATE.timeControl || "none",
+    };
+    if (STATE.mode === "ai") {
+      body.vsAi = true;
+      body.aiDifficulty = STATE.aiDifficulty;
+    }
+    const res = await api("/api/new-game", body);
+    if (!res.ok) { toast(res.message); return; }
+    APP_VIEW = "game";
+    closeModal($("dlg-end"), {restoreFocus: false});
+    knownPlayerIndex = null;
+    await refreshState(res.state);
+  } finally {
+    endStartBusy();
+  }
 }
 
 /* --------------------------------------------------------------- start */
@@ -3684,10 +3817,19 @@ async function init() {
   $("dlg-new").addEventListener("click", (e) => {
     if (e.target === $("dlg-new")) closeNewDialog();
   });
-  $("btn-again").addEventListener("click", () => {
+  $("btn-again").addEventListener("click", playAgainSameSettings);
+  $("btn-end-close").addEventListener("click", closeEndToBoard);
+  $("btn-end-board").addEventListener("click", closeEndToBoard);
+  $("btn-change-setup").addEventListener("click", () => {
     closeModal($("dlg-end"), {restoreFocus: false});
-    showStartScreen();
-    requestAnimationFrame(() => document.querySelector(".hero-play")?.focus());
+    stopDailyCountdown();
+    navigateRoute("/igraj");
+  });
+  $("btn-show-result").addEventListener("click", () => {
+    if (STATE?.over) showEnd();
+  });
+  $("dlg-end").addEventListener("click", (e) => {
+    if (e.target === $("dlg-end")) closeEndToBoard();
   });
   $("btn-share-result").addEventListener("click", shareResultFromEnd);
   $("btn-challenge-friend").addEventListener("click", challengeFriendFromEnd);

@@ -109,6 +109,7 @@ class Game:
         self.winner_index = None
         self.history = []
         self.best_word = None
+        self.end_breakdown = None  # рашчламба завршног бодовања по играчу
 
     # ------------------------------------------------------------------ helpers
     @property
@@ -142,6 +143,12 @@ class Game:
         self.finisher = finisher
         self.end_reason = "tile_out" if finisher is not None else "scoreless"
         leftovers = sum(p.rack_points() for p in self.players)
+        self.end_breakdown = [{
+            "movePoints": p.score,
+            "rackPenalty": p.rack_points(),
+            "rackTiles": list(p.rack),
+            "leftoverBonus": leftovers if p is finisher else 0,
+        } for p in self.players]
         for p in self.players:
             p.score -= p.rack_points()
         if finisher is not None:
@@ -224,6 +231,10 @@ class Game:
         self.finisher = None
         self.end_reason = str(reason)
         self.winner_index = (int(loser_index) + 1) % len(self.players)
+        self.end_breakdown = [{
+            "movePoints": p.score, "rackPenalty": 0,
+            "rackTiles": [], "leftoverBonus": 0,
+        } for p in self.players]
 
     # ------------------------------------------------------------------ results
     def standings(self):
@@ -263,6 +274,7 @@ class Game:
             "winnerIndex": self.winner_index,
             "history": [list(h) for h in self.history],
             "bestWord": self.best_word,
+            "endBreakdown": self.end_breakdown,
         }
 
     @classmethod
@@ -294,6 +306,7 @@ class Game:
         game.winner_index = None if winner_index is None else int(winner_index)
         game.history = [tuple(h) for h in data.get("history", [])]
         game.best_word = data.get("bestWord")
+        game.end_breakdown = data.get("endBreakdown")
         return game
 
 

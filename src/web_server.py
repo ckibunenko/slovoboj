@@ -429,6 +429,23 @@ def public_state(game, preset, last_move, rack_index=None, can_act=True,
         return item
 
     scores = effective_scores(game, clock, current_time_ms)
+    breakdown = None
+    if game.over and game.end_breakdown:
+        time_penalties = (clock.get("penaltyPoints")
+                          if clock and clock.get("penaltiesApplied") else None)
+        breakdown = []
+        for index, item in enumerate(game.end_breakdown):
+            time_penalty = int(time_penalties[index]) if (
+                time_penalties and index < len(time_penalties)) else 0
+            breakdown.append({
+                "name": game.players[index].name,
+                "movePoints": int(item["movePoints"]),
+                "rackPenalty": int(item["rackPenalty"]),
+                "rackTiles": list(item["rackTiles"]),
+                "leftoverBonus": int(item["leftoverBonus"]),
+                "timePenalty": time_penalty,
+                "total": scores[index],
+            })
     state = {
         "active": True,
         "mode": mode,
@@ -461,6 +478,7 @@ def public_state(game, preset, last_move, rack_index=None, can_act=True,
         "endReason": game.end_reason,
         "winnerIndex": game.winner_index,
         "standings": game.standings() if game.over else None,
+        "scoreBreakdown": breakdown,
         "scorelessStreak": game.scoreless_streak,
         "canExchange": (len(game.bag) >= 7 and not game.over and can_act and
                         clock_running),

@@ -1256,6 +1256,20 @@ class TestWebServer(unittest.TestCase):
         self.assertTrue(st["over"])
         self.assertIsNone(st["finisher"])
         self.assertEqual(len(st["standings"]), 2)
+        # рашчламба завршног резултата: потези − плочице = укупно
+        breakdown = st["scoreBreakdown"]
+        self.assertEqual(len(breakdown), 2)
+        totals = dict(st["standings"])
+        for item in breakdown:
+            self.assertEqual(item["movePoints"], 0)
+            self.assertEqual(item["leftoverBonus"], 0)
+            self.assertEqual(item["timePenalty"], 0)
+            self.assertGreaterEqual(item["rackPenalty"], 0)
+            self.assertEqual(len(item["rackTiles"]), 7)
+            self.assertEqual(item["movePoints"] - item["rackPenalty"] +
+                             item["leftoverBonus"] - item["timePenalty"],
+                             item["total"])
+            self.assertEqual(item["total"], totals[item["name"]])
 
     def test_static_index_served(self):
         req = urllib.request.Request(BASE + "/")

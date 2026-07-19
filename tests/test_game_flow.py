@@ -158,6 +158,44 @@ class TestGameEnd(unittest.TestCase):
         g.players[0].score, g.players[1].score = 10, 30
         self.assertEqual([n for n, _ in g.standings()], ["Играч 2", "Играч 1"])
 
+    def test_end_breakdown_going_out(self):
+        g = new_game(seed=3)
+        g.bag._tiles = []
+        g.players[0].rack = ["Д", "А"]
+        g.players[1].rack = ["Џ", "Ф"]      # 10 + 7 = 17 поена
+        r = g.play_move([Placement(7, 7, "Д"), Placement(7, 8, "А")])
+        b = g.end_breakdown
+        self.assertEqual(len(b), 2)
+        self.assertEqual(b[0], {"movePoints": r.score, "rackPenalty": 0,
+                                "rackTiles": [], "leftoverBonus": 17})
+        self.assertEqual(b[1], {"movePoints": 0, "rackPenalty": 17,
+                                "rackTiles": ["Џ", "Ф"], "leftoverBonus": 0})
+        # рашчламба се слаже са коначним скором
+        for item, p in zip(b, g.players):
+            self.assertEqual(item["movePoints"] - item["rackPenalty"] +
+                             item["leftoverBonus"], p.score)
+
+    def test_end_breakdown_scoreless(self):
+        g = new_game(seed=3)
+        for _ in range(SCORELESS_LIMIT):
+            g.pass_turn()
+        for item, p in zip(g.end_breakdown, g.players):
+            self.assertEqual(item["movePoints"], 0)
+            self.assertEqual(item["leftoverBonus"], 0)
+            self.assertEqual(item["rackPenalty"], p_rack_points_before(p))
+            self.assertEqual(item["rackTiles"], p.rack)
+
+    def test_end_breakdown_survives_snapshot(self):
+        g = new_game(seed=3)
+        for _ in range(SCORELESS_LIMIT):
+            g.pass_turn()
+        restored = Game.from_snapshot(g.snapshot(), word_status=status)
+        self.assertEqual(restored.end_breakdown, g.end_breakdown)
+        # стари snapshot без рашчламбе не сме да пукне
+        old = g.snapshot()
+        del old["endBreakdown"]
+        self.assertIsNone(Game.from_snapshot(old, word_status=status).end_breakdown)
+
 
 def p_rack_points_before(player):
     # после краја рачун је већ одузет; реконструкција из сталка
