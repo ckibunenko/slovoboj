@@ -1955,6 +1955,8 @@ body[data-view="game"] #rack {
   background: linear-gradient(180deg,#896639,#6f4e27);
   border: 1px solid #60431f; box-shadow: inset 0 3px 5px rgba(42,27,10,.3), 0 8px 16px rgba(55,38,14,.12);
 }
+/* празан сталак (крај партије) — без браон „капсуле” */
+#rack:empty { display: none; }
 body[data-view="game"] #controls { margin-top: 2px; }
 body[data-view="game"] .action-group { min-height: 44px; border-radius: 11px; }
 body[data-view="game"] #legend { margin-top: 10px; color: #746b5d; }
