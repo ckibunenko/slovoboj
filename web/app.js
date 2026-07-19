@@ -2868,7 +2868,7 @@ function shareResultFromEnd() {
         : `Изгубио сам од бота ${bot} (${diff}) ${myScore} : ${botScore} 😤`;
     lines = [`РЕЧМЕЧ ${emoji}`, versus,
              `Најбоља реч: ${bestScore} поена`,
-             won || tie ? "⚔ Пробај да ме престигнеш:" : "Освети ме:"];
+             won || tie ? "⚔️ Пробај да ме престигнеш:" : "Освети ме:"];
   } else {
     const myName = IS_ONLINE ? STATE.players[Number(STATE.yourIndex)]?.name : null;
     const emoji = tie ? "🟨" : !myName || s[0][0] === myName ? "🟩" : "🟥";

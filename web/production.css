@@ -336,7 +336,7 @@ body[data-view="game"] .site-nav-link, body[data-view="setup"] .site-nav-link { 
   .home-hub .mode-card:not(.featured) .mode-card-top { grid-area: 1 / 1 / 3; align-self: start; }
   .home-hub .mode-card:not(.featured) .mode-copy { grid-area: 1 / 2; }
   .home-hub .mode-card:not(.featured) .mode-meta { display: none; }
-  .home-hub .mode-card:not(.featured) .mode-cta { grid-area: 2 / 2; padding-top: 8px; }
+  .home-hub .mode-card:not(.featured) .mode-cta { grid-area: 2 / 2; }
   .home-hub .play-path { padding-block: 20px; }
   .home-hub .bot-showcase { padding: 62px 12px; }
   #landing-bot-grid .bot-card:nth-child(n+3) { display: none; }

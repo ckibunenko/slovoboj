@@ -906,7 +906,8 @@ body.is-fullscreen #board {
 .end-side.win span { color: #23632f; }
 .end-side .end-crown { font-style: normal; margin-right: 4px; font-size: .9em; }
 .end-colon {
-  align-self: center; font-size: 1.5rem; font-weight: 900; color: #b7ad9b;
+  align-self: flex-start; margin-top: .32em;
+  font-size: 1.7rem; line-height: 1; font-weight: 900; color: #cbbfa6;
 }
 .end-best { font-size: .9rem; color: #746b5e; margin: 0; }
 .end-best b { color: #4c3a1c; }
