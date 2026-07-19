@@ -667,30 +667,39 @@ function openNicknameDialog(onSaved) {
   openModal($("dlg-nickname"), {initialFocus: "nickname-input"});
 }
 
-/* Бедж идентитета на /partije: поздрав + измена, без отвореног input поља. */
-function renderProfileIdentity() {
-  const box = $("profile-identity");
-  if (!box) return;
+/* Бедж идентитета: поздрав + „Промени”, без отвореног input поља.
+   Пуни све [data-identity-chip] контејнере (сетап, профил) и #profile-identity. */
+function identityChipHtml() {
   const chosen = hasChosenPlayerName();
   const name = getPlayerName();
-  box.innerHTML = chosen
+  return chosen
     ? `<span class="identity-avatar" aria-hidden="true">${escapeHtml(name[0].toUpperCase())}</span>` +
       `<div class="identity-text"><span>Играш као</span><b>${escapeHtml(name)}</b></div>` +
-      `<button id="btn-identity-edit" class="identity-edit" type="button">Промени</button>`
+      `<button class="identity-edit" type="button" data-identity-edit>Промени</button>`
     : `<span class="identity-avatar unset" aria-hidden="true">?</span>` +
       `<div class="identity-text"><span>Још немаш надимак</span><b>Играч 1</b></div>` +
-      `<button id="btn-identity-edit" class="identity-edit" type="button">Изабери надимак</button>`;
-  $("btn-identity-edit").addEventListener("click",
-    () => openNicknameDialog(renderProfileIdentity));
+      `<button class="identity-edit" type="button" data-identity-edit>Изабери надимак</button>`;
+}
+
+function renderIdentityChips() {
+  const html = identityChipHtml();
+  document.querySelectorAll("[data-identity-chip]").forEach((box) => {
+    box.innerHTML = html;
+  });
+  const page = $("profile-identity");
+  if (page) page.innerHTML = html;
+}
+
+function renderProfileIdentity() {
+  renderIdentityChips();
 }
 
 function setPlayerName(value) {
   const name = String(value || "").trim().slice(0, 20) || "Играч 1";
   localStorage.setItem(PLAYER_NAME_KEY, name);
-  ["profile-name", "profile-name-main", "name1"].forEach((id) => {
-    const input = $(id);
-    if (input && input.value !== name) input.value = name;
-  });
+  const input = $("name1");
+  if (input && input.value !== name) input.value = name;
+  if (typeof renderIdentityChips === "function") renderIdentityChips();
   return name;
 }
 
@@ -1318,7 +1327,7 @@ function configureSetupMode(mode) {
   $("setup-kicker").textContent = copy.kicker;
   $("setup-title").textContent = copy.title;
   $("setup-subtitle").textContent = copy.subtitle;
-  $("profile-name-label").textContent = copy.profileLabel;
+  renderIdentityChips();
   $("setup-player2-wrap").hidden = SETUP_MODE === "ai";
   $("player2-label").textContent = copy.player2Label || "Име другог играча";
   $("ai-difficulty-wrap").hidden = SETUP_MODE !== "ai";
@@ -1390,7 +1399,7 @@ function openNewDialog(mode = null) {
   syncSkipLinkTarget();
   syncViewChrome();
   openModal($("dlg-new"), {
-    initialFocus: "profile-name",
+    initialFocus: null,
     onEscape: () => closeNewDialog(),
   });
 }
@@ -3460,7 +3469,7 @@ async function newGame() {
   if (!beginStartBusy()) return;
   try {
     const preset = document.querySelector('input[name="preset"]:checked').value;
-    const names = [setPlayerName($("profile-name").value || $("name1").value), $("name2").value];
+    const names = [getPlayerName(), $("name2").value];
     const res = await api("/api/new-game", {
       preset, playerNames: names, timeControl: selectedTimeControl(),
     });
@@ -3483,7 +3492,7 @@ async function newAiGame() {
     const preset = document.querySelector('input[name="preset"]:checked').value;
     const aiDifficulty = selectedAiDifficulty();
     const botName = CONFIG.aiDifficulties?.[aiDifficulty]?.name || "AI";
-    const names = [setPlayerName($("profile-name").value || $("name1").value), botName];
+    const names = [getPlayerName(), botName];
     const res = await api("/api/new-game", {
       preset, playerNames: names, vsAi: true, aiDifficulty,
       timeControl: selectedTimeControl(),
@@ -3505,7 +3514,7 @@ async function newOnlineGame() {
   if (!beginStartBusy()) return;
   try {
     const preset = document.querySelector('input[name="preset"]:checked').value;
-    const myName = setPlayerName($("profile-name").value || $("name1").value);
+    const myName = getPlayerName();
     const names = [myName, $("name2").value];
     const createKey = $("online-key") ? $("online-key").value : "";
     const res = await api("/api/online/new-game", {
@@ -3860,7 +3869,7 @@ async function loadEmbeddedProfileTab(tab = "active") {
 }
 
 function openProfileDialog(tab = "active") {
-  $("profile-name-main").value = getPlayerName();
+  renderIdentityChips();
   $("profile-id-note").textContent = "Локални профил без налога";
   const card = $("dlg-profile").querySelector(".profile-card");
   if (card) card.scrollTop = 0;
@@ -3944,10 +3953,10 @@ async function init() {
   document.querySelectorAll("[data-profile-tab]").forEach((btn) => {
     btn.addEventListener("click", () => loadProfileTab(btn.dataset.profileTab));
   });
-  ["profile-name", "profile-name-main"].forEach((id) => {
-    $(id).addEventListener("change", (e) => setPlayerName(e.target.value));
+  document.addEventListener("click", (event) => {
+    const editButton = event.target.closest("[data-identity-edit]");
+    if (editButton) openNicknameDialog(renderIdentityChips);
   });
-  $("name1").addEventListener("change", (e) => setPlayerName(e.target.value));
   $("btn-rules-from-new").addEventListener("click", openRules);
   $("rules-close").addEventListener("click", closeRules);
   $("rules-ok").addEventListener("click", closeRules);

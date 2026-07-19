@@ -798,6 +798,17 @@ body.is-fullscreen #board {
 }
 .identity-edit:hover:not(:disabled) { filter: none; background: #f7f0e2; }
 .nickname-card .accept-name-label { margin-top: 4px; }
+/* компактни бедж идентитета у дијалозима (сетап, профил) */
+.identity-chip {
+  display: flex; align-items: center; gap: 12px; min-width: 0;
+  padding: 9px 12px; border: 1px solid #ddd3c2; border-radius: 12px;
+  background: #fbf7ee; text-align: left;
+}
+.identity-chip .identity-avatar {
+  width: 40px; height: 40px; border-radius: 12px; font-size: 1.05rem;
+}
+.identity-chip .identity-text b { font-size: 1rem; }
+.identity-chip .identity-edit { margin-left: auto; white-space: nowrap; }
 .rules-card {
   width: min(92vw, 680px);
   max-height: min(86vh, 720px);

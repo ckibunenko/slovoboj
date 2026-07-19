@@ -55,7 +55,7 @@ class TestLandingHub(unittest.TestCase):
 
     def test_setup_keeps_shared_and_mode_specific_controls(self):
         required = {
-            "dlg-new", "profile-name", "name2",
+            "dlg-new", "name2",
             "ai-difficulty-wrap", "online-key-wrap", "btn-start",
             "btn-ai-start", "btn-online-start", "setup-identity",
             "setup-mode-symbol", "setup-benefit-1", "setup-benefit-2",
