@@ -208,6 +208,37 @@ body[data-view="hub"] { overflow-x: hidden; overflow-y: auto; }
 .home-hub .hub-continue .section-kicker { color: #9f772d; }
 .home-hub .hub-continue .primary { min-width: 190px; min-height: 46px; border-radius: 10px; }
 
+/* Daily challenge card — истакнута изнад избора режима. */
+.home-hub .daily-section {
+  position: relative; width: 100%; margin: 0;
+  padding: 40px max(28px,calc((100vw - 1180px)/2)) 0;
+  background: linear-gradient(180deg,#f8f3eb,#f8f3eb);
+}
+.home-hub .daily-card {
+  display: flex; flex-wrap: wrap; gap: 18px; align-items: center;
+  justify-content: space-between; padding: 24px 27px; border-radius: 22px;
+  background:
+    radial-gradient(circle at 85% 20%,rgba(244,216,140,.16),transparent 30%),
+    linear-gradient(145deg,#0b2818,#19472b 68%,#24563a);
+  border: 1px solid rgba(244,216,140,.24); color: #fdf9ef;
+  box-shadow: 0 24px 50px rgba(23,55,34,.24);
+}
+.home-hub .daily-kicker {
+  display: block; color: #f1cc76; font-size: .7rem; font-weight: 800;
+  letter-spacing: .12em; text-transform: uppercase;
+}
+.home-hub .daily-card h2 {
+  margin-top: 8px; color: #fdf9ef;
+  font: 700 clamp(1.35rem,2.4vw,2rem)/1.08 var(--v3-display); letter-spacing: -.03em;
+}
+.home-hub .daily-cta {
+  display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+}
+.home-hub .daily-cta .primary { min-width: 220px; min-height: 48px; border-radius: 10px; }
+.home-hub .daily-streak {
+  font-weight: 800; color: #f1cc76; white-space: nowrap;
+}
+
 /* Bento mode selection. */
 .home-hub .mode-section {
   position: relative; width: 100%; margin: 0; padding: 84px max(28px,calc((100vw - 1180px)/2));

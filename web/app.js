@@ -105,7 +105,7 @@ const ACTION_ICON_SVG = {
   pass: '<svg viewBox="0 0 24 24"><path d="M5 6v4a4 4 0 0 0 4 4h10"/><path d="M15 10l4 4-4 4"/></svg>',
 };
 
-const PUBLIC_ROUTES = new Set(["/", "/igraj", "/botovi", "/pravila", "/partije", "/igra", "/admin"]);
+const PUBLIC_ROUTES = new Set(["/", "/igraj", "/botovi", "/pravila", "/partije", "/igra", "/dnevni", "/admin"]);
 const VIEW_MAIN_TARGET = {
   hub: "start-screen",
   setup: "start-screen",
@@ -475,10 +475,19 @@ function applyRoute() {
     if (STATE?.active) { showGameView(); renderAll(); } else showStartScreen();
     return;
   }
-  if (route === "/") showStartScreen();
-  else if (route === "/igraj") {
+  if (route === "/") {
+    showStartScreen();
+    syncDailyCard();
+  } else if (route === "/dnevni") {
+    // Дубоки линк: директно у дневни изазов (или његов резултат).
+    showStartScreen();
+    window.scrollTo(0, 0);
+    syncDailyCard();
+    openDailyChallenge();
+  } else if (route === "/igraj") {
     $("content-screen").hidden = true;
     showStartScreen();
+    syncDailyCard();
     // /igraj је фокусирана површина за избор режима, не сидро усред
     // почетне стране. Враћање на врх чува header и контекст на свим ширинама.
     window.scrollTo(0, 0);
@@ -2779,6 +2788,10 @@ function bestPlayScore(name) {
 
 /* Спойлер-фри текст резултата: без одиграних речи, само поени. */
 function shareResultFromEnd() {
+  if (currentEndIsDaily) {
+    shareDailyResult();
+    return;
+  }
   const s = STATE.standings;
   if (!s || s.length < 2) return;
   const tie = STATE.winnerIndex == null && s[0][1] === s[1][1];
@@ -2936,6 +2949,237 @@ function showChallengeTaken() {
             {initialFocus: "btn-make-challenge", closeOnEscape: false});
 }
 
+/* ------------------------------------------------------- дневни изазов */
+const DAILY_RECORD_PREFIX = "recmec.daily.";
+const DAILY_STREAK_KEY = "recmec.daily.streak";
+const DAILY_ACTIVE_KEY = "recmec.daily.activeDate";
+let DAILY_INFO = null;
+let currentEndIsDaily = false;
+let dailyCountdownTimer = null;
+
+async function fetchDailyInfo() {
+  if (DAILY_INFO) return DAILY_INFO;
+  const res = await api("/api/daily");
+  if (res?.ok) DAILY_INFO = res;
+  return res;
+}
+
+function dailyRecord(date) {
+  try {
+    const record = JSON.parse(localStorage.getItem(DAILY_RECORD_PREFIX + date));
+    return record && typeof record === "object" ? record : null;
+  } catch {
+    return null;
+  }
+}
+
+function saveDailyRecord(date, record) {
+  localStorage.setItem(DAILY_RECORD_PREFIX + date, JSON.stringify(record));
+}
+
+function dailyStreak() {
+  try {
+    const streak = JSON.parse(localStorage.getItem(DAILY_STREAK_KEY));
+    return streak && typeof streak === "object" ? streak : {};
+  } catch {
+    return {};
+  }
+}
+
+function daysWord(n) {
+  return n % 10 === 1 && n % 100 !== 11 ? "дан" : "дана";
+}
+
+/* Одиграна партија (било који исход) продужава низ; прескочен дан га ресетује. */
+function updateDailyStreak(date) {
+  const streak = dailyStreak();
+  if (streak.lastPlayedDate === date) return streak;
+  const prev = new Date(`${date}T12:00:00`);
+  prev.setDate(prev.getDate() - 1);
+  const yesterday = prev.toISOString().slice(0, 10);
+  const current = streak.lastPlayedDate === yesterday
+    ? (Number(streak.current) || 0) + 1 : 1;
+  const next = {
+    current,
+    best: Math.max(current, Number(streak.best) || 0),
+    lastPlayedDate: date,
+  };
+  localStorage.setItem(DAILY_STREAK_KEY, JSON.stringify(next));
+  return next;
+}
+
+function formatDailyDate(iso) {
+  try {
+    return new Date(`${iso}T12:00:00`)
+      .toLocaleDateString("sr-RS", {day: "numeric", month: "long"});
+  } catch {
+    return iso;
+  }
+}
+
+function formatCountdown(ms) {
+  const total = Math.max(0, Math.floor(ms / 1000));
+  return [Math.floor(total / 3600), Math.floor((total % 3600) / 60), total % 60]
+    .map((v) => String(v).padStart(2, "0")).join(":");
+}
+
+function stopDailyCountdown() {
+  if (dailyCountdownTimer) {
+    clearInterval(dailyCountdownTimer);
+    dailyCountdownTimer = null;
+  }
+}
+
+function startDailyCountdown() {
+  stopDailyCountdown();
+  const tick = () => {
+    const targets = document.querySelectorAll("[data-daily-countdown]");
+    if (!targets.length || !DAILY_INFO) return;
+    const left = Number(DAILY_INFO.nextChallengeAtMs) - Date.now();
+    targets.forEach((el) => { el.textContent = formatCountdown(left); });
+    if (left <= 0) {
+      // поноћ у Београду: следећи fetch доноси нов изазов
+      DAILY_INFO = null;
+      stopDailyCountdown();
+    }
+  };
+  tick();
+  dailyCountdownTimer = setInterval(tick, 1000);
+}
+
+async function syncDailyCard() {
+  const info = await fetchDailyInfo();
+  if (!info?.ok || !$("daily-date")) return;
+  $("daily-date").textContent = formatDailyDate(info.date);
+  const record = dailyRecord(info.date);
+  $("btn-daily-play").textContent = record?.finished
+    ? "Погледај данашњи резултат →"
+    : record?.started ? "Настави данашњи изазов →" : "Играј данашњи изазов →";
+  const streak = dailyStreak();
+  const streakEl = $("daily-streak");
+  if (Number(streak.current) > 0) {
+    streakEl.hidden = false;
+    streakEl.textContent = `🔥 Низ: ${streak.current} ${daysWord(streak.current)}`;
+  } else {
+    streakEl.hidden = true;
+  }
+}
+
+async function openDailyChallenge() {
+  const info = await fetchDailyInfo();
+  if (!info?.ok) {
+    toast(info?.message || "Дневни изазов тренутно није доступан.");
+    return;
+  }
+  const record = dailyRecord(info.date);
+  if (record?.finished) {
+    showDailyResult();
+    return;
+  }
+  if (record?.started) {
+    // Покушај је већ потрошен: настави започету партију ако још постоји,
+    // иначе прикажи екран искоришћеног покушаја.
+    if (localStorage.getItem(DAILY_ACTIVE_KEY) === info.date &&
+        STATE?.active && !STATE.over && STATE.mode === "ai" && !IS_ONLINE) {
+      APP_VIEW = "game";
+      navigateRoute("/igra", true);
+      return;
+    }
+    showDailyResult();
+    return;
+  }
+  if (!beginStartBusy()) return;
+  try {
+    const myName = getPlayerName();
+    const res = await api("/api/new-game", {
+      preset: info.preset, seed: info.seed, vsAi: true,
+      aiDifficulty: info.aiDifficulty,
+      playerNames: [myName, info.botName],
+      timeControl: "none",
+    });
+    if (!res.ok) { toast(res.message); return; }
+    saveDailyRecord(info.date, {started: true});
+    localStorage.setItem(DAILY_ACTIVE_KEY, info.date);
+    APP_VIEW = "game";
+    closeNewDialog(true);
+    closeModal($("dlg-end"), {restoreFocus: false});
+    closeModal($("dlg-daily-done"), {restoreFocus: false});
+    knownPlayerIndex = null;
+    if (leaveOnlineUrlForLocalGame()) return;
+    await refreshState(res.state);
+    navigateRoute("/igra", true);
+  } finally {
+    endStartBusy();
+  }
+}
+
+async function showDailyResult() {
+  const info = await fetchDailyInfo();
+  if (!info?.ok) {
+    toast(info?.message || "Дневни изазов тренутно није доступан.");
+    return;
+  }
+  const record = dailyRecord(info.date) || {};
+  const streak = dailyStreak();
+  $("daily-done-title").textContent = record.finished
+    ? record.won ? "Победа! 🟩" : record.tie ? "Нерешено 🟨" : "Пораз 🟥"
+    : "Данашњи покушај је искоришћен";
+  $("daily-done-details").innerHTML =
+    (record.finished
+      ? `<p class="daily-score">Резултат: <b>${Number(record.score)} : ${Number(record.botScore)}</b> (бот ${escapeHtml(info.botName)})</p>`
+      : `<p class="daily-score">Партија је прекинута пре краја. Нови изазов стиже сутра.</p>`) +
+    (Number(streak.current) > 0
+      ? `<p>🔥 Низ: ${streak.current} ${daysWord(streak.current)}</p>` : "") +
+    `<p class="hint">Нови изазов за <b data-daily-countdown>--:--:--</b></p>` +
+    `<p class="hint">Дневни изазов #${info.dayNumber} · ${escapeHtml(info.presetLabel)} · бот ${escapeHtml(info.botName)}</p>`;
+  $("btn-daily-share").hidden = !record.finished;
+  openModal($("dlg-daily-done"), {
+    initialFocus: record.finished ? "btn-daily-share" : "btn-daily-home",
+  });
+  startDailyCountdown();
+}
+
+async function shareDailyResult() {
+  const info = await fetchDailyInfo();
+  const record = info?.ok ? dailyRecord(info.date) : null;
+  if (!record?.finished) return;
+  const streak = dailyStreak();
+  const emoji = record.won ? "🟩" : record.tie ? "🟨" : "🟥";
+  const lines = [
+    `РЕЧМЕЧ — Дневни изазов #${info.dayNumber} ${emoji}`,
+    `Резултат: ${Number(record.score)} : ${Number(record.botScore)} (бот ${info.botName})`,
+  ];
+  if (Number(streak.current) > 0) {
+    lines.push(`🔥 Низ: ${streak.current} ${daysWord(streak.current)}`);
+  }
+  lines.push("Играј данашњи:");
+  shareText(lines.join("\n"),
+            shareUrlWithUtm(`${window.location.origin}/dnevni`, "daily"));
+}
+
+/* По завршетку дневне партије упиши резултат и продужи низ. */
+function maybeRecordDailyFinish() {
+  const activeDate = localStorage.getItem(DAILY_ACTIVE_KEY);
+  if (!activeDate || IS_ONLINE || STATE.mode !== "ai" || !STATE.over) return null;
+  const existing = dailyRecord(activeDate);
+  if (existing?.finished) return null;
+  const s = STATE.standings || [];
+  if (s.length < 2) return null;
+  const myName = STATE.players[0].name;
+  const myScore = Number((s.find(([n]) => n === myName) || [0, 0])[1]);
+  const botScore = Number((s.find(([n]) => n !== myName) || [0, 0])[1]);
+  const tie = STATE.winnerIndex == null && s[0][1] === s[1][1];
+  const record = {
+    started: true, finished: true, score: myScore, botScore,
+    bestMoveScore: bestPlayScore(myName),
+    won: !tie && s[0][0] === myName, tie,
+  };
+  saveDailyRecord(activeDate, record);
+  updateDailyStreak(activeDate);
+  localStorage.removeItem(DAILY_ACTIVE_KEY);
+  return record;
+}
+
 function showEnd() {
   const s = STATE.standings;
   const tie = STATE.winnerIndex == null && s[0][1] === s[1][1];
@@ -2956,7 +3200,20 @@ function showEnd() {
       `<span class="rank">${i + 1}</span><span class="name">${escapeHtml(n)}</span>` +
       `<span class="score">${sc}</span></div>`).join("") + `</div>` +
     `<p class="hint">${reason}</p>`;
-  $("btn-rematch").hidden = !IS_ONLINE || Boolean(STATE.rematch);
+  const dailyRec = maybeRecordDailyFinish();
+  currentEndIsDaily = Boolean(dailyRec);
+  if (dailyRec) {
+    const streak = dailyStreak();
+    $("end-details").innerHTML +=
+      `<div class="daily-end"><b>📅 Дневни изазов${DAILY_INFO ? ` #${DAILY_INFO.dayNumber}` : ""}</b>` +
+      (Number(streak.current) > 0
+        ? `<span>🔥 Низ: ${streak.current} ${daysWord(streak.current)}</span>` : "") +
+      `<span>Нови изазов за <b data-daily-countdown>--:--:--</b></span></div>`;
+    startDailyCountdown();
+    syncDailyCard();
+  }
+  $("btn-challenge-friend").hidden = currentEndIsDaily;
+  $("btn-rematch").hidden = !IS_ONLINE || Boolean(STATE.rematch) || currentEndIsDaily;
   renderRematchOffer();
   openModal($("dlg-end"), {
     initialFocus: "btn-again",
@@ -3445,6 +3702,13 @@ async function init() {
   $("btn-enter-anyway").addEventListener("click", () => {
     closeModal($("dlg-challenge-taken"), {restoreFocus: false});
     syncClockDialog();
+  });
+  $("btn-daily-play").addEventListener("click", openDailyChallenge);
+  $("btn-daily-share").addEventListener("click", shareDailyResult);
+  $("btn-daily-home").addEventListener("click", () => {
+    closeModal($("dlg-daily-done"), {restoreFocus: false});
+    stopDailyCountdown();
+    navigateRoute("/");
   });
   document.addEventListener("click", (event) => {
     const btn = event.target.closest("[data-share-history]");

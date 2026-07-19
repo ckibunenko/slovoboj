@@ -857,6 +857,17 @@ body.is-fullscreen #board {
   font-weight: 800; color: var(--accent); cursor: pointer;
 }
 .profile-share:hover { background: #f3f8f1; border-color: #98b99b; }
+.daily-end {
+  width: 100%; margin-top: 10px; padding: 12px 14px; border-radius: 10px;
+  background: #fff4d6; border: 1px solid #e3cf9b;
+  display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center;
+  justify-content: center;
+}
+.daily-done-card { width: min(92vw, 480px); padding: 30px; }
+.daily-done-card h2 { font-size: 1.65rem; }
+#daily-done-details { display: grid; gap: 8px; }
+#daily-done-details .daily-score { font-size: 1.1rem; }
+#daily-done-details .daily-score b { font-size: 1.3rem; }
 
 #toast {
   position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);

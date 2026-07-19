@@ -30,7 +30,7 @@ import sys
 import threading
 import time
 from collections import OrderedDict
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from http.cookies import CookieError, SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -208,6 +208,35 @@ AI_DIFFICULTY_OPTIONS = {
           "avatar": value["avatar"], "description": value["description"]}
     for key, value in AI_DIFFICULTIES.items()
 }
+
+# Дневни изазов: исти seed за све играче истог дана (Europe/Belgrade).
+DAILY_SEED_PREFIX = "recmec-daily-"
+DAILY_EPOCH_DAY = "2026-07-19"  # Day 1 = дан лансирања функције
+DAILY_PRESET = "brza"
+DAILY_BOT_ROTATION = ("easy", "normal", "hard", "expert")
+
+
+def daily_challenge_info(now_timestamp=None):
+    day = belgrade_day(now_timestamp)
+    day_date = date.fromisoformat(day)
+    day_index = (day_date - date.fromisoformat(DAILY_EPOCH_DAY)).days
+    difficulty = DAILY_BOT_ROTATION[day_index % len(DAILY_BOT_ROTATION)]
+    next_midnight = datetime.combine(
+        day_date + timedelta(days=1), datetime.min.time(),
+        tzinfo=ANALYTICS_TIMEZONE)
+    return {
+        "ok": True,
+        "date": day,
+        "dayNumber": day_index + 1,
+        "seed": hashlib.sha256(
+            (DAILY_SEED_PREFIX + day).encode("utf-8")).hexdigest(),
+        "preset": DAILY_PRESET,
+        "presetLabel": PRESETS[DAILY_PRESET]["label"],
+        "aiDifficulty": difficulty,
+        "botName": AI_DIFFICULTIES[difficulty]["name"],
+        "botLabel": AI_DIFFICULTIES[difficulty]["label"],
+        "nextChallengeAtMs": int(next_midnight.timestamp() * 1000),
+    }
 
 # поруке за играча (машински код → српски)
 FRIENDLY = {
@@ -3061,10 +3090,12 @@ class Handler(BaseHTTPRequestHandler):
             return self._json(ONLINE.leaderboard())
         if path == "/api/health":
             return self._json({"ok": True, "service": "recmec"})
+        if path == "/api/daily":
+            return self._json(daily_challenge_info())
         # Статика и frontend history fallback. Све web руте без екстензије
         # добијају SPA shell; само непознате /api руте враћају JSON.
         frontend_routes = {"/", "/igraj", "/botovi", "/pravila",
-                           "/partije", "/igra", "/admin"}
+                           "/partije", "/igra", "/admin", "/dnevni"}
         is_unknown_frontend_route = (
             path not in frontend_routes and
             not path.startswith("/api/") and not Path(path).suffix

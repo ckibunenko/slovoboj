@@ -94,6 +94,19 @@
       <button id="btn-hub-continue" class="primary" type="button">Настави партију</button>
     </section>
 
+    <section class="daily-section" aria-labelledby="daily-title">
+      <div class="daily-card">
+        <div class="daily-copy">
+          <span class="daily-kicker">📅 ДНЕВНИ ИЗАЗОВ — <span id="daily-date"></span></span>
+          <h2 id="daily-title">Иста табла за све. Један покушај. Докажи се.</h2>
+        </div>
+        <div class="daily-cta">
+          <button id="btn-daily-play" class="primary big" type="button">Играј данашњи изазов →</button>
+          <span id="daily-streak" class="daily-streak" hidden></span>
+        </div>
+      </div>
+    </section>
+
     <section class="mode-section" aria-labelledby="mode-title">
       <div class="section-heading">
         <div>
@@ -410,6 +423,19 @@
     <label class="accept-name-label"><span>Твој надимак</span>
       <input id="accept-name" maxlength="20" autocomplete="nickname"></label>
     <button id="btn-accept-play" class="primary big" type="button">Прихвати и играј</button>
+  </div>
+</div>
+
+<div id="dlg-daily-done" class="overlay" hidden>
+  <div class="card center system-card daily-done-card" role="dialog" aria-modal="true" aria-labelledby="daily-done-title">
+    <span class="system-symbol" aria-hidden="true">📅</span>
+    <span class="system-kicker" id="daily-done-kicker">ДНЕВНИ ИЗАЗОВ</span>
+    <h2 id="daily-done-title"></h2>
+    <div id="daily-done-details"></div>
+    <div class="end-actions">
+      <button id="btn-daily-share" class="primary big" type="button">Подели резултат</button>
+      <button id="btn-daily-home" class="big" type="button">На почетну</button>
+    </div>
   </div>
 </div>
 
