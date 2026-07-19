@@ -183,7 +183,13 @@ body[data-view="content"] #btn-profile { min-height: var(--control-height); bord
   background: none;
 }
 
-.content-screen { min-height: calc(100vh - 70px); color: var(--brand-paper); background: radial-gradient(circle at 82% 7%, rgba(213,174,94,.13), transparent 28%), radial-gradient(circle at 8% 55%, rgba(68,126,101,.12), transparent 30%), linear-gradient(145deg, #123528, #091f17 78%); }
+/* Садржајне странице су једно непрекидно платно, и кад су дуже од viewport-а. */
+.content-screen {
+  flex: 1 0 auto;
+  min-height: calc(100vh - 70px);
+  color: var(--brand-paper);
+  background: var(--brand-forest);
+}
 .content-shell { width: min(1180px, calc(100% - 48px)); margin: auto; padding: 30px 0 100px; }
 .content-back { display: inline-flex; align-items: center; min-height: 42px; color: rgba(255,255,255,.66); padding: 8px 0; text-decoration: none; }
 .content-back:hover { color: var(--brand-gold-light); }

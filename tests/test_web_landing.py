@@ -437,6 +437,17 @@ class TestLandingHub(unittest.TestCase):
             self.assertIn(f'class="{class_name}', self.html)
             self.assertIn(f".{class_name}", self.style)
 
+    def test_content_pages_use_one_uniform_background(self):
+        content_rule = re.search(
+            r"\.content-screen\s*\{(?P<body>[^}]*)\}",
+            self.production_style,
+        )
+        self.assertIsNotNone(content_rule)
+        declarations = content_rule.group("body")
+        self.assertIn("background: var(--brand-forest)", declarations)
+        self.assertIn("flex: 1 0 auto", declarations)
+        self.assertNotIn("gradient", declarations)
+
     def test_hub_exposes_fast_start_and_three_step_path(self):
         self.assertIn('class="hero-play"', self.html)
         self.assertIn('class="play-path"', self.html)
