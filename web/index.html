@@ -19,6 +19,7 @@
 <link rel="icon" type="image/svg+xml" href="app-icon.svg">
 <link rel="icon" type="image/png" sizes="256x256" href="app-icon.png">
 <link rel="apple-touch-icon" href="app-icon.png">
+<link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="landing-v3.css">
 <link rel="stylesheet" href="production.css">
@@ -106,6 +107,7 @@
         <div class="daily-cta">
           <button id="btn-daily-play" class="primary big" type="button">Играј данашњи изазов →</button>
           <span id="daily-streak" class="daily-streak" hidden></span>
+          <span id="daily-leader" class="daily-leader" hidden></span>
         </div>
       </div>
     </section>
@@ -173,7 +175,7 @@
 
     <footer class="hub-footer">
       <div><span class="brand-tile" aria-hidden="true">Р</span><p><b>РЕЧМЕЧ</b><small>Речи знаш. Сада их одиграј.</small></p></div>
-      <p>Направљено за српски језик, ћирилицу и поштену игру.</p>
+      <p>Направљено за српски језик, ћирилицу и поштену игру. <a href="/privatnost" data-route="/privatnost">Приватност</a></p>
     </footer>
   </div>
 </section>
@@ -189,6 +191,7 @@
         <a href="/botovi" data-route="/botovi">Ботови</a>
         <a href="/pravila" data-route="/pravila">Правила</a>
         <a href="/partije" data-route="/partije">Партије</a>
+        <a href="/privatnost" data-route="/privatnost">Приватност</a>
       </nav>
     </footer>
   </div>

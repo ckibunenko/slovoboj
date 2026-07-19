@@ -31,6 +31,7 @@ import threading
 import time
 from collections import OrderedDict
 from datetime import date, datetime, timedelta
+from email.utils import formatdate, parsedate_to_datetime
 from http.cookies import CookieError, SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -274,6 +275,8 @@ FRIENDLY = {
     "ONLINE_STORAGE_UNAVAILABLE": "Онлајн партија тренутно није доступна "
                                   "(мрежни проблем). Покушај поново за тренутак.",
     "BAD_WORD_REPORT": "Пријава речи није исправна.",
+    "BAD_DAILY_SCORE": "Резултат дневног изазова није исправан.",
+    "ALREADY_SUBMITTED": "Резултат за данашњи изазов је већ уписан.",
 }
 
 
@@ -295,7 +298,7 @@ def error_status(err):
         return 404
     if err.code in ("NOT_YOUR_TURN", "NO_ACTIVE_GAME", "STALE_REVISION",
                     "IDEMPOTENCY_CONFLICT", "GAME_NOT_STARTED",
-                    "TURN_TIMED_OUT"):
+                    "TURN_TIMED_OUT", "ALREADY_SUBMITTED"):
         return 409
     if err.code == "ONLINE_STORAGE_UNAVAILABLE":
         return 503
@@ -304,6 +307,19 @@ def error_status(err):
 
 def online_create_key():
     return os.environ.get("RECMEC_ONLINE_CREATE_KEY", "").strip()
+
+
+def public_config_links():
+    """Optional public contact/support values exposed to the SPA shell."""
+    config = {
+        "contactEmail": os.environ.get(
+            "RECMEC_CONTACT_EMAIL", "recmec.igra@gmail.com").strip()
+        or "recmec.igra@gmail.com",
+    }
+    support_url = os.environ.get("RECMEC_SUPPORT_URL", "").strip()
+    if support_url:
+        config["supportUrl"] = support_url
+    return config
 
 
 def require_online_create_key(data, headers):
@@ -372,6 +388,23 @@ def clean_player_id(value):
 def clean_player_name(value, fallback="Играч"):
     text = str(value or "").strip()
     return text[:20] or fallback
+
+
+def clean_daily_day(value, default_today=False):
+    text = str(value or (belgrade_day() if default_today else "")).strip()
+    try:
+        return date.fromisoformat(text).isoformat()
+    except ValueError as err:
+        raise MoveError("BAD_DAILY_SCORE", "датум мора бити YYYY-MM-DD") from err
+
+
+def clean_daily_integer(value, field, minimum=-200, maximum=1500):
+    if isinstance(value, bool) or not isinstance(value, int):
+        raise MoveError("BAD_DAILY_SCORE", f"{field} мора бити цео број")
+    if not minimum <= value <= maximum:
+        raise MoveError(
+            "BAD_DAILY_SCORE", f"{field} мора бити између {minimum} и {maximum}")
+    return value
 
 
 def scaled_bag(target):
@@ -1045,6 +1078,18 @@ class OnlineStore:
             )
         """)
         self.con.execute("""
+            CREATE TABLE IF NOT EXISTS daily_scores (
+                day TEXT NOT NULL,
+                player_id TEXT NOT NULL,
+                name TEXT NOT NULL,
+                score INTEGER NOT NULL,
+                bot_score INTEGER NOT NULL,
+                best_move INTEGER NOT NULL,
+                created_at REAL NOT NULL,
+                UNIQUE (day, player_id)
+            )
+        """)
+        self.con.execute("""
             CREATE TABLE IF NOT EXISTS analytics_daily_counters (
                 day TEXT NOT NULL,
                 event TEXT NOT NULL,
@@ -1144,6 +1189,9 @@ class OnlineStore:
             "CREATE INDEX IF NOT EXISTS idx_game_events_game_player "
             "ON game_events (game_id, player_index)")
         self.con.execute(
+            "CREATE INDEX IF NOT EXISTS idx_daily_scores_day_score "
+            "ON daily_scores (day, score DESC, bot_score ASC, created_at ASC)")
+        self.con.execute(
             "CREATE INDEX IF NOT EXISTS idx_analytics_visitors_created "
             "ON analytics_daily_visitors (created_at)")
         self.con.execute(
@@ -1216,6 +1264,77 @@ class OnlineStore:
                     "createdAt": row[6],
                 })
             return out
+
+    def add_daily_score(self, day, player_id, name, score, bot_score,
+                        best_move, created_at=None):
+        day = clean_daily_day(day)
+        if day != belgrade_day():
+            raise MoveError("BAD_DAILY_SCORE", "може се уписати само данашњи резултат")
+        supplied_player_id = str(player_id or "").strip()
+        cleaned_player_id = clean_player_id(supplied_player_id)
+        if not cleaned_player_id or cleaned_player_id != supplied_player_id:
+            raise MoveError("BAD_DAILY_SCORE", "playerId није исправан")
+        name = clean_player_name(name)
+        score = clean_daily_integer(score, "score")
+        bot_score = clean_daily_integer(bot_score, "botScore")
+        best_move = clean_daily_integer(best_move, "bestMove", 0, 1500)
+        # Дневна партија је локална, па сервер не може да провери стварни скор.
+        # За јавну бету злоупотребу ограничавамо на један унос, опсег и rate limit.
+        with self.lock:
+            cursor = self.con.execute(
+                "INSERT OR IGNORE INTO daily_scores "
+                "(day, player_id, name, score, bot_score, best_move, created_at) "
+                "VALUES (?, ?, ?, ?, ?, ?, ?)",
+                (day, cleaned_player_id, name, score, bot_score, best_move,
+                 time.time() if created_at is None else float(created_at)))
+            self.con.commit()
+            if cursor.rowcount != 1:
+                raise MoveError("ALREADY_SUBMITTED")
+
+    def daily_leaderboard(self, day=None, player_id=""):
+        day = clean_daily_day(day, default_today=True)
+        player_id = clean_player_id(player_id)
+        with self.lock:
+            total_row = self.con.execute(
+                "SELECT COUNT(*) FROM daily_scores WHERE day = ?", (day,)).fetchone()
+            cursor = self.con.execute(
+                "SELECT player_id, name, score, bot_score "
+                "FROM daily_scores WHERE day = ? "
+                "ORDER BY score DESC, bot_score ASC, created_at ASC, player_id ASC "
+                "LIMIT 20",
+                (day,))
+            scores = []
+            rank = 0
+            while True:
+                row = cursor.fetchone()
+                if row is None:
+                    break
+                rank += 1
+                scores.append({
+                    "rank": rank,
+                    "name": clean_player_name(row[1]),
+                    "score": int(row[2]),
+                    "botScore": int(row[3]),
+                })
+            placement = None
+            if player_id:
+                row = self.con.execute(
+                    "SELECT score, bot_score, created_at FROM daily_scores "
+                    "WHERE day = ? AND player_id = ?", (day, player_id)).fetchone()
+                if row is not None:
+                    ahead = self.con.execute(
+                        "SELECT COUNT(*) FROM daily_scores WHERE day = ? AND "
+                        "(score > ? OR (score = ? AND bot_score < ?) OR "
+                        "(score = ? AND bot_score = ? AND "
+                        "(created_at < ? OR (created_at = ? AND player_id < ?))))",
+                        (day, row[0], row[0], row[1], row[0], row[1],
+                         row[2], row[2], player_id),
+                    ).fetchone()
+                    placement = int(ahead[0] or 0) + 1
+            return {
+                "ok": True, "day": day, "scores": scores,
+                "total": int(total_row[0] or 0), "placement": placement,
+            }
 
     @staticmethod
     def _analytics_counter_statement(day, event, dimension, created_at):
@@ -2959,7 +3078,7 @@ class Handler(BaseHTTPRequestHandler):
             per_minute, burst = 120, 30
         elif path in ("/api/new-game", "/api/online/new-game"):
             per_minute, burst = 30, 10
-        elif path == "/api/report-word":
+        elif path in ("/api/report-word", "/api/daily/score"):
             per_minute, burst = 12, 4
         elif path == "/api/analytics/visit":
             per_minute, burst = 60, 20
@@ -3077,7 +3196,7 @@ class Handler(BaseHTTPRequestHandler):
             except TursoHTTPError:
                 return self._error(MoveError("ONLINE_STORAGE_UNAVAILABLE"), 503)
         if path == "/api/config":
-            return self._json({
+            config = {
                 "letterPoints": LETTER_POINTS,
                 "premiums": {f"{r},{c}": t for (r, c), t in PREMIUMS.items()},
                 "presets": {k: v["label"] for k, v in PRESETS.items()},
@@ -3103,16 +3222,26 @@ class Handler(BaseHTTPRequestHandler):
                     },
                 },
                 "blank": BLANK,
-            })
+            }
+            config.update(public_config_links())
+            return self._json(config)
         if path == "/api/leaderboard":
             return self._json(ONLINE.leaderboard())
         if path == "/api/health":
             return self._json({"ok": True, "service": "recmec"})
         if path == "/api/daily":
             return self._json(daily_challenge_info())
+        if path == "/api/daily/leaderboard":
+            q = parse_qs(parsed.query)
+            try:
+                return self._json(ONLINE.daily_leaderboard(
+                    (q.get("day") or [None])[0],
+                    (q.get("playerId") or [""])[0]))
+            except MoveError as err:
+                return self._error(err, error_status(err))
         # Статика и frontend history fallback. Све web руте без екстензије
         # добијају SPA shell; само непознате /api руте враћају JSON.
-        frontend_routes = {"/", "/igraj", "/botovi", "/pravila",
+        frontend_routes = {"/", "/igraj", "/botovi", "/pravila", "/privatnost",
                            "/partije", "/igra", "/admin", "/dnevni"}
         is_unknown_frontend_route = (
             path not in frontend_routes and
@@ -3125,14 +3254,41 @@ class Handler(BaseHTTPRequestHandler):
             return self._json({"ok": False, "message": "не постоји"}, 404)
         ctype = {"html": "text/html", "js": "text/javascript",
                  "css": "text/css", "svg": "image/svg+xml",
-                 "png": "image/png", "webp": "image/webp"}.get(
+                 "png": "image/png", "webp": "image/webp",
+                 "jpg": "image/jpeg", "jpeg": "image/jpeg",
+                 "txt": "text/plain", "xml": "application/xml",
+                 "json": "application/json"}.get(
             file.suffix.lstrip("."), "application/octet-stream")
+        suffix = file.suffix.lower()
+        mtime = file.stat().st_mtime
+        last_modified = formatdate(mtime, usegmt=True)
+        conditional_suffixes = {".html", ".css", ".js"}
+        if suffix in conditional_suffixes and not is_unknown_frontend_route:
+            supplied = self.headers.get("If-Modified-Since")
+            if supplied:
+                try:
+                    modified_since = parsedate_to_datetime(supplied).timestamp()
+                except (TypeError, ValueError, OverflowError):
+                    modified_since = -1
+                if int(mtime) <= int(modified_since):
+                    self.send_response(304)
+                    self.send_header("Cache-Control", "no-cache")
+                    self.send_header("Last-Modified", last_modified)
+                    self._common_headers()
+                    self.end_headers()
+                    return
         body = file.read_bytes()
         if rel == "index.html" and path == "/igra":
             body = challenge_og_body(body, parse_qs(parsed.query))
         self.send_response(404 if is_unknown_frontend_route else 200)
         self.send_header("Content-Type", f"{ctype}; charset=utf-8")
         self.send_header("Content-Length", str(len(body)))
+        if suffix in {".png", ".svg", ".webp", ".jpg", ".jpeg"}:
+            self.send_header("Cache-Control", "public, max-age=604800")
+        else:
+            self.send_header("Cache-Control", "no-cache")
+            if suffix in conditional_suffixes:
+                self.send_header("Last-Modified", last_modified)
         self._common_headers()
         self.end_headers()
         self.wfile.write(body)
@@ -3278,6 +3434,12 @@ class Handler(BaseHTTPRequestHandler):
                                        game_id=data.get("gameId"),
                                        player_name=data.get("playerName"),
                                        note=data.get("note"))
+                return self._json({"ok": True})
+            if self.path == "/api/daily/score":
+                ONLINE.add_daily_score(
+                    data.get("day"), data.get("playerId"), data.get("name"),
+                    data.get("score"), data.get("botScore"),
+                    data.get("bestMove"))
                 return self._json({"ok": True})
             if self.path == "/api/online/admin/word-reports":
                 require_online_admin_key(data, self.headers)

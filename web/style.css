@@ -1089,6 +1089,21 @@ body.is-fullscreen #board {
   display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center;
   justify-content: center;
 }
+.daily-leader { color: #5a4317; font-size: .82rem; font-weight: 800; text-align: center; }
+.daily-leaderboard {
+  width: 100%; margin-top: 10px; padding: 14px; border-radius: 12px;
+  border: 1px solid #e3cf9b; background: #fffaf0; color: #263d2d;
+  text-align: left;
+}
+.daily-leaderboard h3 { margin: 0 0 10px; font-size: 1rem; }
+.daily-leaderboard ol { display: grid; gap: 5px; margin: 0; padding: 0; list-style: none; }
+.daily-leaderboard li {
+  display: flex; justify-content: space-between; gap: 12px; padding: 6px 8px;
+  border-radius: 8px; background: rgba(36,71,50,.055);
+}
+.daily-leaderboard li span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.daily-leaderboard li strong { flex: 0 0 auto; color: #244732; }
+.daily-placement { margin: 10px 0 0; color: #6b4d18; font-weight: 900; text-align: center; }
 .daily-done-card { width: min(92vw, 480px); padding: 30px; }
 .daily-done-card h2 { font-size: 1.65rem; }
 #daily-done-details { display: grid; gap: 8px; }

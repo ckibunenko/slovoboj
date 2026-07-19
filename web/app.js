@@ -33,7 +33,7 @@ const PLAYER_ID_KEY = "recmecPlayerId";
 const PLAYER_AUTH_KEY = "recmecPlayerAuth";
 const PLAYER_NAME_KEY = "recmecPlayerName";
 const KNOWN_GAMES_KEY = "recmecKnownOnlineGames";
-const ANALYTICS_ROUTES = new Set(["/", "/igraj", "/botovi", "/pravila", "/partije", "/igra"]);
+const ANALYTICS_ROUTES = new Set(["/", "/igraj", "/botovi", "/pravila", "/privatnost", "/partije", "/igra"]);
 let pollTimer = null;
 let pollInFlight = false;
 let lastRevision = null;
@@ -105,7 +105,7 @@ const ACTION_ICON_SVG = {
   pass: '<svg viewBox="0 0 24 24"><path d="M5 6v4a4 4 0 0 0 4 4h10"/><path d="M15 10l4 4-4 4"/></svg>',
 };
 
-const PUBLIC_ROUTES = new Set(["/", "/igraj", "/botovi", "/pravila", "/partije", "/igra", "/dnevni", "/admin"]);
+const PUBLIC_ROUTES = new Set(["/", "/igraj", "/botovi", "/pravila", "/privatnost", "/partije", "/igra", "/dnevni", "/admin"]);
 const VIEW_MAIN_TARGET = {
   hub: "start-screen",
   setup: "start-screen",
@@ -188,6 +188,29 @@ function analyticsMarkup() {
   </div>`;
 }
 
+function publicHttpUrl(value) {
+  try {
+    const url = new URL(String(value || ""));
+    return url.protocol === "https:" || url.protocol === "http:" ? url.href : "";
+  } catch {
+    return "";
+  }
+}
+
+function supportLinkMarkup(className = "support-link") {
+  const url = publicHttpUrl(CONFIG?.supportUrl);
+  return url
+    ? `<a class="${className}" href="${escapeHtml(url)}" target="_blank" rel="noopener">☕ Части ме кафом</a>`
+    : "";
+}
+
+function syncPublicConfigLinks() {
+  const nav = document.querySelector(".content-footer nav");
+  if (!nav || nav.querySelector(".support-link")) return;
+  const markup = supportLinkMarkup();
+  if (markup) nav.insertAdjacentHTML("beforeend", markup);
+}
+
 function contentMarkup(route) {
   const masthead = (eyebrow, title, lead, meta = "", art = "") => `<header class="page-masthead"><span class="page-eyebrow">${eyebrow}</span><h1 id="content-title">${title}</h1><p>${lead}</p>${meta ? `<div class="page-meta">${meta}</div>` : ""}${art}</header>`;
   const tileWord = (word) => `<div class="masthead-tiles" aria-hidden="true">` +
@@ -196,8 +219,12 @@ function contentMarkup(route) {
       return `<span>${ch}${pts ? `<i>${pts}</i>` : ""}</span>`;
     }).join("") + `</div>`;
   if (route === "/pravila") return `<div class="product-page rules-page">${masthead("КАКО СЕ ИГРА", "Од слова до победе.", "Све што ти треба за прву партију — без ситних слова и дугог правилника.", "<span>2–4 играча</span><span>7 плочица</span><span>15 × 15 поља</span>")}<section class="rules-section"><div class="page-section-heading"><span>БРЗИ ПОЧЕТАК</span><h2>Три корака до прве речи</h2></div><div class="rules-steps"><article><b>01</b><div><h3>Постави реч</h3><p>Прва реч мора прећи преко звездице. Наредне речи се укрштају или настављају постојеће.</p></div></article><article><b>02</b><div><h3>Сабери поене</h3><p>Сабери вредности слова, па примени премије поља. Премија важи само када је први пут покријеш.</p></div></article><article><b>03</b><div><h3>Допуни сталак</h3><p>После потеза узимаш плочице до укупно седам. Игра се наставља у смеру казаљке на сату.</p></div></article></div></section><section class="score-guide"><div class="score-copy"><span class="page-section-label">ПРЕМИЈУМ ПОЉА</span><h2>Боја мења резултат.</h2><p>Премије за слово примени пре премије за целу реч. Ако једним потезом направиш више речи, бодује се свака.</p><strong>Свих 7 плочица у једном потезу: +50 поена.</strong></div><div class="score-tiles" aria-label="Врсте премијум поља"><span class="score-tile letter-two">2×<small>слово</small></span><span class="score-tile letter-three">3×<small>слово</small></span><span class="score-tile word-two">2×<small>реч</small></span><span class="score-tile word-three">3×<small>реч</small></span><span class="score-tile start-star">★<small>старт</small></span></div></section><section class="move-guide"><div class="page-section-heading"><span>НА СВОМ ПОТЕЗУ</span><h2>Изабери једну акцију</h2></div><div class="move-grid"><article><i>→</i><h3>Одиграј реч</h3><p>Постави једну или више плочица у истом реду или колони.</p></article><article><i>↻</i><h3>Замени плочице</h3><p>Врати изабране плочице у кесу и узми нове. Потез се завршава.</p></article><article><i>—</i><h3>Прескочи</h3><p>Предај потез без поена. Шест узастопних потеза без поена завршава партију.</p></article></div></section><section class="rules-details"><div class="page-section-heading"><span>ВАЖНИ ДЕТАЉИ</span><h2>Када ти затреба прецизно правило</h2></div><div class="rules-accordion"><details open><summary>Која реч је важећа?</summary><p>Важи реч дозвољена правилима игре. Имена, топоними, скраћенице и недозвољени облици се одбијају.</p></details><details><summary>Како ради бланко плочица?</summary><p>Бланко може представљати било које слово, али сама плочица вреди 0 поена. Изабрано слово остаје исто до краја партије.</p></details><details><summary>Када се партија завршава?</summary><p>Партија се завршава када се кеса испразни и играч потроши све плочице, или после шест узастопних потеза без поена. У оба случаја следи завршни обрачун плочица на сталцима.</p></details><details open><summary>Како се рачуна завршни резултат?</summary><p>Сваком играчу се од резултата одузима вредност неодиграних плочица које су му остале на сталку — не плочица на табли. Зато резултат може бити негативан: 0 поена и сталак вредан 16 дају −16. Ако је неко испразнио сталак, добија и збир вредности противничких преосталих плочица.</p></details></div></section><section class="page-cta"><div><span>СПРЕМАН ЗА ТАБЛУ?</span><h2>Најбрже се учи играјући.</h2></div><button class="content-primary" type="button" data-route="/igraj">Изабери начин игре →</button></section></div>`;
+  if (route === "/privatnost") {
+    const email = String(CONFIG?.contactEmail || "recmec.igra@gmail.com").trim();
+    return `<div class="product-page privacy-page">${masthead("ПРИВАТНОСТ", "Твоја игра, без праћења.", "Кратко и јасно: шта чувамо, зашто и колико дуго.", "<span>Без налога</span><span>Без маркетиншких колачића</span>")}<section class="privacy-grid" aria-label="Како чувамо податке"><article><span>01</span><h2>Без налога и пријаве</h2><p>Игра не тражи ни име ни мејл. Надимак се чува само у локалном складишту твог прегледача (localStorage).</p></article><article><span>02</span><h2>Аналитика без праћења</h2><p>Посете бројимо агрегатно по дану, помоћу хеша са дневном сољу. Нема колачића за праћење ни трећих страна, а IP адреса се не чува.</p></article><article><span>03</span><h2>Онлајн партије</h2><p>Стање партије и надимци чувају се у бази док партија траје. Приватни линкови су једини кључ за приступ.</p></article><article><span>04</span><h2>Пријава речи</h2><p>Пријава шаље само реч и опциону напомену.</p></article><article><span>05</span><h2>Колачићи</h2><p>Користимо само техничке колачиће за сесију локалне партије, без маркетиншких колачића.</p></article><article><span>06</span><h2>Контакт</h2><p>Имаш питање о приватности? Пиши на <a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a>.</p></article></section></div>`;
+  }
   if (route === "/botovi") return `<div class="product-page bots-page">${masthead("AI ПРОТИВНИЦИ", "Четири стила. Твој темпо.", "Изабери личност и начин размишљања, не само ниво тежине.", "<span>4 противника</span><span>Од почетника до експерта</span>")}<div class="bot-principles"><span><b>ЛАКО</b> за прву партију</span><span><b>СРЕДЊЕ</b> за уравнотежен меч</span><span><b>ТЕШКО+</b> за тактички изазов</span></div><section aria-labelledby="bot-list-title"><h2 id="bot-list-title" class="sr-only">Изабери AI противника</h2><div id="content-bot-grid" class="bot-grid bot-grid-detailed"></div></section><section class="page-cta"><div><span>НЕ МОЖЕШ ДА ОДЛУЧИШ?</span><h2>Лука је најбољи почетак.</h2></div><button class="content-primary" type="button" data-route="/igraj?rezim=ai&bot=normal">Играј против Луке →</button></section></div>`;
-  if (route === "/partije") return `<div class="product-page games-page">${masthead("МОЈЕ ПАРТИЈЕ", "Твој простор за игру.", "Настави активан меч, прегледај историју или упореди личне рекорде — без налога и пријаве.", "<span>Локални профил</span><span>Подаци остају на уређају</span>", tileWord("РЕКОРДИ"))}<section class="embedded-profile"><div class="embedded-profile-head"><div id="profile-identity" class="profile-identity"></div><button class="content-primary" type="button" data-route="/igraj">Нова партија →</button></div><div class="profile-tabs embedded-profile-tabs" role="tablist" aria-label="Моје партије"><button type="button" role="tab" aria-selected="true" class="active" data-profile-page-tab="active">Активне</button><button type="button" role="tab" aria-selected="false" data-profile-page-tab="history">Историја</button><button type="button" role="tab" aria-selected="false" data-profile-page-tab="records">Рекорди</button></div><div id="content-profile-content" class="profile-content embedded-profile-content" aria-live="polite"></div></section></div>`;
+  if (route === "/partije") return `<div class="product-page games-page">${masthead("МОЈЕ ПАРТИЈЕ", "Твој простор за игру.", "Настави активан меч, прегледај историју или упореди личне рекорде — без налога и пријаве.", "<span>Локални профил</span><span>Подаци остају на уређају</span>", tileWord("РЕКОРДИ"))}<section class="embedded-profile"><div class="embedded-profile-head"><div id="profile-identity" class="profile-identity"></div><button class="content-primary" type="button" data-route="/igraj">Нова партија →</button></div><div class="profile-tabs embedded-profile-tabs" role="tablist" aria-label="Моје партије"><button type="button" role="tab" aria-selected="true" class="active" data-profile-page-tab="active">Активне</button><button type="button" role="tab" aria-selected="false" data-profile-page-tab="history">Историја</button><button type="button" role="tab" aria-selected="false" data-profile-page-tab="records">Рекорди</button></div>${supportLinkMarkup("games-support-link")}<div id="content-profile-content" class="profile-content embedded-profile-content" aria-live="polite"></div></section></div>`;
   if (route === "/admin") return analyticsMarkup();
   return `<div class="product-page not-found-page">${masthead("ГРЕШКА 404", "Овде нема плочица.", "Страница коју тражиш не постоји или је премештена.")}<section class="page-cta"><div><span>НАЗАД У ИГРУ</span><h2>Почетна је један потез далеко.</h2></div><button class="content-primary" type="button" data-route="/">На почетну →</button></section></div>`;
 }
@@ -3018,6 +3045,7 @@ const DAILY_RECORD_PREFIX = "recmec.daily.";
 const DAILY_STREAK_KEY = "recmec.daily.streak";
 const DAILY_ACTIVE_KEY = "recmec.daily.activeDate";
 let DAILY_INFO = null;
+let DAILY_LEADERBOARD = null;
 let currentEndIsDaily = false;
 let lastDailyEndRecord = null;
 let endRevealTimer = null;
@@ -3028,6 +3056,55 @@ async function fetchDailyInfo() {
   const res = await api("/api/daily");
   if (res?.ok) DAILY_INFO = res;
   return res;
+}
+
+async function fetchDailyLeaderboard(day, force = false) {
+  if (!force && DAILY_LEADERBOARD?.day === day) return DAILY_LEADERBOARD;
+  const query = new URLSearchParams({day, playerId: getPlayerId()});
+  const result = await api(`/api/daily/leaderboard?${query}`);
+  if (result?.ok) DAILY_LEADERBOARD = result;
+  return result;
+}
+
+function rememberDailyPlacement(day, leaderboard) {
+  if (!leaderboard?.ok || !Number(leaderboard.placement)) return;
+  const record = dailyRecord(day);
+  if (!record?.finished) return;
+  saveDailyRecord(day, Object.assign({}, record, {
+    rank: Number(leaderboard.placement),
+    total: Number(leaderboard.total) || 0,
+  }));
+}
+
+function renderDailyLeaderboard(leaderboard, record = {}) {
+  if (!leaderboard?.ok) return "";
+  const top = (leaderboard.scores || []).slice(0, 5);
+  const rank = Number(leaderboard.placement || record.rank);
+  const total = Number(leaderboard.total || record.total || 0);
+  return `<section class="daily-leaderboard" aria-label="Данашња топ-листа">` +
+    `<h3>Данашња топ-листа</h3>` +
+    (top.length
+      ? `<ol>${top.map((item) => `<li><span><b>${Number(item.rank)}.</b> ${escapeHtml(item.name)}</span><strong>${Number(item.score)} : ${Number(item.botScore)}</strong></li>`).join("")}</ol>`
+      : `<p class="hint">Још нема уписаних резултата.</p>`) +
+    (rank && total ? `<p class="daily-placement">Ти си ${rank}. од ${total}</p>` : "") +
+    `</section>`;
+}
+
+async function submitDailyScore(day, record) {
+  const result = await api("/api/daily/score", {
+    day,
+    playerId: getPlayerId(),
+    name: getPlayerName(),
+    score: Number(record.score),
+    botScore: Number(record.botScore),
+    bestMove: Number(record.bestMoveScore) || 0,
+  });
+  if (!result?.ok && result?.code !== "ALREADY_SUBMITTED") return null;
+  const leaderboard = await fetchDailyLeaderboard(day, true);
+  rememberDailyPlacement(day, leaderboard);
+  const endTarget = $("daily-end-leaderboard");
+  if (endTarget) endTarget.innerHTML = renderDailyLeaderboard(leaderboard, record);
+  return leaderboard;
 }
 
 function dailyRecord(date) {
@@ -3129,6 +3206,13 @@ async function syncDailyCard() {
   } else {
     streakEl.hidden = true;
   }
+  const leader = $("daily-leader");
+  const leaderboard = await fetchDailyLeaderboard(info.date);
+  const first = leaderboard?.scores?.[0];
+  leader.hidden = !first;
+  leader.textContent = first
+    ? `🏆 Данас води ${first.name} (${Number(first.score)})`
+    : "";
 }
 
 async function openDailyChallenge() {
@@ -3187,6 +3271,8 @@ async function showDailyResult() {
   }
   const record = dailyRecord(info.date) || {};
   const streak = dailyStreak();
+  const leaderboard = await fetchDailyLeaderboard(info.date, true);
+  rememberDailyPlacement(info.date, leaderboard);
   $("daily-done-title").textContent = record.finished
     ? record.won ? "Победа! 🟩" : record.tie ? "Нерешено 🟨" : "Пораз 🟥"
     : "Данашњи покушај је искоришћен";
@@ -3197,7 +3283,8 @@ async function showDailyResult() {
     (Number(streak.current) > 0
       ? `<p>🔥 Низ: ${streak.current} ${daysWord(streak.current)}</p>` : "") +
     `<p class="hint">Нови изазов за <b data-daily-countdown>--:--:--</b></p>` +
-    `<p class="hint">Дневни изазов #${info.dayNumber} · ${escapeHtml(info.presetLabel)} · бот ${escapeHtml(info.botName)}</p>`;
+    `<p class="hint">Дневни изазов #${info.dayNumber} · ${escapeHtml(info.presetLabel)} · бот ${escapeHtml(info.botName)}</p>` +
+    renderDailyLeaderboard(leaderboard, record);
   $("btn-daily-share").hidden = !record.finished;
   openModal($("dlg-daily-done"), {
     initialFocus: record.finished ? "btn-daily-share" : "btn-daily-home",
@@ -3217,6 +3304,9 @@ async function shareDailyResult() {
   ];
   if (Number(streak.current) > 0) {
     lines.push(`🔥 Низ: ${streak.current} ${daysWord(streak.current)}`);
+  }
+  if (Number(record.rank) > 0 && Number(record.total) > 0) {
+    lines.push(`Пласман: ${Number(record.rank)}/${Number(record.total)}`);
   }
   lines.push("Играј данашњи:");
   shareText(lines.join("\n"),
@@ -3243,6 +3333,7 @@ function maybeRecordDailyFinish() {
   saveDailyRecord(activeDate, record);
   updateDailyStreak(activeDate);
   localStorage.removeItem(DAILY_ACTIVE_KEY);
+  submitDailyScore(activeDate, record).catch(() => {});
   return record;
 }
 
@@ -3391,8 +3482,15 @@ function showEnd() {
       `<div class="daily-end"><b>📅 Дневни изазов${DAILY_INFO ? ` #${DAILY_INFO.dayNumber}` : ""}</b>` +
       (Number(streak.current) > 0
         ? `<span>🔥 Низ: ${streak.current} ${daysWord(streak.current)}</span>` : "") +
-      `<span>Нови изазов за <b data-daily-countdown>--:--:--</b></span></div>`;
+      `<span>Нови изазов за <b data-daily-countdown>--:--:--</b></span></div>` +
+      `<div id="daily-end-leaderboard"></div>`;
     startDailyCountdown();
+    fetchDailyLeaderboard(DAILY_INFO?.date || localStorage.getItem(DAILY_ACTIVE_KEY), true)
+      .then((leaderboard) => {
+        rememberDailyPlacement(leaderboard?.day, leaderboard);
+        const target = $("daily-end-leaderboard");
+        if (target) target.innerHTML = renderDailyLeaderboard(leaderboard, dailyRec);
+      }).catch(() => {});
     syncDailyCard();
   }
   $("btn-again").textContent = currentEndIsDaily ? "На почетну"
@@ -3888,6 +3986,7 @@ function closeProfileDialog() {
 
 async function init() {
   CONFIG = await api("/api/config");
+  syncPublicConfigLinks();
   const initialName = getPlayerName();
   setPlayerName(initialName);
   syncAiDifficultyChoices();

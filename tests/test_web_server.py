@@ -154,6 +154,8 @@ class TestWebServer(unittest.TestCase):
         self.assertTrue(res["ok"])
         self.assertTrue(res["state"]["active"])
         self.assertEqual(res["state"]["currentIndex"], 0)
+        web_server.ONLINE.con.execute("DELETE FROM daily_scores")
+        web_server.ONLINE.con.commit()
 
     def tearDown(self):
         if self._old_create_key is None:
@@ -188,6 +190,30 @@ class TestWebServer(unittest.TestCase):
         self.assertEqual(
             res["timeControls"]["competitive"]["minutesByPreset"],
             {"klasik": 20, "brza": 15, "blic": 10})
+        self.assertEqual(res["contactEmail"], "recmec.igra@gmail.com")
+
+    def test_optional_public_config_values(self):
+        old_support = os.environ.pop("RECMEC_SUPPORT_URL", None)
+        old_contact = os.environ.get("RECMEC_CONTACT_EMAIL")
+        try:
+            without_support, status = call("/api/config")
+            self.assertEqual(status, 200)
+            self.assertNotIn("supportUrl", without_support)
+            os.environ["RECMEC_SUPPORT_URL"] = "https://ko-fi.com/recmec"
+            os.environ["RECMEC_CONTACT_EMAIL"] = "privatnost@example.com"
+            configured, status = call("/api/config")
+            self.assertEqual(status, 200)
+            self.assertEqual(configured["supportUrl"], "https://ko-fi.com/recmec")
+            self.assertEqual(configured["contactEmail"], "privatnost@example.com")
+        finally:
+            if old_support is None:
+                os.environ.pop("RECMEC_SUPPORT_URL", None)
+            else:
+                os.environ["RECMEC_SUPPORT_URL"] = old_support
+            if old_contact is None:
+                os.environ.pop("RECMEC_CONTACT_EMAIL", None)
+            else:
+                os.environ["RECMEC_CONTACT_EMAIL"] = old_contact
 
     def test_invalid_time_control_is_rejected(self):
         res, status = call("/api/new-game", {
@@ -1280,12 +1306,114 @@ class TestWebServer(unittest.TestCase):
         self.assertEqual(res.headers["Content-Type"], "text/html; charset=utf-8")
 
     def test_frontend_history_routes_serve_app_shell(self):
-        for path in ("/igraj", "/botovi", "/pravila", "/partije", "/igra"):
+        for path in ("/igraj", "/botovi", "/pravila", "/privatnost",
+                     "/partije", "/igra"):
             with urllib.request.urlopen(BASE + path) as res:
                 body = res.read().decode("utf-8")
             self.assertIn('id="content-screen"', body)
             self.assertEqual(res.headers["Content-Type"],
                              "text/html; charset=utf-8")
+
+    def test_launch_static_files_have_types_and_manifest_contract(self):
+        robots, status, content_type = raw_call("/robots.txt")
+        self.assertEqual(status, 200)
+        self.assertTrue(content_type.startswith("text/plain"))
+        self.assertIn(b"Disallow: /api/", robots)
+        sitemap, status, content_type = raw_call("/sitemap.xml")
+        self.assertEqual(status, 200)
+        self.assertTrue(content_type.startswith("application/xml"))
+        self.assertIn(b"https://rec-mec.com/privatnost", sitemap)
+        manifest, status, content_type = raw_call("/manifest.json")
+        self.assertEqual(status, 200)
+        self.assertTrue(content_type.startswith("application/json"))
+        parsed = json.loads(manifest)
+        self.assertEqual(parsed["name"], "РЕЧМЕЧ")
+        self.assertTrue(parsed["icons"])
+
+    def test_static_cache_headers_and_conditional_get(self):
+        with urllib.request.urlopen(BASE + "/app-icon.png") as res:
+            res.read()
+            self.assertEqual(res.headers["Cache-Control"],
+                             "public, max-age=604800")
+        with urllib.request.urlopen(BASE + "/style.css") as res:
+            res.read()
+            last_modified = res.headers["Last-Modified"]
+            self.assertEqual(res.headers["Cache-Control"], "no-cache")
+        parsed = urlparse(BASE)
+        con = http.client.HTTPConnection(parsed.hostname, parsed.port)
+        try:
+            con.request("GET", "/style.css", headers={
+                "If-Modified-Since": last_modified,
+            })
+            response = con.getresponse()
+            body = response.read()
+        finally:
+            con.close()
+        self.assertEqual(response.status, 304)
+        self.assertEqual(body, b"")
+        self.assertEqual(response.headers["Cache-Control"], "no-cache")
+
+    def test_daily_score_submission_validation_and_leaderboard(self):
+        day = web_server.belgrade_day()
+        first, status = call("/api/daily/score", {
+            "day": day, "playerId": "daily-a", "name": "  Ана  ",
+            "score": 140, "botScore": 90, "bestMove": 48,
+        })
+        self.assertEqual(status, 200)
+        self.assertTrue(first["ok"])
+        duplicate, status = call("/api/daily/score", {
+            "day": day, "playerId": "daily-a", "name": "Ана",
+            "score": 141, "botScore": 90, "bestMove": 48,
+        })
+        self.assertEqual(status, 409)
+        self.assertEqual(duplicate["code"], "ALREADY_SUBMITTED")
+        wrong_day, status = call("/api/daily/score", {
+            "day": "2000-01-01", "playerId": "daily-old", "name": "Стари",
+            "score": 10, "botScore": 20, "bestMove": 5,
+        })
+        self.assertEqual(status, 400)
+        self.assertEqual(wrong_day["code"], "BAD_DAILY_SCORE")
+        out_of_range, status = call("/api/daily/score", {
+            "day": day, "playerId": "daily-high", "name": "Немогућ",
+            "score": 1501, "botScore": 20, "bestMove": 5,
+        })
+        self.assertEqual(status, 400)
+        self.assertEqual(out_of_range["code"], "BAD_DAILY_SCORE")
+        for player_id, name, score, bot_score in (
+                ("daily-b", "  Бојан  ", 220, 130),
+                ("daily-c", "ВеомаДугачакНадимакКојиСеСкраћује", 180, 100)):
+            result, status = call("/api/daily/score", {
+                "day": day, "playerId": player_id, "name": name,
+                "score": score, "botScore": bot_score, "bestMove": 60,
+            })
+            self.assertEqual(status, 200, result)
+        leaderboard, status = call(
+            f"/api/daily/leaderboard?day={day}&playerId=daily-a")
+        self.assertEqual(status, 200)
+        self.assertEqual([item["score"] for item in leaderboard["scores"]],
+                         [220, 180, 140])
+        self.assertEqual(leaderboard["scores"][0]["name"], "Бојан")
+        self.assertLessEqual(len(leaderboard["scores"][1]["name"]), 20)
+        self.assertEqual(leaderboard["placement"], 3)
+        self.assertEqual(leaderboard["total"], 3)
+
+    def test_daily_score_rate_limit_allows_first_two_requests(self):
+        old_enabled = web_server.RATE_LIMITER.enabled
+        with web_server.RATE_LIMITER.lock:
+            web_server.RATE_LIMITER.buckets.clear()
+        web_server.RATE_LIMITER.enabled = True
+        try:
+            for index in range(2):
+                result, status = call("/api/daily/score", {
+                    "day": web_server.belgrade_day(),
+                    "playerId": f"rate-daily-{index}", "name": "Играч",
+                    "score": index, "botScore": 0, "bestMove": 0,
+                })
+                self.assertEqual(status, 200, result)
+        finally:
+            web_server.RATE_LIMITER.enabled = old_enabled
+            with web_server.RATE_LIMITER.lock:
+                web_server.RATE_LIMITER.buckets.clear()
 
     def test_path_traversal_blocked(self):
         req = urllib.request.Request(BASE + "/../CLAUDE.md")

@@ -91,9 +91,27 @@ class TestLandingHub(unittest.TestCase):
         self.assertIn('href="landing-v3.css"', self.html)
         self.assertIn('rel="canonical"', self.html)
         self.assertIn('application/ld+json', self.html)
+        self.assertIn('rel="manifest" href="manifest.json"', self.html)
+
+    def test_privacy_page_and_footer_contract(self):
+        self.assertIn('data-route="/privatnost">Приватност</a>', self.html)
+        self.assertIn('route === "/privatnost"', self.app)
+        self.assertIn("Без налога и пријаве", self.app)
+        self.assertIn("Аналитика без праћења", self.app)
+        self.assertIn("contactEmail", self.app)
+
+    def test_daily_leaderboard_client_contract(self):
+        self.assertIn("function renderDailyLeaderboard(", self.app)
+        self.assertIn("function submitDailyScore(", self.app)
+        self.assertIn('api("/api/daily/score"', self.app)
+        self.assertIn("submitDailyScore(activeDate, record)", self.app)
+        self.assertIn("Данашња топ-листа", self.app)
+        self.assertIn("Пласман:", self.app)
+        self.assertIn('id="daily-leader"', self.html)
 
     def test_public_navigation_and_routes_are_explicit(self):
-        for route in ("/igraj", "/botovi", "/pravila", "/partije", "/igra"):
+        for route in ("/igraj", "/botovi", "/pravila", "/privatnost",
+                      "/partije", "/igra"):
             self.assertIn(f'"{route}"', self.app)
         self.assertNotIn('"/recnici"', self.app)
         self.assertIn('id="content-screen"', self.html)
