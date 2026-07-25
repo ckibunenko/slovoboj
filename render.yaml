@@ -4,7 +4,7 @@ services:
     runtime: python
     plan: free
     region: frankfurt
-    branch: eksperimenti-sa-codex-ui-prototip
+    branch: main
     buildCommand: python3 --version && python3 -m unittest discover tests
     startCommand: python3 src/web_server.py
     healthCheckPath: /api/health
