@@ -1034,14 +1034,6 @@
       "author": "Claude (Sonnet 5), одобрио Aleksandar"
     },
     {
-      "word": "ГУЋ",
-      "reason": "ручна ревизија кратких речи (2-3 слова): није препознатљива савремена реч",
-      "date": "2026-07-06",
-      "source": "ручна ревизија кратких речи (2-3 слова), short-word-decisions-v1",
-      "type": "remove_word_to_review",
-      "author": "Claude (Sonnet 5), одобрио Aleksandar"
-    },
-    {
       "word": "ГУС",
       "reason": "ручна ревизија кратких речи (2-3 слова): властито име / скраћеница имена",
       "date": "2026-07-06",
@@ -2508,14 +2500,6 @@
     {
       "word": "ФУЋ",
       "reason": "ручна ревизија кратких речи (2-3 слова): узвик ниске поузданости",
-      "date": "2026-07-06",
-      "source": "ручна ревизија кратких речи (2-3 слова), short-word-decisions-v1",
-      "type": "remove_word_to_review",
-      "author": "Claude (Sonnet 5), одобрио Aleksandar"
-    },
-    {
-      "word": "ФУК",
-      "reason": "ручна ревизија кратких речи (2-3 слова): није препознатљива савремена реч",
       "date": "2026-07-06",
       "source": "ручна ревизија кратких речи (2-3 слова), short-word-decisions-v1",
       "type": "remove_word_to_review",
@@ -7944,6 +7928,622 @@
       "source": "clean-excluded ревизија (srLex Np-only чисте леме), clean-excluded-decisions-v1",
       "type": "remove_lemma_to_review",
       "author": "Claude (Fable 5) — AI адјудикација по одлуци корисника (v1.4)"
+    },
+    {
+      "lemma": "агица",
+      "reason": "непотврђена умањеница од ага; посесивни облици АГИЦИН упућују на надимак",
+      "date": "2026-07-25",
+      "source": "LEAVE ревизија (clean-excluded v1.4 остатак), clean-excluded-leave-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Opus 5) по Александровом правилу, 2026-07-25"
+    },
+    {
+      "lemma": "арно",
+      "reason": "лично име/топоним (река Арно); фаза 3 га је означила као очигледно име, 278 титлова без РСЈ потврде",
+      "date": "2026-07-25",
+      "source": "LEAVE ревизија (clean-excluded v1.4 остатак), clean-excluded-leave-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Opus 5) по Александровом правилу, 2026-07-25"
+    },
+    {
+      "lemma": "бајс",
+      "reason": "жаргон/кроатизам за бас; није стандардна српска лема",
+      "date": "2026-07-25",
+      "source": "LEAVE ревизија (clean-excluded v1.4 остатак), clean-excluded-leave-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Opus 5) по Александровом правилу, 2026-07-25"
+    },
+    {
+      "lemma": "белеш",
+      "reason": "контаминиран запис: облици БЕЛЕШКИМ, БЕЛЕШКИХ… припадају придеву белешки, не именици белеш",
+      "date": "2026-07-25",
+      "source": "LEAVE ревизија (clean-excluded v1.4 остатак), clean-excluded-leave-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Александар (изричита одлука 2026-07-25)"
+    },
+    {
+      "lemma": "бенч",
+      "reason": "енглески bench, без одомаћења",
+      "date": "2026-07-25",
+      "source": "LEAVE ревизија (clean-excluded v1.4 остатак), clean-excluded-leave-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Opus 5) по Александровом правилу, 2026-07-25"
+    },
+    {
+      "lemma": "бешен",
+      "reason": "нема потврде као српска реч; страно/презиме",
+      "date": "2026-07-25",
+      "source": "LEAVE ревизија (clean-excluded v1.4 остатак), clean-excluded-leave-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Opus 5) по Александровом правилу, 2026-07-25"
+    },
+    {
+      "lemma": "брљан",
+      "reason": "презиме; брљан није потврђен придев",
+      "date": "2026-07-25",
+      "source": "LEAVE ревизија (clean-excluded v1.4 остатак), clean-excluded-leave-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Opus 5) по Александровом правилу, 2026-07-25"
+    },
+    {
+      "lemma": "бугер",
+      "reason": "архаизам/жаргон са више локалних значења, без речничке потврде",
+      "date": "2026-07-25",
+      "source": "LEAVE ревизија (clean-excluded v1.4 остатак), clean-excluded-leave-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Opus 5) по Александровом правилу, 2026-07-25 (условно → не иде)"
+    },
+    {
+      "lemma": "вошчић",
+      "reason": "непотврђена механичка умањеница",
+      "date": "2026-07-25",
+      "source": "LEAVE ревизија (clean-excluded v1.4 остатак), clean-excluded-leave-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Opus 5) по Александровом правилу, 2026-07-25"
+    },
+    {
+      "lemma": "врачан",
+      "reason": "презиме; трпни придев од врачати није у употреби",
+      "date": "2026-07-25",
+      "source": "LEAVE ревизија (clean-excluded v1.4 остатак), clean-excluded-leave-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Opus 5) по Александровом правилу, 2026-07-25"
+    },
+    {
+      "lemma": "гачак",
+      "reason": "нестандардна варијанта; стандардно је гачац (птица), а РСЈ хитови су на дељеним облицима",
+      "date": "2026-07-25",
+      "source": "LEAVE ревизија (clean-excluded v1.4 остатак), clean-excluded-leave-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Opus 5) по Александровом правилу, 2026-07-25"
+    },
+    {
+      "lemma": "генг",
+      "reason": "енглески gang, без одомаћења",
+      "date": "2026-07-25",
+      "source": "LEAVE ревизија (clean-excluded v1.4 остатак), clean-excluded-leave-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Opus 5) по Александровом правилу, 2026-07-25"
+    },
+    {
+      "lemma": "гили",
+      "reason": "лично име; 424 титла без иједне РСЈ потврде",
+      "date": "2026-07-25",
+      "source": "LEAVE ревизија (clean-excluded v1.4 остатак), clean-excluded-leave-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Opus 5) по Александровом правилу, 2026-07-25"
+    },
+    {
+      "lemma": "гиљан",
+      "reason": "презиме",
+      "date": "2026-07-25",
+      "source": "LEAVE ревизија (clean-excluded v1.4 остатак), clean-excluded-leave-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Opus 5) по Александровом правилу, 2026-07-25"
+    },
+    {
+      "lemma": "горчан",
+      "reason": "непотврђено; стандардно је горак",
+      "date": "2026-07-25",
+      "source": "LEAVE ревизија (clean-excluded v1.4 остатак), clean-excluded-leave-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Opus 5) по Александровом правилу, 2026-07-25"
+    },
+    {
+      "lemma": "гојник",
+      "reason": "првенствено лично име; властита имена се не прихватају",
+      "date": "2026-07-25",
+      "source": "LEAVE ревизија (clean-excluded v1.4 остатак), clean-excluded-leave-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Александар (изричита одлука 2026-07-25)"
+    },
+    {
+      "lemma": "грушковњак",
+      "reason": "нема поуздане потврде као српска општа именица; вероватно име/презиме",
+      "date": "2026-07-25",
+      "source": "LEAVE ревизија (clean-excluded v1.4 остатак), clean-excluded-leave-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Александар (изричита одлука 2026-07-25)"
+    },
+    {
+      "lemma": "гњилац",
+      "reason": "непотврђена -ац именица од гњио",
+      "date": "2026-07-25",
+      "source": "LEAVE ревизија (clean-excluded v1.4 остатак), clean-excluded-leave-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Opus 5) по Александровом правилу, 2026-07-25"
+    },
+    {
+      "lemma": "деген",
+      "reason": "немачка реч/презиме без одомаћења",
+      "date": "2026-07-25",
+      "source": "LEAVE ревизија (clean-excluded v1.4 остатак), clean-excluded-leave-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Opus 5) по Александровом правилу, 2026-07-25"
+    },
+    {
+      "lemma": "дељак",
+      "reason": "регионална/жаргонска твореница без потврде",
+      "date": "2026-07-25",
+      "source": "LEAVE ревизија (clean-excluded v1.4 остатак), clean-excluded-leave-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Opus 5) по Александровом правилу, 2026-07-25 (условно → не иде)"
+    },
+    {
+      "lemma": "дилка",
+      "reason": "жаргон/надимак; посесив ДИЛКИН упућује на име",
+      "date": "2026-07-25",
+      "source": "LEAVE ревизија (clean-excluded v1.4 остатак), clean-excluded-leave-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Opus 5) по Александровом правилу, 2026-07-25"
+    },
+    {
+      "lemma": "драгоња",
+      "reason": "лично име",
+      "date": "2026-07-25",
+      "source": "LEAVE ревизија (clean-excluded v1.4 остатак), clean-excluded-leave-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Opus 5) по Александровом правилу, 2026-07-25"
+    },
+    {
+      "lemma": "зајин",
+      "reason": "назив слова хебрејског писма; ускостручни интернационализам без српске речничке потврде",
+      "date": "2026-07-25",
+      "source": "LEAVE ревизија (clean-excluded v1.4 остатак), clean-excluded-leave-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Opus 5) по Александровом правилу, 2026-07-25 (условно → не иде)"
+    },
+    {
+      "lemma": "зорњак",
+      "reason": "дијалекатска/жаргонска значења без речничке потврде",
+      "date": "2026-07-25",
+      "source": "LEAVE ревизија (clean-excluded v1.4 остатак), clean-excluded-leave-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Opus 5) по Александровом правилу, 2026-07-25 (условно → не иде)"
+    },
+    {
+      "lemma": "карашица",
+      "reason": "хидроним (река Карашица)",
+      "date": "2026-07-25",
+      "source": "LEAVE ревизија (clean-excluded v1.4 остатак), clean-excluded-leave-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Opus 5) по Александровом правилу, 2026-07-25"
+    },
+    {
+      "lemma": "киндер",
+      "reason": "немачка реч и/или робна марка; није српска општа лема",
+      "date": "2026-07-25",
+      "source": "LEAVE ревизија (clean-excluded v1.4 остатак), clean-excluded-leave-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Александар (изричита одлука 2026-07-25)"
+    },
+    {
+      "lemma": "комадан",
+      "reason": "непотврђено",
+      "date": "2026-07-25",
+      "source": "LEAVE ревизија (clean-excluded v1.4 остатак), clean-excluded-leave-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Opus 5) по Александровом правилу, 2026-07-25"
+    },
+    {
+      "lemma": "контри",
+      "reason": "није основни облик: падежни облик од контра или део сложенице крос-контри",
+      "date": "2026-07-25",
+      "source": "LEAVE ревизија (clean-excluded v1.4 остатак), clean-excluded-leave-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Александар (изричита одлука 2026-07-25)"
+    },
+    {
+      "lemma": "кончански",
+      "reason": "придев од топонима Кончане",
+      "date": "2026-07-25",
+      "source": "LEAVE ревизија (clean-excluded v1.4 остатак), clean-excluded-leave-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Opus 5) по Александровом правилу, 2026-07-25"
+    },
+    {
+      "lemma": "коњачић",
+      "reason": "непотврђена механичка умањеница; творбена могућност није довољна",
+      "date": "2026-07-25",
+      "source": "LEAVE ревизија (clean-excluded v1.4 остатак), clean-excluded-leave-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Александар (изричита одлука 2026-07-25)"
+    },
+    {
+      "lemma": "куловски",
+      "reason": "придев од презимена/топонима, не од опште речи",
+      "date": "2026-07-25",
+      "source": "LEAVE ревизија (clean-excluded v1.4 остатак), clean-excluded-leave-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Opus 5) по Александровом правилу, 2026-07-25"
+    },
+    {
+      "lemma": "лаћан",
+      "reason": "презиме",
+      "date": "2026-07-25",
+      "source": "LEAVE ревизија (clean-excluded v1.4 остатак), clean-excluded-leave-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Opus 5) по Александровом правилу, 2026-07-25"
+    },
+    {
+      "lemma": "лелија",
+      "reason": "топоним/лично име",
+      "date": "2026-07-25",
+      "source": "LEAVE ревизија (clean-excluded v1.4 остатак), clean-excluded-leave-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Opus 5) по Александровом правилу, 2026-07-25"
+    },
+    {
+      "lemma": "леутар",
+      "reason": "углавном топонимска варијанта имена Леотар/Леутар; за свирача је стандардније лаутар",
+      "date": "2026-07-25",
+      "source": "LEAVE ревизија (clean-excluded v1.4 остатак), clean-excluded-leave-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Александар (изричита одлука 2026-07-25)"
+    },
+    {
+      "lemma": "луша",
+      "reason": "надимак (име краве); посесив ЛУШИН",
+      "date": "2026-07-25",
+      "source": "LEAVE ревизија (clean-excluded v1.4 остатак), clean-excluded-leave-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Opus 5) по Александровом правилу, 2026-07-25"
+    },
+    {
+      "lemma": "лујка",
+      "reason": "лично име; 588 титлова без РСЈ потврде",
+      "date": "2026-07-25",
+      "source": "LEAVE ревизија (clean-excluded v1.4 остатак), clean-excluded-leave-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Opus 5) по Александровом правилу, 2026-07-25"
+    },
+    {
+      "lemma": "мајурац",
+      "reason": "непотврђена -ац изведеница од мајур",
+      "date": "2026-07-25",
+      "source": "LEAVE ревизија (clean-excluded v1.4 остатак), clean-excluded-leave-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Opus 5) по Александровом правилу, 2026-07-25"
+    },
+    {
+      "lemma": "мрмош",
+      "reason": "презиме/топоним, Titlecase близнак у извору",
+      "date": "2026-07-25",
+      "source": "LEAVE ревизија (clean-excluded v1.4 остатак), clean-excluded-leave-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Opus 5) по Александровом правилу, 2026-07-25"
+    },
+    {
+      "lemma": "најменик",
+      "reason": "нестандардна варијанта; стандардно је најамник",
+      "date": "2026-07-25",
+      "source": "LEAVE ревизија (clean-excluded v1.4 остатак), clean-excluded-leave-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Opus 5) по Александровом правилу, 2026-07-25"
+    },
+    {
+      "lemma": "пајан",
+      "reason": "надимак/презиме",
+      "date": "2026-07-25",
+      "source": "LEAVE ревизија (clean-excluded v1.4 остатак), clean-excluded-leave-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Opus 5) по Александровом правилу, 2026-07-25"
+    },
+    {
+      "lemma": "пексин",
+      "reason": "контаминирана парадигма: реч је придев (прљав, поган), а свих 7 ексклузивних облика је именичких — исти случај као белеш",
+      "date": "2026-07-25",
+      "source": "LEAVE ревизија (clean-excluded v1.4 остатак), clean-excluded-leave-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Opus 5) по Александровом правилу, 2026-07-25 (условно → не иде)"
+    },
+    {
+      "lemma": "планчић",
+      "reason": "продуктивна, али непотврђена умањеница",
+      "date": "2026-07-25",
+      "source": "LEAVE ревизија (clean-excluded v1.4 остатак), clean-excluded-leave-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Александар (изричита одлука 2026-07-25)"
+    },
+    {
+      "lemma": "племеник",
+      "reason": "нестандардно; стандардно је племић",
+      "date": "2026-07-25",
+      "source": "LEAVE ревизија (clean-excluded v1.4 остатак), clean-excluded-leave-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Opus 5) по Александровом правилу, 2026-07-25"
+    },
+    {
+      "lemma": "потребица",
+      "reason": "потврда само у старом тексту (Позориште 1872), не у речнику — по истом мерилу као коњачић/планчић",
+      "date": "2026-07-25",
+      "source": "LEAVE ревизија (clean-excluded v1.4 остатак), clean-excluded-leave-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Opus 5) по Александровом правилу, 2026-07-25 (условно → не иде)"
+    },
+    {
+      "lemma": "просер",
+      "reason": "вулгарни жаргонизам без потврде као стандардна именица; ако се икад прихвати, иде кроз vulgar флег, не у competition",
+      "date": "2026-07-25",
+      "source": "LEAVE ревизија (clean-excluded v1.4 остатак), clean-excluded-leave-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Opus 5) по Александровом правилу, 2026-07-25 (условно → не иде)"
+    },
+    {
+      "lemma": "сахер",
+      "reason": "презиме и део назива сахер-торта; није самостална општа именица",
+      "date": "2026-07-25",
+      "source": "LEAVE ревизија (clean-excluded v1.4 остатак), clean-excluded-leave-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Александар (изричита одлука 2026-07-25)"
+    },
+    {
+      "lemma": "сец",
+      "reason": "нема потврде као самостална српска реч; таг Y упућује на скраћеницу",
+      "date": "2026-07-25",
+      "source": "LEAVE ревизија (clean-excluded v1.4 остатак), clean-excluded-leave-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Александар (изричита одлука 2026-07-25)"
+    },
+    {
+      "lemma": "сецан",
+      "reason": "непотврђено",
+      "date": "2026-07-25",
+      "source": "LEAVE ревизија (clean-excluded v1.4 остатак), clean-excluded-leave-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Opus 5) по Александровом правилу, 2026-07-25"
+    },
+    {
+      "lemma": "содина",
+      "reason": "нема поуздане српске речничке потврде",
+      "date": "2026-07-25",
+      "source": "LEAVE ревизија (clean-excluded v1.4 остатак), clean-excluded-leave-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Александар (изричита одлука 2026-07-25)"
+    },
+    {
+      "lemma": "сумба",
+      "reason": "острво/лично име",
+      "date": "2026-07-25",
+      "source": "LEAVE ревизија (clean-excluded v1.4 остатак), clean-excluded-leave-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Opus 5) по Александровом правилу, 2026-07-25"
+    },
+    {
+      "lemma": "тандара",
+      "reason": "појављује се у везаном изразу тандара-мандара; није поуздана самостална лема",
+      "date": "2026-07-25",
+      "source": "LEAVE ревизија (clean-excluded v1.4 остатак), clean-excluded-leave-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Александар (изричита одлука 2026-07-25)"
+    },
+    {
+      "lemma": "туркан",
+      "reason": "презиме; трпни придев од туркати није у употреби",
+      "date": "2026-07-25",
+      "source": "LEAVE ревизија (clean-excluded v1.4 остатак), clean-excluded-leave-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Opus 5) по Александровом правилу, 2026-07-25"
+    },
+    {
+      "lemma": "тута",
+      "reason": "надимак; облици ТУТИН/ТУТИНА упућују на властито име (и град Тутин)",
+      "date": "2026-07-25",
+      "source": "LEAVE ревизија (clean-excluded v1.4 остатак), clean-excluded-leave-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Opus 5) по Александровом правилу, 2026-07-25"
+    },
+    {
+      "lemma": "тучић",
+      "reason": "у доступној грађи пре свега презиме; нема довољне потврде за општу именицу",
+      "date": "2026-07-25",
+      "source": "LEAVE ревизија (clean-excluded v1.4 остатак), clean-excluded-leave-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Александар (изричита одлука 2026-07-25)"
+    },
+    {
+      "lemma": "урван",
+      "reason": "непотврђено/презиме",
+      "date": "2026-07-25",
+      "source": "LEAVE ревизија (clean-excluded v1.4 остатак), clean-excluded-leave-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Opus 5) по Александровом правилу, 2026-07-25"
+    },
+    {
+      "lemma": "ушник",
+      "reason": "није потврђена као српска општа стандардна лема; постоје наушник, ушница",
+      "date": "2026-07-25",
+      "source": "LEAVE ревизија (clean-excluded v1.4 остатак), clean-excluded-leave-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Александар (изричита одлука 2026-07-25)"
+    },
+    {
+      "lemma": "фаћко",
+      "reason": "надимак — исто мерило као фићко, који је одбијен",
+      "date": "2026-07-25",
+      "source": "LEAVE ревизија (clean-excluded v1.4 остатак), clean-excluded-leave-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Opus 5) по Александровом правилу, 2026-07-25"
+    },
+    {
+      "lemma": "фићко",
+      "reason": "хипокористик/надимак; речник има фића, фићо",
+      "date": "2026-07-25",
+      "source": "LEAVE ревизија (clean-excluded v1.4 остатак), clean-excluded-leave-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Александар (изричита одлука 2026-07-25)"
+    },
+    {
+      "lemma": "фликер",
+      "reason": "савремени технички англицизам без одомаћења",
+      "date": "2026-07-25",
+      "source": "LEAVE ревизија (clean-excluded v1.4 остатак), clean-excluded-leave-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Opus 5) по Александровом правилу, 2026-07-25 (условно → не иде)"
+    },
+    {
+      "lemma": "фолер",
+      "reason": "жаргон; стандардно је фолирант",
+      "date": "2026-07-25",
+      "source": "LEAVE ревизија (clean-excluded v1.4 остатак), clean-excluded-leave-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Opus 5) по Александровом правилу, 2026-07-25"
+    },
+    {
+      "lemma": "фрљан",
+      "reason": "презиме",
+      "date": "2026-07-25",
+      "source": "LEAVE ревизија (clean-excluded v1.4 остатак), clean-excluded-leave-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Opus 5) по Александровом правилу, 2026-07-25"
+    },
+    {
+      "lemma": "хрка",
+      "reason": "није самостална стандардна именица; постоје хркати, хркање",
+      "date": "2026-07-25",
+      "source": "LEAVE ревизија (clean-excluded v1.4 остатак), clean-excluded-leave-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Александар (изричита одлука 2026-07-25)"
+    },
+    {
+      "lemma": "шитина",
+      "reason": "потврда у дијалектолошкој студији, не у речнику",
+      "date": "2026-07-25",
+      "source": "LEAVE ревизија (clean-excluded v1.4 остатак), clean-excluded-leave-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Opus 5) по Александровом правилу, 2026-07-25 (условно → не иде)"
+    },
+    {
+      "lemma": "шифтер",
+      "reason": "технички/спортски англицизам без одомаћења",
+      "date": "2026-07-25",
+      "source": "LEAVE ревизија (clean-excluded v1.4 остатак), clean-excluded-leave-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Opus 5) по Александровом правилу, 2026-07-25 (условно → не иде)"
+    },
+    {
+      "lemma": "шиљан",
+      "reason": "презиме/надимак",
+      "date": "2026-07-25",
+      "source": "LEAVE ревизија (clean-excluded v1.4 остатак), clean-excluded-leave-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Opus 5) по Александровом правилу, 2026-07-25"
+    },
+    {
+      "lemma": "шпрајцер",
+      "reason": "најчешће презиме; грађевински термин је шпрајц",
+      "date": "2026-07-25",
+      "source": "LEAVE ревизија (clean-excluded v1.4 остатак), clean-excluded-leave-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Александар (изричита одлука 2026-07-25)"
+    },
+    {
+      "lemma": "шуљак",
+      "reason": "непотврђено",
+      "date": "2026-07-25",
+      "source": "LEAVE ревизија (clean-excluded v1.4 остатак), clean-excluded-leave-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Opus 5) по Александровом правилу, 2026-07-25"
+    },
+    {
+      "lemma": "јурцан",
+      "reason": "непотврђено",
+      "date": "2026-07-25",
+      "source": "LEAVE ревизија (clean-excluded v1.4 остатак), clean-excluded-leave-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Opus 5) по Александровом правилу, 2026-07-25"
+    },
+    {
+      "word": "ФУКОВА",
+      "reason": "фук је прихваћен само као узвик; именички облици се не прихватају",
+      "date": "2026-07-25",
+      "source": "LEAVE ревизија (clean-excluded v1.4 остатак), clean-excluded-leave-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Александар (изричита одлука 2026-07-25)"
+    },
+    {
+      "word": "ФУКОВЕ",
+      "reason": "фук је прихваћен само као узвик; именички облици се не прихватају",
+      "date": "2026-07-25",
+      "source": "LEAVE ревизија (clean-excluded v1.4 остатак), clean-excluded-leave-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Александар (изричита одлука 2026-07-25)"
+    },
+    {
+      "word": "ФУКОВИ",
+      "reason": "фук је прихваћен само као узвик; именички облици се не прихватају",
+      "date": "2026-07-25",
+      "source": "LEAVE ревизија (clean-excluded v1.4 остатак), clean-excluded-leave-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Александар (изричита одлука 2026-07-25)"
+    },
+    {
+      "word": "ФУКОВИМА",
+      "reason": "фук је прихваћен само као узвик; именички облици се не прихватају",
+      "date": "2026-07-25",
+      "source": "LEAVE ревизија (clean-excluded v1.4 остатак), clean-excluded-leave-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Александар (изричита одлука 2026-07-25)"
+    },
+    {
+      "word": "ФУКОМ",
+      "reason": "фук је прихваћен само као узвик; именички облици се не прихватају",
+      "date": "2026-07-25",
+      "source": "LEAVE ревизија (clean-excluded v1.4 остатак), clean-excluded-leave-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Александар (изричита одлука 2026-07-25)"
+    },
+    {
+      "word": "ФУКУ",
+      "reason": "фук је прихваћен само као узвик; именички облици се не прихватају",
+      "date": "2026-07-25",
+      "source": "LEAVE ревизија (clean-excluded v1.4 остатак), clean-excluded-leave-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Александар (изричита одлука 2026-07-25)"
+    },
+    {
+      "word": "ФУЧЕ",
+      "reason": "фук је прихваћен само као узвик; именички облици се не прихватају",
+      "date": "2026-07-25",
+      "source": "LEAVE ревизија (clean-excluded v1.4 остатак), clean-excluded-leave-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Александар (изричита одлука 2026-07-25)"
+    },
+    {
+      "word": "ЦЕПАКА",
+      "reason": "цепак је прихваћен као придев; ЦЕПАКА је именички генитив",
+      "date": "2026-07-25",
+      "source": "LEAVE ревизија (clean-excluded v1.4 остатак), clean-excluded-leave-decisions-v1",
+      "type": "remove_word_to_review",
+      "author": "Александар (изричита одлука 2026-07-25)"
+    },
+    {
+      "lemma": "шћап",
+      "reason": "дијалекатска фонетска варијанта речи штап, не творба од прихваћене основе; нема РСЈ потврде, а length-4 ревизија (2026-07-06) већ блокира ШЋАП „до ручне потврде“ — потврда се не даје",
+      "date": "2026-07-25",
+      "source": "LEAVE ревизија (clean-excluded v1.4 остатак), clean-excluded-leave-decisions-v1",
+      "type": "remove_lemma_to_review",
+      "author": "Claude (Opus 5) по Александровом правилу, 2026-07-25 (условно → не иде)"
     }
   ]
 }

@@ -2,7 +2,7 @@
   "name": "manual-lexicon-quality-gate-v1",
   "description": "Ручно дефинисан quality gate: очекивања су лингвистичке одлуке ревизора, НЕ извод из индекса који се тестира. Неуспех значи или рупу у лексикону (решава се override-ом) или грешку у очекивању (решава се изменом уз евиденцију).",
   "policy_version": "competition-hardening-v2",
-  "entry_count": 2193,
+  "entry_count": 2241,
   "entries": [
     {
       "word": "кућа",
@@ -19740,6 +19740,438 @@
       "expectedReasonCode": "VALID",
       "rationale": "солмизациони слог, назив седмог тона",
       "reviewedBy": "Codex, по захтеву Aleksandra, 2026-07-11"
+    },
+    {
+      "word": "бабурак",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "LEAVE ревизија 2026-07-25 — РСЈ лема + 2 ексклузивна облика (БАБУРАК, БАБУРКА)",
+      "reviewedBy": "Claude (Opus 5) по Александровом правилу, 2026-07-25"
+    },
+    {
+      "word": "бачило",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "LEAVE ревизија 2026-07-25 — пастирска/етнографска реч: стан или тор за овце, речнички потврђена",
+      "reviewedBy": "Claude (Opus 5) по Александровом правилу, 2026-07-25 (условно → иде)"
+    },
+    {
+      "word": "вртар",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "LEAVE ревизија 2026-07-25 — агентив од врт (уз стандардније вртлар); транспарентна продуктивна творба",
+      "reviewedBy": "Claude (Opus 5) по Александровом правилу, 2026-07-25"
+    },
+    {
+      "word": "гућ",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "LEAVE ревизија 2026-07-25 — узвик за дозивање свиња, не именица",
+      "reviewedBy": "Александар (изричита одлука 2026-07-25)"
+    },
+    {
+      "word": "дреник",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "LEAVE ревизија 2026-07-25 — место где расте дрен, дренов шумарак",
+      "reviewedBy": "Александар (изричита одлука 2026-07-25)"
+    },
+    {
+      "word": "живичњак",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "LEAVE ревизија 2026-07-25 — живица или дрво израсло из живице",
+      "reviewedBy": "Александар (изричита одлука 2026-07-25)"
+    },
+    {
+      "word": "житњак",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "LEAVE ревизија 2026-07-25 — регионално: спремиште за жито; потврђено у речнику српских говора + РСЈ сигнал",
+      "reviewedBy": "Claude (Opus 5) по Александровом правилу, 2026-07-25 (условно → иде)"
+    },
+    {
+      "word": "заложник",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "LEAVE ревизија 2026-07-25 — стандардна реч (онај који је заложен, залогодавац); РСЈ облик ЗАЛОЖНИЦИ",
+      "reviewedBy": "Claude (Opus 5) по Александровом правилу, 2026-07-25"
+    },
+    {
+      "word": "икраш",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "LEAVE ревизија 2026-07-25 — рибарски регионализам: риба пуна икре, речнички забележен",
+      "reviewedBy": "Claude (Opus 5) по Александровом правилу, 2026-07-25 (условно → иде)"
+    },
+    {
+      "word": "капелски",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "LEAVE ревизија 2026-07-25 — придев од капела — од опште именице",
+      "reviewedBy": "Claude (Opus 5) по Александровом правилу, 2026-07-25"
+    },
+    {
+      "word": "кобилар",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "LEAVE ревизија 2026-07-25 — агентив од кобила; и народни назив за птицу вугу",
+      "reviewedBy": "Claude (Opus 5) по Александровом правилу, 2026-07-25"
+    },
+    {
+      "word": "крамар",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "LEAVE ревизија 2026-07-25 — архаично: трговац, ситни трговац, кириџија — речнички потврђен архаизам (преседан: обрст, чорда, отрок у v1.4)",
+      "reviewedBy": "Claude (Opus 5) по Александровом правилу, 2026-07-25 (условно → иде)"
+    },
+    {
+      "word": "кривак",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "LEAVE ревизија 2026-07-25 — дијалекатски: криви пастирски штап; РСЈ сигнал на ексклузивном облику",
+      "reviewedBy": "Claude (Opus 5) по Александровом правилу, 2026-07-25 (условно → иде)"
+    },
+    {
+      "word": "кужина",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "LEAVE ревизија 2026-07-25 — приморски романизам за кухињу, широко забележен",
+      "reviewedBy": "Claude (Opus 5) по Александровом правилу, 2026-07-25 (условно → иде)"
+    },
+    {
+      "word": "леган",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "LEAVE ревизија 2026-07-25 — стари/стручни назив птице из породице легњева",
+      "reviewedBy": "Claude (Opus 5) по Александровом правилу, 2026-07-25 (условно → иде)"
+    },
+    {
+      "word": "махач",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "LEAVE ревизија 2026-07-25 — агентив од махати, транспарентна творба",
+      "reviewedBy": "Claude (Opus 5) по Александровом правилу, 2026-07-25"
+    },
+    {
+      "word": "медина",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "LEAVE ревизија 2026-07-25 — РСЈ има лему (стари арапски градски кварт); домет одлуке је 1 облик (МЕДИНАМА), остали су дељени",
+      "reviewedBy": "Claude (Opus 5) по Александровом правилу, 2026-07-25 (условно → иде)"
+    },
+    {
+      "word": "мечак",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "LEAVE ревизија 2026-07-25 — мужјак мечке; мечка је прихваћена реч, творба транспарентна и дијалекатски забележена",
+      "reviewedBy": "Claude (Opus 5) по Александровом правилу, 2026-07-25"
+    },
+    {
+      "word": "намира",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "LEAVE ревизија 2026-07-25 — старије: намирење, надокнада; РСЈ сигнал на ексклузивном облику",
+      "reviewedBy": "Claude (Opus 5) по Александровом правилу, 2026-07-25 (условно → иде)"
+    },
+    {
+      "word": "одељан",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "LEAVE ревизија 2026-07-25 — трпни придев од одељати; парадигма носи и НЕОДЕЉАН",
+      "reviewedBy": "Claude (Opus 5) по Александровом правилу, 2026-07-25"
+    },
+    {
+      "word": "олај",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "LEAVE ревизија 2026-07-25 — стари регионализам у значењу уља; РСЈ сигнал",
+      "reviewedBy": "Claude (Opus 5) по Александровом правилу, 2026-07-25 (условно → иде)"
+    },
+    {
+      "word": "парач",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "LEAVE ревизија 2026-07-25 — агентив од парати, транспарентна творба",
+      "reviewedBy": "Claude (Opus 5) по Александровом правилу, 2026-07-25"
+    },
+    {
+      "word": "парилац",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "LEAVE ревизија 2026-07-25 — агентив од парити суфиксом -лац, потпуно продуктивно",
+      "reviewedBy": "Claude (Opus 5) по Александровом правилу, 2026-07-25"
+    },
+    {
+      "word": "пеливански",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "LEAVE ревизија 2026-07-25 — придев од пеливан (акробат, турцизам) — од опште именице",
+      "reviewedBy": "Claude (Opus 5) по Александровом правилу, 2026-07-25"
+    },
+    {
+      "word": "пепеоник",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "LEAVE ревизија 2026-07-25 — старији назив за пепељару; транспарентна творба од пепео",
+      "reviewedBy": "Claude (Opus 5) по Александровом правилу, 2026-07-25 (условно → иде)"
+    },
+    {
+      "word": "перјан",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "LEAVE ревизија 2026-07-25 — придев од перје, транспарентна творба (уп. перјаница)",
+      "reviewedBy": "Claude (Opus 5) по Александровом правилу, 2026-07-25"
+    },
+    {
+      "word": "плехан",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "LEAVE ревизија 2026-07-25 — придев од плех (плехана шерпа), обична разговорна реч",
+      "reviewedBy": "Claude (Opus 5) по Александровом правилу, 2026-07-25"
+    },
+    {
+      "word": "поланда",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "LEAVE ревизија 2026-07-25 — архаични назив морске рибе; називи риба су опште речи",
+      "reviewedBy": "Claude (Opus 5) по Александровом правилу, 2026-07-25 (условно → иде)"
+    },
+    {
+      "word": "полетар",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "LEAVE ревизија 2026-07-25 — старије забележена реч за почетника (Речник српскога и немачкога језика)",
+      "reviewedBy": "Claude (Opus 5) по Александровом правилу, 2026-07-25 (условно → иде)"
+    },
+    {
+      "word": "полошки",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "LEAVE ревизија 2026-07-25 — придев од полог (јаје у гнезду); РСЈ облик ПОЛОШКЕ",
+      "reviewedBy": "Claude (Opus 5) по Александровом правилу, 2026-07-25"
+    },
+    {
+      "word": "поточњак",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "LEAVE ревизија 2026-07-25 — дијалекатски/ботанички назив; ботанички називи су опште речи",
+      "reviewedBy": "Claude (Opus 5) по Александровом правилу, 2026-07-25 (условно → иде)"
+    },
+    {
+      "word": "радика",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "LEAVE ревизија 2026-07-25 — биљка (радич/радика), обична реч у свакодневној употреби",
+      "reviewedBy": "Claude (Opus 5) по Александровом правилу, 2026-07-25"
+    },
+    {
+      "word": "распар",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "LEAVE ревизија 2026-07-25 — разговорно/регионално: предмет без пара; РСЈ сигнал",
+      "reviewedBy": "Claude (Opus 5) по Александровом правилу, 2026-07-25 (условно → иде)"
+    },
+    {
+      "word": "сењак",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "LEAVE ревизија 2026-07-25 — место или простор где се држи сено",
+      "reviewedBy": "Александар (изричита одлука 2026-07-25)"
+    },
+    {
+      "word": "смутни",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "LEAVE ревизија 2026-07-25 — РСЈ облици СМУТАН, СМУТНА; стандардни придев (мутан, збркан)",
+      "reviewedBy": "Claude (Opus 5) по Александровом правилу, 2026-07-25"
+    },
+    {
+      "word": "тремски",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "LEAVE ревизија 2026-07-25 — придев од трем — ктетик од опште именице, не од топонима",
+      "reviewedBy": "Claude (Opus 5) по Александровом правилу, 2026-07-25"
+    },
+    {
+      "word": "тучар",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "LEAVE ревизија 2026-07-25 — стара именица; између осталог човек који гаји или продаје ћурке",
+      "reviewedBy": "Александар (изричита одлука 2026-07-25)"
+    },
+    {
+      "word": "туња",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "LEAVE ревизија 2026-07-25 — РСЈ лема + ексклузивни облици; назив рибе",
+      "reviewedBy": "Claude (Opus 5) по Александровом правилу, 2026-07-25"
+    },
+    {
+      "word": "фићок",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "LEAVE ревизија 2026-07-25 — дијалекатски: мала чаша за ракију, речнички забележено",
+      "reviewedBy": "Claude (Opus 5) по Александровом правилу, 2026-07-25 (условно → иде)"
+    },
+    {
+      "word": "фук",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "LEAVE ревизија 2026-07-25 — прихваћено као узвик/ономатопеја, НЕ као именица — именички облици се уклањају",
+      "reviewedBy": "Александар (изричита одлука 2026-07-25)"
+    },
+    {
+      "word": "цвок",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "LEAVE ревизија 2026-07-25 — ономатопејски узвик, не именица",
+      "reviewedBy": "Александар (изричита одлука 2026-07-25)"
+    },
+    {
+      "word": "цевар",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "LEAVE ревизија 2026-07-25 — агентив од цев — занатско име, транспарентна творба",
+      "reviewedBy": "Claude (Opus 5) по Александровом правилу, 2026-07-25"
+    },
+    {
+      "word": "цепак",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "LEAVE ревизија 2026-07-25 — прихваћено као придев (нешто што се лако цепа), не као именица",
+      "reviewedBy": "Александар (изричита одлука 2026-07-25)"
+    },
+    {
+      "word": "цукар",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "LEAVE ревизија 2026-07-25 — приморски и црногорски регионализам за шећер, речнички забележен",
+      "reviewedBy": "Claude (Opus 5) по Александровом правилу, 2026-07-25 (условно → иде)"
+    },
+    {
+      "word": "цупа",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "LEAVE ревизија 2026-07-25 — узвик, најчешће у изразу „хопа-цупа“",
+      "reviewedBy": "Александар (изричита одлука 2026-07-25)"
+    },
+    {
+      "word": "шашко",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "LEAVE ревизија 2026-07-25 — РСЈ облик ШАШКА; транспарентно од шашав, обична разговорна реч",
+      "reviewedBy": "Claude (Opus 5) по Александровом правилу, 2026-07-25"
+    },
+    {
+      "word": "шепер",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "LEAVE ревизија 2026-07-25 — дијалекатска грађевинска реч, забележена у речницима српских говора",
+      "reviewedBy": "Claude (Opus 5) по Александровом правилу, 2026-07-25 (условно → иде)"
+    },
+    {
+      "word": "шљивка",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "LEAVE ревизија 2026-07-25 — лексикализовано значење: шљивовица; потврђено у савременим лингвистичким изворима",
+      "reviewedBy": "Александар (изричита одлука 2026-07-25)"
     }
   ]
 }
