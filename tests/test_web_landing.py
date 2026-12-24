@@ -104,6 +104,16 @@ class TestLandingHub(unittest.TestCase):
         self.assertIn("button.report-word", self.style)
         self.assertIn(".preview.has-report::after", self.production_style)
 
+    def test_move_message_stays_above_docked_rack(self):
+        # на телефону је сталак закачен за дно и иначе прекрива поруку о потезу
+        self.assertIn('"--rack-dock-height"', self.app)
+        self.assertRegex(
+            self.production_style,
+            r"#board-wrap \.preview-slot \{\s*position: sticky;[^}]*"
+            r"var\(--rack-dock-height, 0px\)")
+        self.assertIn("#board-wrap .preview-slot button { pointer-events: auto; }",
+                      self.production_style)
+
     def test_privacy_page_and_footer_contract(self):
         self.assertIn('data-route="/privatnost">Приватност</a>', self.html)
         self.assertIn('route === "/privatnost"', self.app)

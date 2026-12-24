@@ -4244,6 +4244,13 @@ async function init() {
   });
   window.addEventListener("scroll", hideActionTooltip, true);
   window.addEventListener("resize", hideActionTooltip);
+  if (window.ResizeObserver) {
+    // порука о потезу стоји изнад закаченог сталка, па јој треба његова висина
+    const rackArea = $("rack-area");
+    new ResizeObserver(() => {
+      document.body.style.setProperty("--rack-dock-height", `${rackArea.offsetHeight}px`);
+    }).observe(rackArea);
+  }
   $("btn-submit").addEventListener("click", submitMove);
   $("btn-recall").addEventListener("click", recall);
   $("btn-pass").addEventListener("click", doPass);

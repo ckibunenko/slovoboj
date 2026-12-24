@@ -897,6 +897,15 @@ body[data-view="game"] .preview::after {
   width: 24px;
   flex: 0 0 24px;
 }
+/* На уским екранима сталак је закачен за дно и прекрива место поруке;
+   порука зато стоји тик изнад сталка. Додир пролази кроз њу до табле. */
+@media (max-width: 900px) {
+  body[data-view="game"] #board-wrap .preview-slot {
+    position: sticky; z-index: 11; pointer-events: none;
+    bottom: calc(var(--rack-dock-height, 0px) + max(6px, env(safe-area-inset-bottom)) + 4px);
+  }
+  body[data-view="game"] #board-wrap .preview-slot button { pointer-events: auto; }
+}
 /* Уз дугме за пријаву нема размака који иначе центрира поруку. */
 body[data-view="game"] .preview.has-report::after { content: none; }
 body[data-view="game"] .preview button.report-word { position: relative; }
