@@ -43,8 +43,8 @@ from serbian_text import (CYR_LOWER, latin_to_cyrillic_candidates, nfc,  # noqa:
 
 LEXICON_VERSION = "serbian-game-lexicon-v1"
 POLICY_VERSION = "competition-hardening-v2"
-PUBLIC_EDITION = "takmicarski-v1.6"
-PUBLIC_EDITION_DATE = "2026-07-25"
+PUBLIC_EDITION = "takmicarski-v1.7"
+PUBLIC_EDITION_DATE = "2026-12-25"
 RAW = ROOT / "data" / "lexicon" / "raw"
 PROCESSED = ROOT / "data" / "lexicon" / "processed"
 OVERRIDES = ROOT / "data" / "lexicon" / "overrides"
@@ -52,6 +52,7 @@ OUT = ROOT / "data" / "lexicon"
 REPORTS = ROOT / "reports"
 
 MIN_LEN = 2
+MAX_LEN = 15   # табла је 15×15: дужа реч не може да се одигра
 FREQ_RANK_LIMIT = 5000
 FREQ_MIN_COUNT = 1000
 REJECT_SAMPLE_MAX = 300
@@ -60,6 +61,22 @@ REJECT_SAMPLE_MAX = 300
 # малим словом по Правопису и опште су речи без обзира на властиту основу —
 # зато придевски облици из review/ambiguous парадигми остају у competition.
 KTETIC = re.compile(r"(ск|шк|чк|ћк)(и|а|о|е|у|ог|ога|ом|оме|ој|им|има|их)$")
+
+
+def ktetic_forms(forms):
+    """Облици који заиста припадају придеву на -ски/-шки/-чки/-ћки.
+
+    Сам наставак није довољан: и именице се тако завршавају (ФИЋКО,
+    ВЕЉКОВИЋКА), па би облици блокиране леме прошли као ктетици. Придев се
+    препознаје по томе што иста парадигма има и облик на -их (српских), који
+    именице немају.
+    """
+    out = set()
+    for form in forms:
+        m = KTETIC.search(form)
+        if m and form[:m.start(2)] + "их" in forms:
+            out.add(form)
+    return out
 
 
 # Класа D: латинични конфузабли (визуелно идентични ћирилици) убачени у извор
@@ -238,6 +255,7 @@ def main():
     forms_amb = set()        # хомографи без одлуке → само home_beta
     vulgar_forms = set()
     review_forms = set()     # уклоњено/потврђено властито → review
+    too_long = set()         # дуже од MAX_LEN → ван свих скупова
     general_forms = set()    # облици изведени из GENERAL_WORD_CONFIRMED лема
     amb_lemma_list = []
     amb_lemma_seen = set()
@@ -295,18 +313,26 @@ def main():
             else:
                 target = forms_clean
             is_general = w in general_lemmas
+            ktetics = (set() if target is forms_clean or target is vulgar_forms
+                       else ktetic_forms(local))
             for form in local:
                 canon = to_canonical(form)
                 if len(canon) < MIN_LEN:
                     reject("krace_od_2_slova", canon)
                     continue
+                if len(canon) > MAX_LEN:
+                    too_long.add(canon)
+                    continue
                 if is_general:
                     general_forms.add(canon)
-                if target is not forms_clean and target is not vulgar_forms \
-                        and KTETIC.search(form):
+                if form in ktetics:
                     forms_clean.add(canon)  # ктетик: општа реч по Правопису
                 else:
                     target.add(canon)
+
+    # изричито додата реч има предност над истим обликом вулгарне леме
+    # (нпр. СРАСТЕ од „срасти”, који изводи и вулгарна лема)
+    vulgar_forms -= {to_canonical(e["word"]) for e in additions}
 
     # облик наслеђује најбољи статус: competition > home_beta > review
     forms_clean -= vulgar_forms
@@ -335,7 +361,7 @@ def main():
     forms_clean |= short_keep
     forms_clean -= short_remove
     forms_amb -= short_keep | short_remove
-    review_forms |= short_remove
+    review_forms |= short_remove - vulgar_forms   # нпр. ЈЕБ остаје само у vulgar
     review_forms -= short_keep
 
     # Guardrail (класа A): облик изведен из GENERAL_WORD_CONFIRMED леме, а
@@ -350,6 +376,11 @@ def main():
         raise SystemExit(
             "GENERAL-vs-BLOCK непризнати сукоби (реши у overrides или признај у "
             f"general-block-ack-v1.json): {sorted(unacknowledged)}")
+
+    over = [w for s in (forms_clean, forms_amb, review_forms, vulgar_forms)
+            for w in s if len(w) > MAX_LEN]
+    if over:
+        raise SystemExit(f"облици дужи од {MAX_LEN} слова у overrides: {over[:10]}")
 
     competition = forms_clean
     home_beta = forms_clean | forms_amb
@@ -371,6 +402,8 @@ def main():
             if not cands:
                 continue
             canonical_cands = [to_canonical(c) for c in cands]
+            if len(canonical_cands[0]) > MAX_LEN:
+                continue
             if any(c in home_beta or c in vulgar_forms or c in review_forms
                    for c in canonical_cands):
                 continue
@@ -407,6 +440,8 @@ def main():
         "rejected_lemmas_by_reason": dict(rejects),
         "accepted_lemmas": lemma_count - sum(rejects.values()),
         "hunspell_generated_forms_total": total_generated,
+        "max_length": MAX_LEN,
+        "forms_over_max_length": len(too_long),
         "accepted_competition": len(competition),
         "accepted_home_beta": len(home_beta),
         "home_beta_only": len(forms_amb),
@@ -468,8 +503,9 @@ def main():
             "profile": "strict",
             "label": "Отворени такмичарски речник речи (RečMeč)",
             "note": ("Јавно име/веха за competition (strict) профил на овом "
-                     "снапшоту, после ручне ревизије 118 нерешених LEAVE лема "
-                     "(последња позната класа активних лажних прихвата). Није "
+                     "снапшоту: горња граница од 15 слова, проширена листа "
+                     "вулгаризама, пуна промена етнонима и допуњени "
+                     "компаративи. Није "
                      "нови технички профил у апликацији — strict/competition "
                      "остаје исти API назив. Историја издања: "
                      "docs/takmicarski-recnik-changelog.md"),

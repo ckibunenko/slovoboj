@@ -12,15 +12,15 @@
   "sets": {
     "accepted_competition": {
       "path": "data/lexicon/processed/accepted-competition-v1.txt.gz",
-      "entries": 2344904,
-      "sha256_uncompressed": "93f51a9fa9c463af6b2a83a5adec9da328da02b775f1c06fa56995d0728adba4",
-      "sha256_gzip": "d8f8a7d554e3868875cfd8d5b7354ef82a14ac1ac078897df749343a38509f3f"
+      "entries": 2181148,
+      "sha256_uncompressed": "dfc0796923d60c06e0b9286e745cad3a1ccae6d4a18c0d416d0d5c8d7d5aed13",
+      "sha256_gzip": "701c180556e07eb211869da19b7b077bc41673cbe03d78981f5653457d171b5a"
     },
     "accepted_home_beta": {
       "path": "data/lexicon/processed/accepted-home-beta-v1.txt.gz",
-      "entries": 2344904,
-      "sha256_uncompressed": "93f51a9fa9c463af6b2a83a5adec9da328da02b775f1c06fa56995d0728adba4",
-      "sha256_gzip": "d8f8a7d554e3868875cfd8d5b7354ef82a14ac1ac078897df749343a38509f3f"
+      "entries": 2181148,
+      "sha256_uncompressed": "dfc0796923d60c06e0b9286e745cad3a1ccae6d4a18c0d416d0d5c8d7d5aed13",
+      "sha256_gzip": "701c180556e07eb211869da19b7b077bc41673cbe03d78981f5653457d171b5a"
     },
     "home_beta_only_delta": {
       "path": "data/lexicon/processed/home-beta-only-forms-v1.txt.gz",
@@ -30,25 +30,25 @@
     },
     "review_required_forms": {
       "path": "data/lexicon/processed/review-required-forms-v1.txt.gz",
-      "entries": 9242,
-      "sha256_uncompressed": "c550159717688e39c8497afe87ceb279d26900cb877fd63ee70382e4ba34c4d4",
-      "sha256_gzip": "032d9eb6eb438c91b572c9afed777a8c7f43b88cab441b4352751d5cab6dcf47"
+      "entries": 9210,
+      "sha256_uncompressed": "b043925e11cf7e7120b59e7a4552f7fa93b906dc411aa78d01bf429854366685",
+      "sha256_gzip": "7f8e1171517a523c6c9bb4484f0a97862db5837f4b27198b696db736b255974c"
     },
     "vulgar_flagged": {
       "path": "data/lexicon/processed/vulgar-flagged-v1.txt.gz",
-      "entries": 859,
-      "sha256_uncompressed": "d187f27f7a8ba28a57e10de626d4289884d6e690dc4b547a86cdb49dedbbe8aa",
-      "sha256_gzip": "10c2eb54c9e8d5c40cdd40e87d1a381616fe270a84a522153b6109698769a7e8"
+      "entries": 6416,
+      "sha256_uncompressed": "25f3770de63aee08cd575831c86099563f6fd220d2350f6c8bd2886f9a14795b",
+      "sha256_gzip": "b27dc8778d09a7f4d719a4986e898de5a439b8a662d420b646914c560ad7bd6d"
     }
   },
   "counts": {
-    "hunspell_generated_forms_total": 2355005,
-    "accepted_competition": 2344904,
-    "accepted_home_beta": 2344904,
+    "hunspell_generated_forms_total": 2196774,
+    "accepted_competition": 2181148,
+    "accepted_home_beta": 2181148,
     "excluded_only_from_competition": 0,
-    "review_required_forms": 9242,
+    "review_required_forms": 9210,
     "rejected_lemmas": 66200,
-    "vulgar_flagged": 859,
+    "vulgar_flagged": 6416,
     "ambiguous_lemmas_pending": 0
   },
   "homograph_decisions": {

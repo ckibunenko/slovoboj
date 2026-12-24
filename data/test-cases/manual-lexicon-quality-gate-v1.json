@@ -2,7 +2,7 @@
   "name": "manual-lexicon-quality-gate-v1",
   "description": "Ручно дефинисан quality gate: очекивања су лингвистичке одлуке ревизора, НЕ извод из индекса који се тестира. Неуспех значи или рупу у лексикону (решава се override-ом) или грешку у очекивању (решава се изменом уз евиденцију).",
   "policy_version": "competition-hardening-v2",
-  "entry_count": 2241,
+  "entry_count": 2299,
   "entries": [
     {
       "word": "кућа",
@@ -6684,12 +6684,12 @@
     },
     {
       "word": "војнограђевински",
-      "category": "must_accept",
-      "expectedHome": true,
-      "expectedCompetition": true,
-      "expectedReasonCode": "VALID",
-      "rationale": "GENERAL_WORD_CONFIRMED — фаза 3 AI адјудикације: ктетик (придев од имена места) — општа реч по Правопису [правило + AI преглед целе листе]",
-      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника, фаза 3, 2026-07-09"
+      "category": "must_reject",
+      "expectedHome": false,
+      "expectedCompetition": false,
+      "expectedReasonCode": "NOT_IN_LEXICON",
+      "rationale": "дуже од 15 слова: не стаје на таблу 15×15 (v1.7)",
+      "reviewedBy": "ревизија v1.7, одобрио Aleksandar, 2026-12-25"
     },
     {
       "word": "жупан",
@@ -8952,12 +8952,12 @@
     },
     {
       "word": "косовскомитровачки",
-      "category": "must_accept",
-      "expectedHome": true,
-      "expectedCompetition": true,
-      "expectedReasonCode": "VALID",
-      "rationale": "GENERAL_WORD_CONFIRMED — фаза 3 AI адјудикације: ктетик (придев од имена места) — општа реч по Правопису [правило + AI преглед целе листе]",
-      "reviewedBy": "Claude (Fable 5) — AI адјудикација по одлуци корисника, фаза 3, 2026-07-09"
+      "category": "must_reject",
+      "expectedHome": false,
+      "expectedCompetition": false,
+      "expectedReasonCode": "NOT_IN_LEXICON",
+      "rationale": "дуже од 15 слова: не стаје на таблу 15×15 (v1.7)",
+      "reviewedBy": "ревизија v1.7, одобрио Aleksandar, 2026-12-25"
     },
     {
       "word": "марка",
@@ -20172,6 +20172,528 @@
       "expectedReasonCode": "VALID",
       "rationale": "LEAVE ревизија 2026-07-25 — лексикализовано значење: шљивовица; потврђено у савременим лингвистичким изворима",
       "reviewedBy": "Александар (изричита одлука 2026-07-25)"
+    },
+    {
+      "word": "србин",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "издање v1.7: закључан исправан облик",
+      "reviewedBy": "ревизија v1.7, одобрио Aleksandar, 2026-12-25"
+    },
+    {
+      "word": "срби",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "издање v1.7: закључан исправан облик",
+      "reviewedBy": "ревизија v1.7, одобрио Aleksandar, 2026-12-25"
+    },
+    {
+      "word": "срба",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "издање v1.7: закључан исправан облик",
+      "reviewedBy": "ревизија v1.7, одобрио Aleksandar, 2026-12-25"
+    },
+    {
+      "word": "србима",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "издање v1.7: закључан исправан облик",
+      "reviewedBy": "ревизија v1.7, одобрио Aleksandar, 2026-12-25"
+    },
+    {
+      "word": "немци",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "издање v1.7: закључан исправан облик",
+      "reviewedBy": "ревизија v1.7, одобрио Aleksandar, 2026-12-25"
+    },
+    {
+      "word": "немца",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "издање v1.7: закључан исправан облик",
+      "reviewedBy": "ревизија v1.7, одобрио Aleksandar, 2026-12-25"
+    },
+    {
+      "word": "немцима",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "издање v1.7: закључан исправан облик",
+      "reviewedBy": "ревизија v1.7, одобрио Aleksandar, 2026-12-25"
+    },
+    {
+      "word": "французи",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "издање v1.7: закључан исправан облик",
+      "reviewedBy": "ревизија v1.7, одобрио Aleksandar, 2026-12-25"
+    },
+    {
+      "word": "кинези",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "издање v1.7: закључан исправан облик",
+      "reviewedBy": "ревизија v1.7, одобрио Aleksandar, 2026-12-25"
+    },
+    {
+      "word": "енглези",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "издање v1.7: закључан исправан облик",
+      "reviewedBy": "ревизија v1.7, одобрио Aleksandar, 2026-12-25"
+    },
+    {
+      "word": "турци",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "издање v1.7: закључан исправан облик",
+      "reviewedBy": "ревизија v1.7, одобрио Aleksandar, 2026-12-25"
+    },
+    {
+      "word": "турака",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "издање v1.7: закључан исправан облик",
+      "reviewedBy": "ревизија v1.7, одобрио Aleksandar, 2026-12-25"
+    },
+    {
+      "word": "турке",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "издање v1.7: закључан исправан облик",
+      "reviewedBy": "ревизија v1.7, одобрио Aleksandar, 2026-12-25"
+    },
+    {
+      "word": "чеси",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "издање v1.7: закључан исправан облик",
+      "reviewedBy": "ревизија v1.7, одобрио Aleksandar, 2026-12-25"
+    },
+    {
+      "word": "чесима",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "издање v1.7: закључан исправан облик",
+      "reviewedBy": "ревизија v1.7, одобрио Aleksandar, 2026-12-25"
+    },
+    {
+      "word": "бугарима",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "издање v1.7: закључан исправан облик",
+      "reviewedBy": "ревизија v1.7, одобрио Aleksandar, 2026-12-25"
+    },
+    {
+      "word": "јевреји",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "издање v1.7: закључан исправан облик",
+      "reviewedBy": "ревизија v1.7, одобрио Aleksandar, 2026-12-25"
+    },
+    {
+      "word": "пољацима",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "издање v1.7: закључан исправан облик",
+      "reviewedBy": "ревизија v1.7, одобрио Aleksandar, 2026-12-25"
+    },
+    {
+      "word": "хрватима",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "издање v1.7: закључан исправан облик",
+      "reviewedBy": "ревизија v1.7, одобрио Aleksandar, 2026-12-25"
+    },
+    {
+      "word": "швеђани",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "издање v1.7: закључан исправан облик",
+      "reviewedBy": "ревизија v1.7, одобрио Aleksandar, 2026-12-25"
+    },
+    {
+      "word": "бољој",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "издање v1.7: закључан исправан облик",
+      "reviewedBy": "ревизија v1.7, одобрио Aleksandar, 2026-12-25"
+    },
+    {
+      "word": "најбољој",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "издање v1.7: закључан исправан облик",
+      "reviewedBy": "ревизија v1.7, одобрио Aleksandar, 2026-12-25"
+    },
+    {
+      "word": "горему",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "издање v1.7: закључан исправан облик",
+      "reviewedBy": "ревизија v1.7, одобрио Aleksandar, 2026-12-25"
+    },
+    {
+      "word": "чишћих",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "издање v1.7: закључан исправан облик",
+      "reviewedBy": "ревизија v1.7, одобрио Aleksandar, 2026-12-25"
+    },
+    {
+      "word": "чишћег",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "издање v1.7: закључан исправан облик",
+      "reviewedBy": "ревизија v1.7, одобрио Aleksandar, 2026-12-25"
+    },
+    {
+      "word": "најчишћим",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "издање v1.7: закључан исправан облик",
+      "reviewedBy": "ревизија v1.7, одобрио Aleksandar, 2026-12-25"
+    },
+    {
+      "word": "кењац",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "издање v1.7: закључан исправан облик",
+      "reviewedBy": "ревизија v1.7, одобрио Aleksandar, 2026-12-25"
+    },
+    {
+      "word": "курвиметар",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "издање v1.7: закључан исправан облик",
+      "reviewedBy": "ревизија v1.7, одобрио Aleksandar, 2026-12-25"
+    },
+    {
+      "word": "употријебити",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "издање v1.7: закључан исправан облик",
+      "reviewedBy": "ревизија v1.7, одобрио Aleksandar, 2026-12-25"
+    },
+    {
+      "word": "ждријебе",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "издање v1.7: закључан исправан облик",
+      "reviewedBy": "ревизија v1.7, одобрио Aleksandar, 2026-12-25"
+    },
+    {
+      "word": "мозговни",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "издање v1.7: закључан исправан облик",
+      "reviewedBy": "ревизија v1.7, одобрио Aleksandar, 2026-12-25"
+    },
+    {
+      "word": "тандркати",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "издање v1.7: закључан исправан облик",
+      "reviewedBy": "ревизија v1.7, одобрио Aleksandar, 2026-12-25"
+    },
+    {
+      "word": "сравнити",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "издање v1.7: закључан исправан облик",
+      "reviewedBy": "ревизија v1.7, одобрио Aleksandar, 2026-12-25"
+    },
+    {
+      "word": "пише",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "издање v1.7: закључан исправан облик",
+      "reviewedBy": "ревизија v1.7, одобрио Aleksandar, 2026-12-25"
+    },
+    {
+      "word": "напише",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "издање v1.7: закључан исправан облик",
+      "reviewedBy": "ревизија v1.7, одобрио Aleksandar, 2026-12-25"
+    },
+    {
+      "word": "испише",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "издање v1.7: закључан исправан облик",
+      "reviewedBy": "ревизија v1.7, одобрио Aleksandar, 2026-12-25"
+    },
+    {
+      "word": "препише",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "издање v1.7: закључан исправан облик",
+      "reviewedBy": "ревизија v1.7, одобрио Aleksandar, 2026-12-25"
+    },
+    {
+      "word": "упише",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "издање v1.7: закључан исправан облик",
+      "reviewedBy": "ревизија v1.7, одобрио Aleksandar, 2026-12-25"
+    },
+    {
+      "word": "срасте",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "издање v1.7: закључан исправан облик",
+      "reviewedBy": "ревизија v1.7, одобрио Aleksandar, 2026-12-25"
+    },
+    {
+      "word": "гузи",
+      "category": "must_accept",
+      "expectedHome": true,
+      "expectedCompetition": true,
+      "expectedReasonCode": "VALID",
+      "rationale": "издање v1.7: закључан исправан облик",
+      "reviewedBy": "ревизија v1.7, одобрио Aleksandar, 2026-12-25"
+    },
+    {
+      "word": "јебан",
+      "category": "must_reject",
+      "expectedHome": false,
+      "expectedCompetition": false,
+      "expectedReasonCode": "VULGAR_NOT_ALLOWED",
+      "rationale": "вулгаризам, v1.7",
+      "reviewedBy": "ревизија v1.7, одобрио Aleksandar, 2026-12-25"
+    },
+    {
+      "word": "сјебати",
+      "category": "must_reject",
+      "expectedHome": false,
+      "expectedCompetition": false,
+      "expectedReasonCode": "VULGAR_NOT_ALLOWED",
+      "rationale": "вулгаризам, v1.7",
+      "reviewedBy": "ревизија v1.7, одобрио Aleksandar, 2026-12-25"
+    },
+    {
+      "word": "пиздун",
+      "category": "must_reject",
+      "expectedHome": false,
+      "expectedCompetition": false,
+      "expectedReasonCode": "VULGAR_NOT_ALLOWED",
+      "rationale": "вулгаризам, v1.7",
+      "reviewedBy": "ревизија v1.7, одобрио Aleksandar, 2026-12-25"
+    },
+    {
+      "word": "срање",
+      "category": "must_reject",
+      "expectedHome": false,
+      "expectedCompetition": false,
+      "expectedReasonCode": "VULGAR_NOT_ALLOWED",
+      "rationale": "вулгаризам, v1.7",
+      "reviewedBy": "ревизија v1.7, одобрио Aleksandar, 2026-12-25"
+    },
+    {
+      "word": "курчевит",
+      "category": "must_reject",
+      "expectedHome": false,
+      "expectedCompetition": false,
+      "expectedReasonCode": "VULGAR_NOT_ALLOWED",
+      "rationale": "вулгаризам, v1.7",
+      "reviewedBy": "ревизија v1.7, одобрио Aleksandar, 2026-12-25"
+    },
+    {
+      "word": "усран",
+      "category": "must_reject",
+      "expectedHome": false,
+      "expectedCompetition": false,
+      "expectedReasonCode": "VULGAR_NOT_ALLOWED",
+      "rationale": "вулгаризам, v1.7",
+      "reviewedBy": "ревизија v1.7, одобрио Aleksandar, 2026-12-25"
+    },
+    {
+      "word": "педер",
+      "category": "must_reject",
+      "expectedHome": false,
+      "expectedCompetition": false,
+      "expectedReasonCode": "VULGAR_NOT_ALLOWED",
+      "rationale": "вулгаризам, v1.7",
+      "reviewedBy": "ревизија v1.7, одобрио Aleksandar, 2026-12-25"
+    },
+    {
+      "word": "дркан",
+      "category": "must_reject",
+      "expectedHome": false,
+      "expectedCompetition": false,
+      "expectedReasonCode": "VULGAR_NOT_ALLOWED",
+      "rationale": "вулгаризам, v1.7",
+      "reviewedBy": "ревизија v1.7, одобрио Aleksandar, 2026-12-25"
+    },
+    {
+      "word": "мудо",
+      "category": "must_reject",
+      "expectedHome": false,
+      "expectedCompetition": false,
+      "expectedReasonCode": "VULGAR_NOT_ALLOWED",
+      "rationale": "вулгаризам, v1.7",
+      "reviewedBy": "ревизија v1.7, одобрио Aleksandar, 2026-12-25"
+    },
+    {
+      "word": "фићко",
+      "category": "must_reject",
+      "expectedHome": false,
+      "expectedCompetition": false,
+      "expectedReasonCode": "REVIEW_REQUIRED",
+      "rationale": "именица блокиране леме; није придев на -ски/-чки/-ћки (v1.7)",
+      "reviewedBy": "ревизија v1.7, одобрио Aleksandar, 2026-12-25"
+    },
+    {
+      "word": "фићка",
+      "category": "must_reject",
+      "expectedHome": false,
+      "expectedCompetition": false,
+      "expectedReasonCode": "REVIEW_REQUIRED",
+      "rationale": "именица блокиране леме; није придев на -ски/-чки/-ћки (v1.7)",
+      "reviewedBy": "ревизија v1.7, одобрио Aleksandar, 2026-12-25"
+    },
+    {
+      "word": "фаћко",
+      "category": "must_reject",
+      "expectedHome": false,
+      "expectedCompetition": false,
+      "expectedReasonCode": "REVIEW_REQUIRED",
+      "rationale": "именица блокиране леме; није придев на -ски/-чки/-ћки (v1.7)",
+      "reviewedBy": "ревизија v1.7, одобрио Aleksandar, 2026-12-25"
+    },
+    {
+      "word": "вељковићка",
+      "category": "must_reject",
+      "expectedHome": false,
+      "expectedCompetition": false,
+      "expectedReasonCode": "REVIEW_REQUIRED",
+      "rationale": "именица блокиране леме; није придев на -ски/-чки/-ћки (v1.7)",
+      "reviewedBy": "ревизија v1.7, одобрио Aleksandar, 2026-12-25"
+    },
+    {
+      "word": "гачка",
+      "category": "must_reject",
+      "expectedHome": false,
+      "expectedCompetition": false,
+      "expectedReasonCode": "REVIEW_REQUIRED",
+      "rationale": "именица блокиране леме; није придев на -ски/-чки/-ћки (v1.7)",
+      "reviewedBy": "ревизија v1.7, одобрио Aleksandar, 2026-12-25"
+    },
+    {
+      "word": "србини",
+      "category": "must_reject",
+      "expectedHome": false,
+      "expectedCompetition": false,
+      "expectedReasonCode": "NOT_IN_LEXICON",
+      "rationale": "неправилна множина именице на -ин (v1.7)",
+      "reviewedBy": "ревизија v1.7, одобрио Aleksandar, 2026-12-25"
+    },
+    {
+      "word": "турчини",
+      "category": "must_reject",
+      "expectedHome": false,
+      "expectedCompetition": false,
+      "expectedReasonCode": "NOT_IN_LEXICON",
+      "rationale": "неправилна множина именице на -ин (v1.7)",
+      "reviewedBy": "ревизија v1.7, одобрио Aleksandar, 2026-12-25"
+    },
+    {
+      "word": "бугарини",
+      "category": "must_reject",
+      "expectedHome": false,
+      "expectedCompetition": false,
+      "expectedReasonCode": "NOT_IN_LEXICON",
+      "rationale": "неправилна множина именице на -ин (v1.7)",
+      "reviewedBy": "ревизија v1.7, одобрио Aleksandar, 2026-12-25"
+    },
+    {
+      "word": "швеђанини",
+      "category": "must_reject",
+      "expectedHome": false,
+      "expectedCompetition": false,
+      "expectedReasonCode": "NOT_IN_LEXICON",
+      "rationale": "неправилна множина именице на -ин (v1.7)",
+      "reviewedBy": "ревизија v1.7, одобрио Aleksandar, 2026-12-25"
     }
   ]
 }
