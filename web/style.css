@@ -331,8 +331,9 @@ button.report-word {
 button.report-word:disabled { opacity: .55; }
 .preview button.report-word { flex: 0 0 auto; }
 .report-flags {
-  display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px;
 }
+.report-hint { color: #8a8272; font-size: .74rem; }
 
 #controls { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
 #exchange-bar { display: flex; gap: 10px; align-items: center; background: #fff3cd;

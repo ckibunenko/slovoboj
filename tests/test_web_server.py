@@ -385,6 +385,8 @@ class TestWebServer(unittest.TestCase):
         res, status = call("/api/preview", {"placements": placements})
         self.assertEqual(status, 400)
         self.assertEqual(res["code"], "WORD_NOT_VALID")
+        # дугме „Пријави реч” чита одбијену реч из detail поља
+        self.assertTrue(res["detail"].startswith("МЕЛБУРН ("), res["detail"])
 
     def test_non_strict_lexicon_requests_are_forced_to_strict(self):
         for requested in ("standard", "pravi", "beta", "home", "home_beta", "v1"):

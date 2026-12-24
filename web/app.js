@@ -33,6 +33,7 @@ const PLAYER_ID_KEY = "recmecPlayerId";
 const PLAYER_AUTH_KEY = "recmecPlayerAuth";
 const PLAYER_NAME_KEY = "recmecPlayerName";
 const KNOWN_GAMES_KEY = "recmecKnownOnlineGames";
+const REPORTED_WORDS_KEY = "recmecReportedWords";
 const ANALYTICS_ROUTES = new Set(["/", "/igraj", "/botovi", "/pravila", "/privatnost", "/partije", "/igra"]);
 let pollTimer = null;
 let pollInFlight = false;
@@ -2168,6 +2169,7 @@ function renderSide() {
     lm.innerHTML = `<h3>Последњи потез</h3>${escapeHtml(STATE.lastMove.player)}: ` +
       STATE.lastMove.words.map((w) => `${w.word} (${w.score})`).join(", ") +
       ` — <b>${STATE.lastMove.score}</b>${STATE.lastMove.bingo ? " · БИНГО +50!" : ""}`;
+    appendLastMoveReports(lm, STATE.lastMove.words);
   } else if (STATE.lastMove?.timeout) {
     lm.hidden = false;
     lm.innerHTML = `<h3>Последњи потез</h3>${escapeHtml(STATE.lastMove.player)}: ` +
@@ -2450,6 +2452,95 @@ function openBlankPicker() {
   });
 }
 
+/* ------------------------------------------------------- пријава речи */
+/* Пријављене речи се памте у прегледачу: дугме остаје искључено и после
+   поновног исцртавања, а иста реч се не шаље двапут. */
+function loadReportedWords() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(REPORTED_WORDS_KEY) || "[]");
+    return new Set(Array.isArray(saved) ? saved : []);
+  } catch (_) {
+    return new Set();
+  }
+}
+const reportedWords = loadReportedWords();
+
+function rememberReportedWord(key) {
+  reportedWords.add(key);
+  localStorage.setItem(REPORTED_WORDS_KEY, JSON.stringify([...reportedWords].slice(-300)));
+}
+
+/* detail одбијене речи је „РЕЧ (статус)”; вулгаризми се не нуде за пријаву. */
+function rejectedWordFromDetail(detail) {
+  const [word, status = ""] = String(detail || "").split(" ");
+  if (status === "(vulgar)") return "";
+  return /^[А-ЯЂЈЉЊЋЏ]{2,15}$/.test(word) ? word : "";
+}
+
+async function reportWord(word, kind) {
+  try {
+    const res = await api("/api/report-word", {
+      word, kind,
+      lexiconMode: (STATE && STATE.lexiconMode) || "",
+      gameId: IS_ONLINE ? ONLINE_GAME : "",
+      playerName: getPlayerName(),
+    });
+    if (!res.ok) throw new Error(res.code || "REPORT_FAILED");
+    rememberReportedWord(`${kind}:${word}`);
+    toast(`Пријава за реч „${word}” је забележена. Хвала!`, false);
+    return true;
+  } catch (_) {
+    toast("Пријава није успела. Покушај поново.");
+    return false;
+  }
+}
+
+function makeReportButton(word, kind, label) {
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "report-word";
+  const done = () => {
+    btn.disabled = true;
+    btn.textContent = kind === "wrongly_rejected" ? "Пријављено" : `${word} ✓`;
+    btn.title = `Реч „${word}” је пријављена`;
+  };
+  if (reportedWords.has(`${kind}:${word}`)) {
+    done();
+    return btn;
+  }
+  btn.textContent = label;
+  btn.title = kind === "wrongly_rejected"
+    ? `Пријави да реч „${word}” треба да буде у речнику`
+    : `Пријави да реч „${word}” не треба да буде у речнику`;
+  btn.addEventListener("click", async () => {
+    btn.disabled = true;
+    if (await reportWord(word, kind)) done();
+    else btn.disabled = false;
+  });
+  return btn;
+}
+
+function offerWordReport(box, res) {
+  if (!res || res.code !== "WORD_NOT_VALID") return;
+  const word = rejectedWordFromDetail(res.detail);
+  if (!word) return;
+  box.classList.add("has-report");
+  box.appendChild(makeReportButton(word, "wrongly_rejected", "Пријави реч"));
+}
+
+function appendLastMoveReports(panel, words) {
+  const flags = document.createElement("div");
+  flags.className = "report-flags";
+  const hint = document.createElement("span");
+  hint.className = "report-hint";
+  hint.textContent = "Спорна реч? Пријави:";
+  flags.appendChild(hint);
+  words.forEach((w) => {
+    flags.appendChild(makeReportButton(w.word, "wrongly_accepted", w.word));
+  });
+  panel.appendChild(flags);
+}
+
 let previewTimer = null;
 let previewController = null;
 let previewSeq = 0;
@@ -2508,6 +2599,7 @@ function refreshPreview() {
         if (await handleClockActionError(res)) return;
         previewValid = false;
         setPreviewMessage(box, "err", "Исправи", res.message, "!");
+        offerWordReport(box, res);
       }
       renderControls();
     } catch (error) {

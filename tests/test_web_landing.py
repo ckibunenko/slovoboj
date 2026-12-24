@@ -93,6 +93,17 @@ class TestLandingHub(unittest.TestCase):
         self.assertIn('application/ld+json', self.html)
         self.assertIn('rel="manifest" href="manifest.json"', self.html)
 
+    def test_word_report_buttons_are_wired(self):
+        # дугме је већ једном нестало уз неповезану измену; овај тест то хвата
+        self.assertIn('api("/api/report-word"', self.app)
+        self.assertIn("offerWordReport(box, res);", self.app)
+        self.assertIn("appendLastMoveReports(lm, STATE.lastMove.words);", self.app)
+        for kind in ("wrongly_rejected", "wrongly_accepted"):
+            self.assertIn(f'"{kind}"', self.app)
+        self.assertIn('if (status === "(vulgar)") return "";', self.app)
+        self.assertIn("button.report-word", self.style)
+        self.assertIn(".preview.has-report::after", self.production_style)
+
     def test_privacy_page_and_footer_contract(self):
         self.assertIn('data-route="/privatnost">Приватност</a>', self.html)
         self.assertIn('route === "/privatnost"', self.app)

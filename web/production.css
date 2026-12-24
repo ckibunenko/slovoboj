@@ -897,6 +897,15 @@ body[data-view="game"] .preview::after {
   width: 24px;
   flex: 0 0 24px;
 }
+/* Уз дугме за пријаву нема размака који иначе центрира поруку. */
+body[data-view="game"] .preview.has-report::after { content: none; }
+body[data-view="game"] .preview button.report-word { position: relative; }
+body[data-view="game"] .preview button.report-word::before {
+  content: ""; position: absolute; inset: -8px -6px;   /* већа мета за прст */
+}
+@media (max-width: 560px) {
+  body[data-view="game"] .preview.has-report .preview-copy strong { display: none; }
+}
 body[data-view="game"] .preview.ok {
   --preview-tone: #2f6b43; --preview-border: #b9d0bf;
   color: #24442f; background: #edf6ef;
