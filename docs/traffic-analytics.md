@@ -22,7 +22,7 @@ se i u godišnjem prikazu odnose samo na poslednjih 35 dana.
   jedinstveni identifikatori, ali se istorijski zbir pregleda ne može pouzdano
   razdvojiti po posetiocu.
 - Produkcijski podaci su jednokratno vraćeni na nulu migracijom
-  `reset-analytics-2026-07-18-v1`. Marker ostaje u bazi kako restart ili naredni
+  `reset-analytics-2026-12-25-v1`. Marker ostaje u bazi kako restart ili naredni
   deploy ne bi ponovo obrisao nove posete; mrežna opt-out pravila se ne brišu.
 
 ## Šta se ne broji
