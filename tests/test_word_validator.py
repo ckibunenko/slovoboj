@@ -145,8 +145,14 @@ class TestInvalidWords(unittest.TestCase):
             self.assertTrue(r.isValid, f"{w}: {r.reasonCode}")
 
     def test_length4_matica_review_removals(self):
-        for w in ("џанк", "јеја", "њоња", "мсје", "ђида"):
+        for w in ("џанк", "ноар", "њоња", "аксл", "риџа"):
             self.check(w, "REVIEW_REQUIRED", mode="home")
+
+    def test_length4_review_confirmed_words_return(self):
+        # издање v1.8: речи блокиране „до ручне потврде" које су потврду добиле
+        for w in ("јеја", "спам", "адет", "хам", "чуњ", "мсје", "ђида", "рејв"):
+            r = validate_word(w, mode="home")
+            self.assertTrue(r.isValid, f"{w}: {r.reasonCode}")
 
     def test_length4_matica_review_protected_forms(self):
         for w in ("јоду", "кеча", "ђаку"):

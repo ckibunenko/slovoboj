@@ -1476,11 +1476,11 @@
     },
     {
       "lemma": "шкода",
-      "classification": "PROPER_NOUN_CONFIRMED",
-      "reason": "ручна ревизија (спољни LLM пролаз, скуп 221-1000): властито име/бренд/скраћеница",
-      "date": "2026-07-09",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "одомаћен назив производа; корпус га бележи 3424 пута као општу именицу, ниједном као властиту (правилник, одељак о властитим именима)",
+      "date": "2026-12-25",
       "source": "ревизија хомографа, homograph-review-decisions-v1",
-      "author": "Claude (Fable 5), одобрио Aleksandar"
+      "author": "ревизија v1.8, одобрио Aleksandar"
     },
     {
       "lemma": "старци",
@@ -1636,11 +1636,11 @@
     },
     {
       "lemma": "ферари",
-      "classification": "PROPER_NOUN_CONFIRMED",
-      "reason": "ручна ревизија (спољни LLM пролаз, скуп 221-1000): властито име/бренд/скраћеница",
-      "date": "2026-07-09",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "одомаћен назив производа; корпус га бележи 1122 пута као општу именицу, ниједном као властиту (правилник, одељак о властитим именима)",
+      "date": "2026-12-25",
       "source": "ревизија хомографа, homograph-review-decisions-v1",
-      "author": "Claude (Fable 5), одобрио Aleksandar"
+      "author": "ревизија v1.8, одобрио Aleksandar"
     },
     {
       "lemma": "парада",
@@ -3892,11 +3892,11 @@
     },
     {
       "lemma": "фејсбук",
-      "classification": "PROPER_NOUN_CONFIRMED",
-      "reason": "ручна ревизија (спољни LLM пролаз, скуп 221-1000): властито име/бренд/скраћеница",
-      "date": "2026-07-09",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "одомаћен назив производа; корпус га бележи 11132 пута као општу именицу, ниједном као властиту (правилник, одељак о властитим именима)",
+      "date": "2026-12-25",
       "source": "ревизија хомографа, homograph-review-decisions-v1",
-      "author": "Claude (Fable 5), одобрио Aleksandar"
+      "author": "ревизија v1.8, одобрио Aleksandar"
     },
     {
       "lemma": "бабица",
@@ -3932,11 +3932,11 @@
     },
     {
       "lemma": "сузуки",
-      "classification": "PROPER_NOUN_CONFIRMED",
-      "reason": "ручна ревизија (спољни LLM пролаз, скуп 221-1000): властито име/бренд/скраћеница",
-      "date": "2026-07-09",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "одомаћен назив производа; корпус га бележи 268 пута као општу именицу, ниједном као властиту (правилник, одељак о властитим именима)",
+      "date": "2026-12-25",
       "source": "ревизија хомографа, homograph-review-decisions-v1",
-      "author": "Claude (Fable 5), одобрио Aleksandar"
+      "author": "ревизија v1.8, одобрио Aleksandar"
     },
     {
       "lemma": "круша",
@@ -4540,11 +4540,11 @@
     },
     {
       "lemma": "твитер",
-      "classification": "PROPER_NOUN_CONFIRMED",
-      "reason": "ручна ревизија (спољни LLM пролаз, скуп 221-1000): властито име/бренд/скраћеница",
-      "date": "2026-07-09",
+      "classification": "GENERAL_WORD_CONFIRMED",
+      "reason": "одомаћен назив производа; корпус га бележи 4673 пута као општу именицу, ниједном као властиту (правилник, одељак о властитим именима)",
+      "date": "2026-12-25",
       "source": "ревизија хомографа, homograph-review-decisions-v1",
-      "author": "Claude (Fable 5), одобрио Aleksandar"
+      "author": "ревизија v1.8, одобрио Aleksandar"
     },
     {
       "lemma": "хонда",

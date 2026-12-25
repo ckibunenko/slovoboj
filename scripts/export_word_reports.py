@@ -5,7 +5,8 @@
 Чита word_reports из Turso базе (ако су постављени TURSO_DATABASE_URL и
 TURSO_AUTH_TOKEN) или из локалне online sqlite базе, агрегира по (реч, врста),
 додаје тренутни статус у свим доступним лексикон базама и фреквенцијски
-сигнал, па пише reports/word-reports-review-v1.json.
+сигнал и предлог одлуке, па пише reports/word-reports-review-v1.json и
+читљиву листу reports/word-reports-review-v1.md (за недељни преглед).
 
 Одлуке се потом примењују кроз постојеће overrides:
   - wrongly_rejected → data/lexicon/overrides/additions-v1.json
@@ -32,6 +33,7 @@ from turso_http import TursoConnection, TursoHTTPError  # noqa: E402
 
 REPORTS = ROOT / "reports"
 OUT = REPORTS / "word-reports-review-v1.json"
+OUT_MD = REPORTS / "word-reports-review-v1.md"
 LOCAL_DIR = Path(os.environ.get("RECMEC_LOCAL_DIR", ROOT / ".local"))
 ONLINE_DB = Path(os.environ.get(
     "RECMEC_ONLINE_DB", LOCAL_DIR / "online" / "recmec-online.sqlite"))
@@ -89,6 +91,59 @@ def lexicon_statuses(word):
     return statuses
 
 
+def suggest(kind, status, reports, freq_count):
+    """Предлог одлуке за једну пријављену реч; коначну одлуку доноси човек.
+
+    status је тренутни статус у главном лексикону (ok/review/vulgar/None).
+    Враћа (ознака, образложење); ознаке су стабилне да би листа могла да се
+    групише: ADD, UNBLOCK, BLOCK, CHECK, DONE, KEEP.
+    """
+    frequent = bool(freq_count)
+    repeated = reports >= 2
+    if kind == "wrongly_rejected":
+        if status == "ok":
+            return "DONE", "реч већ игра"
+        if status == "vulgar":
+            return "KEEP", "означена као вулгарна; не игра у такмичарском режиму"
+        if status == "review":
+            if frequent or repeated:
+                return "UNBLOCK", "блокирана, а има сигнал да је општа реч"
+            return "CHECK", "блокирана; нема сигнала осим ове пријаве"
+        if frequent:
+            return "ADD", "нема је у речнику, а честа је у корпусу"
+        return "CHECK", "нема је у речнику ни у корпусу"
+    if status != "ok":
+        return "DONE", "реч већ не игра"
+    if repeated and not frequent:
+        return "BLOCK", "више пријава, а нема је у корпусу"
+    return "CHECK", "игра; проверити значење и порекло"
+
+
+SUGGESTION_TITLES = [
+    ("ADD", "Додати"), ("UNBLOCK", "Скинути блокаду"), ("BLOCK", "Блокирати"),
+    ("CHECK", "Проверити ручно"), ("KEEP", "Остаје ван речника"),
+    ("DONE", "Већ решено"),
+]
+
+
+def render_markdown(items, source, raw_reports):
+    lines = ["# Пријаве речи — преглед", "",
+             f"Извор: {source} · {raw_reports} пријава · {len(items)} речи", ""]
+    for label, title in SUGGESTION_TITLES:
+        group = [i for i in items if i["suggestion"] == label]
+        if not group:
+            continue
+        lines += [f"## {title} ({len(group)})", ""]
+        for i in group:
+            kind = ("одбијена" if i["kind"] == "wrongly_rejected" else "прихваћена")
+            freq = (f"{i['freq_count']} пута у корпусу" if i["freq_count"]
+                    else "нема је у корпусу")
+            lines.append(f"- **{i['word']}** ({kind}, пријава: {i['reports']}, "
+                         f"{freq}) — {i['suggestion_reason']}")
+        lines.append("")
+    return "\n".join(lines)
+
+
 def main():
     REPORTS.mkdir(parents=True, exist_ok=True)
     con, source = open_reports_connection()
@@ -112,6 +167,8 @@ def main():
     for (word, kind), g in sorted(grouped.items(),
                                   key=lambda kv: (-kv[1]["count"], kv[0])):
         count, rank = freq_lookup(word, freq)
+        statuses = lexicon_statuses(word)
+        label, reason = suggest(kind, statuses.get("main"), g["count"], count)
         items.append({
             "word": word,
             "kind": kind,
@@ -120,9 +177,11 @@ def main():
             "players": sorted(g["players"]),
             "notes": g["notes"][:10],
             "last_reported": g["last_reported"],
-            "lexicon_status": lexicon_statuses(word),
+            "lexicon_status": statuses,
             "freq_count": count,
             "freq_rank": rank,
+            "suggestion": label,
+            "suggestion_reason": reason,
         })
 
     OUT.write_text(json.dumps({
@@ -133,6 +192,7 @@ def main():
         "count": len(items),
         "items": items,
     }, ensure_ascii=False, indent=2), encoding="utf-8")
+    OUT_MD.write_text(render_markdown(items, source, len(rows)), encoding="utf-8")
     print(f"wrote {OUT.relative_to(ROOT)} "
           f"({len(items)} речи из {len(rows)} пријава, извор: {source})")
 

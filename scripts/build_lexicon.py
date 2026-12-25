@@ -43,7 +43,7 @@ from serbian_text import (CYR_LOWER, latin_to_cyrillic_candidates, nfc,  # noqa:
 
 LEXICON_VERSION = "serbian-game-lexicon-v1"
 POLICY_VERSION = "competition-hardening-v2"
-PUBLIC_EDITION = "takmicarski-v1.7"
+PUBLIC_EDITION = "takmicarski-v1.8"
 PUBLIC_EDITION_DATE = "2026-12-25"
 RAW = ROOT / "data" / "lexicon" / "raw"
 PROCESSED = ROOT / "data" / "lexicon" / "processed"
