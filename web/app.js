@@ -2120,11 +2120,54 @@ function onRackKeyDown(event) {
   }
 }
 
+function pointsUnit(value) {
+  const n = Math.abs(Number(value) || 0) % 100;
+  return n % 10 === 1 && n !== 11 ? "поен" : "поена";
+}
+
+// Лик у картици играча: портрет бота, иначе плочица са почетним словом имена.
+function playerBadge(player, index) {
+  const isBot = STATE.mode === "ai" && !IS_ONLINE && index === 1;
+  const asset = isBot ? BOT_ASSETS[STATE.aiDifficulty] : null;
+  if (asset) {
+    return `<span class="player-badge is-bot" aria-hidden="true">` +
+      `<img src="/assets/bots/${asset.slug}.webp" alt="" width="84" height="84"></span>`;
+  }
+  const letter = String(player.name || "").trim().charAt(0).toUpperCase();
+  const points = CONFIG?.letterPoints?.[letter];
+  return `<span class="player-badge is-tile" aria-hidden="true">${escapeHtml(letter)}` +
+    `${points === undefined || points === null ? "" : `<small>${Number(points)}</small>`}</span>`;
+}
+
+function setPlayerScore(index, value) {
+  const score = document.querySelector(`[data-player-score="${index}"]`);
+  if (score) {
+    score.textContent = String(value);
+    score.dataset.unit = pointsUnit(value);
+  }
+  const mirror = document.querySelector(`[data-header-score="${index}"]`);
+  if (mirror) {
+    mirror.textContent = String(value);
+    if (mirror.nextElementSibling) mirror.nextElementSibling.textContent = pointsUnit(value);
+  }
+}
+
+function renderHeaderScore() {
+  const el = $("header-score");
+  if (!el) return;
+  if (!STATE || STATE.players.length !== 2) { el.hidden = true; el.innerHTML = ""; return; }
+  el.hidden = false;
+  el.innerHTML = STATE.players.map((p, i) =>
+    `<span class="header-score-row${i === STATE.currentIndex && !STATE.over ? " is-current" : ""}">` +
+    `<i></i><span>${escapeHtml(p.name)}</span>` +
+    `<b><span data-header-score="${i}">${p.score}</span><small>${pointsUnit(p.score)}</small></b></span>`).join("");
+}
+
 function renderSide() {
   const signature = JSON.stringify({
     players: STATE.players, currentIndex: STATE.currentIndex, over: STATE.over,
     mode: STATE.mode, aiBotName: STATE.aiBotName, aiBotAvatar: STATE.aiBotAvatar,
-    aiDifficultyLabel: STATE.aiDifficultyLabel, presetLabel: STATE.presetLabel,
+    aiDifficulty: STATE.aiDifficulty, aiDifficultyLabel: STATE.aiDifficultyLabel, presetLabel: STATE.presetLabel,
     bagCount: STATE.bagCount, scorelessStreak: STATE.scorelessStreak,
     bestWord: STATE.bestWord, lastMove: STATE.lastMove, history: STATE.history,
     timeControl: STATE.timeControl,
@@ -2137,14 +2180,13 @@ function renderSide() {
     const div = document.createElement("div");
     div.className = "player" + (i === STATE.currentIndex && !STATE.over ? " current" : "");
     const clock = STATE.clock ? `<div class="player-clock" data-player-clock="${i}" aria-label="Сат за ${escapeHtml(p.name)}">--:--</div>` : "";
-    div.innerHTML = `<div class="player-main"><div>${escapeHtml(p.name)}</div>
+    div.innerHTML = `${playerBadge(p, i)}<div class="player-main"><div class="player-name">${escapeHtml(p.name)}</div>
       ${i === STATE.currentIndex && !STATE.over ? '<div class="turnmark">НА ПОТЕЗУ</div>' : ""}</div>
-      <div class="player-score-block">${clock}<div class="score" data-player-score="${i}">${p.score}</div></div>`;
+      <div class="player-score-block">${clock}<div class="score" data-player-score="${i}" data-unit="${pointsUnit(p.score)}">${p.score}</div></div>`;
     wrap.appendChild(div);
   });
-  const aiLabel = STATE.aiBotName
-    ? `${STATE.aiBotAvatar ? STATE.aiBotAvatar + " " : ""}${STATE.aiBotName}`
-    : (STATE.aiDifficultyLabel || "Нормалан");
+  renderHeaderScore();
+  const aiLabel = STATE.aiBotName || STATE.aiDifficultyLabel || "Нормалан";
   const modeLabel = IS_ONLINE ? "Онлајн" : STATE.mode === "ai"
     ? `Против AI · ${escapeHtml(aiLabel)}`
     : "На истом уређају";
@@ -2158,17 +2200,20 @@ function renderSide() {
   const best = $("best-word");
   if (STATE.bestWord) {
     best.hidden = false;
-    best.innerHTML = `<h3>Најјача реч</h3><div class="best-word">` +
-      `<strong>${escapeHtml(STATE.bestWord.word)}</strong>` +
-      `<span>${STATE.bestWord.score} поена</span></div>` +
-      `<small>${escapeHtml(STATE.bestWord.player)}</small>`;
+    best.innerHTML = `<h3>Најјача реч</h3>${wordTiles(STATE.bestWord.word)}` +
+      `<div class="best-word-meta"><span>${escapeHtml(STATE.bestWord.player)}</span>` +
+      `<b>${STATE.bestWord.score} ${pointsUnit(STATE.bestWord.score)}</b></div>`;
   } else best.hidden = true;
   const lm = $("last-move");
   if (STATE.lastMove && STATE.lastMove.words) {
     lm.hidden = false;
-    lm.innerHTML = `<h3>Последњи потез</h3>${escapeHtml(STATE.lastMove.player)}: ` +
-      STATE.lastMove.words.map((w) => `${w.word} (${w.score})`).join(", ") +
-      ` — <b>${STATE.lastMove.score}</b>${STATE.lastMove.bingo ? " · БИНГО +50!" : ""}`;
+    const words = STATE.lastMove.words;
+    lm.innerHTML = `<h3>Последњи потез</h3><div class="last-move-line">` +
+      `<span>${escapeHtml(STATE.lastMove.player)}</span>` +
+      `<span class="last-move-words">${words.length === 1 ? escapeHtml(words[0].word)
+        : words.map((w) => `${escapeHtml(w.word)} <small>${w.score}</small>`).join(" + ")}</span>` +
+      `<b>${STATE.lastMove.score} ${pointsUnit(STATE.lastMove.score)}</b></div>` +
+      (STATE.lastMove.bingo ? `<div class="last-move-bingo">БИНГО +50 поена</div>` : "");
     appendLastMoveReports(lm, STATE.lastMove.words);
   } else if (STATE.lastMove?.timeout) {
     lm.hidden = false;
@@ -2256,9 +2301,8 @@ function renderClockTick() {
     el.classList.toggle("is-danger", active && danger);
     el.setAttribute("aria-label", `${STATE.players[index].name}: ${value}${meta ? `, ${meta}` : ""}`);
     if (clock.control === "competitive") {
-      const score = document.querySelector(`[data-player-score="${index}"]`);
       const syncedPenalty = Number(clock.players?.[index]?.penaltyPoints || 0);
-      if (score) score.textContent = String(
+      setPlayerScore(index,
         Number(STATE.players[index].score) + syncedPenalty - Number(player.penaltyPoints || 0));
     }
   });
@@ -2308,7 +2352,18 @@ async function copyText(value, successMessage = "Линк је копиран.")
   }
 }
 
+// Реч исписана малим плочицама (бочна трака).
+function wordTiles(word) {
+  const letters = [...String(word || "")];
+  const size = letters.length <= 9 ? "" : letters.length <= 12 ? " is-small" : " is-tiny";
+  return `<span class="word-tiles${size}" role="img" aria-label="${escapeHtml(word)}">` +
+    letters.map((ch) => `<i>${escapeHtml(ch)}</i>`).join("") + `</span>`;
+}
+
 function moveSummary(words, score, bingo) {
+  if (words.length === 1) {
+    return `${words[0].word} · ${score} ${pointsUnit(score)}` + (bingo ? " · БИНГО +50!" : "");
+  }
   return words.map((w) => `${w.word} (${w.score})`).join(" + ") +
     ` = ${score} поена` + (bingo ? " · БИНГО +50!" : "");
 }

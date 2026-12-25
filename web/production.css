@@ -1174,3 +1174,168 @@ body[data-route="/igraj"] .home-hub .play-path { margin-top: 0; }
   .hero-orbit-system,
   .hero-orbit-system .space-orbit { animation: none; }
 }
+
+/* -------------------------------------------------------------------------
+   Екран партије — завршна обрада плочица, дугмади и картица играча
+   ------------------------------------------------------------------------- */
+/* Плочице: исти материјал као плочица у заглављу и на почетној. */
+body[data-view="game"] .tile {
+  background: linear-gradient(158deg, #fdf4d9 0%, #f5e3b6 52%, #ebd29a 100%);
+  border-color: #d3b877; border-bottom-color: #b3924f;
+  color: #33270f;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.8), 0 1px 0 rgba(150,116,52,.55), 0 3px 5px rgba(44,31,10,.24);
+  padding: 0 .16em .1em 0;
+}
+body[data-view="game"] .tile .pts {
+  right: .32em; bottom: .16em; font-size: .46em; font-weight: 800; line-height: 1; opacity: .82;
+}
+body[data-view="game"] .tile.blank {
+  background: linear-gradient(158deg, #fffaf0, #f6ecd3); color: #8a6d3b;
+}
+body[data-view="game"] .tile.lastmove {
+  background: linear-gradient(158deg, #fff3c4 0%, #f9dc8a 60%, #f0c965 100%);
+  border-color: #cfa646; border-bottom-color: #a9822c;
+}
+body[data-view="game"] #rack .tile {
+  border-bottom-width: 4px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.85), 0 2px 0 rgba(86,60,22,.5), 0 5px 8px rgba(30,19,5,.3);
+}
+body[data-view="game"] #rack .tile .pts { right: .34em; bottom: .2em; font-size: .5em; }
+
+/* Дугмад: једна главна радња; „Замени" и „Прескочи" носе боју само на икони. */
+body[data-view="game"] .action-warn,
+body[data-view="game"] .action-danger {
+  --action-bg: #fffdf8; --action-fg: var(--ink);
+  --action-border: #c8bda8; --action-divider: rgba(78,66,45,.14);
+}
+body[data-view="game"] .action-group.action-warn .btn-icon { color: #a9770f; opacity: 1; }
+body[data-view="game"] .action-group.action-danger .btn-icon { color: var(--danger); opacity: 1; }
+body[data-view="game"] .action-primary {
+  box-shadow: 0 6px 14px rgba(36,72,49,.26), inset 0 1px 0 rgba(255,255,255,.16);
+}
+body[data-view="game"] .action-group .action-main { font-weight: 700; }
+/* Недоступна радња: бледа подлога и читљив натпис. */
+body[data-view="game"] .action-group:has(.action-main:disabled) {
+  --action-bg: #f3eee3; --action-fg: #8b8271; --action-border: #ddd4c2;
+  --action-divider: rgba(78,66,45,.1);
+  box-shadow: none;
+}
+body[data-view="game"] .action-primary:has(.action-main:disabled) {
+  --action-bg: #e6ede4; --action-fg: #6c8571; --action-border: #c7d5c8;
+}
+body[data-view="game"] .action-group .action-main:disabled { opacity: 1; }
+body[data-view="game"] .action-group.action-group:has(.action-main:disabled) .btn-icon { color: inherit; opacity: .8; }
+body[data-view="game"] .action-group:has(.action-main:disabled) .info-btn { opacity: .75; }
+body[data-view="game"] .info-btn::before {
+  background: transparent; box-shadow: inset 0 0 0 1.5px currentColor; opacity: .5;
+  font-size: .74rem;
+}
+body[data-view="game"] .info-btn:hover::before { opacity: .95; }
+@media (min-width: 561px) {
+  body[data-view="game"] #action-submit { min-width: 176px; }
+}
+
+/* Играчи: лик противника или плочица са почетним словом, јединица уз резултат. */
+body[data-view="game"] .player { gap: 12px; }
+body[data-view="game"] .player .player-main { flex: 1 1 auto; }
+.player-badge {
+  display: grid; place-items: center; flex: 0 0 42px; width: 42px; height: 42px;
+  border-radius: 11px; overflow: hidden; position: relative;
+}
+.player-badge img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.player-badge.is-bot { box-shadow: 0 0 0 1px rgba(38,33,26,.16), 0 3px 8px rgba(30,24,10,.18); }
+.player.current .player-badge.is-bot { box-shadow: 0 0 0 2px rgba(241,211,131,.85), 0 4px 10px rgba(8,22,13,.35); }
+.player-badge.is-tile {
+  background: linear-gradient(145deg, #ffe9ad, #d5a846);
+  color: #3d2c13; font: 800 1.25rem/1 Georgia, "Times New Roman", serif;
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.72), 0 3px 0 #9b722a, 0 6px 12px rgba(30,24,10,.2);
+  height: 39px; margin-bottom: 3px; padding-right: 3px;
+}
+.player-badge.is-tile small {
+  position: absolute; right: 4px; bottom: 3px; font: 800 .52rem/1 -apple-system, "Segoe UI", sans-serif;
+}
+body[data-view="game"] .player .player-name {
+  font-weight: 700; font-size: 1.02rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+body[data-view="game"] .player .turnmark { letter-spacing: .09em; margin-top: 2px; }
+body[data-view="game"] .player .score {
+  font-size: 1.55rem; line-height: 1; letter-spacing: -.01em;
+  display: flex; flex-direction: column; align-items: flex-end; gap: 4px;
+  font-variant-numeric: tabular-nums;
+}
+body[data-view="game"] .player .score::after {
+  content: attr(data-unit); font: 700 .62rem/1 -apple-system, "Segoe UI", sans-serif;
+  letter-spacing: .1em; text-transform: uppercase; opacity: .62;
+}
+
+/* Телефон: док траје партија, резултат стоји у заглављу уместо назива. */
+.header-score { display: none; }
+@media (max-width: 560px) {
+  body[data-view="game"] .brand-cluster:has(.header-score:not([hidden])) .brand-lockup,
+  body[data-view="game"] .brand-cluster:has(.header-score:not([hidden])) .beta-status { display: none; }
+  body[data-view="game"] .brand-cluster:has(.header-score:not([hidden])) { flex: 1 1 auto; min-width: 0; gap: 10px; }
+  body[data-view="game"] .header-score:not([hidden]) {
+    display: grid; grid-template-columns: 8px minmax(0, auto) auto; justify-content: start; align-items: baseline;
+    gap: 5px 8px; flex: 1 1 auto; min-width: 0; margin-right: 10px;
+  }
+  .header-score-row { display: contents; color: rgba(255,255,255,.66); font-size: .8rem; line-height: 1.1; }
+  .header-score-row i { width: 7px; height: 7px; border-radius: 2px; align-self: center; background: transparent; }
+  .header-score-row > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .header-score-row b {
+    font-weight: 800; font-size: .95rem; line-height: 1; color: rgba(255,255,255,.86);
+    font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right;
+  }
+  .header-score-row b small {
+    margin-left: 4px; font: 700 .58rem/1 -apple-system, "Segoe UI", sans-serif;
+    letter-spacing: .08em; text-transform: uppercase; opacity: .7;
+  }
+  .header-score-row.is-current { color: #fff; }
+  .header-score-row.is-current i { background: #f1d383; box-shadow: 0 0 0 2px rgba(241,211,131,.22); }
+  .header-score-row.is-current b { color: #f6dc97; }
+}
+
+/* Бочна трака: бројач потеза без поена је миран док је на нули;
+   боја и објашњење се враћају чим бројач крене. */
+body[data-view="game"] .scoreless-status:not(.is-active) {
+  padding: 10px 14px 11px; gap: 8px 14px;
+  border-color: #d8cebd; background: rgba(255,253,248,.92);
+  box-shadow: var(--shadow-sm); color: #6d675a;
+}
+body[data-view="game"] .scoreless-status:not(.is-active) p { display: none; }
+body[data-view="game"] .scoreless-status:not(.is-active) .scoreless-status-kicker {
+  color: #9a793a; font-size: .7rem; font-weight: 700;
+}
+body[data-view="game"] .scoreless-status:not(.is-active) > strong {
+  min-width: 0; color: #6d675a; font: 800 1rem/1 -apple-system, "Segoe UI", sans-serif;
+}
+body[data-view="game"] .scoreless-status:not(.is-active) > strong small { font-size: .78rem; opacity: .7; }
+body[data-view="game"] .scoreless-status:not(.is-active) .scoreless-meter span {
+  height: 4px; background: #e6decd;
+}
+body[data-view="game"] #history:empty::before {
+  content: "Овде ће се низати потези, најновији на врху.";
+  display: block; padding: 6px 0 2px; color: #8b8271; font-size: .86rem; line-height: 1.35;
+}
+
+/* Најјача реч у плочицама и ред последњег потеза. */
+.word-tiles { display: flex; flex-wrap: nowrap; gap: 3px; margin-top: 6px; }
+.word-tiles i {
+  flex: 0 0 auto; width: 26px; height: 27px; display: grid; place-items: center;
+  border-radius: 5px; font-style: normal; font-weight: 800; font-size: .95rem; line-height: 1; color: #33270f;
+  background: linear-gradient(158deg, #fff3c4 0%, #f9dc8a 60%, #f0c965 100%);
+  border: 1px solid #cfa646; border-bottom: 3px solid #a9822c;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.8), 0 2px 3px rgba(44,31,10,.16);
+}
+.word-tiles.is-small i { width: 22px; height: 23px; font-size: .8rem; border-radius: 4px; }
+.word-tiles.is-tiny { gap: 2px; }
+.word-tiles.is-tiny i { width: 18px; height: 20px; font-size: .68rem; border-radius: 4px; border-bottom-width: 2px; }
+.best-word-meta, .last-move-line {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
+}
+.best-word-meta { margin-top: 9px; color: #6d675a; font-size: .86rem; }
+.best-word-meta b, .last-move-line b { color: var(--accent); font-weight: 800; white-space: nowrap; }
+.last-move-line { margin-top: 2px; font-size: .92rem; }
+.last-move-line > span:first-child { color: #6d675a; flex: 0 0 auto; }
+.last-move-words { flex: 1 1 auto; min-width: 0; font-weight: 800; letter-spacing: .02em; overflow-wrap: anywhere; }
+.last-move-words small { font-weight: 700; color: #8b8271; letter-spacing: 0; }
+.last-move-bingo { margin-top: 5px; color: #8a5a08; font-weight: 800; font-size: .8rem; letter-spacing: .06em; }
