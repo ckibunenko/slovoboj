@@ -8,6 +8,7 @@ import sqlite3
 import sys
 import tempfile
 import threading
+import time
 import unittest
 import urllib.request
 from http.cookiejar import CookieJar
@@ -1538,6 +1539,7 @@ class TestTrafficAnalyticsHTTP(unittest.TestCase):
             web_server.ONLINE.con.commit()
             web_server.ONLINE.analytics_cleanup_day = None
             web_server.ONLINE.analytics_network_cache = (0.0, set())
+            web_server.ONLINE.analytics_network_renewed = {}
 
     def tearDown(self):
         for key, value in self.old_env.items():
@@ -1663,6 +1665,66 @@ class TestTrafficAnalyticsHTTP(unittest.TestCase):
         tracked, _ = self.visit("/", opener=other_opener)
         self.assertTrue(tracked["tracked"])
 
+    def test_admin_visit_renews_existing_network_exclusion(self):
+        _, status = client_call(
+            self.admin_opener, "/api/admin/analytics/exclusion", {
+                "adminKey": "test-admin-key", "networkExcluded": True})
+        self.assertEqual(status, 200)
+        soon = time.time() + 3600
+        with web_server.ONLINE.lock:
+            web_server.ONLINE.con.execute(
+                "UPDATE analytics_excluded_networks SET expires_at = ?", (soon,))
+            web_server.ONLINE.con.commit()
+            web_server.ONLINE.analytics_network_cache = (0.0, set())
+        report, status = self.report(7)
+        self.assertEqual(status, 200)
+        self.assertTrue(report["selfFilter"]["networkExcluded"])
+        expires_at = web_server.ONLINE.con.execute(
+            "SELECT expires_at FROM analytics_excluded_networks").fetchone()[0]
+        self.assertGreater(float(expires_at), time.time() + 80 * 86400)
+
+    def test_network_exclusion_is_renewed_at_most_once_a_day(self):
+        client_call(self.admin_opener, "/api/admin/analytics/exclusion", {
+            "adminKey": "test-admin-key", "networkExcluded": True})
+        self.report(7)
+        soon = time.time() + 3600
+        with web_server.ONLINE.lock:
+            web_server.ONLINE.con.execute(
+                "UPDATE analytics_excluded_networks SET expires_at = ?", (soon,))
+            web_server.ONLINE.con.commit()
+        report, status = self.report(7)
+        self.assertEqual(status, 200)
+        self.assertTrue(report["selfFilter"]["networkExcluded"])
+        expires_at = web_server.ONLINE.con.execute(
+            "SELECT expires_at FROM analytics_excluded_networks").fetchone()[0]
+        self.assertEqual(float(expires_at), soon)
+
+    def test_repeat_admin_report_skips_cleanup_for_excluded_browser(self):
+        self.visit("/", opener=self.admin_opener)
+        first, _ = self.report(7)
+        self.assertEqual(first["today"]["pageViews"], 0)
+        calls = []
+        original = web_server.ONLINE.exclude_visitor
+        web_server.ONLINE.exclude_visitor = (
+            lambda *args, **kwargs: calls.append(args) or original(*args, **kwargs))
+        try:
+            second, status = self.report(30)
+        finally:
+            web_server.ONLINE.exclude_visitor = original
+        self.assertEqual(status, 200)
+        self.assertEqual(calls, [])
+        self.assertTrue(second["selfFilter"]["browserExcluded"])
+        again, _ = self.visit("/", opener=self.admin_opener)
+        self.assertFalse(again["tracked"])
+
+    def test_report_does_not_create_network_exclusion_by_itself(self):
+        report, status = self.report(7)
+        self.assertEqual(status, 200)
+        self.assertFalse(report["selfFilter"]["networkExcluded"])
+        rows = web_server.ONLINE.con.execute(
+            "SELECT COUNT(*) FROM analytics_excluded_networks").fetchone()[0]
+        self.assertEqual(rows, 0)
+
     def test_bots_private_and_unknown_routes_do_not_write(self):
         bot, _ = self.visit("/", "Googlebot/2.1")
         private, _ = self.visit("/admin")
@@ -1690,6 +1752,26 @@ class TestTrafficAnalyticsHTTP(unittest.TestCase):
         invalid, status = self.report(14)
         self.assertEqual(status, 400)
         self.assertEqual(invalid["code"], "BAD_ANALYTICS_RANGE")
+
+    def test_year_range_reports_daily_rows_and_monthly_totals(self):
+        self.visit("/")
+        report, status = self.report(365)
+        self.assertEqual(status, 200)
+        self.assertEqual(report["rangeDays"], 365)
+        self.assertEqual(len(report["daily"]), 365)
+        self.assertIn(len(report["monthly"]), (12, 13))
+        self.assertEqual(sum(item["days"] for item in report["monthly"]), 365)
+        self.assertEqual(
+            sum(item["pageViews"] for item in report["monthly"]),
+            report["totals"]["pageViews"])
+        self.assertEqual(report["monthly"][-1]["pageViews"], 1)
+        self.assertEqual(report["monthly"][-1]["uniqueVisitors"], 1)
+        self.assertEqual(report["dataSince"], report["daily"][-1]["day"])
+
+    def test_report_without_data_has_no_data_since(self):
+        report, status = self.report(30)
+        self.assertEqual(status, 200)
+        self.assertIsNone(report["dataSince"])
 
     def test_successful_game_starts_are_counted_by_mode_and_time_control(self):
         local, status = call("/api/new-game", {
@@ -1775,6 +1857,14 @@ class TestTrafficAnalyticsHTTP(unittest.TestCase):
             self.assertEqual(visitor_days, ["2026-07-15"])
             self.assertEqual(old_counter, 4)
             self.assertEqual(old_day["uniqueVisitors"], 1)
+            year = store.analytics_report(365, today="2026-07-15")
+            months = {item["month"]: item for item in year["monthly"]}
+            self.assertEqual(months["2026-06"]["pageViews"], 4)
+            self.assertEqual(months["2026-06"]["uniqueVisitors"], 1)
+            self.assertEqual(months["2026-06"]["days"], 30)
+            self.assertEqual(months["2026-07"]["pageViews"], 1)
+            self.assertEqual(months["2026-07"]["days"], 15)
+            self.assertEqual(year["dataSince"], "2026-06-10")
 
     def test_requested_reset_runs_once_and_preserves_exclusion_rules(self):
         with tempfile.TemporaryDirectory() as tmp:

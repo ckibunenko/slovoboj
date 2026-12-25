@@ -737,7 +737,7 @@ header.analytics-masthead {
   .analytics-kpis > div { padding: 20px 13px; }
   .analytics-kpis > div:first-child, .analytics-kpis > div:nth-child(3) { padding-left: 0; }
   .analytics-kpis strong { font-size: 2rem; }
-  .analytics-range { width: 100%; }.analytics-range button { flex: 1; }
+  .analytics-range { width: 100%; }.analytics-range button { flex: 1 1 auto; padding-inline: 8px; white-space: nowrap; font-size: .84rem; }
   .analytics-chart svg { height: 190px; }
   .analytics-breakdowns { grid-template-columns: 1fr; }
   .analytics-breakdowns > section + section { padding-top: 40px; border-top: 1px solid rgba(255,255,255,.1); }

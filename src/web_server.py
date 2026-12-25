@@ -271,7 +271,7 @@ FRIENDLY = {
     "GAME_NOT_STARTED": "Партија још није почела. Потврди да си спреман/на.",
     "TURN_TIMED_OUT": "Време је истекло — потез је аутоматски прескочен.",
     "ADMIN_FORBIDDEN": "Администраторски кључ није исправан.",
-    "BAD_ANALYTICS_RANGE": "Изабери период од 7, 30 или 90 дана.",
+    "BAD_ANALYTICS_RANGE": "Изабери период од 7, 30, 90 или 365 дана.",
     "ONLINE_STORAGE_UNAVAILABLE": "Онлајн партија тренутно није доступна "
                                   "(мрежни проблем). Покушај поново за тренутак.",
     "BAD_WORD_REPORT": "Пријава речи није исправна.",
@@ -905,6 +905,7 @@ class OnlineStore:
         self.lock = threading.RLock()
         self.analytics_cleanup_day = None
         self.analytics_network_cache = (0.0, set())
+        self.analytics_network_renewed = {}
         if turso_url and turso_token:
             self.db_path = None
             self.con = TursoConnection(turso_url, turso_token)
@@ -1510,6 +1511,24 @@ class OnlineStore:
                     (network_hash,))
             self.con.commit()
             self.analytics_network_cache = (0.0, set())
+            self.analytics_network_renewed.pop(network_hash, None)
+
+    def renew_network_exclusion(self, network_hash, current_time=None):
+        """Produžava postojeće pravilo, najviše jednom dnevno po mreži."""
+        if not network_hash:
+            return False
+        current_time = time.time() if current_time is None else float(current_time)
+        renewed_at = self.analytics_network_renewed.get(network_hash, 0.0)
+        if current_time - renewed_at < 86400:
+            return False
+        expires_at = current_time + ANALYTICS_NETWORK_EXCLUSION_DAYS * 86400
+        with self.lock:
+            self.con.execute(
+                "UPDATE analytics_excluded_networks SET expires_at = ? "
+                "WHERE network_hash = ?", (expires_at, network_hash))
+            self.con.commit()
+            self.analytics_network_renewed[network_hash] = current_time
+        return True
 
     def exclude_visitor(self, visitor_key, legacy_daily_hashes=None):
         """Remove attributable retained events before opting an admin out."""
@@ -1596,16 +1615,24 @@ class OnlineStore:
         today = str(today or belgrade_day())
         first_day = (date.fromisoformat(today) - timedelta(days=days - 1)).isoformat()
         with self.lock:
+            # Poslednji red nosi datum prvog podatka u celoj tabeli, da ne
+            # bi trebao poseban odlazak u bazu.
             counters = self.con.execute(
                 "SELECT day, event, dimension, count "
                 "FROM analytics_daily_counters "
-                "WHERE day >= ? AND day <= ? ORDER BY day ASC",
+                "WHERE day >= ? AND day <= ? "
+                "UNION ALL SELECT MIN(day), 'data_since', '', 0 "
+                "FROM analytics_daily_counters",
                 (first_day, today))
             counter_rows = []
+            data_since = None
             while True:
                 row = counters.fetchone()
                 if row is None:
                     break
+                if row[1] == "data_since":
+                    data_since = str(row[0]) if row[0] else None
+                    continue
                 counter_rows.append(row)
             profile_cursor = self.con.execute(
                 "SELECT day, visitor_key, first_seen, last_seen, page_views, "
@@ -1675,6 +1702,12 @@ class OnlineStore:
                                   if unique else 0.0,
             }
 
+        months = {}
+        for item in daily:
+            months.setdefault(item["day"][:7], []).append(item)
+        monthly = [dict(summary(rows), month=month, days=len(rows))
+                   for month, rows in sorted(months.items())]
+
         visitors = {}
         locations = {}
         for row in profile_rows:
@@ -1739,6 +1772,8 @@ class OnlineStore:
             "today": daily[-1],
             "totals": summary(daily),
             "daily": daily,
+            "monthly": monthly,
+            "dataSince": data_since,
             "routes": [{"route": key, "count": value}
                        for key, value in sorted(
                            routes.items(), key=lambda item: (-item[1], item[0]))],
@@ -3021,15 +3056,22 @@ class Handler(BaseHTTPRequestHandler):
     def _admin_analytics_filter(self, context):
         if context is None:
             return {"browserExcluded": False, "networkExcluded": False}
+        if not context["browserExcluded"]:
+            # Pregledač sa važećim kolačićem se ne broji od prve prijave, pa
+            # nema šta da se uklanja; čišćenje radi samo jednom.
+            ONLINE.exclude_visitor(
+                context["visitorKey"],
+                context.get("legacyDailyHashes") or {context["day"]: {
+                    context["dailyHash"], context["legacyDailyHash"]}})
         self._exclude_analytics_browser()
-        ONLINE.exclude_visitor(
-            context["visitorKey"],
-            context.get("legacyDailyHashes") or {context["day"]: {
-                context["dailyHash"], context["legacyDailyHash"]}})
+        network_excluded = ONLINE.is_network_excluded(context["networkHash"])
+        if network_excluded:
+            # Admin poseta sa već isključene mreže produžava pravilo, da ne
+            # istekne neprimetno posle 90 dana.
+            ONLINE.renew_network_exclusion(context["networkHash"])
         return {
             "browserExcluded": True,
-            "networkExcluded": ONLINE.is_network_excluded(
-                context["networkHash"]),
+            "networkExcluded": network_excluded,
             "networkExclusionDays": ANALYTICS_NETWORK_EXCLUSION_DAYS,
         }
 

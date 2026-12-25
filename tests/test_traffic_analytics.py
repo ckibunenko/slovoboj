@@ -89,11 +89,35 @@ class TestTrafficAnalyticsHelpers(unittest.TestCase):
         self.assertTrue(is_probable_bot(""))
         self.assertFalse(is_probable_bot("Mozilla/5.0 Safari/605.1.15"))
 
+    def test_automation_and_monitoring_clients_are_ignored(self):
+        for user_agent in (
+                "Mozilla/5.0 Chrome/126.0 Safari/537.36 Playwright/1.44",
+                "Mozilla/5.0 (X11; Linux x86_64) PhantomJS/2.1.1 Safari/538.1",
+                "Mozilla/5.0 Chrome/126.0 Safari/537.36 Chrome-Lighthouse",
+                "Mozilla/5.0 (compatible; Google-InspectionTool/1.0)",
+                "Mozilla/5.0 Chrome/126.0 GTmetrix",
+                "python-requests/2.32.3", "Go-http-client/2.0", "okhttp/4.12.0",
+                "axios/1.7.2", "Mozilla/5.0 (compatible; StatusCake)"):
+            self.assertTrue(is_probable_bot(user_agent), user_agent)
+        for user_agent in (
+                "Mozilla/5.0 (iPhone; CPU iPhone OS 17_4 like Mac OS X) "
+                "AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 "
+                "Mobile/15E148 Safari/604.1",
+                "Mozilla/5.0 (Linux; Android 14; SM-A546B) AppleWebKit/537.36 "
+                "(KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36",
+                "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:127.0) "
+                "Gecko/20100101 Firefox/127.0",
+                "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+                "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 "
+                "Safari/537.36 Edg/126.0.0.0"):
+            self.assertFalse(is_probable_bot(user_agent), user_agent)
+
     def test_retention_cutoff_keeps_exactly_35_calendar_days(self):
         self.assertEqual(retention_cutoff("2026-07-15"), "2026-06-11")
 
     def test_range_accepts_only_dashboard_options(self):
         self.assertEqual(clean_range_days("30"), 30)
+        self.assertEqual(clean_range_days(365), 365)
         with self.assertRaises(ValueError):
             clean_range_days(14)
 

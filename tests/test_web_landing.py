@@ -255,6 +255,8 @@ class TestLandingHub(unittest.TestCase):
         self.assertIn('keepalive: true', self.app)
         self.assertIn('route === lastTrackedRoute', self.app)
         self.assertIn('trackPageView(path)', self.app)
+        self.assertIn('if (navigator.webdriver) return;', self.app)
+        self.assertIn('data-analytics-days="365"', self.app)
 
     def test_analytics_dashboard_accessibility_and_secret_handling(self):
         for identifier in (

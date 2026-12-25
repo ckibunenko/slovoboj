@@ -14,14 +14,19 @@ from zoneinfo import ZoneInfo
 
 ANALYTICS_TIMEZONE = ZoneInfo("Europe/Belgrade")
 ANALYTICS_RETENTION_DAYS = 35
-ANALYTICS_RANGES = (7, 30, 90)
+ANALYTICS_RANGES = (7, 30, 90, 365)
 PUBLIC_ANALYTICS_ROUTES = frozenset(
     ("/", "/igraj", "/botovi", "/pravila", "/partije", "/igra")
 )
 
 _BOT_PATTERN = re.compile(
     r"bot|crawler|spider|slurp|preview|facebookexternalhit|headless|lighthouse|"
-    r"uptimerobot|monitoring|pingdom|curl|wget",
+    r"uptimerobot|monitoring|pingdom|curl|wget|"
+    # automatizovani pregledači, merači brzine i HTTP biblioteke
+    r"phantomjs|puppeteer|playwright|selenium|webdriver|cypress|prerender|"
+    r"pagespeed|gtmetrix|statuscake|site24x7|datadog|newrelic|"
+    r"google-inspectiontool|googleother|python-requests|"
+    r"go-http-client|okhttp|node-fetch|axios|scrapy|httpclient|libwww",
     re.IGNORECASE,
 )
 _SAFE_LOCATION_PATTERN = re.compile(r"[^\w\s.'’\-/()]", re.UNICODE)
@@ -160,5 +165,5 @@ def clean_range_days(value):
     except (TypeError, ValueError):
         days = 30
     if days not in ANALYTICS_RANGES:
-        raise ValueError("analytics range must be 7, 30 or 90 days")
+        raise ValueError("analytics range must be 7, 30, 90 or 365 days")
     return days

@@ -157,7 +157,7 @@ function analyticsMarkup() {
       <div class="analytics-toolbar">
         <div><span class="page-section-label">ПРЕГЛЕД</span><h2 id="analytics-dashboard-title">Саобраћај и покренуте партије</h2><p id="analytics-freshness">Учитавање…</p></div>
         <div class="analytics-range" role="group" aria-label="Период извештаја">
-          <button type="button" data-analytics-days="7">7 дана</button><button type="button" data-analytics-days="30" aria-pressed="true">30 дана</button><button type="button" data-analytics-days="90">90 дана</button>
+          <button type="button" data-analytics-days="7">7 дана</button><button type="button" data-analytics-days="30" aria-pressed="true">30 дана</button><button type="button" data-analytics-days="90">90 дана</button><button type="button" data-analytics-days="365">Година</button>
         </div>
       </div>
       <section class="analytics-self-filter" aria-labelledby="analytics-self-filter-title">
@@ -182,8 +182,8 @@ function analyticsMarkup() {
         </div>
       </section>
       <section class="analytics-table-section" aria-labelledby="analytics-table-title">
-        <div class="analytics-section-head"><div><span class="page-section-label">ДНЕВНИ ПРЕГЛЕД</span><h3 id="analytics-table-title">Сви дани у периоду</h3></div><p>Јединствени посетиоци су дневни, не вишедневни идентификатори.</p></div>
-        <div class="analytics-table-scroll"><table><thead><tr><th scope="col">Датум</th><th scope="col">Посетиоци</th><th scope="col">Прегледи</th><th scope="col">Партије</th><th scope="col">Конверзија</th></tr></thead><tbody id="analytics-table-body"></tbody></table></div>
+        <div class="analytics-section-head"><div><span id="analytics-table-kicker" class="page-section-label">ДНЕВНИ ПРЕГЛЕД</span><h3 id="analytics-table-title">Сви дани у периоду</h3></div><p>Јединствени посетиоци су дневни, не вишедневни идентификатори.</p></div>
+        <div class="analytics-table-scroll"><table><thead><tr><th id="analytics-table-first" scope="col">Датум</th><th scope="col">Посетиоци</th><th scope="col">Прегледи</th><th scope="col">Партије</th><th scope="col">Конверзија</th></tr></thead><tbody id="analytics-table-body"></tbody></table></div>
       </section>
     </section>
   </div>`;
@@ -274,6 +274,8 @@ function trackPageView(path) {
   if (route === lastTrackedRoute) return;
   lastTrackedRoute = route;
   if (!CONFIG?.analyticsEnabled || !ANALYTICS_ROUTES.has(route)) return;
+  // Аутоматизовани прегледачи (тестови, провере после објаве) нису посетиоци.
+  if (navigator.webdriver) return;
   fetch("/api/analytics/visit", {
     method: "POST",
     headers: {"Content-Type": "application/json"},
@@ -402,9 +404,18 @@ function renderAnalytics(data) {
   $("analytics-visitors").innerHTML = analyticsVisitors(data.recentVisitors);
   $("analytics-privacy-note").textContent = `Псеудонимни профили се чувају ${Number(data.visitorProfileRetentionDays || data.retentionDays || 35)} дана; без IP адресе и прецизних координата.`;
   renderAnalyticsSelfFilter(data.selfFilter);
-  $("analytics-table-body").innerHTML = [...(data.daily || [])].reverse().map((item) => `<tr><th scope="row">${formatAnalyticsDate(item.day, {day: "2-digit", month: "2-digit", year: "numeric"})}</th><td>${item.uniqueVisitors}</td><td>${item.pageViews}</td><td>${item.gameStarts}</td><td>${Number(item.conversionRate || 0).toFixed(1)}%</td></tr>`).join("");
+  const byMonth = Number(data.rangeDays) > 90 && Array.isArray(data.monthly);
+  $("analytics-table-kicker").textContent = byMonth ? "МЕСЕЧНИ ПРЕГЛЕД" : "ДНЕВНИ ПРЕГЛЕД";
+  $("analytics-table-title").textContent = byMonth ? "Сви месеци у периоду" : "Сви дани у периоду";
+  $("analytics-table-first").textContent = byMonth ? "Месец" : "Датум";
+  const tableRow = (label, item) => `<tr><th scope="row">${label}</th><td>${item.uniqueVisitors}</td><td>${item.pageViews}</td><td>${item.gameStarts}</td><td>${Number(item.conversionRate || 0).toFixed(1)}%</td></tr>`;
+  $("analytics-table-body").innerHTML = byMonth
+    ? [...data.monthly].reverse().map((item) => tableRow(escapeHtml(formatAnalyticsDate(`${item.month}-15`, {month: "long", year: "numeric"})), item)).join("")
+    : [...(data.daily || [])].reverse().map((item) => tableRow(formatAnalyticsDate(item.day, {day: "2-digit", month: "2-digit", year: "numeric"}), item)).join("");
   const generated = new Date(Number(data.generatedAt || 0) * 1000);
-  $("analytics-freshness").textContent = `Ажурирано ${generated.toLocaleString("sr-RS", {dateStyle: "short", timeStyle: "short"})} · ${data.rangeDays} дана`;
+  const since = data.dataSince && data.daily?.length && data.dataSince > data.daily[0].day
+    ? ` · подаци постоје од ${formatAnalyticsDate(data.dataSince, {day: "2-digit", month: "2-digit", year: "numeric"})}` : "";
+  $("analytics-freshness").textContent = `Ажурирано ${generated.toLocaleString("sr-RS", {dateStyle: "short", timeStyle: "short"})} · ${data.rangeDays} дана${since}`;
 }
 
 async function loadAnalytics(days = analyticsRangeDays) {
